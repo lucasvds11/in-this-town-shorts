@@ -1,0 +1,538 @@
+{
+ "title": "In this town, you must ask the goats for permission",
+ "description": "In this town, the goats decide everything. Even your Tuesdays... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you must ask the goats for permission.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Not the mayor. Not the police. The goats.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "goat",
+     "x": 0.7
+    },
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "GOATS"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Every morning, you wait in line outside the barn.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.4,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "You bow once and say, good morning, sirs.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Good morning, sirs!"
+    }
+   ]
+  },
+  {
+   "text": "Then a goat stares at you for ten seconds.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.55
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "If the goat blinks, you may go to work.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Yes!"
+    }
+   ]
+  },
+  {
+   "text": "If the goat sneezes, you must stay home.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "Noooo..."
+    }
+   ]
+  },
+  {
+   "text": "Last month, a tourist arrived. He laughed at the rule.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Ha ha ha!"
+    }
+   ]
+  },
+  {
+   "text": "He said, I do not take orders from goats.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "No goat boss!"
+    }
+   ]
+  },
+  {
+   "text": "Every goat in town slowly turned and looked at him.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.15
+    },
+    {
+     "t": "goat",
+     "x": 0.4
+    },
+    {
+     "t": "goat",
+     "x": 0.65
+    },
+    {
+     "t": "goat",
+     "x": 0.9
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.52,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Nobody breathed. Even the wind waited politely.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Then the oldest goat stepped forward. Judge Daisy.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "She chewed slowly. She chewed for a full minute.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "The tourist sweated. The town gasped.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Gulp..."
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Judge Daisy said one word. Baaa.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Baaa."
+    }
+   ]
+  },
+  {
+   "text": "That means, you are banned from Tuesdays.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "TUESDAY",
+     "cross": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Yes. Tuesdays. He cannot enter any building.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Why?!"
+    }
+   ]
+  },
+  {
+   "text": "So now he lives on a boat every Tuesday.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Hello, fish."
+    }
+   ]
+  },
+  {
+   "text": "The goats also approve the weather.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "goat",
+     "x": 0.7
+    },
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SUNNY?"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Last week, they voted for rain. It rained. Nobody argued.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "goat",
+     "x": 0.7
+    },
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "It rained."
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, please bow. And bring snacks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Snacks!"
+    }
+   ]
+  },
+  {
+   "text": "Tonight, I am waiting outside the barn. Wish me luck.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "Blink... blink..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
