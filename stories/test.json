@@ -1,0 +1,30 @@
+{
+  "title": "In this town, the streetlights listen",
+  "description": "In this town, nobody speaks after eight p.m. Because the streetlights listen. #shorts #inthistown #storytime #funny",
+  "voice": "am_adam",
+  "speed": 1.05,
+  "scenes": [
+    {"text": "In this town, nobody speaks after eight p.m.", "bg": "dusk",
+     "props": [{"t": "clock", "x": 0.5, "y": 440, "time": "8:00"}],
+     "chars": [{"x": 0.5, "color": [220, 80, 80], "emote": "shush"}]},
+    {"text": "Not because of a curfew.", "bg": "dusk",
+     "props": [{"t": "sign", "x": 0.5, "text": "CURFEW", "cross": true}],
+     "chars": [{"x": 0.22, "color": [80, 160, 220], "emote": "shock"}]},
+    {"text": "Because the streetlights listen.", "bg": "night",
+     "props": [{"t": "moon"}, {"t": "lamp", "x": 0.5, "ears": true}],
+     "chars": [{"x": 0.2, "color": [90, 200, 120], "emote": "shock"}, {"x": 0.82, "color": [230, 180, 70], "emote": "shush"}]},
+    {"text": "Last night, a tourist said, I'm hungry.", "bg": "night",
+     "props": [{"t": "moon"}, {"t": "lamp", "x": 0.82, "ears": true, "flicker": true}],
+     "chars": [{"x": 0.4, "color": [240, 120, 200], "emote": "talk", "bubble": "I'm hungry..."}]},
+    {"text": "By morning, there was a pizza under every lamp.", "bg": "day",
+     "props": [{"t": "lamp", "x": 0.2}, {"t": "lamp", "x": 0.5}, {"t": "lamp", "x": 0.8},
+               {"t": "pizza", "x": 0.2}, {"t": "pizza", "x": 0.5}, {"t": "pizza", "x": 0.8}],
+     "chars": []},
+    {"text": "Now we whisper our orders. Delivery is free.", "bg": "day",
+     "props": [{"t": "lamp", "x": 0.5}, {"t": "pizza", "x": 0.5}],
+     "chars": [{"x": 0.2, "color": [220, 80, 80], "emote": "shush", "bubble": "pepperoni..."},
+               {"x": 0.8, "color": [80, 160, 220], "emote": "shush", "bubble": "extra cheese..."}]},
+    {"text": "Follow for a new town every day.", "bg": "night", "card": {"lines": ["NEW TOWN", "EVERY DAY"]},
+     "props": [{"t": "moon"}], "chars": []}
+  ]
+}
