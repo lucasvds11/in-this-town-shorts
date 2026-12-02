@@ -128,6 +128,49 @@ def pizza(d, x, y, r, t):
         d.ellipse([x + dx * r - 9, y + dy * r - 6, x + dx * r + 9, y + dy * r + 6], fill=(200, 50, 50))
 
 
+def pony(d, x, t):
+    b = math.sin(t * 5) * 4
+    brown, dark = (150, 100, 60), (60, 40, 30)
+    for lx in (-95, -60, 40, 75):
+        d.rectangle([x + lx, 1190, x + lx + 22, FOOT], fill=brown)
+    d.rectangle([x - 110, 1090 + b, x + 90, 1195 + b], fill=brown)
+    d.rectangle([x - 128, 1100 + b, x - 108, 1195 + b], fill=dark)
+    d.rectangle([x + 60, 1030 + b, x + 105, 1130 + b], fill=brown)
+    d.rectangle([x + 60, 1000 + b, x + 155, 1058 + b], fill=brown)
+    d.rectangle([x + 38, 1020 + b, x + 60, 1130 + b], fill=dark)
+    d.rectangle([x + 125, 1015 + b, x + 137, 1027 + b], fill=(30, 30, 50))
+
+
+def goat(d, x, t):
+    b = abs(math.sin(t * 7 + x)) * 10
+    w, g = (240, 240, 240), (160, 160, 170)
+    for lx in (-55, -30, 20, 45):
+        d.rectangle([x + lx, 1215 - b, x + lx + 14, FOOT - b], fill=w)
+    d.rectangle([x - 65, 1140 - b, x + 60, 1220 - b], fill=w)
+    d.rectangle([x + 40, 1100 - b, x + 95, 1160 - b], fill=w)
+    d.rectangle([x + 48, 1080 - b, x + 56, 1102 - b], fill=g)
+    d.rectangle([x + 78, 1080 - b, x + 86, 1102 - b], fill=g)
+    d.rectangle([x + 80, 1160 - b, x + 90, 1185 - b], fill=g)
+    d.rectangle([x + 72, 1118 - b, x + 82, 1128 - b], fill=(30, 30, 50))
+
+
+def boat(d, x, t):
+    b = math.sin(t * 3) * 6
+    d.polygon([(x - 130, 1190 + b), (x + 130, 1190 + b), (x + 85, 1270 + b), (x - 85, 1270 + b)], fill=(140, 90, 50))
+    d.rectangle([x - 5, 1010 + b, x + 5, 1190 + b], fill=(90, 60, 40))
+    d.polygon([(x + 10, 1020 + b), (x + 10, 1170 + b), (x + 100, 1170 + b)], fill=(245, 245, 245))
+
+
+def tent(d, x):
+    for i in range(8):
+        col = (220, 60, 60) if i % 2 == 0 else (245, 245, 245)
+        d.rectangle([x - 180 + i * 45, 920, x - 135 + i * 45, 1100], fill=col)
+    d.polygon([(x - 210, 920), (x, 760), (x + 210, 920)], fill=(220, 60, 60))
+    d.rectangle([x - 4, 700, x + 4, 765], fill=(96, 96, 128))
+    d.polygon([(x + 4, 700), (x + 4, 735), (x + 60, 718)], fill=(255, 220, 70))
+    d.rectangle([x - 40, 1000, x + 40, 1100], fill=(60, 40, 90))
+
+
 def bubble(d, x, y, text):
     f = font(46)
     tw = d.textlength(text, font=f)
@@ -198,6 +241,14 @@ def draw_scene(spec, t, local_t, dur):
             clock(d, px, p.get("y", 420), p.get("time", "8:00"))
         elif k == "sign":
             sign(d, px, p.get("text", ""), p.get("cross", False))
+        elif k == "pony":
+            pony(d, px, t)
+        elif k == "goat":
+            goat(d, px, t)
+        elif k == "boat":
+            boat(d, px, t)
+        elif k == "tent":
+            tent(d, px)
         elif k == "pizza":
             pizza(d, px, p.get("y", 1190), p.get("r", 90), t)
     for c in spec.get("chars", []):
@@ -308,11 +359,11 @@ def main():
     out_path = sys.argv[2]
     scenes = story["scenes"]
     voices, sr = synth(scenes, story.get("voice", "am_adam"), story.get("speed", 1.05))
-    gap = 0.35
+    gap = story.get("gap", 0.35)
     starts, durs, voice_durs, t = [], [], [], 0.0
     for i, v in enumerate(voices):
         vd = len(v) / sr
-        extra = 1.0 if i == len(voices) - 1 else gap
+        extra = 0.9 if i == len(voices) - 1 else gap
         starts.append(t)
         voice_durs.append(vd)
         durs.append(vd + extra)
