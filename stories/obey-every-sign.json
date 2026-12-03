@@ -1,0 +1,607 @@
+{
+ "title": "In this town, every sign must be obeyed",
+ "description": "In this town, every sign must be obeyed. Then a tourist showed up with a marker... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, every sign must be obeyed.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "OBEY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.14,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Any sign. Even the silly ones.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.62,
+     "text": "HOP"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "scale": 1.4
+    }
+   ]
+  },
+  {
+   "text": "If it says hop, we hop. All day.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "HOP"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "hop!"
+    },
+    {
+     "x": 0.42,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "hop!",
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "If it says whisper, we whisper.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "WHISPER"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.13,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush",
+     "bubble": "psst"
+    },
+    {
+     "x": 0.87,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush",
+     "bubble": "psst"
+    }
+   ]
+  },
+  {
+   "text": "So sign paint is locked in the town vault.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "PAINT",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.14,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Last spring, a sign said nap. We missed April.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "NAP"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "zzz..."
+    }
+   ]
+  },
+  {
+   "text": "Then one day, a tourist arrived.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "WELCOME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He had a marker. A big one.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "look!",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "He wrote, free pizza, and laughed.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "PIZZA"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "ha ha!"
+    }
+   ]
+  },
+  {
+   "text": "Suddenly, pizza was everywhere. Free. Hot. Perfect.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.2
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    },
+    {
+     "t": "pizza",
+     "x": 0.8
+    },
+    {
+     "t": "pizza",
+     "x": 0.35,
+     "y": 800
+    },
+    {
+     "t": "pizza",
+     "x": 0.68,
+     "y": 650
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The town cheered. We loved this man.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 700
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "yay!"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "yay!"
+    }
+   ]
+  },
+  {
+   "text": "Then he wrote, everyone is a goat.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "BE GOATS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "hehe"
+    }
+   ]
+  },
+  {
+   "text": "Poof. The mayor said, baa.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The baker said, baa. My grandma ate a hat.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The tourist panicked. He needed a new sign.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.18
+    },
+    {
+     "t": "goat",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "oh no!"
+    }
+   ]
+  },
+  {
+   "text": "But goats had eaten his marker.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "All except one tiny pencil.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "one chance",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "With shaking hands, he wrote, undo.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "UNDO"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Everything went back to normal. Almost.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "UNDO"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "phew!"
+    },
+    {
+     "x": 0.45,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The mayor still chews on important papers.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "nom nom",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "And the tourist? We made him his own sign.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "STAY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It says, wash all the dishes.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "DISHES"
+    },
+    {
+     "t": "pizza",
+     "x": 0.22,
+     "y": 1230
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "all of them?!"
+    }
+   ]
+  },
+  {
+   "text": "Tonight, someone left a sign on my door. It says dance.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "DANCE"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
