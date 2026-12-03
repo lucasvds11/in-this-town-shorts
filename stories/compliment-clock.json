@@ -1,0 +1,684 @@
+{
+ "title": "In this town, the clock needs compliments",
+ "description": "In this town, time only moves if you compliment the town clock. Then a tourist called it slow... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, the clock only moves if you compliment it.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "8:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Nice face!"
+    }
+   ]
+  },
+  {
+   "text": "No batteries. No gears. Just kind words.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "8:01"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "So shiny!"
+    }
+   ]
+  },
+  {
+   "text": "Say something nice, and one minute passes.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "8:02"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Great hands!"
+    }
+   ]
+  },
+  {
+   "text": "Say nothing, and it stays breakfast forever.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "8:02"
+    },
+    {
+     "t": "pizza",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Still 8:02?!"
+    }
+   ]
+  },
+  {
+   "text": "So we take turns. Day and night.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "2:15"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "My shift is three in the morning.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Cute numbers..."
+    }
+   ]
+  },
+  {
+   "text": "Last week, a tourist arrived.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.72,
+     "text": "WELCOME",
+     "cross": false
+    },
+    {
+     "t": "clock",
+     "x": 0.25,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He looked up and said, that clock looks slow.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Looks slow."
+    }
+   ]
+  },
+  {
+   "text": "The whole town gasped.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The clock stopped. Then it started going backwards.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "11:30"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Lunch came back up onto the plates.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "11:00"
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "Ew!"
+    }
+   ]
+  },
+  {
+   "text": "The mayor got his old haircut again.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "10:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "Not again!",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "My pony turned back into a smaller pony.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    },
+    {
+     "t": "pony",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "We had to fix this. Fast.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "7:00"
+    },
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "HELP",
+     "cross": false
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "We shouted, you are so round!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "6:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "So round!"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "SO round!"
+    }
+   ]
+  },
+  {
+   "text": "You tick like a champion!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "5:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Champion!"
+    }
+   ]
+  },
+  {
+   "text": "Nothing. The clock was deeply offended.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "4:00"
+    },
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NOPE",
+     "cross": false
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Then the tourist whispered, I like your little numbers.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "4:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush",
+     "bubble": "Cute numbers."
+    }
+   ]
+  },
+  {
+   "text": "The clock blushed. Then it jumped ahead three weeks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "1:30"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Now it is his birthday, and nobody bought a cake.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.65
+    },
+    {
+     "t": "clock",
+     "x": 0.2,
+     "y": 440,
+     "time": "1:31"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "No cake?"
+    }
+   ]
+  },
+  {
+   "text": "So we gave him a pizza and the night shift.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    },
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle",
+     "bubble": "Thanks..."
+    }
+   ]
+  },
+  {
+   "text": "He is up there now, complimenting. He looks tired.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:01"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "nice... circle..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
