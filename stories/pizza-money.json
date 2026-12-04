@@ -1,0 +1,645 @@
+{
+ "title": "In this town, pizza is money",
+ "description": "In this town, pizza is money. Just never eat your savings. Then Kevin got hungry... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, pizza is money.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 520,
+     "r": 200
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Not coins. Not cards. Just pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "COINS",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "A simple haircut costs exactly two slices.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7,
+     "y": 1190,
+     "r": 70
+    },
+    {
+     "t": "pizza",
+     "x": 0.86,
+     "y": 1190,
+     "r": 70
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "2 slices!"
+    }
+   ]
+  },
+  {
+   "text": "A bicycle costs nine whole pies.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.62,
+     "y": 1190,
+     "r": 80
+    },
+    {
+     "t": "pizza",
+     "x": 0.78,
+     "y": 1130,
+     "r": 80
+    },
+    {
+     "t": "pizza",
+     "x": 0.86,
+     "y": 1230,
+     "r": 80
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "NINE?!"
+    }
+   ]
+  },
+  {
+   "text": "Rich people walk around covered in extra cheese.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.76,
+     "y": 1180,
+     "r": 130
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "so fancy",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "But there is one very serious rule.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "RULE #1"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "You must never, ever eat your savings.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "NO BITES"
+    },
+    {
+     "t": "pizza",
+     "x": 0.7,
+     "y": 1190,
+     "r": 100
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Then Kevin moved to town.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle",
+     "bubble": "Hi, I'm Kevin"
+    }
+   ]
+  },
+  {
+   "text": "Kevin got his first paycheck on Friday.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.68,
+     "y": 1180,
+     "r": 110
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "PAYDAY!"
+    }
+   ]
+  },
+  {
+   "text": "It was large. It was warm. It smelled amazing.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 560,
+     "r": 230
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He promised himself he would only sniff it.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "pizza",
+     "x": 0.68,
+     "y": 1180,
+     "r": 110
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "just a sniff"
+    }
+   ]
+  },
+  {
+   "text": "At midnight, Kevin got a little hungry.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.35,
+     "y": 440,
+     "time": "12:00"
+    },
+    {
+     "t": "pizza",
+     "x": 0.72,
+     "y": 1180,
+     "r": 110
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle",
+     "bubble": "*growl*"
+    }
+   ]
+  },
+  {
+   "text": "By one o'clock, Kevin was completely broke.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.4,
+     "y": 440,
+     "time": "1:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "oh no..."
+    }
+   ]
+  },
+  {
+   "text": "The Pizza Police arrived in seconds.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.85,
+     "flicker": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "FREEZE!",
+     "scale": 1.7
+    },
+    {
+     "x": 0.62,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "They found sauce on his chin.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Aha! Sauce!"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Kevin said, I was just counting it.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.38,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "just counting!"
+    }
+   ]
+  },
+  {
+   "text": "The officer asked, counting it with your mouth?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "With your MOUTH?"
+    },
+    {
+     "x": 0.74,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "His punishment was to work at the bank.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BANK"
+    },
+    {
+     "t": "pizza",
+     "x": 0.22,
+     "y": 1190,
+     "r": 90
+    },
+    {
+     "t": "pizza",
+     "x": 0.78,
+     "y": 1190,
+     "r": 90
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Surrounded by money, all day long.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.15,
+     "y": 1200,
+     "r": 95
+    },
+    {
+     "t": "pizza",
+     "x": 0.35,
+     "y": 1130,
+     "r": 95
+    },
+    {
+     "t": "pizza",
+     "x": 0.55,
+     "y": 1210,
+     "r": 95
+    },
+    {
+     "t": "pizza",
+     "x": 0.75,
+     "y": 1130,
+     "r": 95
+    },
+    {
+     "t": "pizza",
+     "x": 0.9,
+     "y": 1200,
+     "r": 95
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.46,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "gulp..."
+    }
+   ]
+  },
+  {
+   "text": "The bank lasted until lunch. His lunch.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "CLOSED"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "my savings!"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Now our whole economy is inside Kevin.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "burp.",
+     "scale": 2.1
+    }
+   ]
+  },
+  {
+   "text": "So we made him mayor. He is too valuable to lose.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.78
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "MAYOR KEVIN",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
