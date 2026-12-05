@@ -1,0 +1,607 @@
+{
+ "title": "In this town, you pay your taxes in jokes",
+ "description": "In this town, you pay your taxes in jokes. Then Dennis moved in... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you pay your taxes in jokes.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "TAXES"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "No money. No checks. Just one good joke.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "CASH",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Every Friday, we line up at town hall.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "And there sits the tax collector. Mister Grimsby.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "TAXES"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "idle",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "He has not smiled since he was a baby.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "idle",
+     "scale": 2.0
+    }
+   ]
+  },
+  {
+   "text": "If he laughs, you are paid up.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "talk",
+     "bubble": "HA!",
+     "scale": 1.7
+    },
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "If he does not, you owe a goat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "idle",
+     "scale": 1.7
+    },
+    {
+     "x": 0.82,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Then one day, a new guy moved in. Dennis.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.78
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Hi!"
+    }
+   ]
+  },
+  {
+   "text": "Dennis was not funny. Not even a little.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "His best joke was about a spoon.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "So, a spoon..."
+    }
+   ]
+  },
+  {
+   "text": "It had no ending. He just kept going.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "clock",
+     "x": 0.3,
+     "y": 440,
+     "time": "11:45"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.65,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "...and then..."
+    }
+   ]
+  },
+  {
+   "text": "The line grew angry. A pony fell asleep.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "pony",
+     "x": 0.3
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.65,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Mister Grimsby just stared. Not a smile. Dennis owed one goat.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "idle",
+     "scale": 1.7
+    },
+    {
+     "x": 0.46,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Then two goats. Then forty goats.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.12
+    },
+    {
+     "t": "goat",
+     "x": 0.32
+    },
+    {
+     "t": "goat",
+     "x": 0.52
+    },
+    {
+     "t": "goat",
+     "x": 0.72
+    },
+    {
+     "t": "goat",
+     "x": 0.9
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "By midnight, goats filled the whole office.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.15
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.85
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.68,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "One climbed up and ate the tax records.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "sign",
+     "x": 0.78,
+     "text": "RECORDS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "shock",
+     "bubble": "MY FILES!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Then it sneezed on Mister Grimsby.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.68,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "shock",
+     "bubble": "ACHOO!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "And he laughed. For the first time ever.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "talk",
+     "bubble": "HA HA HA!",
+     "scale": 2.0
+    }
+   ]
+  },
+  {
+   "text": "He laughed so hard, everyone's taxes were paid.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      110,
+      110,
+      130
+     ],
+     "emote": "talk",
+     "bubble": "HA!"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Not just for today. For the next ten years.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "PAID"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "YAY!"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "YAY!"
+    }
+   ]
+  },
+  {
+   "text": "Now the goat is our new accountant.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "sign",
+     "x": 0.78,
+     "text": "BOSS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "And she does not find me funny.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "knock knock?"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
