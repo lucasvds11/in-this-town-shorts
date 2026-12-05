@@ -1,0 +1,530 @@
+{
+ "title": "In this town, if you brag, it rains",
+ "description": "In this town, if you brag, it rains on your neighbors. Then Brad moved in... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, if you brag, it rains.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO BRAGGING"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Not everywhere. Only on your neighbors.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "A small brag gets you a drizzle.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "I can whistle!"
+    }
+   ]
+  },
+  {
+   "text": "A big brag, and we all need boats.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.27
+    },
+    {
+     "t": "boat",
+     "x": 0.73
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So everyone here is extremely humble.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Our best baker says her bread is okay.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "It's okay."
+    }
+   ]
+  },
+  {
+   "text": "Our strongest man says jars are scary.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "A jar!",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Then one day, Brad moved in.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "WELCOME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Brad had very shiny shoes.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "He said, I am great at everything.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "I'm amazing!",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "The sky turned black.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The mayor yelled, Brad, take it back!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "TAKE IT BACK!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Brad said, I never take anything back. I'm too cool.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Too cool!",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "It rained for nine days.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Fish swam through the library.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "LIBRARY"
+    },
+    {
+     "t": "boat",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "A goat became a sea captain.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "We had to make Brad humble. Fast.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "So we asked him to open a jar.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Open this."
+    },
+    {
+     "x": 0.72,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He tried for three hours. Nothing.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "Nnnngh!"
+    }
+   ]
+  },
+  {
+   "text": "Brad whispered, maybe I'm just okay. And the sun came out.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush",
+     "bubble": "I'm okay..."
+    }
+   ]
+  },
+  {
+   "text": "We cheered. We hugged him. We threw him a party.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    },
+    {
+     "t": "pizza",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Then Brad said, that was the best humble anyone has ever done.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "I'm the best!"
+    }
+   ]
+  },
+  {
+   "text": "Anyway, we live on boats now.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "boat",
+     "x": 0.55
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
