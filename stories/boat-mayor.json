@@ -1,0 +1,534 @@
+{
+ "title": "In this town, the mayor is a boat",
+ "description": "In this town, the mayor is a boat. On dry land. And you must say good morning to it... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, the mayor is a boat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Yes, a boat. On dry land. Nobody asks why.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It won the election by one hundred votes.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "VOTE BOAT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The other candidate was a goat. He lost badly.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.55
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The boat never makes promises. It just sits there, proudly.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Everyone agrees this is better than the last mayor.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.45,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The last mayor promised free pizza every Friday.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Free pizza!"
+    }
+   ]
+  },
+  {
+   "text": "We got one slice. For the entire town.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 50
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The boat has rules. Rule one: say good morning.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.7
+    },
+    {
+     "t": "sign",
+     "x": 0.25,
+     "text": "RULE 1"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.45,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Good morning!"
+    }
+   ]
+  },
+  {
+   "text": "Because the boat gets lonely at night.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Rule two: never ask the boat to leave.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.3,
+     "text": "RULE 2"
+    },
+    {
+     "t": "boat",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Last year, a tourist tried to tow it away.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "He said, just a tiny tug.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Just a tiny tug!"
+    }
+   ]
+  },
+  {
+   "text": "The whole town stood in front of the boat.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "scale": 1.1
+    }
+   ]
+  },
+  {
+   "text": "Then the boat honked. Loudly. For eleven minutes.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "HOOOONK!"
+    }
+   ]
+  },
+  {
+   "text": "The tourist apologized in four languages.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Sorry! Pardon! Perdon!"
+    }
+   ]
+  },
+  {
+   "text": "Now he is our harbor master.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Aye aye!"
+    }
+   ]
+  },
+  {
+   "text": "There is no harbor. He does not mind.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "HARBOR"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Every Sunday, we all go sailing in the town square.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Standing still. Waving at nobody. Very seriously.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, wave at the mayor.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Hello, Mayor!"
+    }
+   ]
+  },
+  {
+   "text": "Tonight, I am running for mayor. My campaign is a canoe.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "boat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Vote canoe!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
