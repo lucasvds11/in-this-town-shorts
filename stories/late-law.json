@@ -1,0 +1,543 @@
+{
+  "title": "In this town, being on time is illegal",
+  "description": "In this town, being on time is illegal. You must arrive exactly seven minutes late. Then a punctual tourist showed up... #shorts #inthistown #storytime #funny #weirdtown",
+  "voice": "am_adam",
+  "speed": 1.1,
+  "gap": 0.12,
+  "scenes": [
+    {
+      "text": "In this town, being on time is illegal.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "9:00"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.5,
+          "color": [
+            220,
+            80,
+            80
+          ],
+          "emote": "shock"
+        }
+      ]
+    },
+    {
+      "text": "Yes, really. Punctual people go straight to court.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "sign",
+          "x": 0.5,
+          "text": "ON TIME",
+          "cross": true
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            80,
+            160,
+            220
+          ],
+          "emote": "shock"
+        }
+      ]
+    },
+    {
+      "text": "The law says you must arrive exactly seven minutes late.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "9:07"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            90,
+            200,
+            120
+          ],
+          "emote": "talk"
+        },
+        {
+          "x": 0.8,
+          "color": [
+            230,
+            180,
+            70
+          ],
+          "emote": "talk"
+        }
+      ]
+    },
+    {
+      "text": "Doctors are late. Buses are late. Even sunrise.",
+      "bg": "dusk",
+      "props": [
+        {
+          "t": "lamp",
+          "x": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.3,
+          "color": [
+            230,
+            180,
+            70
+          ],
+          "emote": "talk",
+          "bubble": "sorry, late!"
+        }
+      ]
+    },
+    {
+      "text": "Last month, a tourist named Todd arrived.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "lamp",
+          "x": 0.82
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.4,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "idle"
+        }
+      ]
+    },
+    {
+      "text": "Todd was always punctual. It was his personality.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "9:00"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.5,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "talk",
+          "bubble": "Right on time!"
+        }
+      ]
+    },
+    {
+      "text": "He walked into the cafe at exactly nine a.m.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "9:00"
+        },
+        {
+          "t": "pizza",
+          "x": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.3,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "talk"
+        }
+      ]
+    },
+    {
+      "text": "The clock froze. The barista gasped.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "9:00"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            220,
+            80,
+            80
+          ],
+          "emote": "shock"
+        },
+        {
+          "x": 0.8,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "shock"
+        }
+      ]
+    },
+    {
+      "text": "The Late Police arrived. Seven minutes late, of course.",
+      "bg": "dusk",
+      "props": [
+        {
+          "t": "lamp",
+          "x": 0.5,
+          "flicker": true
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            80,
+            160,
+            220
+          ],
+          "emote": "talk",
+          "bubble": "WEE-OO"
+        },
+        {
+          "x": 0.8,
+          "color": [
+            80,
+            160,
+            220
+          ],
+          "emote": "talk"
+        }
+      ]
+    },
+    {
+      "text": "Sorry, officer. I can leave early, said Todd.",
+      "bg": "dusk",
+      "props": [
+        {
+          "t": "lamp",
+          "x": 0.85
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.35,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "talk",
+          "bubble": "I'll leave early!"
+        }
+      ]
+    },
+    {
+      "text": "Early is even worse. Early is a felony.",
+      "bg": "dusk",
+      "props": [
+        {
+          "t": "sign",
+          "x": 0.5,
+          "text": "EARLY",
+          "cross": true
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            80,
+            160,
+            220
+          ],
+          "emote": "shock"
+        }
+      ]
+    },
+    {
+      "text": "Todd panicked. He ran outside and hid inside a very small boat.",
+      "bg": "dusk",
+      "props": [
+        {
+          "t": "boat",
+          "x": 0.55
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.18,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "shock",
+          "bubble": "Help!"
+        }
+      ]
+    },
+    {
+      "text": "But the boat was on time too. Now the boat is in trouble.",
+      "bg": "night",
+      "props": [
+        {
+          "t": "moon"
+        },
+        {
+          "t": "boat",
+          "x": 0.5
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            80,
+            160,
+            220
+          ],
+          "emote": "talk",
+          "bubble": "You're under arrest"
+        }
+      ]
+    },
+    {
+      "text": "The trial was at nine. The judge showed up at noon.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "12:00"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.3,
+          "color": [
+            230,
+            190,
+            60
+          ],
+          "emote": "talk",
+          "bubble": "I'm early!",
+          "scale": 1.7
+        }
+      ]
+    },
+    {
+      "text": "Todd's sentence was to sit quietly for seven minutes.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "12:07"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.5,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "shush"
+        }
+      ]
+    },
+    {
+      "text": "For the first time ever, Todd was not in a hurry.",
+      "bg": "dusk",
+      "props": [
+        {
+          "t": "lamp",
+          "x": 0.2
+        },
+        {
+          "t": "lamp",
+          "x": 0.8
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.5,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "talk",
+          "bubble": "So calm..."
+        }
+      ]
+    },
+    {
+      "text": "The town loved him. They made him mayor.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "tent",
+          "x": 0.5
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.2,
+          "color": [
+            90,
+            200,
+            120
+          ],
+          "emote": "talk",
+          "bubble": "Yay!"
+        },
+        {
+          "x": 0.82,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "talk",
+          "scale": 1.7
+        }
+      ]
+    },
+    {
+      "text": "His first speech starts next Thursday. Maybe.",
+      "bg": "day",
+      "props": [
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "3:00"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.5,
+          "color": [
+            240,
+            120,
+            200
+          ],
+          "emote": "talk",
+          "bubble": "Maybe Friday"
+        }
+      ]
+    },
+    {
+      "text": "So if you visit, please show up late.",
+      "bg": "night",
+      "props": [
+        {
+          "t": "moon"
+        },
+        {
+          "t": "lamp",
+          "x": 0.5
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.22,
+          "color": [
+            220,
+            80,
+            80
+          ],
+          "emote": "shush"
+        },
+        {
+          "x": 0.8,
+          "color": [
+            80,
+            160,
+            220
+          ],
+          "emote": "talk"
+        }
+      ]
+    },
+    {
+      "text": "I should have finished this story seven minutes ago.",
+      "bg": "night",
+      "props": [
+        {
+          "t": "moon"
+        },
+        {
+          "t": "clock",
+          "x": 0.5,
+          "y": 440,
+          "time": "9:07"
+        }
+      ],
+      "chars": [
+        {
+          "x": 0.5,
+          "color": [
+            230,
+            180,
+            70
+          ],
+          "emote": "shock",
+          "bubble": "uh oh..."
+        }
+      ]
+    },
+    {
+      "text": "Follow for a new town every day.",
+      "bg": "night",
+      "card": {
+        "lines": [
+          "NEW TOWN",
+          "EVERY DAY"
+        ]
+      },
+      "props": [
+        {
+          "t": "moon"
+        }
+      ],
+      "chars": []
+    }
+  ]
+}
