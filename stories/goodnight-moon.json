@@ -1,0 +1,493 @@
+{
+ "title": "In this town, you must say goodnight to the moon",
+ "description": "In this town, you must say goodnight to the moon. Or it refuses to set... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you must say goodnight to the moon.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Goodnight, moon!"
+    }
+   ]
+  },
+  {
+   "text": "Out loud. Every single night.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SAY IT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Because the moon has feelings. Big ones.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "If nobody says goodnight, it sulks.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.8,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "And a sulking moon refuses to set.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last winter, everybody forgot. We were busy with pizza.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.3
+    },
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "yum!"
+    }
+   ]
+  },
+  {
+   "text": "Next morning, the moon was still up. Wearing a tiny frown.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It stayed all day. So rude.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "Rude!"
+    }
+   ]
+  },
+  {
+   "text": "The roosters crowed at noon. Then again at lunch.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "COCK-A-DOO!"
+    }
+   ]
+  },
+  {
+   "text": "The clock just gave up.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The goats refused to wake up. Then refused to go to bed.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.25
+    },
+    {
+     "t": "goat",
+     "x": 0.55
+    },
+    {
+     "t": "goat",
+     "x": 0.82
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So the mayor climbed the tallest hill with a megaphone.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He shouted, goodnight, moon!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "GOODNIGHT!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Silence. Then a tiny voice said, that's it?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "bubble": "that's it?"
+    }
+   ]
+  },
+  {
+   "text": "He had to apologize for two hours.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "So sorry...",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He brought flowers. And a small boat, for some reason.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Finally, the moon set. Slowly. Dramatically. Like a diva.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Now we say goodnight at sunset, with feeling.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Goodnight!"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Sweet dreams!"
+    }
+   ]
+  },
+  {
+   "text": "Even tourists must do it. The fine is five slices.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last night, my neighbor said it a little flat.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "night."
+    }
+   ]
+  },
+  {
+   "text": "Now the moon is back at breakfast. Looking at him.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "uh oh"
+    }
+   ]
+  },
+  {
+   "text": "So tonight, I am practicing. Goodnight, gorgeous, glowing moon!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Gorgeous!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
