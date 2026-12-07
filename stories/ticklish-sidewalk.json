@@ -1,0 +1,520 @@
+{
+ "title": "In this town, the sidewalk is ticklish",
+ "description": "In this town, you must never stomp. Because the sidewalk is very ticklish... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, the sidewalk is very ticklish.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "TICKLISH"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So you must never stomp.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO STOMP",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Walk softly, and always hum.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "hmm hmm hmm"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "la la la"
+    }
+   ]
+  },
+  {
+   "text": "Humming tells the sidewalk you are a friend.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "hmmmm~"
+    }
+   ]
+  },
+  {
+   "text": "Yesterday, a tourist arrived in big heavy boots.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He stomped down Main Street. Stomp, stomp, stomp.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.45,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "STOMP!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "The sidewalk started to giggle.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "huh?"
+    }
+   ]
+  },
+  {
+   "text": "Then it wiggled. Then it rolled like a wave.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Cars bounced. A pony flew over a fence.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pony",
+     "x": 0.55
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The mayor laughed so hard he fell off his bench.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "HAHAHA!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "The tourist begged, please stop giggling!",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Please stop!"
+    }
+   ]
+  },
+  {
+   "text": "That only made it worse.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "hehe"
+    }
+   ]
+  },
+  {
+   "text": "The whole street laughed for three hours.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.25
+    },
+    {
+     "t": "goat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "HA HA HA"
+    }
+   ]
+  },
+  {
+   "text": "Finally, an old lady hummed a lullaby.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "hush little street..."
+    }
+   ]
+  },
+  {
+   "text": "The sidewalk sighed and fell asleep.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "zzz..."
+    }
+   ]
+  },
+  {
+   "text": "Now the tourist hums everywhere. He is quite good.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "hmm hmm hmm",
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "text": "Last week, he won the town talent show.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "TALENT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Thank you!"
+    }
+   ]
+  },
+  {
+   "text": "First prize was a very small tent.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.55
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The sidewalk got a trophy too. For lying still.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Good sidewalk!"
+    }
+   ]
+  },
+  {
+   "text": "Rule two: never walk barefoot.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BAREFOOT",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Bare feet tickle the sidewalk back. Nobody knows who wins.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "tickle tickle"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, hum softly. Tiptoe.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "hmm..."
+    }
+   ]
+  },
+  {
+   "text": "I am wearing my boots right now.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
