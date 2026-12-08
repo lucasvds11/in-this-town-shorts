@@ -1,0 +1,581 @@
+{
+ "title": "In this town, every Wednesday is opposite day",
+ "description": "In this town, every Wednesday is opposite day. Then a tourist asked what time it was... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, every Wednesday is opposite day.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    },
+    {
+     "t": "sign",
+     "x": 0.82,
+     "text": "WED"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Hello means goodbye. Yes means no.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "HELLO"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Goodbye!"
+    }
+   ]
+  },
+  {
+   "text": "Open shops are closed.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "OPEN",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "And closed shops are wide open.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "CLOSED"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Come in!"
+    }
+   ]
+  },
+  {
+   "text": "Last Wednesday, a tourist arrived.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He smiled and said, good morning!",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Good morning!"
+    }
+   ]
+  },
+  {
+   "text": "Everyone waved and said, goodnight! Enjoy your stay!",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Goodnight!"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Goodnight!"
+    }
+   ]
+  },
+  {
+   "text": "He asked a baker for bread. She said, no thanks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Bread?"
+    },
+    {
+     "x": 0.55,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "No thanks!"
+    }
+   ]
+  },
+  {
+   "text": "Then she gave him five loaves. For free.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Five?!"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "He tried to leave. The sign said STOP.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "STOP"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "So everyone walked faster.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.85,
+     "text": "STOP"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.45,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He asked a goat for directions. Left, said the goat.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Which way?"
+    }
+   ]
+  },
+  {
+   "text": "He went right. It was correct.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Right!?"
+    }
+   ]
+  },
+  {
+   "text": "Finally, he asked what time it was.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "What time?"
+    }
+   ]
+  },
+  {
+   "text": "The clock said, it is Thursday.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The whole town gasped. Nobody has ever seen a Thursday.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "They panicked and shouted, quick, it's Wednesday!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "WED"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "It's Wednesday!"
+    }
+   ]
+  },
+  {
+   "text": "Because if Thursday starts, the opposite rule ends.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "No!"
+    }
+   ]
+  },
+  {
+   "text": "And nobody remembers how to do normal.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "Normal?!"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So the tourist became the mayor.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Me?",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "His first law? No more laws.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "LAWS",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "No laws!"
+    }
+   ]
+  },
+  {
+   "text": "Everyone said, yes! Which meant no. So now we have laws.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Yes!"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Yes!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
