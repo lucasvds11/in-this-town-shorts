@@ -1,0 +1,530 @@
+{
+ "title": "In this town, the moon takes Sundays off",
+ "description": "In this town, the moon takes Sundays off. Then it sends postcards... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, the moon takes Sundays off.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Sunday!"
+    }
+   ]
+  },
+  {
+   "text": "Nobody knows where it goes.",
+   "bg": "night",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Every Saturday, we wave goodbye.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Bye moon!"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Bye!"
+    }
+   ]
+  },
+  {
+   "text": "And every Sunday night, it is pitch black.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2,
+     "flicker": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.6,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So we all carry tiny lamps and walk very slowly.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.6,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Last Sunday, a tourist arrived.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He asked, excuse me, where is the moon?",
+   "bg": "night",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Where's the moon?"
+    }
+   ]
+  },
+  {
+   "text": "We said, it's on vacation.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Vacation."
+    },
+    {
+     "x": 0.55,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He laughed. He did not believe us.",
+   "bg": "night",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Ha ha ha!"
+    }
+   ]
+  },
+  {
+   "text": "Then a postcard landed in his hands.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "POSTCARD"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It said, wish you were here. Do not wait up.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "WISH YOU WERE HERE"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The moon sent a photo. It was at the beach.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "In a tiny hat. Drinking a tiny juice.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Honestly, we are not jealous. Okay, a little.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "a little..."
+    },
+    {
+     "x": 0.7,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Once, the mayor tried to cover for the moon.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He hung a giant pizza in the sky.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 420
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Ta-da!",
+     "scale": 1.5
+    }
+   ]
+  },
+  {
+   "text": "It was round. It was glowing. It was extra cheesy.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 420
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Everyone howled at it. Even the goats.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 420
+    },
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "On Monday, the moon came back early.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It saw the pizza and said, is that for me?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "pizza",
+     "x": 0.3
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.7,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Is that for me?"
+    }
+   ]
+  },
+  {
+   "text": "Now the moon gets one free slice every Saturday.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Enjoy!"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit on a Sunday, bring a lamp.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "And maybe a pizza.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Extra cheese!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
