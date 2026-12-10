@@ -1,0 +1,629 @@
+{
+ "title": "In this town, shadows take a lunch break",
+ "description": "In this town, shadows take a lunch break. And you never, ever rush one... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, shadows get a lunch break.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.62,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "At noon sharp, they simply walk away.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.25,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "idle",
+     "bubble": "bye!"
+    }
+   ]
+  },
+  {
+   "text": "No shadow. No warning. Just gone.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It is in their contract. One full hour.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "LUNCH"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "So we wait. Feeling very flat and very lonely.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The shadows all eat at the lunch tent.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "They order extra cheese and gossip about us.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 130
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "he snores!"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "no way!"
+    }
+   ]
+  },
+  {
+   "text": "By one o'clock, they stroll back, slow and sleepy, covered in crumbs.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "1:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "*burp*"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Last Monday, a tourist arrived.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.72,
+     "text": "WELCOME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He saw his shadow eating and yelled, get back to work!",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "WORK! NOW!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Everyone gasped. You never rush a shadow.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "His shadow slowly put down its sandwich.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "idle",
+     "bubble": "...wow."
+    }
+   ]
+  },
+  {
+   "text": "And it quit. Right there.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.68,
+     "text": "I QUIT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Now the poor man needed a new one.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "help!"
+    }
+   ]
+  },
+  {
+   "text": "But only one shadow was looking for work.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.5,
+     "flicker": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "It belonged to a goat.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So now, wherever he walks, his shadow has horns.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It chews his homework.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "HEY!"
+    }
+   ]
+  },
+  {
+   "text": "It headbutts the mayor. Twice.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.32
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.7,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "OOF!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He begged his old shadow to come home.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "please?"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "It said yes, but now it takes two lunch breaks.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "2:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "deal?"
+    }
+   ]
+  },
+  {
+   "text": "So be kind to your shadow.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "love you!"
+    },
+    {
+     "x": 0.58,
+     "color": [
+      60,
+      55,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Mine just left for a snack. It took my wallet.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
