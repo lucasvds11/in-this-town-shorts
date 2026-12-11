@@ -1,0 +1,581 @@
+{
+ "title": "In this town, you can never say I'm fine",
+ "description": "In this town, saying I'm fine is against the rule. You must tell the whole story. #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you may never answer, I'm fine.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "FINE",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "I'm fine!"
+    }
+   ]
+  },
+  {
+   "text": "When asked how you are, you must tell the whole story.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "How are you?"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Every detail. With sound effects.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Bzzzt! Splat!"
+    }
+   ]
+  },
+  {
+   "text": "A hello takes three hours.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last week, a tourist arrived. He didn't know.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "A baker said, good morning, how are you?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "How are you?"
+    }
+   ]
+  },
+  {
+   "text": "The tourist smiled and said, fine, thanks.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Fine, thanks!"
+    }
+   ]
+  },
+  {
+   "text": "The whole street gasped.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Fine is a lie, they whispered. Fine is a lie.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush",
+     "bubble": "psst..."
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "liar..."
+    }
+   ]
+  },
+  {
+   "text": "They sat him on a stool in the square.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He had to explain his whole morning.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "7:30"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "So first, toast..."
+    }
+   ]
+  },
+  {
+   "text": "He started with the toast. Then the toast got complicated.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "It was burnt!"
+    }
+   ]
+  },
+  {
+   "text": "By midnight, he had reached his left sock.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Now, the sock..."
+    }
+   ]
+  },
+  {
+   "text": "The crowd cried. Somebody brought snacks.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "pizza",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "A goat clapped. Nobody knew how.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "At sunrise, he finished. The town stood up.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "They made him an honorary neighbor.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "WELCOME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Thanks?"
+    }
+   ]
+  },
+  {
+   "text": "And they gave him a very small trophy.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Best story!"
+    }
+   ]
+  },
+  {
+   "text": "Now we have a shortcut. You can say, I'm great.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "GREAT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "I'm great!"
+    }
+   ]
+  },
+  {
+   "text": "But great costs five minutes and a song.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "0:05"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "La la la!"
+    }
+   ]
+  },
+  {
+   "text": "The mayor tried to say okay. He is still talking.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "So, the thing is...",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, never say fine. Never.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Me? I'm doing okay. Wait. Oh no.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
