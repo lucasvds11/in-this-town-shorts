@@ -1,0 +1,575 @@
+{
+ "title": "In this town, everybody swaps names at noon",
+ "description": "In this town, everybody swaps names at noon. Then a goat became the mayor... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, everybody swaps names at noon.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The big clock rings, and boom. New name.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "BONG!"
+    }
+   ]
+  },
+  {
+   "text": "You might be Linda. You might be Sir Pickles.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Linda?"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Sir Pickles?"
+    }
+   ]
+  },
+  {
+   "text": "Nobody gets to choose. It is completely random.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "???",
+     "cross": false
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.16,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Not even the dentist can escape.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "not again!"
+    }
+   ]
+  },
+  {
+   "text": "And here is the tricky part.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "With the new name, you also get the chores.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "CHORES",
+     "cross": false
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.83,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "On Monday, my name was Grandma.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Grandma?!"
+    }
+   ]
+  },
+  {
+   "text": "I had to knit all afternoon. I made one very long sock.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "so long..."
+    }
+   ]
+  },
+  {
+   "text": "My neighbor became the baker. He cannot bake.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "BAKERY",
+     "cross": false
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh"
+    }
+   ]
+  },
+  {
+   "text": "We had pizza with no cheese. And no crust.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 45
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last week, a tourist arrived right at noon.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.75,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Hello!"
+    }
+   ]
+  },
+  {
+   "text": "His new name was Biscuit.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Biscuit?"
+    }
+   ]
+  },
+  {
+   "text": "Biscuit is a goat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So he spent all day in the field, chewing a hat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "munch munch"
+    }
+   ]
+  },
+  {
+   "text": "Honestly? He was great at it.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.22
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.62,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle",
+     "bubble": "baa."
+    }
+   ]
+  },
+  {
+   "text": "But someone had to get his old name.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "And the real Biscuit got the mayor's name.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "MAYOR",
+     "cross": false
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Now a goat runs the whole town.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "MAYOR",
+     "cross": false
+    },
+    {
+     "t": "goat",
+     "x": 0.34
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.14,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.86,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "His first new law? Free snacks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "pizza",
+     "x": 0.6
+    },
+    {
+     "t": "pizza",
+     "x": 0.85
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.42,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "hooray!"
+    }
+   ]
+  },
+  {
+   "text": "Nobody wants to swap back.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "stay!"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "stay!"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, please come after lunch.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.8
+    },
+    {
+     "t": "clock",
+     "x": 0.3,
+     "y": 440,
+     "time": "1:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Unless you really love hats.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.8
+    },
+    {
+     "t": "goat",
+     "x": 0.3
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.7,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush",
+     "bubble": "yum"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
