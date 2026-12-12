@@ -1,0 +1,646 @@
+{
+ "title": "In this town, if you yawn, you adopt something",
+ "description": "In this town, if you yawn, you adopt whatever is closest. No take backs... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, if you yawn, you adopt whatever is closest.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "NO YAWNS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "*yawn*"
+    }
+   ]
+  },
+  {
+   "text": "It is the law. No take backs.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO YAWNS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Yawn near a goat? Congratulations.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "That is your son now.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "my boy!"
+    }
+   ]
+  },
+  {
+   "text": "My neighbor yawned beside a lamp post.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "*yawn*"
+    }
+   ]
+  },
+  {
+   "text": "Now he reads it bedtime stories.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "the end."
+    }
+   ]
+  },
+  {
+   "text": "The baker yawned next to a boat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "She packs it a lunch every morning.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.68
+    },
+    {
+     "t": "pizza",
+     "x": 0.4
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "be good!"
+    }
+   ]
+  },
+  {
+   "text": "Even the dentist has a tent now. He calls her Susan.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.62
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Susan!"
+    }
+   ]
+  },
+  {
+   "text": "So we are all very, very awake.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "We drink coffee from buckets. Nobody blinks.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "more!"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Then one day, a tourist arrived.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.45,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He had been on a bus for twelve hours.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle",
+     "bubble": "so tired..."
+    }
+   ]
+  },
+  {
+   "text": "He stretched. His mouth opened.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "Ahhh..."
+    }
+   ]
+  },
+  {
+   "text": "Everyone screamed and ran for their lives.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "RUN!"
+    },
+    {
+     "x": 0.52,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.84,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The goats hid. The pony fainted.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.42
+    },
+    {
+     "t": "pony",
+     "x": 0.74
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Only one thing did not move.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The mayor. He was taking a nap.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle",
+     "bubble": "zzz...",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Yawn!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "YAWN!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle",
+     "bubble": "zzz...",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "So now the tourist has a new baby.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "daddy?",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "It is fifty-eight years old and wants a pony.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pony",
+     "x": 0.25
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.72,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "PLEASE?",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He cannot leave. It is a school night.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "story!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "So if you visit us, bring coffee. Lots of coffee.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "here!"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Wait. Did you just yawn?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8,
+     "flicker": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Welcome to the family.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "boat",
+     "x": 0.78
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "hi, kid!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
