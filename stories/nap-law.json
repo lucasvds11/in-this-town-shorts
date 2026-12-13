@@ -1,0 +1,585 @@
+{
+ "title": "In this town, naps are the law",
+ "description": "In this town, naps are the law. At three o'clock everyone sleeps... except the goats. #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, naps are the law.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NAP TIME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "At three o'clock, everyone must sleep.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "zzz"
+    },
+    {
+     "x": 0.72,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush",
+     "bubble": "zzz"
+    }
+   ]
+  },
+  {
+   "text": "Not soon. Not after this email. Right now.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "One sec!"
+    }
+   ]
+  },
+  {
+   "text": "Wherever you are, that is your bed now.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush",
+     "bubble": "zzz"
+    }
+   ]
+  },
+  {
+   "text": "The baker naps in a giant warm pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 1270,
+     "r": 240
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      245,
+      245,
+      245
+     ],
+     "emote": "shush",
+     "bubble": "so soft..."
+    }
+   ]
+  },
+  {
+   "text": "The mayor naps on top of a goat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.62
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush",
+     "bubble": "zzz",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "The goat did not agree to this.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush",
+     "bubble": "zzz"
+    }
+   ]
+  },
+  {
+   "text": "Miss a nap, and the Nap Inspector finds you.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82,
+     "flicker": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "She carries a tiny pillow and a very big whistle.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.55,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "TWEET!",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Last week, a man named Dave stayed awake.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:05"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle",
+     "bubble": "la la la"
+    }
+   ]
+  },
+  {
+   "text": "He said, I'm not even tired.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "I'm not tired!"
+    }
+   ]
+  },
+  {
+   "text": "The whole town gasped. In their sleep.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "*gasp*"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush",
+     "bubble": "*gasp*"
+    }
+   ]
+  },
+  {
+   "text": "His punishment? Three bedtime stories and warm milk.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.62
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Once upon..."
+    },
+    {
+     "x": 0.85,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He lasted nine seconds.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:09"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush",
+     "bubble": "zzz"
+    }
+   ]
+  },
+  {
+   "text": "So, who keeps watch while we all sleep?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "lamp",
+     "x": 0.2
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.55,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "who?"
+    }
+   ]
+  },
+  {
+   "text": "The police? Asleep. The dogs? Very asleep.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush",
+     "bubble": "zzz"
+    }
+   ]
+  },
+  {
+   "text": "Nobody knew. So I peeked.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "psst..."
+    }
+   ]
+  },
+  {
+   "text": "The goats were wide awake.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.22
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.78
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "They were wearing our shoes and eating our lunch.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    },
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 130
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "One of them was driving the mayor's boat.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Then the biggest goat looked right at me.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He smiled and said, you look sleepy.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "I woke up on Friday, and a goat had my pants.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "FRIDAY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "HEY!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
