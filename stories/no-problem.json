@@ -1,0 +1,593 @@
+{
+ "title": "In this town, if you say no problem, you get one",
+ "description": "In this town, saying no problem gets you a real one, delivered to your door. #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, if you say no problem, you get one.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "no problem!"
+    }
+   ]
+  },
+  {
+   "text": "A real one. Delivered to your door.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.7,
+     "text": "SPECIAL"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The town has too many spare problems.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So they give one to anybody who asks.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "FREE"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "And saying no problem counts as asking.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO?",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.82,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Last Monday, a tourist held a door open.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.58,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The man said thanks. She said, no problem.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.85
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "thanks!"
+    },
+    {
+     "x": 0.65,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "no problem!"
+    }
+   ]
+  },
+  {
+   "text": "Everyone on the street gasped.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "One minute later, the doorbell rang.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:01"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "ding dong?"
+    }
+   ]
+  },
+  {
+   "text": "It was a goat. With a suitcase.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He lives in her bathtub now.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "My neighbor once said, no problem at all.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "no problem at all!"
+    }
+   ]
+  },
+  {
+   "text": "At all means extra large.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "XXL"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He got a boat. In his kitchen.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.62
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "my fridge!"
+    }
+   ]
+  },
+  {
+   "text": "The mayor said it three times in one speech.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "no problem x3",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He now has a circus, a pony, and hiccups.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    },
+    {
+     "t": "pony",
+     "x": 0.3
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.82,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So now we answer very carefully.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Say thanks, and we just say, mmm hmm.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "thanks!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush",
+     "bubble": "mmm hmm"
+    }
+   ]
+  },
+  {
+   "text": "It sounds rude. But my bathtub is empty.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Then this morning, I dropped my pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.6,
+     "y": 1230
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "A kind stranger bought me a new one.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "here!"
+    }
+   ]
+  },
+  {
+   "text": "He said, enjoy your lunch. And I said,",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "enjoy!"
+    }
+   ]
+  },
+  {
+   "text": "no problem. Oh no. Here comes my goat.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "goat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.85,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
