@@ -1,0 +1,670 @@
+{
+ "title": "In this town, if you say let's hang out, you must",
+ "description": "In this town, if you say let's hang out, you actually have to. Right now. Then Bob panicked... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, if you say let's hang out, you must.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "HANG OUT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Not someday. Not next month. Not when things calm down.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SOMEDAY",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Right now. That very second.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The police make sure of it. They are very strict. They even bring snacks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.78
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.32,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "SNACKS!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "So people here are very careful.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.55,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Nobody says it. Not even to friends.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.15
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "We just nod politely and run away.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "But yesterday, Bob made a mistake.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "BAKERY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He bumped into an old classmate.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "BAKERY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.55,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "BOB?!"
+    }
+   ]
+  },
+  {
+   "text": "He panicked, and he said it.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Let's hang out!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The whole street gasped.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "An old goat fainted. Twice.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "There was no way out. Now they had to hang out.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO EXIT"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "So they went bowling. Then they went sailing.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Wheee!"
+    }
+   ]
+  },
+  {
+   "text": "They even joined a circus.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Ta-da!"
+    }
+   ]
+  },
+  {
+   "text": "By midnight, they had completely run out of things to say.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "So, how is your mom? Good. Good.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Good."
+    },
+    {
+     "x": 0.8,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Good."
+    }
+   ]
+  },
+  {
+   "text": "Finally, Bob got up to leave.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Welp..."
+    },
+    {
+     "x": 0.75,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "And then his classmate smiled.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle",
+     "scale": 2.0
+    }
+   ]
+  },
+  {
+   "text": "He said, we should do this again.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Again soon?"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It has been three weeks. Bob lives there now.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.3
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "help..."
+    }
+   ]
+  },
+  {
+   "text": "Anyway, great chatting with you. We should totally...",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "scale": 2.0
+    }
+   ]
+  },
+  {
+   "text": "Uh oh. See you in five minutes.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:05"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh...",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
