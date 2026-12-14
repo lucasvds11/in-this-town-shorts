@@ -1,0 +1,616 @@
+{
+ "title": "In this town, you must give things back bigger",
+ "description": "In this town, whatever you borrow, you return bigger. Then a tourist borrowed one goat... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you must give things back bigger.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BIGGER!"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.14,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Borrow anything, and you return more than you took.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Can I borrow?"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Borrow a small pizza?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 60
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "You return a pizza the size of a bed.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 230,
+     "y": 1150
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.14,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Borrow one cup of sugar? You bring back a whole bucket.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "One cup?"
+    },
+    {
+     "x": 0.73,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock",
+     "bubble": "A bucket!"
+    }
+   ]
+  },
+  {
+   "text": "People here are terrified of lending.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.52,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Because everything they lend comes back huge.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 230,
+     "y": 1150
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last week, a tourist arrived. Nobody warned him.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.38,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He asked a farmer to lend him a goat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "One goat?"
+    },
+    {
+     "x": 0.9,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle",
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Just for a photo. Five minutes, tops.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.28,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Say cheese!"
+    }
+   ]
+  },
+  {
+   "text": "Then he politely tried to give the same goat back.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Here you go!"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The whole town gasped. One goat is not bigger.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So he had to return three goats.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "goat",
+     "x": 0.55
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.1,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "But all he had with him was a tent.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Um... a tent?"
+    }
+   ]
+  },
+  {
+   "text": "So he borrowed two goats from a neighbor.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.45
+    },
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.9,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle",
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Now he owes that neighbor five goats.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.14
+    },
+    {
+     "t": "goat",
+     "x": 0.32
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.68
+    },
+    {
+     "t": "goat",
+     "x": 0.86
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "That was back in March. It got worse.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.4,
+     "y": 520,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.65,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Today, he owes the town nine hundred goats.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.4
+    },
+    {
+     "t": "goat",
+     "x": 0.6
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "900 goats?!",
+     "scale": 1.9
+    }
+   ]
+  },
+  {
+   "text": "He lives here now. He is very busy.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.7
+    },
+    {
+     "t": "goat",
+     "x": 0.35
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.14,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, never borrow anything.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "And please, do not ask me for a minute.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 520,
+     "time": "8:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "Got a sec?"
+    }
+   ]
+  },
+  {
+   "text": "I will want an hour back.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "One hour!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
