@@ -1,0 +1,486 @@
+{
+ "title": "In this town, every fib builds a tent",
+ "description": "In this town, every fib builds a circus tent on your lawn... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, every fib builds a tent.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "A big, stripy circus tent. Right on your lawn.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.3
+    },
+    {
+     "t": "tent",
+     "x": 0.7
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "It pops up the second a fib leaves your mouth.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "I love it!"
+    },
+    {
+     "t": "tent",
+     "x": 0.75
+    }
+   ]
+  },
+  {
+   "text": "Last week, Dave told his wife, I love your cooking.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "I love your cooking!"
+    }
+   ]
+  },
+  {
+   "text": "A tent grew in the kitchen.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Dinner is now served under the big top.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Nobody dares to lie anymore. Well, almost nobody.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Greg said, I'm five minutes away.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "5 minutes away!"
+    }
+   ]
+  },
+  {
+   "text": "He was not. A tent appeared on the highway.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Traffic is terrible. But the popcorn is great.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "popcorn!"
+    },
+    {
+     "x": 0.85,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The barber lied once. He said, that looks great.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Looks great!"
+    }
+   ]
+  },
+  {
+   "text": "Now he runs the whole circus district.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.2
+    },
+    {
+     "t": "tent",
+     "x": 0.5
+    },
+    {
+     "t": "tent",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "He wears a tiny hat. He loves it.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.45,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Step right up!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Kids learned fast. Honesty is a great trick.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "I hate broccoli!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Me too!"
+    }
+   ]
+  },
+  {
+   "text": "Last Monday, the mayor said, I never fib.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.42,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "I never fib!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "That tent landed on city hall.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.15,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It was the biggest tent ever. Elephants showed up.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.4
+    },
+    {
+     "t": "pony",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Now the town has an annual rule. Fib day is Friday.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "FIB DAY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Just kidding. Please never fib here.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.45,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush",
+     "bubble": "just kidding"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, be honest. Even about the soup.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Bland."
+    }
+   ]
+  },
+  {
+   "text": "Tonight I told you I am not nervous.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "I'm not nervous!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
