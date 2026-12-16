@@ -1,0 +1,526 @@
+{
+ "title": "In this town, you must knock on your own door",
+ "description": "In this town, you must knock on your own front door. And wait for the house to say come in... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you must knock on your own front door.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "KNOCK"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Every single time. Even at midnight.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Then you wait for the house to say, come in.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle",
+     "bubble": "knock knock"
+    }
+   ]
+  },
+  {
+   "text": "Rude? No. The houses are just very proud.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "PROUD"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Last spring, a man named Dave forgot to knock.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He just walked right in. Like he owned the place.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Hi house!"
+    }
+   ]
+  },
+  {
+   "text": "Which, to be fair, he did.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "HIS HOUSE"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The house gasped. The windows slammed shut.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8,
+     "flicker": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Every door on the street slowly turned to look.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2,
+     "ears": true
+    },
+    {
+     "t": "lamp",
+     "x": 0.5,
+     "ears": true
+    },
+    {
+     "t": "lamp",
+     "x": 0.8,
+     "ears": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Dave said sorry. The house said, too late.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "TOO LATE"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Sorry!"
+    }
+   ]
+  },
+  {
+   "text": "It locked him out. And kept his slippers.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Dave slept in a tent for a whole week.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Then a goat walked up and politely knocked.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    },
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "KNOCK"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The house said, come in, little buddy.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "Come in!"
+    }
+   ]
+  },
+  {
+   "text": "The goat now lives in Dave's bedroom.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "She wears his slippers. Very proudly.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.45
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.82,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "My slippers!"
+    }
+   ]
+  },
+  {
+   "text": "Dave knocked again, very politely.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "knock knock"
+    }
+   ]
+  },
+  {
+   "text": "The house said, who is it?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.5,
+     "ears": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "He said, it's me. Dave. I live here.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "It's Dave!"
+    }
+   ]
+  },
+  {
+   "text": "The house said, prove it. Tell me a joke.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.5,
+     "ears": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Dave is still out there. He is not funny.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush",
+     "bubble": "Why did..."
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, always knock. And bring snacks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "KNOCK"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Tonight, I will knock on my own door.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8,
+     "ears": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "knock knock"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
