@@ -1,0 +1,540 @@
+{
+ "title": "In this town, everyone walks backwards on Mondays",
+ "description": "In this town, everyone walks backwards on Mondays. Because walking forward means you arrive before you leave... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, everyone walks backwards on Mondays.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "MONDAY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "It is not a fashion choice.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "STYLE",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It is because the clocks run backwards that day.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Last Monday, a tourist arrived. He walked forward, proud and fast.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "WELCOME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Everyone stared. A goat dropped its hat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He said, don't worry, I'm just going to the bakery.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "BAKERY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "To the bakery!"
+    }
+   ]
+  },
+  {
+   "text": "But on Mondays, walking forward means you arrive before you leave.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He opened the bakery door and saw himself.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BAKERY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The other him was already eating his croissant.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 70
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "mmm"
+    }
+   ]
+  },
+  {
+   "text": "You are late, said the other him. Actually, early.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "You're early!"
+    }
+   ]
+  },
+  {
+   "text": "The baker charged them both. Double croissant, double trouble.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.3,
+     "r": 70
+    },
+    {
+     "t": "pizza",
+     "x": 0.7,
+     "r": 70
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "Two, please!"
+    }
+   ]
+  },
+  {
+   "text": "That is why the rule exists. Walk backwards, or meet yourself.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BACKWARDS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Even the mayor walks backwards. Mostly into goats.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.25
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.65,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "bubble": "Oops!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Greg forgot once. He met himself at the bank.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BANK"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "They are now business partners.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Deal!"
+    }
+   ]
+  },
+  {
+   "text": "Karen forgot too. She met herself, and they still do not speak.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "On Tuesday, everything goes back to normal. Mostly.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "10:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.22,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "So if you visit on a Monday, walk backwards.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "MONDAY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Wait. Why am I already home before I left?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
