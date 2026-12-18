@@ -1,0 +1,480 @@
+{
+ "title": "In this town, everyone must wake up the sun",
+ "description": "In this town, everyone must wake up the sun every morning. Dave forgot once... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, everyone must wake up the sun.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "6:59"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "At seven sharp, we all shout, good morning!",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "GOOD MORNING!"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "GOOD MORNING!"
+    }
+   ]
+  },
+  {
+   "text": "If we forget, the sun sleeps in.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last winter, Dave forgot.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock",
+     "bubble": "oops..."
+    }
+   ]
+  },
+  {
+   "text": "The sun hit snooze. Then hit it again.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "7:00"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "It stayed dark until Thursday.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 520,
+     "time": "7:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "The goats panicked.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.25
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.75
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The mayor tried shouting louder. Nothing.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "WAKE UP!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "A kid tried a tiny drum. Still nothing.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "boom boom"
+    }
+   ]
+  },
+  {
+   "text": "Finally, Grandma stepped forward.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "idle",
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "text": "She leaned in and whispered, I brought pizza.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush",
+     "bubble": "pssst... pizza",
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "text": "The sun shot up like a rocket.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.75,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It was so excited, it arrived early.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "6:12"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "WOW!"
+    }
+   ]
+  },
+  {
+   "text": "Now every morning, Grandma wakes the sun.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "rise and shine!",
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "text": "Monday, cold pizza. Tuesday, hot pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.3
+    },
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Wednesday, pizza with extra pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "yum"
+    }
+   ]
+  },
+  {
+   "text": "Scientists say the sun is getting a little round.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SUN: XL"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last week, Grandma had a cold.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "ACHOO",
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "text": "So we sent the goat instead.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "you got this"
+    }
+   ]
+  },
+  {
+   "text": "The goat said, baaa. The sun said, absolutely not.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.3
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So if you visit, bring snacks.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "snacks!"
+    }
+   ]
+  },
+  {
+   "text": "Tomorrow is my turn. I hope the sun likes anchovies.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "6:59"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
