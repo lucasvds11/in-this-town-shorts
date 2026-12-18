@@ -1,0 +1,526 @@
+{
+ "title": "In this town, you must bow to every puddle",
+ "description": "In this town, you must bow to every puddle. Because puddles never forget a splash... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you must bow to every puddle.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "BOW"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "*bows*"
+    }
+   ]
+  },
+  {
+   "text": "Deeply. And politely.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Good day, sir."
+    },
+    {
+     "x": 0.75,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "*bows*"
+    }
+   ]
+  },
+  {
+   "text": "Because puddles in this town have feelings.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "And they never forget a face.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.6,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Last Saturday, a tourist arrived.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "It had been raining all morning.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He saw a big puddle and smiled.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Ooh, a puddle!"
+    }
+   ]
+  },
+  {
+   "text": "Then he jumped right in. Splash!",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "SPLASH!"
+    }
+   ]
+  },
+  {
+   "text": "The whole street went silent.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.7,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "A puddle never forgives a splash.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Slowly, every puddle in town began to roll.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8,
+     "flicker": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Toward him. Like a tiny, wet army.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "He ran. They followed. Squish, squish, squish.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "HELP!"
+    }
+   ]
+  },
+  {
+   "text": "He hid in the bakery.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The puddles waited outside. Politely.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "CLOSED"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shush",
+     "bubble": "psst..."
+    }
+   ]
+  },
+  {
+   "text": "Finally, the mayor stepped forward.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He bowed to the biggest puddle. Very low.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "scale": 1.7,
+     "bubble": "So sorry!"
+    }
+   ]
+  },
+  {
+   "text": "The puddle thought about it for a minute.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Then it accepted. On one condition.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The tourist must become the town towel.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "WHAT?!"
+    }
+   ]
+  },
+  {
+   "text": "Now he dries everyone after the rain. Free of charge.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Next!"
+    }
+   ]
+  },
+  {
+   "text": "He says it's not so bad. Mostly warm.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Cozy."
+    }
+   ]
+  },
+  {
+   "text": "So when you visit, bow low. Never splash.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.2
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.7,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Tonight, I think it is going to rain.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
