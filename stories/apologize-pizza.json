@@ -1,0 +1,530 @@
+{
+ "title": "In this town, you must apologize to your pizza",
+ "description": "In this town, you must apologize to your pizza before you eat it. Because the pizza remembers... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, you must apologize to your pizza first.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Sorry, pizza!"
+    }
+   ]
+  },
+  {
+   "text": "Every single time. Before the very first bite.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "So sorry..."
+    }
+   ]
+  },
+  {
+   "text": "Because the pizza here has feelings.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 1190,
+     "r": 120
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "And a very long memory.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.3
+    },
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Last week, a tourist arrived. He was starving.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "WELCOME"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "He saw a pizza and grabbed it immediately.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Mine!"
+    }
+   ]
+  },
+  {
+   "text": "The whole town gasped. Nobody breathed.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.18,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The tourist took a big, rude bite.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Yum!"
+    }
+   ]
+  },
+  {
+   "text": "The pizza went completely silent.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Then it slowly rolled off the plate.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.35
+    },
+    {
+     "t": "pizza",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.85,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It rolled down the street. Nobody stopped it.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 1300
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "It walked straight into the bakery.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.85,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "And told every other pizza about him.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.2
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    },
+    {
+     "t": "pizza",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Now he is banned from every pizza in town.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO PIZZA",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Even the frozen ones. They talk.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Even frozen?!"
+    }
+   ]
+  },
+  {
+   "text": "He begged for forgiveness all night long.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Please!"
+    }
+   ]
+  },
+  {
+   "text": "By sunrise, he had written a poem for the dough.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Oh dough..."
+    }
+   ]
+  },
+  {
+   "text": "The pizza cried. A little cheese dripped.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "y": 1190,
+     "r": 110
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It forgave him. Now they are best friends.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Friends!"
+    }
+   ]
+  },
+  {
+   "text": "He even moved here, above the bakery.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "So please, be polite to your dinner.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Sorry, pizza!"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Sorry, pizza!"
+    }
+   ]
+  },
+  {
+   "text": "Tonight I am having soup. It cannot hear me.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Sorry, soup!"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
