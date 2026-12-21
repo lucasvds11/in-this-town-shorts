@@ -1,0 +1,528 @@
+{
+ "title": "In this town, shortcuts are illegal",
+ "description": "In this town, shortcuts are illegal. The punishment? The scenic route... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, shortcuts are illegal.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SHORTCUT",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "You must always take the longest way home.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "LONG WAY"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The mayor says it builds character.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.42,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "Character!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Also, he owns the scenic route.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SCENIC"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "scale": 1.5
+    }
+   ]
+  },
+  {
+   "text": "The post office is across the street.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.78,
+     "text": "POST"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "But the mail truck takes three days to get there.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It goes around the whole town. Twice.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "Twice?!"
+    }
+   ]
+  },
+  {
+   "text": "Last week, a tourist arrived in a hurry.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "I'm late!"
+    }
+   ]
+  },
+  {
+   "text": "He saw a gap in the fence and said, perfect.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "FENCE"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Perfect!"
+    }
+   ]
+  },
+  {
+   "text": "He took the shortcut.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Whee!"
+    }
+   ]
+  },
+  {
+   "text": "A siren sounded. Every goat in town turned around.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.2
+    },
+    {
+     "t": "goat",
+     "x": 0.5
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The shortcut police are goats. Very judgmental goats.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.65
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "His sentence? The scenic route. All of it.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SCENIC"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "All of it?"
+    }
+   ]
+  },
+  {
+   "text": "Twelve miles. Past every puddle.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.8,
+     "text": "12 MILES"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Sigh..."
+    }
+   ]
+  },
+  {
+   "text": "It took him until Thursday.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "4:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Along the way, he made friends with a boat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.6
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Hi, boat!"
+    }
+   ]
+  },
+  {
+   "text": "He learned to love the view.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "So pretty!"
+    }
+   ]
+  },
+  {
+   "text": "Now he runs the scenic tour company.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Tickets cost one pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "One pizza!"
+    }
+   ]
+  },
+  {
+   "text": "The mayor is furious. That was his job.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.42,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "bubble": "My job!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, never hurry.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.78,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "Walk slowly. Smell the pizza.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Right now, I'm late for dinner. Should I cut through here?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "goat",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [],
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   }
+  }
+ ]
+}
