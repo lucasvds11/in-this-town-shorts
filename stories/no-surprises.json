@@ -1,0 +1,554 @@
+{
+ "title": "In this town, nobody is allowed to be surprised",
+ "description": "In this town, being surprised is against the law. Then came the birthday cake... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, nobody is allowed to be surprised.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "NO SURPRISES"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Gasping is a crime.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "NO GASP",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shock",
+     "bubble": "Oh my!"
+    }
+   ]
+  },
+  {
+   "text": "Gasp, and the sheriff writes a ticket.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "Ticket!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "It says, you should have seen that coming.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "TICKET"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So everyone here predicts everything.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "9:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "I knew it."
+    }
+   ]
+  },
+  {
+   "text": "Rain at noon. A pigeon will sneeze.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Achoo, pigeon!"
+    }
+   ]
+  },
+  {
+   "text": "Last week, a tourist brought a surprise gift.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.82
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Surprise!"
+    }
+   ]
+  },
+  {
+   "text": "The whole town just nodded. Yep. Saw it coming.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "idle"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Confused, he opened the gift himself.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock",
+     "bubble": "Huh?"
+    }
+   ]
+  },
+  {
+   "text": "It was a pizza. Everyone guessed that too.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Pizza."
+    }
+   ]
+  },
+  {
+   "text": "But there is one problem. The mayor's birthday.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Every year, the town plans a secret party.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush",
+     "bubble": "psst..."
+    },
+    {
+     "x": 0.82,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "But nobody can keep a secret here.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "SECRET",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "So the mayor always knows the cake flavor.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.75,
+     "r": 70
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "Lemon.",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "This year, the town tried something clever.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "New plan!"
+    }
+   ]
+  },
+  {
+   "text": "They threw the party a day early.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.25,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Oops!"
+    }
+   ]
+  },
+  {
+   "text": "The mayor walked in on Sunday and froze.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "His eyes went wide. He gasped!",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "bubble": "GASP!",
+     "scale": 2.0
+    }
+   ]
+  },
+  {
+   "text": "Then he wrote himself a ticket.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "TICKET"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "The sheriff said, we all saw that coming.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "Pay up."
+    }
+   ]
+  },
+  {
+   "text": "Best birthday ever. The mayor paid in cake.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "pizza",
+     "x": 0.5,
+     "r": 70
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "Yum!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "So if you visit, don't bring a gift. They know.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "lamp",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
