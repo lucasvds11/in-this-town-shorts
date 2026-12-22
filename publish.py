@@ -6,10 +6,14 @@ Order matters: the case is marked in published.json and pushed BEFORE the upload
 skip a case but can never upload it twice. The webhook address is never stored in this public repo.
 """
 import datetime, glob, json, os, subprocess, sys, time
+from zoneinfo import ZoneInfo
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 RAW = "https://raw.githubusercontent.com/lucasvds11/in-this-town-shorts/main/"
 DRY = "--dry-run" in sys.argv
+BERLIN = ZoneInfo("Europe/Berlin")
+START = datetime.date(2026, 12, 23)  # first day of the series
+MAX_PER_DAY = 3
 
 
 def git(*a):
@@ -23,6 +27,11 @@ def curl(*a):
 git("pull", "--ff-only", "origin", "main")
 pub = json.load(open("published.json"))
 now = datetime.datetime.now(datetime.timezone.utc)
+today = now.astimezone(BERLIN).date()
+if today < START and not DRY:
+    sys.exit(f"STOP: the series starts on {START}")
+if sum(datetime.datetime.fromisoformat(v).astimezone(BERLIN).date() == today for v in pub.values()) >= MAX_PER_DAY and not DRY:
+    sys.exit("STOP: 3 cases were already published today")
 if pub:
     last = max(datetime.datetime.fromisoformat(v) for v in pub.values())
     if (now - last).total_seconds() < 3600 and not DRY:
