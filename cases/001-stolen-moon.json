@@ -1,0 +1,427 @@
+{
+ "case": 1,
+ "slug": "stolen-moon",
+ "title": "Someone stole the moon. Can you catch the liar?",
+ "description": "Three suspects. One liar. Did you get it before Detective Dot? Tell us in the comments. #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The librarian claims moonlight after nine, but the moon vanished at nine. It peeks out of her backpack.",
+ "scenes": [
+  {
+   "text": "Someone stole the moon.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "x": 0.24,
+     "emote": "shock"
+    },
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.66,
+     "emote": "point"
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "It vanished at nine last night. Three people were awake.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "emote": "idle"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "idle"
+    },
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.79,
+     "emote": "idle",
+     "bag": "moon"
+    }
+   ]
+  },
+  {
+   "text": "I baked bread until midnight.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "af_bella"
+  },
+  {
+   "text": "I fished all night. In total darkness.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "am_onyx"
+  },
+  {
+   "text": "I sat outside until midnight, reading by moonlight.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.46,
+     "emote": "talk",
+     "scale": 1.9,
+     "bag": "moon"
+    }
+   ],
+   "voice": "bf_emma"
+  },
+  {
+   "text": "Who is lying?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "emote": "idle",
+     "bubble": "Baked bread"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "idle",
+     "bubble": "Fished in\nthe dark"
+    },
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.79,
+     "emote": "idle",
+     "bubble": "Read by\nmoonlight",
+     "bag": "moon"
+    }
+   ],
+   "countdown": 3,
+   "cd_y": 480
+  },
+  {
+   "text": "Moonlight? The moon was already gone.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "emote": "idle"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "idle"
+    },
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.79,
+     "emote": "shock",
+     "bag": "moon"
+    }
+   ]
+  },
+  {
+   "text": "It was in her backpack.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "emote": "idle"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "idle"
+    },
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.79,
+     "emote": "arrest",
+     "bag": "moon"
+    }
+   ],
+   "zoom": {
+    "x": 0.87,
+    "y": 1000,
+    "z": 2.3
+   },
+   "circle": {
+    "x": 0.925,
+    "y": 985,
+    "r": 88
+   }
+  },
+  {
+   "text": "It was overdue.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "chalk_moon",
+     "x": 0.5,
+     "y": 520
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.46,
+     "emote": "talk",
+     "scale": 1.9,
+     "bag": "moon"
+    }
+   ],
+   "voice": "bf_emma"
+  },
+  {
+   "text": "But who left this yellow umbrella?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.78,
+     "y": 440
+    },
+    {
+     "t": "lamp",
+     "x": 0.3
+    },
+    {
+     "t": "umbrella",
+     "x": 0.55,
+     "y": 1205,
+     "px": 11
+    },
+    {
+     "t": "deputy",
+     "x": 0.8
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.55,
+    "y": 1130,
+    "z": 1.5,
+    "time": 1.2
+   },
+   "hold": 0.5
+  }
+ ]
+}

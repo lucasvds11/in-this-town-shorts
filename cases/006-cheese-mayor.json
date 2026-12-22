@@ -1,0 +1,310 @@
+{
+ "case": 6,
+ "slug": "cheese-mayor",
+ "title": "Someone bit the mayor's cheese statue",
+ "description": "Baker, mailman or guard? Whose bite is it? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The uncut ridge in the bite matches the mailman's missing middle tooth. Umbrella: far left in scene one.",
+ "scenes": [
+  {
+   "text": "Someone bit the mayor's cheese statue.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "cheese_mayor",
+     "x": 0.5
+    },
+    {
+     "t": "bite_plate",
+     "x": 0.5,
+     "y": 890,
+     "w": 120,
+     "h": 60,
+     "bare": true
+    },
+    {
+     "t": "umbrella",
+     "x": 0.12,
+     "y": 1205,
+     "px": 7
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.84,
+     "emote": "shock",
+     "scale": 1.4
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "The bite is weird. One tooth did not cut through.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "bite_plate",
+     "x": 0.5,
+     "y": 820,
+     "ridge": 2,
+     "w": 620
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So we asked everyone to smile.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "emote": "smile"
+    },
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.5,
+     "emote": "smile"
+    },
+    {
+     "hat": "guard",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "tag": "GUARD",
+     "x": 0.81,
+     "emote": "smile"
+    }
+   ]
+  },
+  {
+   "text": "Whose bite is it?",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "bite_plate",
+     "x": 0.5,
+     "y": 560,
+     "ridge": 2
+    },
+    {
+     "t": "face",
+     "x": 0.18,
+     "y": 960,
+     "s": 270,
+     "hat": "chef",
+     "missing": 0,
+     "tag": "BAKER"
+    },
+    {
+     "t": "face",
+     "x": 0.5,
+     "y": 960,
+     "s": 270,
+     "hat": "mail",
+     "missing": 2,
+     "tag": "MAILMAN"
+    },
+    {
+     "t": "face",
+     "x": 0.82,
+     "y": 960,
+     "s": 270,
+     "hat": "guard",
+     "missing": null,
+     "tag": "GUARD"
+    }
+   ],
+   "chars": [],
+   "countdown": 3,
+   "cd_y": 1290,
+   "no_caption": false
+  },
+  {
+   "text": "One missing tooth. Right in the middle.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "bite_plate",
+     "x": 0.5,
+     "y": 560,
+     "ridge": 2
+    },
+    {
+     "t": "face",
+     "x": 0.18,
+     "y": 960,
+     "s": 270,
+     "hat": "chef",
+     "missing": 0,
+     "tag": "BAKER"
+    },
+    {
+     "t": "face",
+     "x": 0.5,
+     "y": 960,
+     "s": 270,
+     "hat": "mail",
+     "missing": 2,
+     "tag": "MAILMAN"
+    },
+    {
+     "t": "face",
+     "x": 0.82,
+     "y": 960,
+     "s": 270,
+     "hat": "guard",
+     "missing": null,
+     "tag": "GUARD"
+    }
+   ],
+   "chars": [],
+   "circle": [
+    {
+     "x": 0.5,
+     "y": 560,
+     "r": 120
+    },
+    {
+     "x": 0.5,
+     "y": 1020,
+     "r": 100,
+     "at": 0.7
+    }
+   ]
+  },
+  {
+   "text": "I thought it was a potato.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "am_puck"
+  },
+  {
+   "text": "His sentence? He is the statue now.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1215,
+     "text": "THE MAYOR",
+     "size": 46
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      250,
+      206,
+      70
+     ],
+     "x": 0.5,
+     "emote": "shock",
+     "y": 1170,
+     "still": true,
+     "pants": [
+      228,
+      172,
+      40
+     ],
+     "shoes": [
+      [
+       228,
+       172,
+       40
+      ],
+      [
+       228,
+       172,
+       40
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Deputy Goat is guarding the evidence.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "deputy",
+     "x": 0.4,
+     "chew": true
+    },
+    {
+     "t": "sprite",
+     "name": "cheese",
+     "x": 0.62,
+     "y": 1205,
+     "px": 14
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Missed the yellow umbrella? Watch the start again.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "emote": "point",
+     "scale": 1.8
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

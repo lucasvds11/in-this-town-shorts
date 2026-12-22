@@ -1,0 +1,308 @@
+{
+ "case": 5,
+ "slug": "two-mayors",
+ "title": "This morning, there were two mayors",
+ "description": "Left or right? Vote in the comments before you see the answer. #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The fake wears the monocle on the other eye. The yellow umbrella is painted into the portrait.",
+ "scenes": [
+  {
+   "text": "This morning, there were two mayors.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.25,
+     "emote": "idle"
+    },
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "right",
+     "mustache": true,
+     "medal": true,
+     "x": 0.76,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "I am the real mayor.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "speaker": "LEFT MAYOR",
+   "voice": "bm_george"
+  },
+  {
+   "text": "Nonsense. I am the real mayor.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "right",
+     "mustache": true,
+     "medal": true,
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "speaker": "RIGHT MAYOR",
+   "voice": "bm_lewis"
+  },
+  {
+   "text": "This is the official portrait. Study his face.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "portrait",
+     "x": 0.5,
+     "y": 760,
+     "w": 460,
+     "h": 560,
+     "char": {
+      "hat": "top",
+      "color": [
+       60,
+       56,
+       96
+      ],
+      "monocle": "left",
+      "mustache": true,
+      "medal": true
+     },
+     "scale": 2.0,
+     "umbrella": true
+    }
+   ],
+   "chars": [],
+   "hold": 1.0
+  },
+  {
+   "text": "Which one is fake? Left or right?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "portrait",
+     "x": 0.5,
+     "y": 560,
+     "w": 250,
+     "h": 300,
+     "char": {
+      "hat": "top",
+      "color": [
+       60,
+       56,
+       96
+      ],
+      "monocle": "left",
+      "mustache": true,
+      "medal": true
+     },
+     "scale": 2.0
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.25,
+     "emote": "idle"
+    },
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "right",
+     "mustache": true,
+     "medal": true,
+     "x": 0.76,
+     "emote": "idle"
+    }
+   ],
+   "countdown": 3,
+   "cd_y": 850
+  },
+  {
+   "text": "The one on the right. Wrong eye.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.25,
+     "emote": "idle"
+    },
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "right",
+     "mustache": true,
+     "medal": true,
+     "x": 0.76,
+     "emote": "shock"
+    }
+   ],
+   "zoom": {
+    "x": 0.76,
+    "y": 890,
+    "z": 2.4
+   },
+   "circle": {
+    "x": 0.785,
+    "y": 878,
+    "r": 62
+   }
+  },
+  {
+   "text": "Fine. I only wanted the free parking.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "right",
+     "mustache": true,
+     "medal": true,
+     "x": 0.5,
+     "emote": "arrest",
+     "scale": 1.9
+    }
+   ],
+   "speaker": "FAKE MAYOR",
+   "voice": "bm_lewis"
+  },
+  {
+   "text": "The real mayor was also arrested. For parking.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.72
+    },
+    {
+     "t": "board",
+     "x": 0.72,
+     "y": 940,
+     "text": "NO BOATS",
+     "size": 48
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.26,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 520,
+   "stamp_size": 110,
+   "stamp_at": 1.4
+  },
+  {
+   "text": "Wait. Who painted an umbrella in the portrait?",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "portrait",
+     "x": 0.5,
+     "y": 760,
+     "w": 460,
+     "h": 560,
+     "char": {
+      "hat": "top",
+      "color": [
+       60,
+       56,
+       96
+      ],
+      "monocle": "left",
+      "mustache": true,
+      "medal": true
+     },
+     "scale": 2.0,
+     "umbrella": true
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.62,
+    "y": 920,
+    "z": 1.5,
+    "time": 1.6,
+    "at": 0.8
+   },
+   "hold": 0.5
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "case": 3,
+ "slug": "lights-out",
+ "title": "Lights out. What did the thief take?",
+ "description": "One thing vanished. One thing was added. Did you catch both? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Missing: the crown (the guard wears it). Added: the yellow umbrella on the top shelf.",
+ "scenes": [
+  {
+   "text": "In five seconds, one of these gets stolen.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "shelf",
+     "items": [
+      "vase",
+      "crown",
+      "fish",
+      "cactus",
+      "trumpet",
+      "teapot"
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Memorize everything.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "shelf",
+     "items": [
+      "vase",
+      "crown",
+      "fish",
+      "cactus",
+      "trumpet",
+      "teapot"
+     ]
+    }
+   ],
+   "chars": [],
+   "countdown": 4,
+   "cd_y": 450
+  },
+  {
+   "text": "Lights out.",
+   "bg": "dark",
+   "props": [
+    {
+     "t": "eyes",
+     "x": 0.3,
+     "y": 800
+    },
+    {
+     "t": "eyes",
+     "x": 0.68,
+     "y": 930
+    }
+   ],
+   "chars": [],
+   "hold": 0.7
+  },
+  {
+   "text": "What is missing?",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "shelf",
+     "items": [
+      "teapot",
+      "fish",
+      "umbrella",
+      "trumpet",
+      "vase",
+      "cactus"
+     ]
+    }
+   ],
+   "chars": [],
+   "countdown": 4,
+   "cd_y": 450
+  },
+  {
+   "text": "The golden crown.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "shelf",
+     "items": [
+      "vase",
+      "ghost:crown",
+      "fish",
+      "cactus",
+      "trumpet",
+      "teapot"
+     ]
+    }
+   ],
+   "chars": [],
+   "circle": {
+    "x": 0.5,
+    "y": 710,
+    "r": 130
+   },
+   "zoom": {
+    "x": 0.5,
+    "y": 720,
+    "z": 1.5
+   }
+  },
+  {
+   "text": "I saw nothing. It was very dark.",
+   "bg": "museum",
+   "props": [],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "tag": "GUARD",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true,
+     "look": 1
+    }
+   ],
+   "voice": "am_fenrir"
+  },
+  {
+   "text": "Sir. It is on your head.",
+   "bg": "museum",
+   "props": [],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.27,
+     "emote": "point",
+     "look": 1
+    },
+    {
+     "hat": "crown",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "x": 0.76,
+     "emote": "shock"
+    }
+   ],
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT"
+  },
+  {
+   "text": "This is my regular hat.",
+   "bg": "museum",
+   "props": [],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "tag": "GUARD",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "am_fenrir"
+  },
+  {
+   "text": "Guilty. But one thing was also added. Did you catch it?",
+   "bg": "museum",
+   "props": [],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "x": 0.5,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 570,
+   "stamp_size": 120,
+   "hold": 0.6
+  }
+ ]
+}

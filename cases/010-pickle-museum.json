@@ -1,0 +1,332 @@
+{
+ "case": 10,
+ "slug": "pickle-museum",
+ "title": "Someone broke into the pickle museum",
+ "description": "No suspects. Just one window. Did you solve it? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The shards lie on the street, so the glass was pushed out from inside. First arc clue: bite marks on the umbrella.",
+ "scenes": [
+  {
+   "text": "Someone broke into the pickle museum.",
+   "bg": "cutaway",
+   "props": [
+    {
+     "t": "wall_window",
+     "broken": true,
+     "shards": "street"
+    },
+    {
+     "t": "pedestal",
+     "x": 0.2,
+     "empty": true
+    }
+   ],
+   "chars": [
+    {
+     "tag": "OWNER",
+     "hat": "long",
+     "color": [
+      110,
+      170,
+      90
+     ],
+     "glasses": true,
+     "x": 0.38,
+     "emote": "shock",
+     "scale": 1.3
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "A burglar smashed my window from the street!",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "pedestal",
+     "x": 0.78,
+     "empty": true
+    }
+   ],
+   "chars": [
+    {
+     "tag": "OWNER",
+     "hat": "long",
+     "color": [
+      110,
+      170,
+      90
+     ],
+     "glasses": true,
+     "x": 0.36,
+     "emote": "talk",
+     "scale": 1.8
+    }
+   ],
+   "voice": "af_kore"
+  },
+  {
+   "text": "There are no other suspects. Only one clue.",
+   "bg": "cutaway",
+   "props": [
+    {
+     "t": "wall_window",
+     "broken": true,
+     "shards": "street"
+    },
+    {
+     "t": "pedestal",
+     "x": 0.2,
+     "empty": true
+    },
+    {
+     "t": "board",
+     "x": 0.25,
+     "y": 640,
+     "text": "INSIDE",
+     "size": 46
+    },
+    {
+     "t": "board",
+     "x": 0.77,
+     "y": 640,
+     "text": "STREET",
+     "size": 46
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "emote": "idle",
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Where did the burglar go wrong?",
+   "bg": "cutaway",
+   "props": [
+    {
+     "t": "wall_window",
+     "broken": true,
+     "shards": "street"
+    },
+    {
+     "t": "pedestal",
+     "x": 0.2,
+     "empty": true
+    },
+    {
+     "t": "board",
+     "x": 0.25,
+     "y": 640,
+     "text": "INSIDE",
+     "size": 46
+    },
+    {
+     "t": "board",
+     "x": 0.77,
+     "y": 640,
+     "text": "STREET",
+     "size": 46
+    }
+   ],
+   "chars": [],
+   "countdown": 4,
+   "cd_y": 450
+  },
+  {
+   "text": "The glass is on the street.",
+   "bg": "cutaway",
+   "props": [
+    {
+     "t": "wall_window",
+     "broken": true,
+     "shards": "street"
+    },
+    {
+     "t": "pedestal",
+     "x": 0.2,
+     "empty": true
+    },
+    {
+     "t": "board",
+     "x": 0.25,
+     "y": 640,
+     "text": "INSIDE",
+     "size": 46
+    },
+    {
+     "t": "board",
+     "x": 0.77,
+     "y": 640,
+     "text": "STREET",
+     "size": 46
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.7,
+    "y": 1200,
+    "z": 1.7
+   },
+   "circle": {
+    "x": 0.69,
+    "y": 1220,
+    "r": 150
+   }
+  },
+  {
+   "text": "So the window was broken from the inside.",
+   "bg": "cutaway",
+   "props": [
+    {
+     "t": "wall_window",
+     "broken": true,
+     "shards": "street"
+    },
+    {
+     "t": "pedestal",
+     "x": 0.2,
+     "empty": true
+    },
+    {
+     "t": "board",
+     "x": 0.25,
+     "y": 640,
+     "text": "INSIDE",
+     "size": 46
+    },
+    {
+     "t": "board",
+     "x": 0.77,
+     "y": 640,
+     "text": "STREET",
+     "size": 46
+    }
+   ],
+   "chars": [
+    {
+     "tag": "OWNER",
+     "hat": "long",
+     "color": [
+      110,
+      170,
+      90
+     ],
+     "glasses": true,
+     "x": 0.33,
+     "emote": "point",
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "text": "There was no burglar. The owner ate her own pickle.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "pedestal",
+     "x": 0.78,
+     "empty": true
+    }
+   ],
+   "chars": [
+    {
+     "tag": "OWNER",
+     "hat": "long",
+     "color": [
+      110,
+      170,
+      90
+     ],
+     "glasses": true,
+     "x": 0.36,
+     "emote": "arrest",
+     "scale": 1.8
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.2,
+   "stamp_size": 130
+  },
+  {
+   "text": "It was looking at me.",
+   "bg": "museum",
+   "props": [],
+   "chars": [
+    {
+     "tag": "OWNER",
+     "hat": "long",
+     "color": [
+      110,
+      170,
+      90
+     ],
+     "glasses": true,
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "af_kore"
+  },
+  {
+   "text": "But this time, the yellow umbrella has bite marks.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.22
+    },
+    {
+     "t": "umbrella",
+     "x": 0.55,
+     "y": 1190,
+     "px": 13,
+     "bitten": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.85,
+     "emote": "shock",
+     "scale": 1.3
+    }
+   ],
+   "zoom": {
+    "x": 0.57,
+    "y": 1160,
+    "z": 1.8,
+    "time": 1.2,
+    "at": 0.6
+   },
+   "hold": 0.7
+  }
+ ]
+}

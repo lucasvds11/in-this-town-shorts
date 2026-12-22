@@ -1,0 +1,378 @@
+{
+ "case": 8,
+ "slug": "clock-hands",
+ "title": "Someone stole the hands off the town clock",
+ "description": "One of them gave himself away. Did you hear it? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The mailman read ten o'clock from a clock whose hands were stolen at nine.",
+ "scenes": [
+  {
+   "text": "Someone stole the hands off the town clock.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.5,
+     "hands": null
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.15,
+     "emote": "shock",
+     "scale": 1.3
+    },
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.85,
+     "emote": "shock",
+     "scale": 1.3
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "It happened at nine. Detective Dot has one question.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.72,
+     "hands": null
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.28,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "Where were you at ten?",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT"
+  },
+  {
+   "text": "In bed. I get up at three to bake.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.8,
+     "hands": null
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.34,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ],
+   "voice": "af_bella"
+  },
+  {
+   "text": "On my boat. Alone. As usual.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.8,
+     "hands": null
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.34,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ],
+   "voice": "am_onyx"
+  },
+  {
+   "text": "Right here. I looked up, and the clock said ten.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.8,
+     "hands": null
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.34,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ],
+   "voice": "am_puck"
+  },
+  {
+   "text": "Got him yet?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.5,
+     "hands": null
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.15,
+     "emote": "idle",
+     "scale": 1.25,
+     "bubble": "In bed"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "idle",
+     "y": 1300,
+     "scale": 1.25,
+     "bubble": "On my boat"
+    },
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.85,
+     "emote": "idle",
+     "scale": 1.25,
+     "bubble": "The clock\nsaid ten"
+    }
+   ],
+   "countdown": 3,
+   "cd_y": 440
+  },
+  {
+   "text": "At ten? The clock had no hands.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.5,
+     "hands": null
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.5,
+    "y": 690,
+    "z": 1.9
+   },
+   "circle": {
+    "x": 0.5,
+    "y": 690,
+    "r": 170
+   }
+  },
+  {
+   "text": "I just wanted more time.",
+   "bg": "dusk",
+   "props": [],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.5,
+     "emote": "arrest",
+     "scale": 1.9
+    }
+   ],
+   "voice": "am_puck"
+  },
+  {
+   "text": "He was using them as chopsticks.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.7,
+     "w": 360
+    },
+    {
+     "t": "sprite",
+     "name": "soup",
+     "x": 0.7,
+     "y": 1090,
+     "px": 13
+    },
+    {
+     "t": "sprite",
+     "x": 0.735,
+     "y": 1010,
+     "px": 10,
+     "grid": [
+      "K.....K",
+      "K.....K",
+      ".K...K.",
+      ".K...K.",
+      "..K.K..",
+      "..K.K.."
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.27,
+     "emote": "smile"
+    }
+   ]
+  },
+  {
+   "text": "The umbrella moves. Every single case.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.72,
+     "hands": null
+    },
+    {
+     "t": "umbrella",
+     "x": 0.72,
+     "y": 1205,
+     "px": 9
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.28,
+     "emote": "idle",
+     "look": 1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

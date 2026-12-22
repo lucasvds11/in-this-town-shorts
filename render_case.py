@@ -1,0 +1,835 @@
+#!/usr/bin/env python3
+"""Render a WEIRD TOWN CRIMES short (1080x1920, 30 fps) from a case JSON.
+
+usage: python3 render_case.py cases/001-x.json out.mp4
+       python3 render_case.py cases/001-x.json --stills outdir   (one PNG per scene, no audio)
+Same needs as render.py. The schema is documented in CASES.md.
+"""
+import json, math, os, random, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render as R
+from render import W, H, FPS, HORIZON, FOOT, font
+
+INK = (40, 40, 60)
+YELLOW = (255, 210, 40)
+SKIN = (255, 214, 170)
+
+# ---------------------------------------------------------------- sprites
+PAL = {
+    "K": (30, 30, 50), "W": (245, 245, 245), "Y": (255, 210, 40), "O": (236, 160, 30), "R": (214, 54, 54),
+    "B": (70, 130, 220), "G": (84, 170, 90), "D": (44, 110, 60), "N": (130, 86, 50), "S": (160, 165, 185),
+    "P": (240, 130, 180), "V": (130, 90, 190), "T": (222, 184, 130), "C": (120, 210, 220), "L": (200, 205, 220),
+    "H": (206, 150, 96),
+}
+SPRITES = {
+    "umbrella": ["......H......", "....YYYYY....", "..YYYOYOYYY..", ".YYYOYYYOYYY.", "YYYYOYYYOYYYY", "Y.YYO.H.OYY.Y",
+                 "......H......", "......H......", "......H......", "......H......", "....H.H......", "....HHH......"],
+    "umbrella_bitten": ["......H......", "....YYYYY....", "..YYYOYOYYY..", ".YYYOYYYOY...", "YYYYOYYYO..Y.", "Y.YYO.H.O....",
+                        "......H......", "......H......", ".....H.......", "......H......", "....H........", "....HHH......"],
+    "crown": ["Y....Y....Y", "YY..YYY..YY", "YYY.YYY.YYY", "YYYYYYYYYYY", "YRYYBYYRYYY", "OOOOOOOOOOO"],
+    "vase": ["..BBBBB..", "...BBB...", "..BWBWB..", ".BBBBBBB.", "BWBWBWBWB", "BBBBBBBBB", ".BBBBBBB.", "..BBBBB.."],
+    "teapot": ["....RR.....", "...RRRR....", ".RRRRRRR.R.", "R.RRRRRRRRR", "R.RRWRRRRR.", "R.RRRRRRR..", ".RRRRRRR...", "..RRRRR...."],
+    "fish": ["...CCCCC...C", ".CCCCCCCC.CC", "CCKCCCCCCCCC", "CCCCCBCBCCCC", ".CCCCCCCC.CC", "...CCCCC...C"],
+    "cactus": ["...GG....", "...GG..GG", "GG.GG..GG", "GG.GG..GG", "GGGGGGGGG", "...GG....", "...GG....", ".NNNNNN..", "..NNNN..."],
+    "trumpet": [".........O", "YY......YY", "YYYYYYYYYY", "YYYYYYYYYY", "..Y.Y.Y.YY", "..YYYYY..Y"],
+    "pickle": ["..GGGG..", ".GDGGGG.", "GGGGGDGG", "GGDGGGGG", "GGGGGGGG", "GGGDGGDG", "GGGGGGGG", ".GGDGGG.", "..GGGG.."],
+    "donut": ["..PPPPPP..", ".PPWPPYPP.", "PPPPPPPPPP", "PYPP..PPWP", "PPPP..PPPP", "PPWPPPPBPP", ".TPPPPPPT.", "..TTTTTT.."],
+    "napkin": ["WWWWWW", "WLWWLW", "WWWWWW", "WLWWLW", "WWWWW."],
+    "shoe": ["RRRR.....", "RRRR.....", "RWRRRR...", "RRRRRRRRR", "WWWWWWWWW"],
+    "book": ["RRRRRRRR", "RYYYYYYR", "RRRRRRRR", "RRRRRRRR", "RWWWWWWW", "RRRRRRRR"],
+    "cat": ["O.....O....", "OO...OO....", "OOOOOOO...O", "OKOOKOO...O", "OOOPOOO..OO", ".OOOOOOOOO.", ".OOOOOOOOO.", ".O.O..O.O.."],
+    "soup": ["..S.S.S...", ".S.S.S....", "RRRRRRRRRR", "RWWWWWWWWR", ".RRRRRRRR.", "..RRRRRR.."],
+    "carrot": ["OOO......", "OOOOOO...", "OOOOOOOOO", "OOOOOO...", "OOO......"],
+    "key": [".YYY.......", "Y...YYYYYYY", "Y...Y..Y.Y.", ".YYY......."],
+    "cheese": ["......YY..", "....YYYYY.", "..YYYOYYYY", "YYYYYYYYYY", "YOYYYYOYYY", "YYYYOYYYYY"],
+    "cake": ["..R.R.R..", "..W.W.W..", "PPPPPPPPP", "PWPPWPPWP", "TTTTTTTTT", "TTTTTTTTT", "NNNNNNNNN"],
+    "magnifier": [".KKKK...", "KCCCCK..", "KCWCCK..", "KCCCCK..", ".KKKK...", "....NN..", ".....NN.", "......NN"],
+    "egg": ["..WW..", ".WWWW.", "WWWWWW", "WWLWWW", "WWWWWW", ".WWWW."],
+    "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
+}
+
+
+def sprite(d, cx, cy, name_or_grid, px=10, pal=None, ghost=False):
+    """Pixel sprite centred on cx, cy."""
+    grid = SPRITES[name_or_grid] if isinstance(name_or_grid, str) else name_or_grid
+    p = dict(PAL)
+    if pal:
+        p.update({k: tuple(v) for k, v in pal.items()})
+    w = max(len(r) for r in grid)
+    x0, y0 = cx - w * px / 2, cy - len(grid) * px / 2
+    for j, row in enumerate(grid):
+        for i, ch in enumerate(row):
+            if ch not in ". ":
+                col = (120, 124, 150) if ghost else p.get(ch, (255, 0, 255))
+                d.rectangle([x0 + i * px, y0 + j * px, x0 + (i + 1) * px - 1, y0 + (j + 1) * px - 1], fill=col)
+
+
+# ---------------------------------------------------------------- backgrounds
+_bg = {}
+
+
+def background(bg, seed=3):
+    key = (bg, seed)
+    if key in _bg:
+        return _bg[key]
+    if bg in ("day", "dusk", "night"):
+        img = R.base_image(bg, seed).copy()
+    elif bg == "snow":
+        img = R.base_image("day", seed).copy()
+        a = np.array(img)
+        sky = a[:HORIZON].astype(np.int16)
+        a[:HORIZON] = np.clip(sky * 0.8 + 45, 0, 255).astype(np.uint8)
+        a[HORIZON - 4:] = (232, 238, 250)
+        img = Image.fromarray(a)
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, HORIZON - 4, W, HORIZON + 26], fill=(250, 252, 255))
+    else:
+        img = Image.new("RGB", (W, H), (40, 40, 60))
+        d = ImageDraw.Draw(img)
+        if bg == "lineup":
+            d.rectangle([0, 0, W, 1240], fill=(176, 184, 204))
+            f = font(34)
+            for i, y in enumerate(range(660, 1240, 110)):
+                d.rectangle([0, y, W, y + 6], fill=(128, 138, 166))
+                d.text((14, y - 44), f"{7 - i} ft", font=f, fill=(128, 138, 166))
+            d.rectangle([0, 1240, W, H], fill=(74, 78, 104))
+            d.rectangle([0, 1240, W, 1262], fill=(104, 108, 138))
+        elif bg == "museum":
+            d.rectangle([0, 0, W, 1240], fill=(112, 44, 62))
+            for x in range(0, W, 120):
+                d.rectangle([x, 0, x + 8, 1240], fill=(126, 54, 72))
+            d.rectangle([0, 1060, W, 1240], fill=(84, 54, 44))
+            for x in range(20, W, 180):
+                d.rectangle([x, 1090, x + 140, 1210], outline=(110, 74, 58), width=8)
+            d.rectangle([0, 1240, W, H], fill=(58, 40, 44))
+        elif bg == "room":
+            d.rectangle([0, 0, W, 1240], fill=(122, 176, 184))
+            for y in range(0, 1240, 90):
+                d.rectangle([0, y, W, y + 5], fill=(140, 192, 200))
+            for x in range(0, W, 90):
+                d.rectangle([x, 0, x + 5, 1240], fill=(140, 192, 200))
+            d.rectangle([0, 1240, W, H], fill=(70, 96, 112))
+        elif bg == "cutaway":  # left half inside a shop, right half the street
+            img = R.base_image("day", seed).copy()
+            d = ImageDraw.Draw(img)
+            d.rectangle([0, 560, 540, 1240], fill=(214, 190, 140))
+            for y in range(600, 1240, 80):
+                d.rectangle([0, y, 540, y + 4], fill=(200, 174, 124))
+            d.rectangle([0, 1240, 540, H], fill=(120, 84, 56))
+            d.rectangle([0, 520, 560, 562], fill=(150, 70, 60))
+        elif bg == "dark":
+            img = Image.new("RGB", (W, H), (8, 8, 18))
+        else:
+            raise SystemExit(f"unknown bg {bg}")
+    _bg[key] = img
+    return img
+
+
+# ---------------------------------------------------------------- characters
+def hat(d, kind, x, ht, hw, u):
+    top = ht
+    if kind == "chef":
+        d.rectangle([x - hw * .5, top - 30 * u, x + hw * .5, top + 14 * u], fill=(250, 250, 250))
+        d.rectangle([x - hw * .62, top - 78 * u, x + hw * .62, top - 28 * u], fill=(250, 250, 250))
+        d.rectangle([x - hw * .5, top - 2 * u, x + hw * .5, top + 4 * u], fill=(205, 210, 225))
+    elif kind == "mail":
+        d.rectangle([x - hw * .52, top - 34 * u, x + hw * .52, top + 12 * u], fill=(50, 90, 190))
+        d.rectangle([x - hw * .62, top + 6 * u, x + hw * .62, top + 18 * u], fill=(30, 50, 120))
+        d.rectangle([x - 14 * u, top - 24 * u, x + 14 * u, top - 4 * u], fill=YELLOW)
+    elif kind == "fedora":
+        d.rectangle([x - hw * .45, top - 44 * u, x + hw * .45, top + 6 * u], fill=(176, 128, 74))
+        d.rectangle([x - hw * .45, top - 12 * u, x + hw * .45, top + 2 * u], fill=(90, 56, 34))
+        d.rectangle([x - hw * .76, top + 2 * u, x + hw * .76, top + 16 * u], fill=(176, 128, 74))
+    elif kind == "top":
+        d.rectangle([x - hw * .4, top - 90 * u, x + hw * .4, top + 4 * u], fill=(36, 34, 54))
+        d.rectangle([x - hw * .4, top - 22 * u, x + hw * .4, top - 4 * u], fill=(200, 50, 60))
+        d.rectangle([x - hw * .68, top, x + hw * .68, top + 14 * u], fill=(36, 34, 54))
+    elif kind == "bucket":
+        d.rectangle([x - hw * .45, top - 40 * u, x + hw * .45, top + 4 * u], fill=(112, 140, 84))
+        d.rectangle([x - hw * .66, top - 2 * u, x + hw * .66, top + 18 * u], fill=(92, 118, 68))
+    elif kind == "beanie":
+        d.rectangle([x - hw * .52, top - 36 * u, x + hw * .52, top + 18 * u], fill=(210, 70, 80))
+        d.rectangle([x - hw * .52, top + 2 * u, x + hw * .52, top + 18 * u], fill=(245, 245, 245))
+        d.rectangle([x - 14 * u, top - 60 * u, x + 14 * u, top - 34 * u], fill=(245, 245, 245))
+    elif kind == "guard":
+        d.rectangle([x - hw * .54, top - 36 * u, x + hw * .54, top + 10 * u], fill=(44, 48, 74))
+        d.rectangle([x - hw * .62, top + 4 * u, x + hw * .62, top + 16 * u], fill=(20, 22, 40))
+        d.rectangle([x - 12 * u, top - 28 * u, x + 12 * u, top - 6 * u], fill=(220, 224, 236))
+    elif kind == "crown":
+        sprite(d, x, top - 18 * u, "crown", px=max(4, int(hw / 11)))
+    elif kind == "bun":
+        d.rectangle([x - 30 * u, top - 40 * u, x + 30 * u, top + 6 * u], fill=(120, 120, 134))
+        d.rectangle([x - hw * .5, top, x + hw * .5, top + 24 * u], fill=(120, 120, 134))
+    elif kind == "long":
+        d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
+        d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
+        d.rectangle([x + hw * .46, top, x + hw * .62, top + hw * 1.05], fill=(150, 70, 40))
+
+
+def bubble(d, x, y, text, size=42):
+    lines = text.split("\n")
+    f = font(size)
+    lh = size + 10
+    tw = max(d.textlength(l, font=f) for l in lines)
+    bx = min(max(x, tw / 2 + 50), W - tw / 2 - 50)
+    x0, x1 = bx - tw / 2 - 26, bx + tw / 2 + 26
+    top = y - lh * len(lines) - 36
+    d.rounded_rectangle([x0, top, x1, y], radius=26, fill=(255, 255, 255), outline=INK, width=6)
+    d.polygon([(x - 16, y - 4), (x + 16, y - 4), (x, y + 30)], fill=(255, 255, 255))
+    d.line([(x - 16, y - 2), (x, y + 30), (x + 16, y - 2)], fill=INK, width=6)
+    for i, l in enumerate(lines):
+        d.text((bx - d.textlength(l, font=f) / 2, top + 12 + i * lh), l, font=f, fill=INK)
+
+
+def character(d, c, t, wall=False):
+    x = c.get("x", .5) * W
+    s = c.get("scale", 1.5)
+    u = s / 1.5
+    color = tuple(c.get("color", [200, 80, 80]))
+    emote = c.get("emote", "idle")
+    bob = 0 if c.get("still") else math.sin(t * 6 + x * .01) * 5 * u
+    foot = c.get("y", FOOT) + bob
+    lw, lh, bw, bh, hw = 38 * s, 80 * s, 96 * s, 130 * s, 92 * s
+    top = foot - lh - bh
+    ht = top - hw
+    ah = 30 * s
+    if c.get("shadow"):  # shadow on the wall behind: "human" or "goat"
+        sh = (138, 146, 172)
+        ox, oy = 62 * u, -46 * u
+        d.rectangle([x - bw / 2 - ah + ox, top + oy, x + bw / 2 + ah + ox, foot - lh], fill=sh)
+        d.rectangle([x - hw / 2 + ox, ht + oy, x + hw / 2 + ox, top + oy + 4], fill=sh)
+        if c["shadow"] == "goat":
+            for sx in (-1, 1):
+                a = x + ox + sx * hw * .3
+                d.rectangle([a - 11 * u, ht + oy - 92 * u, a + 11 * u, ht + oy], fill=sh)
+                b = a + sx * 20 * u
+                d.rectangle([b - 11 * u, ht + oy - 116 * u, b + 11 * u, ht + oy - 74 * u], fill=sh)
+                e = x + ox + sx * (hw / 2 + 24 * u)
+                d.rectangle([e - 26 * u, ht + oy + 34 * u, e + 26 * u, ht + oy + 60 * u], fill=sh)
+        elif c.get("hat"):
+            d.rectangle([x - hw * .5 + ox, ht + oy - 44 * u, x + hw * .5 + ox, ht + oy + 4], fill=sh)
+    # legs and shoes
+    pants = tuple(c.get("pants", [74, 82, 150]))
+    shoes = c.get("shoes", [[44, 40, 60], [44, 40, 60]])
+    for side, (a, b) in enumerate([(x - lw - 2, x - 2), (x + 2, x + lw + 2)]):
+        d.rectangle([a, foot - lh, b, foot], fill=pants)
+        if shoes[side]:
+            d.rectangle([a - (6 * u if side == 0 else 0), foot - 24 * u, b + (6 * u if side else 0), foot], fill=tuple(shoes[side]))
+        else:
+            d.rectangle([a, foot - 22 * u, b, foot], fill=SKIN)
+    if c.get("bag"):  # backpack behind right shoulder; bag = "plain" or "moon"
+        bx = x + bw / 2 + ah
+        if c["bag"] == "moon":
+            d.rectangle([bx - 4 * u, top - 34 * u, bx + 48 * u, top + 30 * u], fill=(255, 236, 160))
+            d.rectangle([bx + 10 * u, top - 20 * u, bx + 24 * u, top - 8 * u], fill=(230, 208, 130))
+        d.rectangle([bx - 6 * u, top + 6 * u, bx + 62 * u, top + 130 * u], fill=(120, 76, 50))
+        d.rectangle([bx + 6 * u, top + 60 * u, bx + 50 * u, top + 110 * u], fill=(94, 58, 38))
+    d.rectangle([x - bw / 2, top, x + bw / 2, top + bh], fill=color)
+    if c.get("coat"):  # trench coat
+        d.rectangle([x - bw / 2, top + bh, x + bw / 2, top + bh + 34 * u], fill=color)
+        dk = tuple(max(0, v - 40) for v in color)
+        d.rectangle([x - 5 * u, top, x + 5 * u, top + bh + 34 * u], fill=dk)
+        d.rectangle([x - bw / 2, top + bh * .6, x + bw / 2, top + bh * .7], fill=dk)
+    if c.get("apron"):
+        d.rectangle([x - bw * .32, top + 36 * u, x + bw * .32, top + bh], fill=(250, 250, 250))
+    if c.get("medal"):
+        d.rectangle([x - bw * .36, top + 30 * u, x - bw * .18, top + 56 * u], fill=YELLOW)
+    # arms
+    al = 100 * s
+    L, Rr = x - bw / 2 - ah, x + bw / 2
+    if emote == "shock":
+        up = 20 * math.sin(t * 14)
+        d.rectangle([L, top - 60 * u + up, L + ah, top + 30 * u], fill=color)
+        d.rectangle([Rr, top - 60 * u - up, Rr + ah, top + 30 * u], fill=color)
+    elif emote == "arrest":
+        d.rectangle([L, top - 110 * u, L + ah, top + 30 * u], fill=color)
+        d.rectangle([Rr, top - 110 * u, Rr + ah, top + 30 * u], fill=color)
+    elif emote == "point":
+        d.rectangle([L, top, L + ah, top + al], fill=color)
+        d.rectangle([Rr, top + 10 * u, Rr + al * .95, top + 10 * u + ah], fill=color)
+        d.rectangle([Rr + al * .95, top + 14 * u, Rr + al * 1.15, top + 36 * u], fill=SKIN)
+    else:
+        d.rectangle([L, top, L + ah, top + al], fill=color)
+        d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
+        d.rectangle([L, top + al, L + ah, top + al + 22 * u], fill=SKIN)
+        d.rectangle([Rr, top + al, Rr + ah, top + al + 22 * u], fill=SKIN)
+    # head
+    d.rectangle([x - hw / 2, ht, x + hw / 2, top], fill=SKIN)
+    d.rectangle([x - hw / 2, ht, x + hw / 2, ht + 22 * u], fill=tuple(c.get("hair", [70, 50, 40])))
+    ey = ht + hw * .42
+    look = c.get("look", 0) * 7 * u
+    blink = (t * .9 + x * .013) % 3.1 < .12
+    for ex in (-.22, .12):
+        a = x + ex * hw + look
+        if blink:
+            d.rectangle([a, ey + 8 * u, a + 13 * u, ey + 12 * u], fill=(30, 30, 50))
+        else:
+            d.rectangle([a, ey, a + 13 * u, ey + 18 * u], fill=(30, 30, 50))
+    if c.get("glasses"):
+        for ex in (-.22, .12):
+            a = x + ex * hw
+            d.rectangle([a - 12 * u, ey - 10 * u, a + 26 * u, ey + 28 * u], outline=(30, 30, 50), width=max(3, int(5 * u)))
+        d.rectangle([x - .22 * hw + 26 * u, ey + 4 * u, x + .12 * hw - 12 * u, ey + 9 * u], fill=(30, 30, 50))
+    if c.get("monocle"):
+        a = x + (-.22 if c["monocle"] == "left" else .12) * hw
+        d.rectangle([a - 14 * u, ey - 12 * u, a + 28 * u, ey + 30 * u], outline=(226, 170, 20), width=max(4, int(8 * u)))
+        cx = a - 14 * u if c["monocle"] == "left" else a + 24 * u
+        d.rectangle([cx, ey + 30 * u, cx + 5 * u, top + 24 * u], fill=(226, 170, 20))
+    my = ht + hw * .72
+    if c.get("beard"):
+        d.rectangle([x - hw * .5, my - 12 * u, x + hw * .5, top + 16 * u], fill=tuple(c["beard"]))
+    if c.get("mustache"):
+        d.rectangle([x - 34 * u, my - 14 * u, x + 34 * u, my - 2 * u], fill=(70, 50, 40))
+    if emote == "talk":
+        o = 6 + 10 * abs(math.sin(t * 12))
+        d.rectangle([x - 14 * u, my, x + 14 * u, my + o * u], fill=(120, 30, 40))
+    elif emote in ("shock", "arrest"):
+        d.rectangle([x - 12 * u, my - 2 * u, x + 12 * u, my + 22 * u], fill=(120, 30, 40))
+    elif emote == "smile":
+        d.rectangle([x - 26 * u, my, x + 26 * u, my + 9 * u], fill=(120, 30, 40))
+        d.rectangle([x - 34 * u, my - 8 * u, x - 24 * u, my + 2 * u], fill=(120, 30, 40))
+        d.rectangle([x + 24 * u, my - 8 * u, x + 34 * u, my + 2 * u], fill=(120, 30, 40))
+    else:
+        d.rectangle([x - 14 * u, my + 4 * u, x + 14 * u, my + 10 * u], fill=(120, 30, 40))
+    if c.get("sweat"):
+        dy = (t * 60) % 40
+        d.rectangle([x + hw * .36, ht + 30 * u + dy, x + hw * .36 + 12 * u, ht + 50 * u + dy], fill=(110, 190, 250))
+    if c.get("hat"):
+        hat(d, c["hat"], x, ht, hw, u)
+    if c.get("tag"):  # line-up placard
+        f = font(int(c.get("tag_size", 34) * u))
+        tw = d.textlength(c["tag"], font=f)
+        pw = max(tw / 2 + 16 * u, 84 * u)
+        py = top + 74 * u
+        d.rectangle([x - pw, py, x + pw, py + 62 * u], fill=(250, 250, 250), outline=INK, width=max(3, int(6 * u)))
+        d.text((x - tw / 2, py + 31 * u), c["tag"], font=f, fill=INK, anchor="lm")
+    if c.get("bubble"):
+        extra = {"chef": 78, "top": 90, "fedora": 44, "mail": 34, "bucket": 40, "beanie": 60, "guard": 36, "crown": 60, "bun": 40}
+        bubble(d, x, ht - (extra.get(c.get("hat"), 0) + 44) * u, c["bubble"], c.get("bubble_size", 42))
+
+
+def deputy_goat(d, x, t, chew=False, still=False):
+    """Deputy Goat: the goat with hat and star badge."""
+    tt = 0 if still else t
+    R.goat(d, x, tt)
+    b = abs(math.sin(tt * 7 + x)) * 10
+    d.rectangle([x + 34, 1062 - b, x + 102, 1082 - b], fill=(176, 128, 74))
+    d.rectangle([x + 46, 1034 - b, x + 90, 1064 - b], fill=(176, 128, 74))
+    d.rectangle([x - 14, 1160 - b, x + 22, 1196 - b], fill=YELLOW)
+    d.rectangle([x - 4, 1150 - b, x + 12, 1206 - b], fill=YELLOW)
+    if chew:
+        o = 6 + 8 * abs(math.sin(t * 16))
+        d.rectangle([x + 84, 1140 - b, x + 104, 1140 - b + o], fill=(120, 30, 40))
+
+
+# ---------------------------------------------------------------- props
+def dashed(d, pts, fill=(255, 255, 255), width=8, dash=22):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) / dash))
+        for i in range(0, n, 2):
+            a, b = i / n, min(1, (i + 1) / n)
+            d.line([x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b], fill=fill, width=width)
+
+
+def teeth(d, cx, cy, w, h, missing=None):
+    """big grin, 5 upper teeth; missing = index 0..4 or None"""
+    d.rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], fill=(110, 26, 40))
+    tw = w / 5
+    for i in range(5):
+        if i != missing:
+            d.rectangle([cx - w / 2 + i * tw + 3, cy - h / 2 + 4, cx - w / 2 + (i + 1) * tw - 3, cy + h * .16], fill=(250, 250, 250))
+
+
+def prop(d, p, t, local, dur):
+    k = p["t"]
+    x = p.get("x", .5) * W
+    y = p.get("y", 1190)
+    if k == "sprite":
+        by = math.sin(t * 5 + x) * 5 if p.get("float") else 0
+        sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
+    elif k == "umbrella":  # the running gag; y is the centre
+        sprite(d, x, y, "umbrella_bitten" if p.get("bitten") else "umbrella", p.get("px", 10))
+    elif k == "moon":
+        s = p.get("s", 120)
+        y = p.get("y", 440)
+        d.rectangle([x - s / 2, y - s / 2, x + s / 2, y + s / 2], fill=(255, 236, 160))
+        d.rectangle([x - s * .25, y - s * .25, x, y], fill=(230, 208, 130))
+        d.rectangle([x + s * .15, y + s * .15, x + s * .32, y + s * .32], fill=(230, 208, 130))
+    elif k == "chalk_moon":
+        s = p.get("s", 220)
+        y = p.get("y", 520)
+        dashed(d, [(x - s / 2, y - s / 2), (x + s / 2, y - s / 2), (x + s / 2, y + s / 2), (x - s / 2, y + s / 2)])
+    elif k == "chalk_snowman":
+        for cy, r in ((1190, 80), (1060, 58), (964, 42)):
+            dashed(d, [(x - r, cy - r * .8), (x + r, cy - r * .8), (x + r, cy + r * .8), (x - r, cy + r * .8)], fill=(90, 100, 140))
+    elif k == "snowman":
+        for cy, r in ((1190, 80), (1060, 58), (964, 42)):
+            d.rectangle([x - r, cy - r * .85, x + r, cy + r * .85], fill=(252, 253, 255), outline=(190, 200, 224), width=5)
+        d.rectangle([x - 20, 948, x - 8, 960], fill=INK)
+        d.rectangle([x + 8, 948, x + 20, 960], fill=INK)
+        d.rectangle([x, 966, x + 50, 980], fill=(240, 140, 30))
+        d.rectangle([x - 46, 912, x + 46, 926], fill=INK)
+        d.rectangle([x - 28, 860, x + 28, 914], fill=INK)
+    elif k == "lamp":
+        R.lamp(d, x, t, False, p.get("flicker", False))
+    elif k == "sign":
+        R.sign(d, x, p.get("text", ""), p.get("cross", False))
+    elif k == "board":  # free text plate
+        f = font(p.get("size", 56))
+        ls = p["text"].split("\n")
+        tw = max(d.textlength(l, font=f) for l in ls)
+        lh = p.get("size", 56) + 12
+        hh = lh * len(ls) + 34
+        d.rectangle([x - tw / 2 - 28, y - hh / 2, x + tw / 2 + 28, y + hh / 2], fill=tuple(p.get("fill", [250, 250, 250])), outline=INK, width=8)
+        for i, l in enumerate(ls):
+            d.text((x, y - hh / 2 + 17 + lh * (i + .5)), l, font=f, fill=tuple(p.get("color", INK)), anchor="mm")
+    elif k == "clocktower":  # hands: "9:00" or null
+        d.rectangle([x - 150, 520, x + 150, 1240], fill=(150, 110, 96))
+        for yy in range(860, 1200, 90):
+            d.rectangle([x - 150, yy, x + 150, yy + 6], fill=(130, 92, 80))
+        d.polygon([(x - 180, 520), (x, 370), (x + 180, 520)], fill=(96, 60, 70))
+        d.rectangle([x - 50, 1080, x + 50, 1240], fill=(70, 46, 50))
+        cy = 690
+        d.rectangle([x - 124, cy - 124, x + 124, cy + 124], fill=(250, 250, 250), outline=INK, width=12)
+        for a in range(12):
+            r = 98
+            dx, dy = r * math.sin(a * math.pi / 6), -r * math.cos(a * math.pi / 6)
+            d.rectangle([x + dx - 6, cy + dy - 6, x + dx + 6, cy + dy + 6], fill=INK)
+        if p.get("hands"):
+            hh, mm = map(int, p["hands"].split(":"))
+            ah, am = math.radians((hh % 12 + mm / 60) * 30 - 90), math.radians(mm * 6 - 90)
+            d.line([x, cy, x + 54 * math.cos(ah), cy + 54 * math.sin(ah)], fill=INK, width=14)
+            d.line([x, cy, x + 82 * math.cos(am), cy + 82 * math.sin(am)], fill=INK, width=10)
+        d.rectangle([x - 8, cy - 8, x + 8, cy + 8], fill=(200, 50, 50))
+    elif k == "house":  # small house with coloured door, base at y
+        base = p.get("y", 1130)
+        c = tuple(p.get("color", [200, 150, 120]))
+        d.rectangle([x - 130, base - 230, x + 130, base], fill=c)
+        d.polygon([(x - 160, base - 230), (x, base - 350), (x + 160, base - 230)], fill=(110, 70, 80))
+        if p.get("snow"):
+            d.polygon([(x - 165, base - 236), (x, base - 366), (x + 165, base - 236), (x + 120, base - 250), (x, base - 330), (x - 120, base - 250)], fill=(252, 253, 255))
+        d.rectangle([x - 42, base - 128, x + 42, base], fill=tuple(p.get("door", [200, 60, 60])))
+        d.rectangle([x + 20, base - 70, x + 32, base - 58], fill=(250, 230, 120))
+        for wx in (-104, 62):
+            d.rectangle([x + wx, base - 200, x + wx + 42, base - 150], fill=(255, 226, 130), outline=INK, width=5)
+    elif k == "footprints":  # from [x,y] to [x,y] in fractions/pixels
+        (x0, y0), (x1, y1) = p["from"], p["to"]
+        x0, x1 = x0 * W, x1 * W
+        n = p.get("n", 9)
+        L = math.hypot(x1 - x0, y1 - y0)
+        nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+        for i in range(n):
+            f = i / (n - 1)
+            sd = 13 if i % 2 else -13
+            a, b = x0 + (x1 - x0) * f + nx * sd, y0 + (y1 - y0) * f + ny * sd
+            d.rectangle([a - 10, b - 9, a + 10, b + 9], fill=tuple(p.get("color", [120, 136, 180])))
+    elif k == "tub":
+        d.rectangle([x - 260, 1070, x + 260, 1220], fill=(250, 250, 252), outline=(180, 190, 210), width=8)
+        d.rectangle([x - 280, 1050, x + 280, 1080], fill=(250, 250, 252), outline=(180, 190, 210), width=6)
+        d.rectangle([x - 240, 1220, x - 200, 1260], fill=YELLOW)
+        d.rectangle([x + 200, 1220, x + 240, 1260], fill=YELLOW)
+        w = math.sin(t * 3) * 6
+        d.rectangle([x - 250, 1036 + w, x + 250, 1062], fill=(120, 190, 240))
+        d.rectangle([x - 60, 1016 + w, x + 60, 1030 + w], fill=INK)
+        d.rectangle([x - 36, 960 + w, x + 36, 1018 + w], fill=INK)
+        sprite(d, x + 150, 1030 + w, "carrot", 9)
+        for i in range(3):
+            yy = 900 - ((t * 60 + i * 60) % 170)
+            d.rectangle([x - 150 + i * 130, yy, x - 134 + i * 130, yy + 40], fill=(220, 236, 244))
+    elif k == "cheese_mayor":  # statue; bite=True shows the bite with a ridge
+        c1, c2 = (250, 206, 70), (228, 172, 40)
+        d.rectangle([x - 150, 1180, x + 150, 1260], fill=(150, 154, 176))
+        d.rectangle([x - 120, 1130, x + 120, 1182], fill=(170, 174, 196))
+        d.rectangle([x - 52, 1010, x + 52, 1130], fill=c1)
+        d.rectangle([x - 100, 800, x + 100, 1012], fill=c1)
+        d.rectangle([x - 140, 800, x - 100, 960], fill=c1)
+        d.rectangle([x + 100, 800, x + 140, 960], fill=c1)
+        d.rectangle([x - 70, 660, x + 70, 802], fill=c1)
+        d.rectangle([x - 52, 570, x + 52, 664], fill=c1)
+        d.rectangle([x - 92, 650, x + 92, 670], fill=c2)
+        for a, b, r in ((-60, 860, 16), (30, 960, 20), (60, 830, 10), (-30, 780, 10), (20, 1050, 12)):
+            d.rectangle([x + a - r, b - r, x + a + r, b + r], fill=c2)
+        d.rectangle([x - 34, 716, x - 20, 736], fill=(150, 100, 20))
+        d.rectangle([x + 20, 716, x + 34, 736], fill=(150, 100, 20))
+        d.rectangle([x - 20, 766, x + 20, 774], fill=(150, 100, 20))
+    elif k == "bite_plate":  # enlarged bite mark; ridge = index 0..4 where a tooth is missing
+        w, h = p.get("w", 420), p.get("h", 190)
+        if not p.get("bare"):
+          d.rectangle([x - w / 2 - 30, y - h / 2 - 30, x + w / 2 + 30, y + h / 2 + 30], fill=(250, 206, 70), outline=INK, width=8)
+        tw = w / 5
+        for i in range(5):
+            if i != p.get("ridge", 2):
+                d.rectangle([x - w / 2 + i * tw, y - h / 2, x - w / 2 + (i + 1) * tw, y + h / 2], fill=(150, 96, 20))
+    elif k == "face":  # big head close-up with grin
+        s = p.get("s", 280)
+        d.rectangle([x - s / 2, y - s / 2, x + s / 2, y + s / 2], fill=SKIN)
+        d.rectangle([x - s / 2, y - s / 2, x + s / 2, y - s * .34], fill=tuple(p.get("hair", [70, 50, 40])))
+        for sx in (-.24, .16):
+            d.rectangle([x + sx * s, y - s * .16, x + sx * s + s * .09, y - s * .03], fill=INK)
+        teeth(d, x, y + s * .25, s * .72, s * .28, p.get("missing"))
+        if p.get("hat"):
+            hat(d, p["hat"], x, y - s / 2, s, s / 138)
+        if p.get("tag"):
+            f = font(36)
+            tw = d.textlength(p["tag"], font=f)
+            yy = y + s / 2 + 18
+            d.rectangle([x - tw / 2 - 18, yy, x + tw / 2 + 18, yy + 58], fill=(250, 250, 250), outline=INK, width=6)
+            d.text((x, yy + 29), p["tag"], font=f, fill=INK, anchor="mm")
+    elif k == "photo":  # framed photo with window: sky = "night" | "sun"
+        w, h = p.get("w", 310), p.get("h", 420)
+        x0, y0 = x - w / 2, y - h / 2
+        d.rectangle([x0, y0, x0 + w, y0 + h], fill=(250, 250, 250), outline=INK, width=6)
+        ix0, iy0, ix1, iy1 = x0 + 20, y0 + 20, x0 + w - 20, y0 + h - 76
+        d.rectangle([ix0, iy0, ix1, iy1], fill=tuple(p.get("wall", [190, 160, 150])))
+        wx0, wy0 = ix0 + 18, iy0 + 18
+        wx1, wy1 = wx0 + 124, wy0 + 124
+        d.rectangle([wx0, wy0, wx1, wy1], fill=(130, 200, 255) if p.get("sky") == "sun" else (24, 22, 66), outline=(110, 72, 50), width=9)
+        if p.get("sky") == "sun":
+            d.rectangle([wx0 + 66, wy0 + 26, wx0 + 102, wy0 + 62], fill=(255, 224, 60))
+        else:
+            d.rectangle([wx0 + 74, wy0 + 24, wx0 + 98, wy0 + 48], fill=(255, 236, 160))
+            for a, b in ((26, 34), (44, 70), (90, 84)):
+                d.rectangle([wx0 + a, wy0 + b, wx0 + a + 5, wy0 + b + 5], fill=(255, 245, 205))
+        if p.get("umbrella"):
+            sprite(d, wx0 + 44, wy1 - 34, "umbrella", 4)
+        c = dict(p.get("char", {}))
+        c.update({"x": (ix1 - 74) / W, "y": iy1, "scale": .74, "still": True})
+        character(d, c, 0)
+        if p.get("item"):
+            sprite(d, ix0 + 74, iy1 - 34, p["item"], 7)
+        f = font(34)
+        d.text((x, y0 + h - 40), p.get("label", ""), font=f, fill=INK, anchor="mm")
+    elif k == "portrait":  # gold frame with a character bust
+        w, h = p.get("w", 420), p.get("h", 480)
+        d.rectangle([x - w / 2 - 26, y - h / 2 - 26, x + w / 2 + 26, y + h / 2 + 26], fill=(214, 164, 40), outline=(150, 104, 20), width=8)
+        d.rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2], fill=(90, 120, 110))
+        sub = Image.new("RGB", (int(w), int(h)), (90, 120, 110))
+        sd = ImageDraw.Draw(sub)
+        c = dict(p["char"])
+        sc = p.get("scale", 2.2) * w / 420
+        # place the bust so that head and chest fill the frame
+        character_at(sd, c, w / 2, h * .36 + (92 + 210) * sc, sc)
+        if p.get("umbrella"):
+            sprite(sd, w * .86, h * .80, "umbrella", max(4, int(8 * w / 420)))
+        d._image.paste(sub, (int(x - w / 2), int(y - h / 2)))
+    elif k == "shelf":  # items: list of sprite names (null = empty), 3 per row
+        items = p["items"]
+        for r in range(2):
+            yy = 660 + r * 300
+            d.rectangle([110, yy + 100, 970, yy + 128], fill=(150, 100, 60))
+            d.rectangle([110, yy + 128, 970, yy + 138], fill=(110, 70, 40))
+            for i in range(3):
+                n = items[r * 3 + i]
+                cx = 250 + i * 290
+                if n and n.startswith("ghost:"):
+                    sprite(d, cx, yy + 100 - len(SPRITES[n[6:]]) * 8, n[6:], 16, ghost=True)
+                elif n:
+                    sprite(d, cx, yy + 100 - len(SPRITES[n]) * 8, n, 16)
+    elif k == "napkins":  # n napkins; spread = list of [dx, y]
+        for dx, yy in p["at"]:
+            sprite(d, x + dx, yy, "napkin", 9)
+    elif k == "table":
+        d.rectangle([x - p.get("w", 300) / 2, 1130, x + p.get("w", 300) / 2, 1160], fill=(150, 100, 60))
+        for sx in (-1, 1):
+            a = x + sx * (p.get("w", 300) / 2 - 30)
+            d.rectangle([a - 12, 1160, a + 12, 1262], fill=(120, 78, 46))
+    elif k == "wall_window":  # cutaway wall at x=.5; broken=True; shards on side "street"/"inside"
+        d.rectangle([520, 540, 560, 1240], fill=(150, 70, 60))
+        d.rectangle([516, 760, 564, 1060], fill=(170, 220, 240) if not p.get("broken") else (232, 240, 246))
+        if p.get("broken"):
+            for a in (770, 1000):
+                d.polygon([(516, a), (564, a), (540, a + 44)], fill=(120, 190, 220))
+            rnd = random.Random(4)
+            side = 1 if p.get("shards", "street") == "street" else -1
+            for i in range(16):
+                a = 540 + side * rnd.randint(50, 330)
+                b = rnd.randint(1170, 1262)
+                r = rnd.randint(12, 26)
+                d.polygon([(a, b), (a + r, b - r), (a + r * 1.7, b + 6)], fill=(170, 232, 255), outline=(60, 110, 150))
+    elif k == "pedestal":  # empty=True -> no pickle
+        d.rectangle([x - 70, 1090, x + 70, 1262], fill=(200, 204, 220), outline=(150, 154, 176), width=6)
+        if not p.get("empty"):
+            sprite(d, x, 1030, "pickle", 13)
+    elif k == "eyes":  # glowing eyes for the lights-out scene
+        if (t * .8 + x * .37) % 1 > .12:
+            d.rectangle([x - 34, y, x - 10, y + 26], fill=(255, 250, 200))
+            d.rectangle([x + 10, y, x + 34, y + 26], fill=(255, 250, 200))
+            d.rectangle([x - 22, y + 6, x - 12, y + 20], fill=INK)
+            d.rectangle([x + 22, y + 6, x + 32, y + 20], fill=INK)
+    elif k == "deputy":
+        deputy_goat(d, x, t, p.get("chew", False))
+    elif k in ("goat", "pony", "boat"):
+        getattr(R, k)(d, x, t)
+    elif k == "tent":
+        R.tent(d, x)
+    elif k == "bars":  # jail bars in front of everything between x0 and x1
+        for a in range(int(p.get("x0", 0) * W), int(p.get("x1", 1) * W) + 1, 90):
+            d.rectangle([a - 9, 640, a + 9, FOOT + 10], fill=(70, 74, 96))
+        d.rectangle([p.get("x0", 0) * W - 9, 620, p.get("x1", 1) * W + 9, 646], fill=(70, 74, 96))
+    else:
+        raise SystemExit(f"unknown prop {k}")
+
+
+def character_at(sd, c, px, foot, scale):
+    """draw a character on another canvas at pixel px, foot"""
+    c = dict(c)
+    c.update({"x": px / W, "y": foot, "scale": scale, "still": True})
+    character(sd, c, 0)
+
+
+# ---------------------------------------------------------------- frame
+def ease(a):
+    a = min(1, max(0, a))
+    return 1 - (1 - a) ** 3
+
+
+def world(spec, t, local, dur):
+    img = background(spec.get("bg", "night"), spec.get("seed", 3)).copy()
+    d = ImageDraw.Draw(img)
+    d._image = img
+    for p in spec.get("props", []):
+        if not p.get("front"):
+            prop(d, p, t, local, dur)
+    for c in spec.get("chars", []):
+        character(d, c, t)
+    for p in spec.get("props", []):
+        if p.get("front"):
+            prop(d, p, t, local, dur)
+    if spec.get("snowfall"):
+        rnd = random.Random(9)
+        for i in range(46):
+            sx, sp, sz = rnd.randint(0, W), rnd.randint(90, 200), rnd.choice((6, 8, 10))
+            yy = (rnd.randint(0, 1300) + t * sp) % 1300
+            d.rectangle([sx, yy, sx + sz, yy + sz], fill=(255, 255, 255))
+    for c in ([spec["circle"]] if isinstance(spec.get("circle"), dict) else spec.get("circle", [])):
+        a = ease((local - c.get("at", .25)) / .3)
+        if a > 0:
+            r = c.get("r", 110) * (1.6 - .6 * a)
+            cx, cy = c["x"] * W, c["y"]
+            for col, w in (((255, 255, 255), 22), ((230, 40, 50), 13)):
+                d.ellipse([cx - r - (w - 13) / 2, cy - r - (w - 13) / 2, cx + r + (w - 13) / 2, cy + r + (w - 13) / 2], outline=col, width=w)
+    # camera
+    z, fx, fy = 1 + .035 * local / max(dur, .1) + .05 * max(0, 1 - local * FPS / 6), W / 2, H / 2
+    if spec.get("zoom"):
+        q = spec["zoom"]
+        a = ease((local - q.get("at", 0)) / q.get("time", .45))
+        z = 1 + (q.get("z", 2) - 1) * a + .03 * local / max(dur, .1)
+        fx, fy = W / 2 + (q["x"] * W - W / 2) * a, H / 2 + (q["y"] + q.get("shift", 150) / q.get("z", 2) - H / 2) * a
+    if spec.get("shake"):
+        fx += math.sin(t * 70) * 9 * max(0, 1 - local / .5)
+    if z > 1.0001:
+        cw, ch = W / z, H / z
+        x0, y0 = min(max(fx - cw / 2, 0), W - cw), min(max(fy - ch / 2, 0), H - ch)
+        img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+    return img
+
+
+def overlay(img, spec, t, local, dur, vdur, case_no, last=False):
+    d = ImageDraw.Draw(img)
+    f1, f2 = font(44), font(38)
+    head = "WEIRD TOWN CRIMES"
+    d.text((W / 2, 222), head, font=f1, fill=(255, 236, 160), anchor="mm", stroke_width=6, stroke_fill=(20, 12, 40))
+    lab = f"CASE #{case_no}"
+    tw = d.textlength(lab, font=f2)
+    d.rectangle([W / 2 - tw / 2 - 22, 258, W / 2 + tw / 2 + 22, 314], fill=(214, 54, 54))
+    d.text((W / 2, 286), lab, font=f2, fill=(255, 255, 255), anchor="mm")
+    n = spec.get("countdown")
+    if n and local >= vdur:
+        k = local - vdur
+        left = n - int(k)
+        if left >= 1:
+            frac = k - int(k)
+            cy = spec.get("cd_y", 450)
+            r = 96
+            d.ellipse([W / 2 - r, cy - r, W / 2 + r, cy + r], fill=(20, 12, 40))
+            d.arc([W / 2 - r, cy - r, W / 2 + r, cy + r], -90, -90 + 360 * (1 - frac), fill=YELLOW, width=16)
+            d.text((W / 2, cy), str(left), font=font(int(120 + 30 * max(0, 1 - frac * 6))), fill=(255, 255, 255), anchor="mm")
+    if spec.get("stamp") and local > spec.get("stamp_at", .3):
+        a = ease((local - spec.get("stamp_at", .3)) / .16)
+        f = font(int(spec.get("stamp_size", 150) * (1.7 - .7 * a)))
+        tw = d.textlength(spec["stamp"], font=f)
+        lay = Image.new("RGBA", (int(tw + 120), 260), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle([8, 20, tw + 112, 240], radius=22, fill=(255, 255, 255, 235), outline=(214, 40, 50, 255), width=16)
+        ld.text(((tw + 120) / 2, 130), spec["stamp"], font=f, fill=(214, 40, 50, 255), anchor="mm")
+        lay = lay.rotate(9, expand=True, resample=Image.BICUBIC)
+        img.paste(lay, (int(W / 2 - lay.width / 2), int(spec.get("stamp_y", 520) - lay.height / 2)), lay)
+    if last:
+        lab = f"FOLLOW FOR CASE #{case_no + 1}"
+        f = font(46)
+        tw = d.textlength(lab, font=f)
+        d.rectangle([W / 2 - tw / 2 - 26, 334, W / 2 + tw / 2 + 26, 410], fill=YELLOW, outline=(20, 12, 40), width=6)
+        d.text((W / 2, 372), lab, font=f, fill=INK, anchor="mm")
+    if spec.get("card"):
+        lines = spec["card"]
+        for i, l in enumerate(lines):
+            f = font(104 if i == 0 else 66)
+            while d.textlength(l, font=f) > 940:
+                f = font(f.size - 4)
+            d.text((W / 2, 470 + i * 118), l, font=f, fill=(255, 236, 160) if i == 0 else (255, 255, 255), anchor="mm", stroke_width=10, stroke_fill=(20, 12, 40))
+
+
+def caption(img, text, local, vdur, speaker=None):
+    d = ImageDraw.Draw(img)
+    f = font(74)
+    words = text.split()
+    wt = [len(w) + 2 + (4 if w[-1] in ".!?," else 0) for w in words]
+    acc, cum = 0, []
+    for w in wt:
+        cum.append(acc / sum(wt) * vdur)
+        acc += w
+    active = max([i for i, c in enumerate(cum) if c <= local + .02] or [0])
+    if local > vdur + .15:
+        active = -1
+    lines = R.wrap(words, f, 880, d)
+    y = 1455 - len(lines) * 47
+    if speaker:
+        sf = font(38)
+        tw = d.textlength(speaker, font=sf)
+        d.rectangle([W / 2 - tw / 2 - 18, y - 62, W / 2 + tw / 2 + 18, y - 8], fill=YELLOW)
+        d.text((W / 2, y - 35), speaker, font=sf, fill=INK, anchor="mm")
+    i = 0
+    for ln in lines:
+        x = (W - d.textlength(" ".join(ln), font=f)) / 2
+        for w in ln:
+            d.text((x, y), w, font=f, fill=YELLOW if i == active else (255, 255, 255), stroke_width=9, stroke_fill=(20, 12, 40))
+            x += d.textlength(w + " ", font=f)
+            i += 1
+        y += 94
+
+
+def frame(case, i, t, local, dur, vdur):
+    s = case["scenes"][i]
+    img = world(s, t, local, dur)
+    overlay(img, s, t, local, dur, vdur, case["case"], i == len(case["scenes"]) - 1)
+    if s.get("text") and not s.get("no_caption"):
+        caption(img, s["text"], local, vdur, s.get("speaker"))
+    return img
+
+
+# ---------------------------------------------------------------- audio
+def pluck(f0, sr, n, amp):
+    tt = np.arange(n) / sr
+    return (amp * np.exp(-tt * 9) * (np.sin(2 * np.pi * f0 * tt) + .45 * np.sin(4 * np.pi * f0 * tt) + .2 * np.sin(6 * np.pi * f0 * tt))).astype(np.float32)
+
+
+def build_audio(case, voices, sr, starts, vdurs, total):
+    n = int(total * sr) + sr
+    mix = np.zeros(n, dtype=np.float32)
+
+    def add(sig, at):
+        a = int(at * sr)
+        if a < n:
+            mix[a:a + len(sig)] += sig[:n - a]
+    for v, st in zip(voices, starts):
+        if len(v):
+            add(v / (np.max(np.abs(v)) + 1e-6) * .82, st)
+    # sneaky pizzicato line in A minor, 132 bpm, eighth notes
+    beat = 60 / 132 / 2
+    bars = [[110, 0, 164.8, 0, 130.8, 0, 164.8, 155.6], [110, 0, 164.8, 0, 130.8, 123.5, 116.5, 0],
+            [146.8, 0, 220, 0, 174.6, 0, 220, 207.7], [164.8, 0, 207.7, 0, 246.9, 0, 207.7, 0]]
+    quiet = []
+    for i, s in enumerate(case["scenes"]):
+        if s.get("countdown") or s.get("bg") == "dark":
+            quiet.append((starts[i] + (vdurs[i] if s.get("countdown") else 0), starts[i + 1] if i + 1 < len(starts) else total))
+    k = 0
+    while k * beat < total:
+        at = k * beat
+        note = bars[(k // 8) % 4][k % 8]
+        if note and not any(a <= at < b for a, b in quiet):
+            add(pluck(note, sr, int(.42 * sr), .085), at)
+            if k % 4 == 2:
+                add(pluck(note * 4, sr, int(.2 * sr), .022), at)
+        k += 1
+    for i, s in enumerate(case["scenes"]):
+        st = starts[i]
+        if i:
+            m = int(.06 * sr)
+            tt = np.arange(m) / sr
+            add((np.sin(2 * np.pi * (480 + 3600 * tt) * tt) * np.exp(-tt * 48) * .09).astype(np.float32), st)
+        for j in range(s.get("countdown", 0)):
+            add(pluck(880, sr, int(.12 * sr), .2), st + vdurs[i] + j)
+            add(pluck(660, sr, int(.1 * sr), .1), st + vdurs[i] + j + .5)
+        if s.get("circle"):
+            for h, a in ((1046.5, 0), (1568, .09)):
+                add(pluck(h, sr, int(.5 * sr), .13), st + .25 + a)
+        if s.get("stamp"):
+            m = int(.25 * sr)
+            tt = np.arange(m) / sr
+            noise = np.random.RandomState(1).randn(m) * np.exp(-tt * 60) * .16
+            add((np.sin(2 * np.pi * 75 * tt) * np.exp(-tt * 16) * .5 + noise).astype(np.float32), st + s.get("stamp_at", .3) + .1)
+    return np.clip(mix, -.97, .97)
+
+
+def validate(case):
+    for k in ("case", "slug", "title", "description", "scenes"):
+        if k not in case:
+            raise SystemExit(f"missing {k}")
+    if len(case["title"]) > 90:
+        raise SystemExit("title longer than 90 characters")
+
+
+def main():
+    case = json.load(open(sys.argv[1]))
+    validate(case)
+    sc = case["scenes"]
+    if sys.argv[2] == "--stills":
+        out = sys.argv[3]
+        os.makedirs(out, exist_ok=True)
+        for i, s in enumerate(sc):
+            dur = 3.0
+            v = 1.0 if s.get("countdown") else 2.0
+            frame(case, i, 10 + i, 2.2, dur, v).save(os.path.join(out, f"{i:02d}.png"))
+        return
+    out_path = sys.argv[2]
+    from kokoro_onnx import Kokoro
+    k = Kokoro(R.MODEL, R.VOICES)
+    sr, voices = 24000, []
+    for s in sc:
+        if s.get("text"):
+            v, sr = k.create(s.get("say", s["text"]), voice=s.get("voice", "am_adam"), speed=s.get("speed", 1.1), lang="en-us")
+            v = v.astype(np.float32)
+            on = np.flatnonzero(np.abs(v) > .01)
+            v = v[max(0, on[0] - 240):on[-1] + 1200] if len(on) else v
+        else:
+            v = np.zeros(0, dtype=np.float32)
+        voices.append(v)
+    starts, durs, vdurs, t = [], [], [], 0.0
+    for i, (s, v) in enumerate(zip(sc, voices)):
+        vd = len(v) / sr
+        dur = vd + s.get("countdown", 0) + s.get("hold", .22) + (.35 if i == len(sc) - 1 else 0)
+        starts.append(t)
+        vdurs.append(vd)
+        durs.append(dur)
+        t += dur
+    total = t
+    mix = build_audio(case, voices, sr, starts, vdurs, total)
+    wav = out_path + ".wav"
+    with wave.open(wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes((mix[:int(total * sr)] * 32767).astype(np.int16).tobytes())
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+           "-ar", "44100", "-movflags", "+faststart", "-shortest", out_path]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    si = 0
+    for fi in range(int(total * FPS)):
+        t = fi / FPS
+        while si + 1 < len(starts) and t >= starts[si + 1]:
+            si += 1
+        proc.stdin.write(frame(case, si, t, t - starts[si], durs[si], vdurs[si]).tobytes())
+    proc.stdin.close()
+    rc = proc.wait()
+    os.remove(wav)
+    if rc:
+        raise SystemExit("ffmpeg failed")
+    print(f"done {out_path} {total:.1f}s")
+    print("scene starts:", " ".join(f"{s:.1f}" for s in starts))
+
+
+if __name__ == "__main__":
+    main()

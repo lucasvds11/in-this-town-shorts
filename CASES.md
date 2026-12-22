@@ -1,0 +1,68 @@
+# Weird Town Crimes: how to write a case
+
+One absurd crime, one fair puzzle, one hidden clue, 20 to 32 seconds. Files: `cases/NNN-slug.json` and `videos/crime-NNN-slug.mp4`.
+
+    python3 render_case.py cases/NNN-slug.json --stills /tmp/st     # one PNG per scene, look at every one
+    python3 render_case.py cases/NNN-slug.json videos/crime-NNN-slug.mp4
+
+Read cases 001 to 010 before writing. They are the approved reference.
+
+## Rules
+
+1. Scene 1 is the crime in at most 9 words. No greeting, no intro. The weirdest possible object is stolen, eaten, swapped or kidnapped.
+2. The puzzle must be fair. Everything needed is said or visible BEFORE the countdown ends. Exactly one answer is right. Write the logic into `solution` and try to defend another suspect: if you can, fix the case.
+3. The clue is visual or is a contradiction between a statement and the picture. Never general knowledge, never wordplay only.
+4. One countdown scene (3 seconds, 4 if there is a lot to look at). The question in it is short: Who is lying? Which door?
+5. The reveal comes right after, with `zoom` and `circle` on the clue, in at most 9 words.
+6. Then one dry joke from the culprit. Short, deadpan, confident. "It was overdue." "It is a very bright cat."
+7. The last scene is about the yellow umbrella and asks something people can answer in the comments. The umbrella is really hidden in one earlier scene, or shown in the last one. The banner FOLLOW FOR CASE #N+1 is added automatically.
+8. 55 to 85 spoken words, 9 to 12 scenes, at most 12 words per scene, captions at most 3 lines.
+9. Never use the same puzzle type twice within four cases, and change setting, cast and structure too. No case may feel like a template with new words.
+10. Teens and adults: dry humour, no baby talk, nobody hurt, no weapons, no blood, no brands, no real people, no politics, no religion.
+
+## Puzzle types
+
+contradiction with a stated time or fact (001, 008), odd shadow or reflection (002), memory: what is missing (003), follow the trace (004), spot the impostor against a reference (005), match the mark (006), fake photo (007), count the evidence (009), the victim did it (010).
+Not used yet: order of events, which object does not belong, wrong size or weight, mirror writing, wet or dry, who is not surprised, map or route, a sign with a mistake, two suspects who blame each other, a clue in the first scene that only makes sense at the end.
+
+## Cast (keep look, tag and voice)
+
+| who | hat | colour | extras | voice |
+|---|---|---|---|---|
+| Detective Dot | fedora | 206,166,104 | coat, `"speaker": "DETECTIVE DOT"` | bf_isabella |
+| Deputy Goat | prop `deputy` | | never speaks | |
+| Mayor | top | 60,56,96 | monocle left, mustache, medal | bm_george |
+| Baker | chef | 226,112,104 | apron | af_bella |
+| Fisherman | bucket | 74,128,108 | beard | am_onyx |
+| Librarian | bun | 134,92,168 | glasses | bf_emma |
+| Mailman | mail | 72,122,214 | | am_puck |
+| Guard | guard | 70,82,124 | | am_fenrir |
+| Dentist | none | 240,240,246 | hair 230,190,80 | af_nova |
+| Plumber | beanie | 92,150,214 | mustache | am_michael |
+| Teacher | long | 96,170,120 | glasses | af_sarah |
+| Knitter | long | 240,170,70 | | af_jessica |
+
+The narrator is am_adam. New townspeople are welcome. The culprit changes: look at `solution` in the last cases.
+
+## JSON
+
+Case: `case` (number), `slug`, `title` (max 90 characters, a hook, no #shorts, no spoiler), `description` (one question for the comments plus the usual hashtags), `solution`, `scenes`.
+
+Scene: `text`, `voice`, `speaker` (label, only for people without a `tag`), `say` (different spoken text), `bg`, `props`, `chars`, `countdown`, `cd_y` (height of the timer), `hold` (extra seconds), `snowfall`, `shake`,
+`zoom` {x, y, z, at, time}, `circle` {x, y, r, at} or a list, `stamp`, `stamp_y`, `stamp_size`, `stamp_at`.
+x is a fraction of the width (0 to 1), y is a pixel (0 to 1920). People stand at y 1270. Clues belong in x 0.06 to 0.94 and y 340 to 1300.
+
+bg: day, dusk, night, snow, lineup, museum, room, cutaway (inside left, street right), dark.
+
+Person: `x`, `emote` (idle, talk, shock, arrest, point, smile), `color`, `hat`, `hair`, `beard`, `mustache`, `glasses`, `monocle` (left, right), `apron`, `coat`, `medal`, `bag` (plain, moon), `shoes` [[r,g,b] or null, same], `pants`, `shadow` (human, goat), `sweat`, `look` (-1, 0, 1), `tag`, `tag_size`, `bubble` (use \n for two lines), `scale` (1.5 in groups, 1.9 alone), `y`, `still`.
+Left and right on screen are mirrored for the person: `shoes[0]` is on the left of the picture, which is the person's right foot.
+
+Props (`t`): umbrella (x, y, px, bitten), sprite, board (text, size), sign, moon, chalk_moon, lamp, clocktower (hands "9:00" or null), house (color, door, snow), footprints (from, to, n), snowman, chalk_snowman, tub, table (w), shelf (6 items), photo, portrait, face (missing tooth 0 to 4), bite_plate (ridge), cheese_mayor, napkins, wall_window (broken, shards street or inside), pedestal (empty), eyes, bars, tent, boat, goat, pony, deputy (chew). `"front": true` draws a prop in front of the people.
+
+Sprite names: umbrella, crown, vase, teapot, fish, cactus, trumpet, pickle, donut, napkin, shoe, book, cat, soup, carrot, key, cheese, cake, magnifier, egg, paint.
+Anything else can be drawn inside the JSON, so no case is limited to this list:
+
+    {"t": "sprite", "x": 0.5, "y": 900, "px": 14, "pal": {"Z": [200, 90, 30]}, "grid": ["..ZZ..", ".ZZZZ.", "..KK.."]}
+
+Letters without `pal`: K dark, W white, Y yellow, O orange, R red, B blue, G green, D dark green, N brown, S grey, P pink, V violet, T tan, C cyan, L light grey, H wood.
+If a case needs a new prop, add it to `render_case.py` without changing existing ones.

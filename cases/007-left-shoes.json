@@ -1,0 +1,553 @@
+{
+ "case": 7,
+ "slug": "left-shoes",
+ "title": "Someone stole every left shoe in town",
+ "description": "One of these midnight photos is fake. Which one? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The knitter's photo shows the sun at midnight. The umbrella is behind the window in photo three.",
+ "scenes": [
+  {
+   "text": "At midnight, someone stole every left shoe in town.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.8,
+     "y": 430
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "x": 0.2,
+     "emote": "shock",
+     "shoes": [
+      [
+       214,
+       54,
+       54
+      ],
+      null
+     ]
+    },
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "x": 0.5,
+     "emote": "shock",
+     "shoes": [
+      [
+       60,
+       110,
+       210
+      ],
+      null
+     ]
+    },
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.8,
+     "emote": "shock",
+     "shoes": [
+      [
+       30,
+       30,
+       50
+      ],
+      null
+     ]
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "Three suspects. Three photos, all taken at midnight.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.19,
+     "emote": "idle"
+    },
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "emote": "idle"
+    },
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.81,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Midnight. Me, eating soup.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "photo",
+     "x": 0.76,
+     "y": 900,
+     "sky": "night",
+     "item": "soup",
+     "label": "SOUP",
+     "char": {
+      "hat": "bucket",
+      "color": [
+       74,
+       128,
+       108
+      ],
+      "beard": [
+       190,
+       190,
+       200
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.3,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ],
+   "voice": "am_onyx"
+  },
+  {
+   "text": "Midnight. Me and my cat.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "photo",
+     "x": 0.76,
+     "y": 900,
+     "sky": "sun",
+     "item": "cat",
+     "label": "CAT",
+     "char": {
+      "hat": "long",
+      "color": [
+       240,
+       170,
+       70
+      ]
+     },
+     "wall": [
+      150,
+      180,
+      170
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.3,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ],
+   "voice": "af_jessica"
+  },
+  {
+   "text": "Midnight. Me, enjoying silence.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "photo",
+     "x": 0.76,
+     "y": 900,
+     "sky": "night",
+     "item": "book",
+     "label": "BOOK",
+     "char": {
+      "hat": "bun",
+      "color": [
+       134,
+       92,
+       168
+      ],
+      "glasses": true
+     },
+     "wall": [
+      180,
+      160,
+      200
+     ],
+     "umbrella": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.3,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ],
+   "voice": "bf_emma"
+  },
+  {
+   "text": "Which photo is a lie?",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "photo",
+     "x": 0.18,
+     "y": 850,
+     "sky": "night",
+     "item": "soup",
+     "label": "SOUP",
+     "char": {
+      "hat": "bucket",
+      "color": [
+       74,
+       128,
+       108
+      ],
+      "beard": [
+       190,
+       190,
+       200
+      ]
+     }
+    },
+    {
+     "t": "photo",
+     "x": 0.5,
+     "y": 850,
+     "sky": "sun",
+     "item": "cat",
+     "label": "CAT",
+     "char": {
+      "hat": "long",
+      "color": [
+       240,
+       170,
+       70
+      ]
+     },
+     "wall": [
+      150,
+      180,
+      170
+     ]
+    },
+    {
+     "t": "photo",
+     "x": 0.82,
+     "y": 850,
+     "sky": "night",
+     "item": "book",
+     "label": "BOOK",
+     "char": {
+      "hat": "bun",
+      "color": [
+       134,
+       92,
+       168
+      ],
+      "glasses": true
+     },
+     "wall": [
+      180,
+      160,
+      200
+     ],
+     "umbrella": true
+    }
+   ],
+   "chars": [],
+   "countdown": 3,
+   "cd_y": 480
+  },
+  {
+   "text": "The sun is shining. At midnight.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "photo",
+     "x": 0.18,
+     "y": 850,
+     "sky": "night",
+     "item": "soup",
+     "label": "SOUP",
+     "char": {
+      "hat": "bucket",
+      "color": [
+       74,
+       128,
+       108
+      ],
+      "beard": [
+       190,
+       190,
+       200
+      ]
+     }
+    },
+    {
+     "t": "photo",
+     "x": 0.5,
+     "y": 850,
+     "sky": "sun",
+     "item": "cat",
+     "label": "CAT",
+     "char": {
+      "hat": "long",
+      "color": [
+       240,
+       170,
+       70
+      ]
+     },
+     "wall": [
+      150,
+      180,
+      170
+     ]
+    },
+    {
+     "t": "photo",
+     "x": 0.82,
+     "y": 850,
+     "sky": "night",
+     "item": "book",
+     "label": "BOOK",
+     "char": {
+      "hat": "bun",
+      "color": [
+       134,
+       92,
+       168
+      ],
+      "glasses": true
+     },
+     "wall": [
+      180,
+      160,
+      200
+     ],
+     "umbrella": true
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.5,
+    "y": 800,
+    "z": 1.9
+   },
+   "circle": {
+    "x": 0.455,
+    "y": 760,
+    "r": 90
+   }
+  },
+  {
+   "text": "It is a very bright cat.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "af_jessica"
+  },
+  {
+   "text": "We found four hundred shoes. Under the cat.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.26,
+     "y": 1225,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.46,
+     "y": 1225,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.66,
+     "y": 1225,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.84,
+     "y": 1225,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.36,
+     "y": 1165,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.56,
+     "y": 1165,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.76,
+     "y": 1165,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.46,
+     "y": 1105,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.66,
+     "y": 1105,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "cat",
+     "x": 0.56,
+     "y": 1020,
+     "px": 16
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Now look at photo three. Behind the window.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "photo",
+     "x": 0.5,
+     "y": 870,
+     "sky": "night",
+     "item": "book",
+     "label": "BOOK",
+     "char": {
+      "hat": "bun",
+      "color": [
+       134,
+       92,
+       168
+      ],
+      "glasses": true
+     },
+     "wall": [
+      180,
+      160,
+      200
+     ],
+     "umbrella": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.7,
+   "zoom": {
+    "x": 0.45,
+    "y": 800,
+    "z": 2,
+    "at": 1.0,
+    "time": 1.0
+   }
+  }
+ ]
+}
