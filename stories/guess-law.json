@@ -1,0 +1,487 @@
+{
+ "title": "In this town, nobody can say I don't know",
+ "description": "In this town, nobody can say I don't know. You must always guess. And every guess comes true... #shorts #inthistown #storytime #funny #weirdtown",
+ "voice": "am_adam",
+ "speed": 1.1,
+ "gap": 0.12,
+ "scenes": [
+  {
+   "text": "In this town, nobody can say, I don't know.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.5,
+     "text": "I DON'T KNOW",
+     "cross": true
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shush"
+    }
+   ]
+  },
+  {
+   "text": "It is the law. You must always guess.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.75
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "Probably..."
+    }
+   ]
+  },
+  {
+   "text": "And here is the weird part. Every guess comes true.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Yesterday, a tourist asked, what time is it?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "What time is it?"
+    }
+   ]
+  },
+  {
+   "text": "A man shrugged and said, probably pizza time.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "3:00"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Pizza time?"
+    }
+   ]
+  },
+  {
+   "text": "The clock blinked twice. Then it struck pizza.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "clock",
+     "x": 0.5,
+     "y": 440,
+     "time": "12:00"
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Hot pizzas fell from the sky. Extra cheese.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.2
+    },
+    {
+     "t": "pizza",
+     "x": 0.5
+    },
+    {
+     "t": "pizza",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The tourist asked, where is the train station?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "TRAINS"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Train station?"
+    }
+   ]
+  },
+  {
+   "text": "A woman said, probably in the lake.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk",
+     "bubble": "In the lake?"
+    }
+   ]
+  },
+  {
+   "text": "Now the train station is in the lake. It has a tiny boat.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "boat",
+     "x": 0.55
+    },
+    {
+     "t": "sign",
+     "x": 0.2,
+     "text": "TRAINS"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The mayor was asked about next year's budget.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "shock",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "He panicked and said, about eleven goats.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.4,
+     "color": [
+      230,
+      190,
+      60
+     ],
+     "emote": "talk",
+     "bubble": "Eleven goats!",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Now the town owns eleven goats. And no budget.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "goat",
+     "x": 0.15
+    },
+    {
+     "t": "goat",
+     "x": 0.4
+    },
+    {
+     "t": "goat",
+     "x": 0.65
+    },
+    {
+     "t": "goat",
+     "x": 0.88
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The teacher asked, what is seven times eight?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "sign",
+     "x": 0.75,
+     "text": "7 x 8"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      80,
+      160,
+      220
+     ],
+     "emote": "talk",
+     "bubble": "7 x 8?"
+    }
+   ]
+  },
+  {
+   "text": "Little Timmy said, probably a circus.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "talk",
+     "bubble": "A circus?",
+     "scale": 0.8
+    }
+   ]
+  },
+  {
+   "text": "The whole class is still at the circus.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "tent",
+     "x": 0.5
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      220,
+      80,
+      80
+     ],
+     "emote": "shock"
+    },
+    {
+     "x": 0.82,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "He asked, who knows how to leave?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "How do I leave?"
+    }
+   ]
+  },
+  {
+   "text": "Someone guessed, probably never.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.2,
+     "color": [
+      90,
+      200,
+      120
+     ],
+     "emote": "shush"
+    },
+    {
+     "x": 0.8,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "talk",
+     "bubble": "Never?"
+    }
+   ]
+  },
+  {
+   "text": "He now runs the pizza stand. He is very happy.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pizza",
+     "x": 0.7
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.35,
+     "color": [
+      240,
+      120,
+      200
+     ],
+     "emote": "talk",
+     "bubble": "Pizza!"
+    }
+   ]
+  },
+  {
+   "text": "Someone just asked me what happens next.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.5,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock",
+     "bubble": "uh oh..."
+    }
+   ]
+  },
+  {
+   "text": "I don't know... I mean, probably a circus.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "moon"
+    },
+    {
+     "t": "tent",
+     "x": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "x": 0.3,
+     "color": [
+      230,
+      180,
+      70
+     ],
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "Follow for a new town every day.",
+   "bg": "night",
+   "card": {
+    "lines": [
+     "NEW TOWN",
+     "EVERY DAY"
+    ]
+   },
+   "props": [
+    {
+     "t": "moon"
+    }
+   ],
+   "chars": []
+  }
+ ]
+}
