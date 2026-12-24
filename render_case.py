@@ -558,6 +558,26 @@ def prop(d, p, t, local, dur):
             d.rectangle([x + 10, y, x + 34, y + 26], fill=(255, 250, 200))
             d.rectangle([x - 22, y + 6, x - 12, y + 20], fill=INK)
             d.rectangle([x + 22, y + 6, x + 32, y + 20], fill=INK)
+    elif k == "puddle":  # wet floor: x, y (centre), w, drops (height of the dripping, 0 = none)
+        w = p.get("w", 220)
+        yy = p.get("y", 1318)
+        for dy, ww in ((0, .5), (14, .8), (28, 1.0), (42, .8), (56, .5)):
+            d.rectangle([x - w * ww / 2, yy + dy - 28, x + w * ww / 2, yy + dy - 14], fill=(96, 172, 236))
+        d.rectangle([x - w * .22, yy - 12, x - w * .06, yy - 2], fill=(200, 232, 255))
+        for i in range(int(p.get("drops", 0) > 0) * 3):
+            ph = (t * 1.6 + i / 3) % 1
+            hy = p["drops"]
+            d.rectangle([x - 30 + i * 30, yy - 30 - hy * (1 - ph), x - 20 + i * 30, yy - 12 - hy * (1 - ph)], fill=(96, 172, 236))
+    elif k == "puddle":  # wet floor: x, y (centre), w, drops (height of the dripping, 0 = none)
+        w = p.get("w", 220)
+        yy = p.get("y", 1318)
+        for dy, ww in ((0, .5), (14, .8), (28, 1.0), (42, .8), (56, .5)):
+            d.rectangle([x - w * ww / 2, yy + dy - 28, x + w * ww / 2, yy + dy - 14], fill=(96, 172, 236))
+        d.rectangle([x - w * .22, yy - 12, x - w * .06, yy - 2], fill=(200, 232, 255))
+        for i in range(int(p.get("drops", 0) > 0) * 3):
+            ph = (t * 1.6 + i / 3) % 1
+            hy = p["drops"]
+            d.rectangle([x - 30 + i * 30, yy - 30 - hy * (1 - ph), x - 20 + i * 30, yy - 12 - hy * (1 - ph)], fill=(96, 172, 236))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False))
     elif k in ("goat", "pony", "boat"):
