@@ -1,0 +1,426 @@
+{
+ "case": 12,
+ "slug": "cake-gasp",
+ "title": "Someone ate the mayor's surprise birthday cake",
+ "description": "Three suspects heard the news. Only one was not surprised. Who already knew? Tell us in the comments. #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Only the thief already knew the cake was gone. When Dot announces it, the plumber and the fisherman gasp; the teacher does not react. Umbrella: far left beside the table in scene one.",
+ "scenes": [
+  {
+   "text": "Someone ate the mayor's surprise birthday cake.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.5,
+     "w": 760
+    },
+    {
+     "t": "sprite",
+     "name": "napkin",
+     "x": 0.38,
+     "y": 1075,
+     "px": 7
+    },
+    {
+     "t": "umbrella",
+     "x": 0.09,
+     "y": 1205,
+     "px": 7
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.84,
+     "emote": "shock",
+     "scale": 1.4
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "Three suspects. Only the thief already knows it is gone.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.19,
+     "emote": "idle"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "idle"
+    },
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.81,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "I fixed pipes all morning. Nobody thanked me.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "am_michael"
+  },
+  {
+   "text": "I went fishing. Cake is not a fish.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "am_onyx"
+  },
+  {
+   "text": "I graded papers. Everyone failed. Normal day.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "af_sarah"
+  },
+  {
+   "text": "Everyone listen. The mayor's cake is gone.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.19,
+     "emote": "shock"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "shock"
+    },
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.81,
+     "emote": "idle"
+    }
+   ],
+   "speaker": "DETECTIVE DOT",
+   "voice": "bf_isabella",
+   "hold": 1.0
+  },
+  {
+   "text": "Who already knew?",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.19,
+     "emote": "shock"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "shock"
+    },
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.81,
+     "emote": "idle"
+    }
+   ],
+   "countdown": 3,
+   "cd_y": 480
+  },
+  {
+   "text": "The teacher. Everyone else gasped. She did not.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.19,
+     "emote": "shock"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "shock"
+    },
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.81,
+     "emote": "idle"
+    }
+   ],
+   "zoom": {
+    "x": 0.81,
+    "y": 900,
+    "z": 1.6
+   },
+   "circle": {
+    "x": 0.81,
+    "y": 930,
+    "r": 210
+   }
+  },
+  {
+   "text": "Only the thief knew. Case closed.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.19,
+     "emote": "shock"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "shock"
+    },
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.81,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.2,
+   "stamp_size": 130
+  },
+  {
+   "text": "It was extra credit.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      96,
+      170,
+      120
+     ],
+     "glasses": true,
+     "tag": "TEACHER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "af_sarah"
+  },
+  {
+   "text": "Did you spot the yellow umbrella? Where was it?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 1190,
+     "px": 13
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.85,
+     "emote": "idle",
+     "scale": 1.3,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
