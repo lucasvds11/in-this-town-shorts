@@ -1,0 +1,358 @@
+{
+ "case": 14,
+ "slug": "heavy-carrot",
+ "title": "Someone stole the town's heaviest carrot",
+ "description": "Three suspects, one scale. Who is carrying the carrot? Tell me in the comments. #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The carrot weighs 10 kg. At eight the scale showed mailman 70, knitter 60, dentist 80; at noon 70, 70, 80. Only the knitter gained exactly 10 kg, so she carries it. Mailman and dentist are unchanged. Umbrella: far right behind the gate scale in scene two.",
+ "scenes": [
+  {
+   "text": "Someone stole the heaviest carrot in town.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pedestal",
+     "x": 0.5,
+     "empty": true
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 930,
+     "text": "10 KG",
+     "size": 70
+    }
+   ],
+   "chars": [],
+   "shake": true
+  },
+  {
+   "text": "The carrot weighs ten kilos. The gate scale weighs everyone.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 760,
+     "text": "GATE SCALE",
+     "size": 60
+    },
+    {
+     "t": "umbrella",
+     "x": 0.9,
+     "y": 1160,
+     "px": 8
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.2,
+     "emote": "point",
+     "scale": 1.4
+    }
+   ],
+   "speaker": "DETECTIVE DOT",
+   "voice": "bf_isabella"
+  },
+  {
+   "text": "Eight o'clock. Seventy, sixty, eighty.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 520,
+     "text": "8:00",
+     "size": 60
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.19,
+     "bubble": "70 kg"
+    },
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "bubble": "60 kg"
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.81,
+     "bubble": "80 kg"
+    }
+   ]
+  },
+  {
+   "text": "I carried only letters.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "am_puck"
+  },
+  {
+   "text": "Only wool. Very light wool.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "af_jessica"
+  },
+  {
+   "text": "I carry nothing. Only opinions.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "af_nova"
+  },
+  {
+   "text": "Noon. Who is lying?",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 570,
+     "text": "NOON",
+     "size": 60
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.19,
+     "bubble": "70 kg"
+    },
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "bubble": "70 kg"
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.81,
+     "bubble": "80 kg"
+    }
+   ],
+   "countdown": 4,
+   "cd_y": 400
+  },
+  {
+   "text": "The knitter gained ten kilos. One carrot.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "tag": "MAILMAN",
+     "x": 0.19,
+     "bubble": "70 kg",
+     "emote": "shock"
+    },
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "bubble": "70 kg",
+     "emote": "arrest"
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.81,
+     "bubble": "80 kg",
+     "emote": "shock"
+    }
+   ],
+   "zoom": {
+    "x": 0.5,
+    "y": 800,
+    "z": 1.25
+   },
+   "circle": {
+    "x": 0.5,
+    "y": 700,
+    "r": 100
+   },
+   "stamp": "GUILTY",
+   "stamp_y": 400,
+   "stamp_at": 1.2,
+   "stamp_size": 130
+  },
+  {
+   "text": "I was knitting it a scarf.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      240,
+      170,
+      70
+     ],
+     "tag": "KNITTER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "af_jessica"
+  },
+  {
+   "text": "Did you spot the yellow umbrella? Where was it?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 1190,
+     "px": 13
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.85,
+     "emote": "idle",
+     "scale": 1.3,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
