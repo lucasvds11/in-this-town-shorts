@@ -1,0 +1,596 @@
+{
+ "case": 13,
+ "slug": "wet-paint-bench",
+ "title": "Someone stole the mayor's brand new park bench",
+ "description": "Three suspects, one wet clue. Who took the bench? Tell me in the comments. #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The mayor said the bench was painted green and still wet. Only the baker has fresh green paint on his apron; the dentist and the fisherman are clean. Umbrella: far right in the dentist scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the mayor's new park bench.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.3,
+     "y": 960,
+     "text": "WET PAINT",
+     "size": 64,
+     "fill": [
+      255,
+      230,
+      90
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "paint",
+     "x": 0.52,
+     "y": 1180,
+     "px": 9,
+     "pal": {
+      "B": [
+       70,
+       200,
+       90
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "tag": "MAYOR",
+     "x": 0.82,
+     "emote": "shock",
+     "scale": 1.4
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "I painted it green this morning. Still wet.",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "tag": "MAYOR",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "bm_george"
+  },
+  {
+   "text": "Three suspects. Alibis, please.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.19,
+     "y": 1112,
+     "px": 7,
+     "grid": [
+      "..GGG..",
+      ".GGGGG.",
+      "GGGDGGG",
+      ".GGGGG.",
+      "..GG..."
+     ],
+     "pal": {
+      "G": [
+       70,
+       200,
+       90
+      ],
+      "D": [
+       40,
+       150,
+       60
+      ]
+     },
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "still": true
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.81
+    }
+   ],
+   "speaker": "DETECTIVE DOT",
+   "voice": "bf_isabella"
+  },
+  {
+   "text": "I baked bread all morning. Busy hands.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 1080,
+     "px": 10,
+     "grid": [
+      "..GGG..",
+      ".GGGGG.",
+      "GGGDGGG",
+      ".GGGGG.",
+      "..GG..."
+     ],
+     "pal": {
+      "G": [
+       70,
+       200,
+       90
+      ],
+      "D": [
+       40,
+       150,
+       60
+      ]
+     },
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.5,
+     "still": true,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "af_bella"
+  },
+  {
+   "text": "I cleaned teeth. Nobody is safe.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.9,
+     "y": 1000,
+     "px": 7
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "af_nova"
+  },
+  {
+   "text": "I went fishing. A bench does not swim.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "voice": "am_onyx"
+  },
+  {
+   "text": "Who took the bench?",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.19,
+     "y": 1112,
+     "px": 7,
+     "grid": [
+      "..GGG..",
+      ".GGGGG.",
+      "GGGDGGG",
+      ".GGGGG.",
+      "..GG..."
+     ],
+     "pal": {
+      "G": [
+       70,
+       200,
+       90
+      ],
+      "D": [
+       40,
+       150,
+       60
+      ]
+     },
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "still": true
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.81
+    }
+   ],
+   "countdown": 3,
+   "cd_y": 480
+  },
+  {
+   "text": "Wet green paint. On the baker's apron.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.19,
+     "y": 1112,
+     "px": 7,
+     "grid": [
+      "..GGG..",
+      ".GGGGG.",
+      "GGGDGGG",
+      ".GGGGG.",
+      "..GG..."
+     ],
+     "pal": {
+      "G": [
+       70,
+       200,
+       90
+      ],
+      "D": [
+       40,
+       150,
+       60
+      ]
+     },
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "still": true
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.81
+    }
+   ],
+   "zoom": {
+    "x": 0.19,
+    "y": 1090,
+    "z": 1.6
+   },
+   "circle": {
+    "x": 0.19,
+    "y": 1112,
+    "r": 110
+   }
+  },
+  {
+   "text": "The baker. The bench is in his bakery.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.19,
+     "y": 1112,
+     "px": 7,
+     "grid": [
+      "..GGG..",
+      ".GGGGG.",
+      "GGGDGGG",
+      ".GGGGG.",
+      "..GG..."
+     ],
+     "pal": {
+      "G": [
+       70,
+       200,
+       90
+      ],
+      "D": [
+       40,
+       150,
+       60
+      ]
+     },
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.19,
+     "still": true,
+     "emote": "arrest"
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5,
+     "emote": "shock"
+    },
+    {
+     "hat": "bucket",
+     "color": [
+      74,
+      128,
+      108
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "FISHERMAN",
+     "x": 0.81,
+     "emote": "shock"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.2,
+   "stamp_size": 130
+  },
+  {
+   "text": "I tested the paint. It was wet.",
+   "bg": "lineup",
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "tag": "BAKER",
+     "x": 0.5,
+     "still": true,
+     "emote": "talk",
+     "scale": 1.9,
+     "sweat": true
+    }
+   ],
+   "voice": "af_bella",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 1080,
+     "px": 10,
+     "grid": [
+      "..GGG..",
+      ".GGGGG.",
+      "GGGDGGG",
+      ".GGGGG.",
+      "..GG..."
+     ],
+     "pal": {
+      "G": [
+       70,
+       200,
+       90
+      ],
+      "D": [
+       40,
+       150,
+       60
+      ]
+     },
+     "front": true
+    }
+   ]
+  },
+  {
+   "text": "Did you spot the yellow umbrella? Where was it?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 1190,
+     "px": 13
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.85,
+     "emote": "idle",
+     "scale": 1.3,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
