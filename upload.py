@@ -36,7 +36,7 @@ def reason(status, body):
     try:
         e = json.loads(body)["error"]
         if isinstance(e, str):
-            text = e
+            text = f'{e}: {json.loads(body).get("error_description", "")}'
         else:
             text = f'{(e.get("errors") or [{}])[0].get("reason", "")}: {e.get("message", "")}'
     except Exception:
@@ -44,9 +44,19 @@ def reason(status, body):
     return f"HTTP {status} " + re.sub(r"\d{6,}", "...", re.sub(r"<[^>]+>", "", text))[:300]
 
 
+def shape(values):
+    """Says only whether each value looks like the right kind, never any part of it. This repo and its logs are public."""
+    kinds = {"client id": lambda v: v.endswith(".apps.googleusercontent.com"), "client secret": lambda v: v.startswith("GOCSPX-"),
+             "refresh token": lambda v: v.startswith("1//"), "access token": lambda v: v.startswith("ya29."),
+             "authorization code": lambda v: v.startswith("4/")}
+    looks = [next((k for k, test in kinds.items() if test(v)), "something else") + (" with spaces inside" if re.search(r"\s", v) else "")
+             for v in values]
+    return "YT_CLIENT_ID looks like a {}, YT_CLIENT_SECRET like a {}, YT_REFRESH_TOKEN like a {}".format(*looks)
+
+
 def login():
     names = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]
-    values = [os.environ.get(n, "").strip() for n in names]
+    values = [os.environ.get(n, "").strip().strip("\"'").strip() for n in names]
     missing = [n for n, v in zip(names, values) if not v]
     if missing:
         raise Stop("secrets missing: " + ", ".join(missing))
@@ -54,7 +64,7 @@ def login():
                                    "grant_type": "refresh_token"}).encode()
     status, _, body = call(TOKEN_URL, form)
     if status != 200:
-        raise Stop("login refused: " + reason(status, body))
+        raise Stop("login refused: " + reason(status, body) + " | " + shape(values))
     return {"Authorization": "Bearer " + json.loads(body)["access_token"]}
 
 
