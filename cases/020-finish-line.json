@@ -1,0 +1,696 @@
+{
+ "case": 20,
+ "slug": "finish-line",
+ "title": "This race cannot end, because somebody took the finish line",
+ "description": "Number 15, 21 or 51? Who is in the mirror? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The thief was seen only in a mirror, where the number reads 21. A mirror flips the order and the shapes, so the real number is 15: the plumber. Number 21 would look like 15 in the mirror, and 51 would look like 12. Umbrella: shown in the last scene, with white hair on the handle.",
+ "scenes": [
+  {
+   "text": "Someone stole the finish line.",
+   "bg": "day",
+   "shake": true,
+   "props": [
+    {
+     "t": "finish",
+     "x": 0.5,
+     "missing": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "guard",
+     "bib": "21",
+     "x": 0.5,
+     "emote": "shock",
+     "scale": 1.35
+    }
+   ]
+  },
+  {
+   "text": "The race started on Monday. They are still running.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.06
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "beanie",
+     "mustache": true,
+     "bib": "15",
+     "x": 0.2,
+     "scale": 1.2,
+     "sweat": true,
+     "emote": "idle"
+    },
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "bib": "51",
+     "x": 0.5,
+     "scale": 1.2,
+     "emote": "idle"
+    },
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "guard",
+     "bib": "21",
+     "x": 0.8,
+     "scale": 1.2,
+     "sweat": true,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The barber saw the thief. But only in his mirror.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "mirror",
+     "x": 0.5,
+     "y": 800,
+     "w": 560,
+     "h": 680,
+     "scale": 2.2,
+     "head": 0.26,
+     "char": {
+      "color": [
+       250,
+       150,
+       50
+      ],
+      "pants": [
+       60,
+       64,
+       90
+      ],
+      "shoes": [
+       [
+        240,
+        240,
+        245
+       ],
+       [
+        240,
+        240,
+        245
+       ]
+      ],
+      "bib": "15",
+      "wrapped": true
+     }
+    }
+   ],
+   "chars": [],
+   "hold": 0.8
+  },
+  {
+   "text": "I am fast. Ask anyone behind me.",
+   "bg": "day",
+   "voice": "am_fenrir",
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "guard",
+     "bib": "21",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "I am eighty. I stopped for tea. Twice.",
+   "bg": "day",
+   "voice": "bf_lily",
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "bib": "51",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "I came last. I only saw backs.",
+   "bg": "day",
+   "voice": "am_michael",
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "beanie",
+     "mustache": true,
+     "bib": "15",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "Who is in the mirror?",
+   "bg": "room",
+   "countdown": 4,
+   "cd_y": 425,
+   "props": [
+    {
+     "t": "mirror",
+     "x": 0.5,
+     "y": 695,
+     "w": 400,
+     "h": 270,
+     "scale": 1.35,
+     "head": -0.08,
+     "char": {
+      "color": [
+       250,
+       150,
+       50
+      ],
+      "pants": [
+       60,
+       64,
+       90
+      ],
+      "shoes": [
+       [
+        240,
+        240,
+        245
+       ],
+       [
+        240,
+        240,
+        245
+       ]
+      ],
+      "bib": "15",
+      "wrapped": true
+     }
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "guard",
+     "bib": "21",
+     "x": 0.18,
+     "scale": 1.2,
+     "emote": "idle"
+    },
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "bib": "51",
+     "x": 0.5,
+     "scale": 1.2,
+     "emote": "idle"
+    },
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "beanie",
+     "mustache": true,
+     "bib": "15",
+     "x": 0.82,
+     "scale": 1.2,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Mirrors flip everything. Twenty-one is really fifteen.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "mirror",
+     "x": 0.29,
+     "y": 800,
+     "w": 480,
+     "h": 620,
+     "scale": 2.0,
+     "head": 0.26,
+     "char": {
+      "color": [
+       250,
+       150,
+       50
+      ],
+      "pants": [
+       60,
+       64,
+       90
+      ],
+      "shoes": [
+       [
+        240,
+        240,
+        245
+       ],
+       [
+        240,
+        240,
+        245
+       ]
+      ],
+      "bib": "15",
+      "wrapped": true
+     }
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "beanie",
+     "mustache": true,
+     "bib": "15",
+     "x": 0.77,
+     "emote": "shock",
+     "scale": 1.7
+    }
+   ],
+   "circle": [
+    {
+     "x": 0.285,
+     "y": 950,
+     "r": 125
+    },
+    {
+     "x": 0.77,
+     "y": 1011,
+     "r": 110,
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Without a finish line, nobody can lose.",
+   "bg": "day",
+   "voice": "am_michael",
+   "props": [
+    {
+     "t": "banner",
+     "x": 0.5,
+     "y": 1010,
+     "w": 820,
+     "h": 170,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "beanie",
+     "mustache": true,
+     "bib": "15",
+     "x": 0.5,
+     "emote": "arrest",
+     "scale": 1.8
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.4,
+   "stamp_size": 110
+  },
+  {
+   "text": "Grandma is still running. Nobody told her.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "finish",
+     "x": 0.42
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      150,
+      50
+     ],
+     "pants": [
+      60,
+      64,
+      90
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       245
+      ],
+      [
+       240,
+       240,
+       245
+      ]
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "bib": "51",
+     "x": 0.86,
+     "scale": 1.3,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "The yellow umbrella again. Whose white hair is that?",
+   "bg": "dark",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 850,
+     "px": 36
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 975,
+     "px": 11,
+     "pal": {
+      "W": [
+       250,
+       250,
+       255
+      ],
+      "L": [
+       190,
+       198,
+       218
+      ]
+     },
+     "grid": [
+      "...WWWWW...",
+      "..WWLWWWL..",
+      ".WWLWWLWWW.",
+      ".W.WWLWW.WL",
+      "WW.W.WLW.WW",
+      "W..W.WW...W",
+      "W.WW.W.W..W",
+      "..W..W.WW.W",
+      "..W.WW..W..",
+      ".W..W...W..",
+      "....W......"
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.8,
+   "zoom": {
+    "x": 0.5,
+    "y": 930,
+    "z": 1.12,
+    "at": 1.0,
+    "time": 1.2
+   }
+  }
+ ]
+}

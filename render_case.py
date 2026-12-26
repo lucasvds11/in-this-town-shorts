@@ -205,6 +205,22 @@ def bubble(d, x, y, text, size=42):
         d.text((bx - d.textlength(l, font=f) / 2, top + 12 + i * lh), l, font=f, fill=INK)
 
 
+DIGITS = {"1": [".#.", ".#.", ".#.", ".#.", ".#."], "2": ["###", "..#", "###", "#..", "###"], "5": ["###", "#..", "###", "..#", "###"],
+          "0": ["###", "#.#", "#.#", "#.#", "###"], "8": ["###", "#.#", "###", "#.#", "###"]}
+
+
+def bib(d, x, y, num, px):
+    """race number in block digits: 2 and 5 are exact mirror images; x, y is the centre"""
+    w = (len(num) * 4 - 1) * px
+    d.rectangle([x - w / 2 - 1.6 * px, y - 4 * px, x + w / 2 + 1.6 * px, y + 4 * px], fill=(250, 250, 250), outline=INK, width=max(3, int(px / 3)))
+    for i, ch in enumerate(num):
+        for j, row in enumerate(DIGITS[ch]):
+            for k, v in enumerate(row):
+                if v == "#":
+                    a, b = x - w / 2 + (i * 4 + k) * px, y + (j - 2.5) * px
+                    d.rectangle([a, b, a + px, b + px], fill=(200, 40, 50))
+
+
 def character(d, c, t, wall=False):
     x = c.get("x", .5) * W
     s = c.get("scale", 1.5)
@@ -337,6 +353,20 @@ def character(d, c, t, wall=False):
         py = top + 74 * u
         d.rectangle([x - pw, py, x + pw, py + 62 * u], fill=(250, 250, 250), outline=INK, width=max(3, int(6 * u)))
         d.text((x - tw / 2, py + 31 * u), c["tag"], font=f, fill=INK, anchor="lm")
+    if c.get("bib"):  # race number on the chest
+        bib(d, x, top + 88 * u, c["bib"], 14 * u)
+    if c.get("wrapped"):  # a stolen banner around the head, only the eyes are free
+        d.rectangle([x - hw * .62, ht - 46 * u, x + hw * .62, top + 26 * u], fill=(250, 250, 250), outline=INK, width=max(3, int(5 * u)))
+        cell = hw * 1.24 / 8
+        for yy in (ht - 42 * u, top - 2 * u):
+            for i in range(8):
+                for j in range(2):
+                    if (i + j) % 2:
+                        a = x - hw * .62 + i * cell
+                        d.rectangle([a, yy + j * 12 * u, a + cell, yy + (j + 1) * 12 * u], fill=INK)
+        d.rectangle([x - hw * .4, ey - 12 * u, x + hw * .4, ey + 30 * u], fill=SKIN)
+        for ex in (-.22, .12):
+            d.rectangle([x + ex * hw, ey, x + ex * hw + 13 * u, ey + 18 * u], fill=(30, 30, 50))
     if c.get("bubble"):
         extra = {"chef": 78, "top": 90, "fedora": 44, "mail": 34, "bucket": 40, "beanie": 60, "guard": 36, "crown": 60, "bun": 40}
         bubble(d, x, ht - (extra.get(c.get("hat"), 0) + 44) * u, c["bubble"], c.get("bubble_size", 42))
@@ -372,6 +402,18 @@ def teeth(d, cx, cy, w, h, missing=None):
     for i in range(5):
         if i != missing:
             d.rectangle([cx - w / 2 + i * tw + 3, cy - h / 2 + 4, cx - w / 2 + (i + 1) * tw - 3, cy + h * .16], fill=(250, 250, 250))
+
+
+def banner(d, x, y, w, h):
+    d.rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2], fill=(250, 250, 250), outline=INK, width=6)
+    n, q = 24, h * .13
+    for i in range(n):
+        for j in (0, 1):
+            if (i + j) % 2:
+                a = x - w / 2 + i * w / n
+                for yy in (y - h / 2 + j * q, y + h / 2 - (2 - j) * q):
+                    d.rectangle([a, yy, a + w / n, yy + q], fill=INK)
+    d.text((x, y), "FINISH", font=font(int(h * .5)), fill=(200, 40, 50), anchor="mm")
 
 
 def prop(d, p, t, local, dur):
@@ -549,6 +591,26 @@ def prop(d, p, t, local, dur):
         if p.get("umbrella"):
             sprite(sd, w * .86, h * .80, "umbrella", max(4, int(8 * w / 420)))
         d._image.paste(sub, (int(x - w / 2), int(y - h / 2)))
+    elif k == "mirror":  # wall mirror, shows char really mirrored; w, h, scale
+        w, h = int(p.get("w", 420)), int(p.get("h", 520))
+        d.rectangle([x - w / 2 - 24, y - h / 2 - 24, x + w / 2 + 24, y + h / 2 + 24], fill=(150, 100, 60), outline=(96, 60, 36), width=8)
+        sub = Image.new("RGB", (w, h), (178, 214, 226))
+        sd = ImageDraw.Draw(sub)
+        for a in (.1, .75):
+            sd.polygon([(w * a, 0), (w * (a + .13), 0), (w * (a - .12), h), (w * (a - .25), h)], fill=(202, 230, 238))
+        sc = p.get("scale", 2.0)
+        character_at(sd, p["char"], w / 2, h * p.get("head", .24) + (92 + 210) * sc, sc)
+        sub = sub.transpose(Image.FLIP_LEFT_RIGHT)
+        d._image.paste(sub, (int(x - w / 2), int(y - h / 2)))
+    elif k == "finish":  # finish line: two poles and a banner; missing=True shows a dashed outline
+        for sx in (-1, 1):
+            d.rectangle([x + sx * 360 - 14, 640, x + sx * 360 + 14, 1262], fill=(200, 205, 220), outline=INK, width=4)
+        if p.get("missing"):
+            dashed(d, [(x - 340, 680), (x + 340, 680), (x + 340, 820), (x - 340, 820)])
+        else:
+            banner(d, x, 750, 680, 140)
+    elif k == "banner":  # the loose finish banner, x, y = centre
+        banner(d, x, y, p.get("w", 680), p.get("h", 140))
     elif k == "shelf":  # items: list of sprite names (null = empty), 3 per row
         items = p["items"]
         for r in range(2):
