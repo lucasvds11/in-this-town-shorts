@@ -47,6 +47,7 @@ SPRITES = {
     "cake": ["..R.R.R..", "..W.W.W..", "PPPPPPPPP", "PWPPWPPWP", "TTTTTTTTT", "TTTTTTTTT", "NNNNNNNNN"],
     "magnifier": [".KKKK...", "KCCCCK..", "KCWCCK..", "KCCCCK..", ".KKKK...", "....NN..", ".....NN.", "......NN"],
     "egg": ["..WW..", ".WWWW.", "WWWWWW", "WWLWWW", "WWWWWW", ".WWWW."],
+    "cherry": ["......D..", ".....D...", "....D....", "..RRRRR..", ".RRWRRRR.", ".RWRRRRR.", ".RRRRRRR.", ".RRRRRRR.", "..RRRRR.."],
     "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
 }
 
@@ -627,6 +628,33 @@ def prop(d, p, t, local, dur):
             d.rectangle([cx - 21 * s, yy, cx + 21 * s, yy + 34 * s], fill=(170, 114, 68), outline=(90, 56, 34), width=max(2, int(4 * s)))
             d.rectangle([cx - 5 * s, yy - 46 * s, cx + 5 * s, yy], fill=(120, 78, 46))
             d.rectangle([cx - 22 * s, yy - 56 * s, cx + 22 * s, yy - 42 * s], fill=(120, 78, 46))
+    elif k == "icecream":  # giant ice cream in a tub, y = floor, s = size, melt 0 (full) to 1 (nearly gone), cherry True, False or "dashed", empty = only the tub
+        s, m = p.get("s", 1), p.get("melt", 0)
+        yb = y - 150 * s  # rim of the tub
+        if m > 0:  # melted puddle grows
+            for dy, ww in ((0, .8), (12, 1.0), (24, .7)):
+                r = (150 + 190 * m) * ww * s
+                d.rectangle([x - r, y - 14 * s + dy * s, x + r, y + 2 * s + dy * s], fill=(248, 178, 206))
+        top = yb
+        for w0, h0, col in ((170, 150, (248, 178, 206)), (132, 140, (252, 240, 214)), (92, 130, (170, 220, 180))) if not p.get("empty") else ():
+            hh = h0 * s * (1 - .8 * m)
+            ww = w0 * s * (1 - .25 * m)
+            d.rectangle([x - ww, top - hh * .75, x + ww, top + 4], fill=col)
+            d.rectangle([x - ww * .8, top - hh, x + ww * .8, top - hh * .7], fill=col)
+            for i, q in enumerate((-.75, -.2, .45)):  # drips
+                if m > 0:
+                    d.rectangle([x + q * ww, top, x + (q + .16) * ww, top + (18 + 14 * (i % 2)) * s], fill=col)
+            top -= hh
+        d.rectangle([x - 190 * s, yb, x + 190 * s, yb + 30 * s], fill=(90, 130, 200), outline=INK, width=max(3, int(5 * s)))
+        d.polygon([(x - 176 * s, yb + 30 * s), (x + 176 * s, yb + 30 * s), (x + 130 * s, y), (x - 130 * s, y)], fill=(110, 156, 226), outline=INK)
+        if m > 0:
+            for q in (-.6, .15, .62):
+                d.rectangle([x + q * 170 * s, yb, x + q * 170 * s + 20 * s, yb + (50 + 60 * m) * s], fill=(248, 178, 206))
+        r = 40 * s
+        if p.get("cherry") == "dashed":
+            dashed(d, [(x - r, top - 2 * r), (x + r, top - 2 * r), (x + r, top), (x - r, top)], width=7, dash=14)
+        elif p.get("cherry", True):
+            sprite(d, x, top - r * 1.3, "cherry", 9 * s)
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False))
     elif k in ("goat", "pony", "boat"):
