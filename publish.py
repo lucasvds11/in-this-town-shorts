@@ -3,10 +3,11 @@
 
 usage: WEBHOOK_URL=... python3 publish.py [--dry-run]
        python3 publish.py --requeue NNN-slug            put the newest logged case back (only if it never appeared on the channel)
-       python3 publish.py --requeue NNN-slug --failed   same, right away, when Zapier already reports the run as failed
+       python3 publish.py --requeue NNN-slug --failed   same, right away: YouTube refused the upload (429), the attempt counts
+       python3 publish.py --requeue NNN-slug --blocked  same, right away: Zapier blocked it ("throttled without retry"), does not count
 Order matters: the case is marked in published.json and pushed BEFORE the upload call, so a crash can
 skip a case but can never upload it twice. The webhook address is never stored in this public repo.
-attempts.json lists every upload call, also failed ones: they count for the 24 hour limit, so a requeue never removes them.
+attempts.json lists every upload call that got through Zapier, also those that YouTube refused: they count for the 24 hour limit.
 """
 import datetime, glob, json, math, os, subprocess, sys, time
 from zoneinfo import ZoneInfo
@@ -17,13 +18,15 @@ DRY = "--dry-run" in sys.argv
 BERLIN = ZoneInfo("Europe/Berlin")
 START = datetime.date(2026, 12, 23)  # first day of the series
 MAX_PER_DAY = 5
-MAX_PER_24H = 5     # Zapier free plan: 5 YouTube upload attempts in 24 hours, failed ones count too, more are rejected
+MAX_PER_24H = 5     # Zapier free plan: 5 YouTube upload attempts in 24 hours, also those YouTube refuses, more are blocked
 MARGIN_S = 20       # safety margin for the 24 hour limit, small so that the slots do not drift from day to day
 MIN_GAP_MIN = 90    # two uploads close together compete with each other
 MAX_WAIT_S = 480    # a slot that is only minutes too early waits instead of being skipped
 
 
-SLOTS = {5: [12, 14, 16, 18, 21], 4: [14, 16, 18, 21], 3: [14, 18, 21], 2: [18, 21], 1: [18], 0: []}  # hours, Berlin
+# Hours, Berlin. YouTube refuses uploads through Zapier in the evening (429 on 24, 25 and 26 December 2026), the daily
+# upload allowance of the Zapier app starts again at midnight Pacific time, 9:00 in Berlin. So no slot after 17:38.
+SLOTS = {5: [9, 11, 13, 15, 17], 4: [11, 13, 15, 17], 3: [13, 15, 17], 2: [15, 17], 1: [17], 0: []}
 
 
 def day_quota(today, when, b):
@@ -75,11 +78,14 @@ if "--requeue" in sys.argv:
     key = sys.argv[sys.argv.index("--requeue") + 1]
     if key not in when or when[key] != max(when.values()):
         sys.exit("STOP: only the newest logged case can be put back")
-    if (now - when[key]).total_seconds() < 3600 and "--failed" not in sys.argv:
+    if (now - when[key]).total_seconds() < 3600 and "--failed" not in sys.argv and "--blocked" not in sys.argv:
         sys.exit("STOP: younger than 60 minutes, the upload may still be running")
+    if "--blocked" in sys.argv and pub[key] in attempts:
+        attempts.remove(pub[key])
+        json.dump(attempts, open("attempts.json", "w"), indent=1)
     del pub[key]
     json.dump(pub, open("published.json", "w"), indent=1)
-    git("add", "published.json")
+    git("add", "published.json", "attempts.json")
     git("commit", "-m", f"Requeue case {key} (never appeared on the channel)")
     git("push", "origin", "HEAD:main")
     sys.exit(f"REQUEUED {key}")
