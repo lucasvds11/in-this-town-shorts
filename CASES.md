@@ -22,8 +22,8 @@ Read cases 001 to 010 before writing. They are the approved reference.
 
 ## Puzzle types
 
-contradiction with a stated time or fact (001, 008), odd shadow or reflection (002), memory: what is missing (003), follow the trace (004), spot the impostor against a reference (005), match the mark (006), fake photo (007), count the evidence (009), the victim did it (010), wet or dry (011), who is not surprised (012), a clue from the first scene (013), wrong weight (014), map and route (015), order of events (016), two suspects who blame each other (017), living statue: whose eyes move (018).
-Not used yet: which object does not belong, mirror writing, a sign with a mistake.
+contradiction with a stated time or fact (001, 008), odd shadow or reflection (002), memory: what is missing (003), follow the trace (004), spot the impostor against a reference (005), match the mark (006), fake photo (007), count the evidence (009), the victim did it (010), wet or dry (011), who is not surprised (012), a clue from the first scene (013), wrong weight (014), map and route (015), order of events (016), two suspects who blame each other (017), living statue: whose eyes move (018), same spelling mistake on a note and a sign (019).
+Not used yet: which object does not belong, mirror writing.
 
 ## Cast (keep look, tag and voice)
 

@@ -1,0 +1,565 @@
+{
+ "case": 19,
+ "slug": "kidnapped-mustache",
+ "title": "The mayor's mustache is being held for ransom",
+ "description": "Barber, cook or magician? Who wrote the ransom note? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The ransom note says TOMOROW with one R. The barber and the cook spell TOMORROW correctly on their signs. Only the magician's sign has the same mistake, so he wrote the note. Umbrella: far left in the barber scene.",
+ "scenes": [
+  {
+   "text": "Someone kidnapped the mayor's mustache.",
+   "bg": "room",
+   "shake": true,
+   "props": [
+    {
+     "t": "portrait",
+     "x": 0.74,
+     "y": 760,
+     "w": 330,
+     "h": 400,
+     "char": {
+      "hat": "top",
+      "color": [
+       60,
+       56,
+       96
+      ],
+      "monocle": "left",
+      "medal": true,
+      "mustache": true
+     },
+     "scale": 2.0
+    },
+    {
+     "t": "board",
+     "x": 0.74,
+     "y": 1040,
+     "size": 40,
+     "text": "YESTERDAY"
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "medal": true,
+     "x": 0.3,
+     "emote": "shock",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "The kidnapper left a ransom note.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 760,
+     "size": 76,
+     "fill": [
+      250,
+      236,
+      190
+     ],
+     "text": "I HAVE THE MUSTACHE.\nBRING TEN PIZZAS\nTOMOROW."
+    }
+   ],
+   "chars": [],
+   "hold": 1.3
+  },
+  {
+   "text": "Three suspects also put up signs today.",
+   "bg": "dusk",
+   "speaker": "DETECTIVE DOT",
+   "voice": "bf_isabella",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.69,
+     "y": 800,
+     "size": 40,
+     "fill": [
+      250,
+      236,
+      190
+     ],
+     "text": "I HAVE THE MUSTACHE.\nBRING TEN PIZZAS\nTOMOROW."
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.27,
+     "emote": "point",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "I cut hair. I do not kidnap it.",
+   "bg": "day",
+   "voice": "bm_lewis",
+   "props": [
+    {
+     "t": "sprite",
+     "px": 15,
+     "grid": [
+      "SSSS",
+      "RRWW",
+      "WRRW",
+      "WWRR",
+      "RWWR",
+      "RRWW",
+      "WRRW",
+      "WWRR",
+      "RWWR",
+      "RRWW",
+      "WRRW",
+      "WWRR",
+      "SSSS"
+     ],
+     "x": 0.93,
+     "y": 1170
+    },
+    {
+     "t": "board",
+     "x": 0.71,
+     "y": 820,
+     "size": 68,
+     "text": "HAIRCUTS\nTOMORROW",
+     "fill": [
+      214,
+      236,
+      250
+     ]
+    },
+    {
+     "t": "umbrella",
+     "x": 0.085,
+     "y": 1195,
+     "px": 8
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      240,
+      246
+     ],
+     "hair": [
+      200,
+      90,
+      40
+     ],
+     "glasses": true,
+     "apron": false,
+     "tag": "BARBER",
+     "x": 0.3,
+     "emote": "talk",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "I make pizza. Why would I ask for it?",
+   "bg": "day",
+   "voice": "if_sara",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.78,
+     "y": 1130,
+     "px": 15,
+     "grid": [
+      "...NNNNNN...",
+      "..NYYYYYYN..",
+      ".NYRRYYYYYN.",
+      "NYYRRYYYRRYN",
+      "NYYYYYYYRRYN",
+      "NYYYRRYYYYYN",
+      "NYYYRRYYYYYN",
+      ".NYYYYYRRYN.",
+      "..NYYYYYYN..",
+      "...NNNNNN..."
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.71,
+     "y": 820,
+     "size": 62,
+     "text": "PIZZA PARTY\nTOMORROW",
+     "fill": [
+      250,
+      220,
+      206
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      196,
+      60,
+      56
+     ],
+     "apron": true,
+     "hair": [
+      40,
+      30,
+      30
+     ],
+     "tag": "COOK",
+     "x": 0.27,
+     "emote": "talk",
+     "scale": 1.7
+    }
+   ]
+  },
+  {
+   "text": "Things vanish near me. Purely by accident.",
+   "bg": "day",
+   "voice": "am_liam",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.7,
+     "y": 820,
+     "size": 62,
+     "text": "MAGIC SHOW\nTOMOROW",
+     "fill": [
+      232,
+      214,
+      250
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.28,
+     "emote": "talk",
+     "scale": 1.8
+    }
+   ]
+  },
+  {
+   "text": "Who wrote the note?",
+   "bg": "lineup",
+   "countdown": 4,
+   "cd_y": 430,
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 648,
+     "size": 46,
+     "fill": [
+      250,
+      236,
+      190
+     ],
+     "text": "I HAVE THE MUSTACHE.\nBRING TEN PIZZAS\nTOMOROW."
+    },
+    {
+     "t": "board",
+     "x": 0.18,
+     "y": 845,
+     "size": 35,
+     "text": "HAIRCUTS\nTOMORROW",
+     "fill": [
+      214,
+      236,
+      250
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 845,
+     "size": 35,
+     "text": "PIZZA PARTY\nTOMORROW",
+     "fill": [
+      250,
+      220,
+      206
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.815,
+     "y": 845,
+     "size": 35,
+     "text": "MAGIC SHOW\nTOMOROW",
+     "fill": [
+      232,
+      214,
+      250
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      240,
+      246
+     ],
+     "hair": [
+      200,
+      90,
+      40
+     ],
+     "glasses": true,
+     "apron": false,
+     "tag": "BARBER",
+     "x": 0.18,
+     "scale": 1.1,
+     "emote": "idle"
+    },
+    {
+     "hat": "chef",
+     "color": [
+      196,
+      60,
+      56
+     ],
+     "apron": true,
+     "hair": [
+      40,
+      30,
+      30
+     ],
+     "tag": "COOK",
+     "x": 0.5,
+     "scale": 1.0,
+     "emote": "idle"
+    },
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.815,
+     "scale": 1.0,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Tomorrow has two Rs. The magician used one.",
+   "say": "Tomorrow has two R's. The magician used one.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 600,
+     "size": 62,
+     "fill": [
+      250,
+      236,
+      190
+     ],
+     "text": "I HAVE THE MUSTACHE.\nBRING TEN PIZZAS\nTOMOROW."
+    },
+    {
+     "t": "board",
+     "x": 0.68,
+     "y": 1010,
+     "size": 62,
+     "text": "MAGIC SHOW\nTOMOROW",
+     "fill": [
+      232,
+      214,
+      250
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.2,
+     "emote": "shock",
+     "scale": 1.35
+    }
+   ],
+   "circle": [
+    {
+     "x": 0.5,
+     "y": 674,
+     "r": 185
+    },
+    {
+     "x": 0.68,
+     "y": 1047,
+     "r": 185,
+     "at": 0.9
+    }
+   ],
+   "zoom": {
+    "x": 0.5,
+    "y": 800,
+    "z": 1.04
+   }
+  },
+  {
+   "text": "I can make it reappear. For ten pizzas.",
+   "bg": "lineup",
+   "voice": "am_liam",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.5,
+     "emote": "arrest",
+     "scale": 1.8
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.6,
+   "stamp_size": 120
+  },
+  {
+   "text": "Deputy Goat found the mustache. It suits him.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "deputy",
+     "x": 0.5
+    },
+    {
+     "t": "sprite",
+     "x": 0.575,
+     "y": 1142,
+     "px": 7,
+     "grid": [
+      "..KKK...KKK..",
+      ".KKKKK.KKKKK.",
+      "KKKKKKKKKKKKK",
+      "KK.KKKKKKK.KK",
+      "K...KK.KK...K"
+     ],
+     "front": true
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.54,
+    "y": 1130,
+    "z": 1.9
+   }
+  },
+  {
+   "text": "The yellow umbrella wanted a haircut too. Did you spot it?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.3,
+     "y": 1170,
+     "px": 15
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "medal": true,
+     "x": 0.7,
+     "mustache": true,
+     "scale": 1.6,
+     "look": -1,
+     "emote": "idle"
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
