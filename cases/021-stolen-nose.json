@@ -1,0 +1,829 @@
+{
+ "case": 21,
+ "slug": "stolen-nose",
+ "title": "One of these potatoes is not a potato",
+ "description": "Farmer, sweep or singer? Which potato is the fake? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The statue's stone nose hides among the potatoes. Scene two shows the nose: narrow on top, two nostrils side by side at the bottom. All fourteen real potatoes have one eye or two eyes in different heights, never side by side. Only the fourth potato of the singer has two nostrils next to each other, so she stole it. Umbrella: on the right counter in the contest scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the statue's nose.",
+   "bg": "day",
+   "shake": true,
+   "props": [
+    {
+     "t": "statue",
+     "x": 0.5,
+     "y": 1290,
+     "s": 1.15,
+     "nose": "dashed",
+     "text": "OUR FOUNDER"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "This was the nose. A local landmark.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "statue",
+     "x": 0.36,
+     "y": 1290,
+     "s": 1.15,
+     "nose": true,
+     "text": "OUR FOUNDER"
+    },
+    {
+     "t": "board",
+     "x": 0.36,
+     "y": 1100,
+     "text": "BEFORE",
+     "size": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.85,
+     "scale": 1.2,
+     "emote": "point_left",
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  },
+  {
+   "text": "The same day, the town held its potato contest.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 600,
+     "text": "POTATO CONTEST",
+     "size": 72
+    },
+    {
+     "t": "counter",
+     "x": 0.17,
+     "y": 1150,
+     "w": 300,
+     "h": 112,
+     "items": [
+      "potato1",
+      "potato2",
+      "potato3"
+     ],
+     "px": 8,
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "front": true
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1150,
+     "w": 300,
+     "h": 112,
+     "items": [
+      "potato4",
+      "potato1",
+      "potato2"
+     ],
+     "px": 8,
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "front": true
+    },
+    {
+     "t": "counter",
+     "x": 0.83,
+     "y": 1150,
+     "w": 300,
+     "h": 112,
+     "items": [
+      "potato3",
+      "potato4",
+      null
+     ],
+     "px": 8,
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "front": true
+    },
+    {
+     "t": "umbrella",
+     "x": 0.922,
+     "y": 1108,
+     "px": 7,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      96,
+      132,
+      190
+     ],
+     "beard": [
+      196,
+      120,
+      60
+     ],
+     "hair": [
+      196,
+      120,
+      60
+     ],
+     "x": 0.17,
+     "scale": 1.15,
+     "y": 1200
+    },
+    {
+     "hat": "top",
+     "color": [
+      58,
+      58,
+      72
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "x": 0.5,
+     "scale": 1.15,
+     "y": 1200
+    },
+    {
+     "hat": "long",
+     "color": [
+      206,
+      60,
+      96
+     ],
+     "medal": true,
+     "x": 0.83,
+     "scale": 1.15,
+     "y": 1200
+    }
+   ]
+  },
+  {
+   "text": "Mine are ugly. So am I. We are happy.",
+   "bg": "day",
+   "voice": "am_onyx",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1130,
+     "h": 170,
+     "items": [
+      "potato3",
+      "potato1",
+      "potato4",
+      "potato2",
+      "potato1"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      96,
+      132,
+      190
+     ],
+     "beard": [
+      196,
+      120,
+      60
+     ],
+     "hair": [
+      196,
+      120,
+      60
+     ],
+     "tag": "FARMER",
+     "x": 0.5,
+     "y": 1170,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Mine grew in a chimney. Very rare.",
+   "bg": "day",
+   "voice": "bm_fable",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1130,
+     "h": 170,
+     "items": [
+      "potato4",
+      "potato2",
+      "potato1",
+      "potato3",
+      "potato4"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      58,
+      58,
+      72
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "tag": "SWEEP",
+     "x": 0.5,
+     "y": 1170,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I sing to mine. They cannot leave.",
+   "bg": "day",
+   "voice": "af_kore",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1130,
+     "h": 170,
+     "items": [
+      "potato2",
+      "potato4",
+      "potato3",
+      "nose",
+      "potato1"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      206,
+      60,
+      96
+     ],
+     "medal": true,
+     "tag": "SINGER",
+     "x": 0.5,
+     "y": 1170,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Stop. One of these is no potato.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "day",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "sprite",
+     "name": "magnifier",
+     "x": 0.8,
+     "y": 930,
+     "px": 26
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.38,
+     "scale": 1.9,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "Which one?",
+   "bg": "room",
+   "countdown": 4,
+   "cd_y": 432,
+   "props": [
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 690,
+     "h": 64,
+     "items": [
+      "potato3",
+      "potato1",
+      "potato4",
+      "potato2",
+      "potato1"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": false,
+     "label": "FARMER"
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 930,
+     "h": 64,
+     "items": [
+      "potato4",
+      "potato2",
+      "potato1",
+      "potato3",
+      "potato4"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": false,
+     "label": "SWEEP"
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1170,
+     "h": 64,
+     "items": [
+      "potato2",
+      "potato4",
+      "potato3",
+      "nose",
+      "potato1"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": false,
+     "label": "SINGER"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The singer. Potatoes do not have nostrils.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 690,
+     "h": 64,
+     "items": [
+      "potato3",
+      "potato1",
+      "potato4",
+      "potato2",
+      "potato1"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": false,
+     "label": "FARMER"
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 930,
+     "h": 64,
+     "items": [
+      "potato4",
+      "potato2",
+      "potato1",
+      "potato3",
+      "potato4"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": false,
+     "label": "SWEEP"
+    },
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1170,
+     "h": 64,
+     "items": [
+      "potato2",
+      "potato4",
+      "potato3",
+      "nose",
+      "potato1"
+     ],
+     "pal": {
+      "T": [
+       196,
+       148,
+       92
+      ],
+      "H": [
+       160,
+       114,
+       66
+      ],
+      "N": [
+       84,
+       54,
+       34
+      ]
+     },
+     "px": 14,
+     "front": false,
+     "label": "SINGER"
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.68,
+    "y": 1110,
+    "z": 2.0
+   },
+   "circle": {
+    "x": 0.681,
+    "y": 1112,
+    "r": 95
+   }
+  },
+  {
+   "text": "It came second. By a nose.",
+   "voice": "af_kore",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "nose",
+     "x": 0.83,
+     "y": 1000,
+     "px": 18,
+     "pal": {
+      "T": [
+       212,
+       217,
+       230
+      ],
+      "H": [
+       146,
+       152,
+       174
+      ],
+      "N": [
+       40,
+       40,
+       60
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      206,
+      60,
+      96
+     ],
+     "medal": true,
+     "tag": "SINGER",
+     "x": 0.42,
+     "scale": 1.8,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.3,
+   "stamp_size": 120
+  },
+  {
+   "text": "Deputy Goat won. He ate the competition.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "podium",
+     "x": 0.5,
+     "y": 1290
+    },
+    {
+     "t": "deputy",
+     "x": 0.49,
+     "lift": 196,
+     "chew": true
+    },
+    {
+     "t": "sprite",
+     "name": "nose",
+     "x": 0.222,
+     "y": 1068,
+     "px": 18,
+     "pal": {
+      "T": [
+       212,
+       217,
+       230
+      ],
+      "H": [
+       146,
+       152,
+       174
+      ],
+      "N": [
+       40,
+       40,
+       60
+      ]
+     }
+    },
+    {
+     "t": "umbrella",
+     "x": 0.778,
+     "y": 1100,
+     "px": 15
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The yellow umbrella came third. Did you spot it?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.36,
+     "y": 1060,
+     "px": 22
+    },
+    {
+     "t": "counter",
+     "x": 0.36,
+     "y": 1190,
+     "w": 330,
+     "h": 100,
+     "label": "3RD PLACE",
+     "size": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.79,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

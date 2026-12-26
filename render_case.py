@@ -49,6 +49,12 @@ SPRITES = {
     "magnifier": [".KKKK...", "KCCCCK..", "KCWCCK..", "KCCCCK..", ".KKKK...", "....NN..", ".....NN.", "......NN"],
     "egg": ["..WW..", ".WWWW.", "WWWWWW", "WWLWWW", "WWWWWW", ".WWWW."],
     "cherry": ["......D..", ".....D...", "....D....", "..RRRRR..", ".RRWRRRR.", ".RWRRRRR.", ".RRRRRRR.", ".RRRRRRR.", "..RRRRR.."],
+    # potatoes: T skin, H shade, N eyes; only the nose has two nostrils side by side
+    "potato1": ["..TTTT...", ".TTTTTTT.", "TTNTTTTTT", "TTTTTTTTT", "TTTTTTNTT", "HTTTTTTTT", ".HHTTTTT.", "..HHHH..."],
+    "potato2": ["...TTTT..", "..TTTTTT.", "..TTTTTT.", ".TTTTTTTT", "TTNNTTTTT", "TTNNTTTTT", "HTTTTTTT.", ".HHHHTT.."],
+    "potato3": [".TTTTT...", "TTTTTTT..", "TTTTTTTT.", "HTTTNTTTT", "HTTTTTTTT", ".HTTTTTTT", "..HTTTTT.", "...HHHH.."],
+    "potato4": ["...TTT...", "..TTTTT..", "..NNTTT..", ".TNNTTTT.", "TTTTTTTTT", "TTTTTNNTT", "HHTTTNNTT", ".HHHHHHT."],
+    "nose": ["...TTT...", "..TTTTT..", "..TTTTT..", ".TTTTTTT.", "TTTTTTTTT", "TTNNTNNTT", "HTNNTNNTT", ".HHH.HHH."],
     "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
 }
 
@@ -384,6 +390,13 @@ def deputy_goat(d, x, t, chew=False, still=False):
     if chew:
         o = 6 + 8 * abs(math.sin(t * 16))
         d.rectangle([x + 84, 1140 - b, x + 104, 1140 - b + o], fill=(120, 30, 40))
+
+
+def lifted_goat(d, p, x, t):
+    """Deputy Goat standing lift pixels higher (on a podium)"""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    deputy_goat(ImageDraw.Draw(lay), x, t, p.get("chew", False), p.get("still", False))
+    d._image.paste(lay, (0, -int(p["lift"])), lay)
 
 
 # ---------------------------------------------------------------- props
@@ -813,8 +826,59 @@ def prop(d, p, t, local, dur):
         d.rectangle([x - w / 2 + 12, y + 26, x + w / 2 - 12, p.get("base", 1300)], fill=(170, 176, 198))
         if p.get("text"):
             d.text((x, y + 13), p["text"], font=font(p.get("size", 26)), fill=INK, anchor="mm")
+    elif k == "statue":  # stone bust on a base, y = ground, s = size, nose True, False or "dashed", text on the base
+        s = p.get("s", 1)
+        st, dk, lt = (186, 192, 208), (146, 152, 174), (212, 217, 230)
+        d.rectangle([x - 190 * s, y - 130 * s, x + 190 * s, y], fill=dk, outline=INK, width=5)
+        d.rectangle([x - 215 * s, y - 160 * s, x + 215 * s, y - 126 * s], fill=st, outline=INK, width=5)
+        d.rectangle([x - 180 * s, y - 250 * s, x + 180 * s, y - 160 * s], fill=st)
+        d.rectangle([x - 70 * s, y - 300 * s, x + 70 * s, y - 250 * s], fill=dk)
+        h0, h1 = y - 640 * s, y - 280 * s  # head
+        d.rectangle([x - 150 * s, h0, x + 150 * s, h1], fill=st)
+        d.rectangle([x - 166 * s, h0 - 34 * s, x + 166 * s, h0 + 46 * s], fill=lt)
+        for sx in (-1, 1):
+            d.rectangle([x + sx * 158 * s - 14 * s, h0, x + sx * 158 * s + 14 * s, h0 + 190 * s], fill=lt)
+            d.rectangle([x + sx * 84 * s - 40 * s, h0 + 84 * s, x + sx * 84 * s + 40 * s, h0 + 98 * s], fill=dk)
+            d.rectangle([x + sx * 84 * s - 24 * s, h0 + 112 * s, x + sx * 84 * s + 24 * s, h0 + 146 * s], fill=(236, 240, 248))
+            d.rectangle([x + sx * 84 * s - 10 * s, h0 + 116 * s, x + sx * 84 * s + 10 * s, h0 + 146 * s], fill=INK)
+        d.rectangle([x - 62 * s, h0 + 296 * s, x + 62 * s, h0 + 312 * s], fill=INK)
+        ny = h0 + 196 * s
+        if p.get("nose", True) is True:
+            sprite(d, x, ny, "nose", 18 * s, {"T": lt, "H": dk, "N": INK})
+        else:
+            d.rectangle([x - 44 * s, ny - 40 * s, x + 44 * s, ny + 54 * s], fill=dk)
+            for a, b, c, e in ((-44, -40, -20, -16), (16, -40, 44, -22), (-44, 30, -26, 54), (22, 36, 44, 54)):
+                d.rectangle([x + a * s, ny + b * s, x + c * s, ny + e * s], fill=st)
+            dashed(d, [(x - 34 * s, ny - 76 * s), (x + 34 * s, ny - 76 * s), (x + 84 * s, ny + 72 * s), (x - 84 * s, ny + 72 * s)], width=7, dash=16)
+        if p.get("text"):
+            d.text((x, y - 64 * s), p["text"], font=font(int(p.get("size", 44))), fill=(250, 250, 250), anchor="mm")
+    elif k == "counter":  # wooden counter or shelf, y = top edge, h, items = sprites standing on it, px, label
+        w, h, px = p.get("w", 980), p.get("h", 140), p.get("px", 14)
+        items = p.get("items", [])
+        for i, n in enumerate(items):
+            if n:
+                sprite(d, x + (i - (len(items) - 1) / 2) * w / max(1, len(items)), y - len(SPRITES[n]) * px / 2, n, px, p.get("pal"))
+        d.rectangle([x - w / 2, y, x + w / 2, y + h], fill=(150, 100, 60), outline=(96, 60, 36), width=6)
+        for yy in range(int(y + 48), int(y + h - 10), 48):
+            d.rectangle([x - w / 2 + 6, yy, x + w / 2 - 6, yy + 6], fill=(120, 78, 46))
+        if p.get("label"):
+            f = font(p.get("size", 36))
+            tw = d.textlength(p["label"], font=f)
+            d.rectangle([x - tw / 2 - 18, y + h / 2 - 27, x + tw / 2 + 18, y + h / 2 + 27], fill=(250, 250, 250), outline=INK, width=5)
+            d.text((x, y + h / 2), p["label"], font=f, fill=INK, anchor="mm")
+    elif k == "podium":  # winners' podium 2, 1, 3; y = ground
+        for sx, hh, lab, col in ((-1, 150, "2", (200, 205, 220)), (1, 100, "3", (206, 150, 96)), (0, 220, "1", YELLOW)):
+            a = x + sx * 300
+            d.rectangle([a - 150, y - hh, a + 150, y], fill=col, outline=INK, width=6)
+            d.text((a, y - hh / 2), lab, font=font(90), fill=INK, anchor="mm")
+    elif k == "bunting":  # string of coloured flags, y = height
+        d.line([(0, y), (W / 2, y + 40), (W, y)], fill=(250, 250, 250), width=5)
+        for i in range(12):
+            a = 45 + i * 90
+            b = y + 40 * (1 - abs(a - W / 2) / (W / 2))
+            d.polygon([(a - 30, b), (a + 30, b), (a, b + 58)], fill=((214, 54, 54), (70, 130, 220), (250, 250, 250), (84, 170, 90))[i % 4])
     elif k == "deputy":
-        deputy_goat(d, x, t, p.get("chew", False))
+        deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
         getattr(R, k)(d, x, t)
     elif k == "tent":
