@@ -1,9 +1,9 @@
 {
  "request": {
   "mode": "check",
-  "at": "2026-12-26T21:45:33+00:00"
+  "at": "2026-12-26T22:02:45+00:00"
  },
- "status": "failed",
- "detail": "login refused: HTTP 401 unauthorized_client: Unauthorized | client test: HTTP 400 invalid_grant: Bad Request | YT_CLIENT_ID looks like a client id, YT_CLIENT_SECRET like a client secret, YT_REFRESH_TOKEN like a refresh token",
- "at": "2026-12-26T21:46:00+00:00"
+ "status": "ok",
+ "detail": "login works, channel is Weird Town Tales",
+ "at": "2026-12-26T22:03:17+00:00"
 }
