@@ -2,9 +2,11 @@
 """Publish the next unpublished case, exactly once.
 
 usage: WEBHOOK_URL=... python3 publish.py [--dry-run]
-       python3 publish.py --requeue NNN-slug    put the newest logged case back (only if it never appeared on the channel)
+       python3 publish.py --requeue NNN-slug            put the newest logged case back (only if it never appeared on the channel)
+       python3 publish.py --requeue NNN-slug --failed   same, right away, when Zapier already reports the run as failed
 Order matters: the case is marked in published.json and pushed BEFORE the upload call, so a crash can
 skip a case but can never upload it twice. The webhook address is never stored in this public repo.
+attempts.json lists every upload call, also failed ones: they count for the 24 hour limit, so a requeue never removes them.
 """
 import datetime, glob, json, math, os, subprocess, sys, time
 from zoneinfo import ZoneInfo
@@ -15,7 +17,8 @@ DRY = "--dry-run" in sys.argv
 BERLIN = ZoneInfo("Europe/Berlin")
 START = datetime.date(2026, 12, 23)  # first day of the series
 MAX_PER_DAY = 5
-MAX_PER_24H = 5     # Zapier free plan: 5 YouTube uploads in any 24 hours, more are rejected and lost
+MAX_PER_24H = 5     # Zapier free plan: 5 YouTube upload attempts in 24 hours, failed ones count too, more are rejected
+MARGIN_S = 20       # safety margin for the 24 hour limit, small so that the slots do not drift from day to day
 MIN_GAP_MIN = 90    # two uploads close together compete with each other
 MAX_WAIT_S = 480    # a slot that is only minutes too early waits instead of being skipped
 
@@ -67,11 +70,12 @@ pub = json.load(open("published.json"))
 now = datetime.datetime.now(datetime.timezone.utc)
 today = now.astimezone(BERLIN).date()
 when = {k: datetime.datetime.fromisoformat(v) for k, v in pub.items()}
+attempts = json.load(open("attempts.json"))
 if "--requeue" in sys.argv:
     key = sys.argv[sys.argv.index("--requeue") + 1]
     if key not in when or when[key] != max(when.values()):
         sys.exit("STOP: only the newest logged case can be put back")
-    if (now - when[key]).total_seconds() < 3600:
+    if (now - when[key]).total_seconds() < 3600 and "--failed" not in sys.argv:
         sys.exit("STOP: younger than 60 minutes, the upload may still be running")
     del pub[key]
     json.dump(pub, open("published.json", "w"), indent=1)
@@ -90,11 +94,12 @@ if when and not DRY:
     last = max(when.values())
     if (now - last).total_seconds() < MIN_GAP_MIN * 60:
         sys.exit(f"STOP: a case was already published at {last.isoformat()}, less than {MIN_GAP_MIN} minutes ago")
-    recent = sorted(v for v in when.values() if (now - v).total_seconds() < 86400 + 60)
+    tried = sorted(datetime.datetime.fromisoformat(a) for a in attempts)
+    recent = [v for v in tried if (now - v).total_seconds() < 86400 + MARGIN_S]
     if len(recent) >= MAX_PER_24H:
-        wait = (recent[-MAX_PER_24H] - now).total_seconds() + 86400 + 60
+        wait = (recent[-MAX_PER_24H] - now).total_seconds() + 86400 + MARGIN_S
         if wait > MAX_WAIT_S:
-            sys.exit(f"STOP: {MAX_PER_24H} uploads in the last 24 hours, next one possible in {wait / 60:.0f} minutes")
+            sys.exit(f"STOP: {MAX_PER_24H} upload attempts in the last 24 hours, next one possible in {wait / 60:.0f} minutes")
         print(f"waiting {wait:.0f} s for the 24 hour upload limit", flush=True)
         time.sleep(max(wait, 0))
         now = datetime.datetime.now(datetime.timezone.utc)
@@ -124,7 +129,8 @@ if DRY:
 hook = os.environ["WEBHOOK_URL"]
 pub[key] = now.isoformat(timespec="seconds")
 json.dump(pub, open("published.json", "w"), indent=1)
-git("add", "published.json")
+json.dump((attempts + [pub[key]])[-30:], open("attempts.json", "w"), indent=1)
+git("add", "published.json", "attempts.json")
 git("commit", "-m", f"Publish case {key}")
 git("push", "origin", "HEAD:main")
 r = curl("-m", "90", "-X", "POST", hook, "-H", "Content-Type: application/json", "-d", json.dumps(body))
