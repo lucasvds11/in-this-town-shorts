@@ -17,7 +17,7 @@ Read cases 001 to 010 before writing. They are the approved reference.
 6. Then one dry joke from the culprit. Short, deadpan, confident. "It was overdue." "It is a very bright cat."
 7. The last scene is about the yellow umbrella and asks something people can answer in the comments. The umbrella is really hidden in one earlier scene, or shown in the last one. The banner FOLLOW FOR CASE #N+1 is added automatically.
 8. 55 to 85 spoken words, 9 to 12 scenes, at most 12 words per scene, captions at most 3 lines.
-9. Never use the same puzzle type twice within four cases, and change setting, cast and structure too. No case may feel like a template with new words.
+9. Never use the same puzzle type twice within eight cases (five go out per day), and change setting, cast and structure too. No case may feel like a template with new words.
 10. Teens and adults: dry humour, no baby talk, nobody hurt, no weapons, no blood, no brands, no real people, no politics, no religion.
 
 ## Puzzle types
