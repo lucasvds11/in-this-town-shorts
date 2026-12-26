@@ -1,0 +1,9 @@
+{
+ "request": {
+  "mode": "check",
+  "at": "2026-12-26T21:10:00+00:00"
+ },
+ "status": "failed",
+ "detail": "secrets missing: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN",
+ "at": "2026-12-26T21:05:07+00:00"
+}
