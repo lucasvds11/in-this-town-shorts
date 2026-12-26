@@ -1,0 +1,869 @@
+{
+ "case": 18,
+ "slug": "wax-pants",
+ "title": "This wax museum has one figure too many",
+ "description": "King, wizard, astronaut or pirate? Who is still breathing? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The doors were locked, so the thief is one of the four figures. Detective Dot lets a donut swing in front of them. The king, the wizard and the astronaut always stare straight ahead. Only the pirate's eyes follow the donut, so he is alive. Umbrella: in the wizard's hand in the first group picture (scene three).",
+ "scenes": [
+  {
+   "text": "Someone stole the wax king's pants.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1240,
+     "w": 420,
+     "base": 1320
+    }
+   ],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      170,
+      40,
+      60
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "pants": [
+      255,
+      214,
+      170
+     ],
+     "boxers": true,
+     "wax": true,
+     "tag": "KING",
+     "x": 0.5,
+     "emote": "idle",
+     "scale": 2.0,
+     "y": 1240
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "The doors were locked. The thief never got out.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "cottage",
+     "x": 0.36,
+     "y": 1240,
+     "s": 1.3,
+     "color": [
+      176,
+      96,
+      110
+     ],
+     "roof": [
+      70,
+      50,
+      80
+     ],
+     "door": [
+      84,
+      60,
+      50
+     ],
+     "plate": "WAX MUSEUM",
+     "size": 40
+    },
+    {
+     "t": "board",
+     "x": 0.36,
+     "y": 1180,
+     "text": "LOCKED",
+     "size": 36
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.83,
+     "emote": "idle",
+     "scale": 1.3
+    }
+   ]
+  },
+  {
+   "text": "Inside, we found only four wax figures.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.14,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.38,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.62,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.86,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "umbrella",
+     "x": 0.473,
+     "y": 1100,
+     "px": 5,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      170,
+      40,
+      60
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "pants": [
+      255,
+      214,
+      170
+     ],
+     "boxers": true,
+     "wax": true,
+     "tag": "KING",
+     "x": 0.14,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "wizard",
+     "color": [
+      66,
+      84,
+      180
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "wax": true,
+     "tag": "WIZARD",
+     "x": 0.38,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "helmet",
+     "color": [
+      214,
+      220,
+      236
+     ],
+     "pants": [
+      190,
+      196,
+      214
+     ],
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "wax": true,
+     "tag": "ASTRONAUT",
+     "tag_size": 29,
+     "x": 0.62,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "pirate",
+     "color": [
+      60,
+      120,
+      120
+     ],
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "tag": "PIRATE",
+     "still": true,
+     "x": 0.86,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    }
+   ]
+  },
+  {
+   "text": "Good morning, gentlemen. Would anybody like a donut?",
+   "bg": "museum",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "donut",
+     "x": 0.8,
+     "y": 950,
+     "px": 17
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.38,
+     "emote": "point",
+     "scale": 1.8,
+     "y": 1235
+    }
+   ]
+  },
+  {
+   "text": "Nobody moved. Well, almost nobody.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.14,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.38,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.62,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.86,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "sprite",
+     "name": "donut",
+     "x": 0.5,
+     "y": 700,
+     "px": 14,
+     "swing": 0.33
+    }
+   ],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      170,
+      40,
+      60
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "pants": [
+      255,
+      214,
+      170
+     ],
+     "boxers": true,
+     "wax": true,
+     "tag": "KING",
+     "x": 0.14,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "wizard",
+     "color": [
+      66,
+      84,
+      180
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "wax": true,
+     "tag": "WIZARD",
+     "x": 0.38,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "helmet",
+     "color": [
+      214,
+      220,
+      236
+     ],
+     "pants": [
+      190,
+      196,
+      214
+     ],
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "wax": true,
+     "tag": "ASTRONAUT",
+     "tag_size": 29,
+     "x": 0.62,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "pirate",
+     "color": [
+      60,
+      120,
+      120
+     ],
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "tag": "PIRATE",
+     "still": true,
+     "follow": 2.3,
+     "x": 0.86,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    }
+   ]
+  },
+  {
+   "text": "Who is not made of wax?",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.14,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.38,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.62,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.86,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "sprite",
+     "name": "donut",
+     "x": 0.5,
+     "y": 700,
+     "px": 14,
+     "swing": 0.33
+    }
+   ],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      170,
+      40,
+      60
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "pants": [
+      255,
+      214,
+      170
+     ],
+     "boxers": true,
+     "wax": true,
+     "tag": "KING",
+     "x": 0.14,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "wizard",
+     "color": [
+      66,
+      84,
+      180
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "wax": true,
+     "tag": "WIZARD",
+     "x": 0.38,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "helmet",
+     "color": [
+      214,
+      220,
+      236
+     ],
+     "pants": [
+      190,
+      196,
+      214
+     ],
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "wax": true,
+     "tag": "ASTRONAUT",
+     "tag_size": 29,
+     "x": 0.62,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "pirate",
+     "color": [
+      60,
+      120,
+      120
+     ],
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "tag": "PIRATE",
+     "still": true,
+     "follow": 2.3,
+     "x": 0.86,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    }
+   ],
+   "countdown": 4,
+   "cd_y": 450
+  },
+  {
+   "text": "The pirate. Wax does not watch donuts.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.14,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.38,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.62,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "plinth",
+     "x": 0.86,
+     "y": 1240,
+     "w": 236,
+     "base": 1310
+    },
+    {
+     "t": "sprite",
+     "name": "donut",
+     "x": 0.5,
+     "y": 700,
+     "px": 14,
+     "swing": 0.33
+    }
+   ],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      170,
+      40,
+      60
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "pants": [
+      255,
+      214,
+      170
+     ],
+     "boxers": true,
+     "wax": true,
+     "tag": "KING",
+     "x": 0.14,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "wizard",
+     "color": [
+      66,
+      84,
+      180
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "wax": true,
+     "tag": "WIZARD",
+     "x": 0.38,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "helmet",
+     "color": [
+      214,
+      220,
+      236
+     ],
+     "pants": [
+      190,
+      196,
+      214
+     ],
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "wax": true,
+     "tag": "ASTRONAUT",
+     "tag_size": 29,
+     "x": 0.62,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    },
+    {
+     "hat": "pirate",
+     "color": [
+      60,
+      120,
+      120
+     ],
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "tag": "PIRATE",
+     "still": true,
+     "follow": 2.3,
+     "x": 0.86,
+     "emote": "idle",
+     "scale": 1.2,
+     "y": 1240
+    }
+   ],
+   "zoom": {
+    "x": 0.86,
+    "y": 1000,
+    "z": 1.8
+   },
+   "circle": {
+    "x": 0.86,
+    "y": 950,
+    "r": 105
+   }
+  },
+  {
+   "text": "He wore the king's pants under his own.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.83,
+     "y": 1110,
+     "px": 15,
+     "grid": [
+      "YYYYYYYY",
+      "VVVVVVVV",
+      "VVVVVVVV",
+      "VVVVVVVV",
+      "VVV..VVV",
+      "VVV..VVV",
+      "VVV..VVV",
+      "VVV..VVV",
+      "VVV..VVV"
+     ],
+     "pal": {
+      "V": [
+       120,
+       60,
+       150
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "pirate",
+     "color": [
+      60,
+      120,
+      120
+     ],
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "tag": "PIRATE",
+     "x": 0.45,
+     "emote": "arrest",
+     "scale": 1.7
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.2,
+   "stamp_size": 130
+  },
+  {
+   "text": "I have been here since Tuesday. Nobody asked.",
+   "bg": "museum",
+   "voice": "am_eric",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "donut",
+     "x": 0.84,
+     "y": 1040,
+     "px": 12
+    }
+   ],
+   "chars": [
+    {
+     "hat": "pirate",
+     "color": [
+      60,
+      120,
+      120
+     ],
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "tag": "PIRATE",
+     "x": 0.45,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ]
+  },
+  {
+   "text": "The king got his pants back. He said nothing.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.35,
+     "y": 1240,
+     "w": 330,
+     "base": 1320
+    }
+   ],
+   "chars": [
+    {
+     "hat": "crown",
+     "color": [
+      170,
+      40,
+      60
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "pants": [
+      120,
+      60,
+      150
+     ],
+     "boxers": false,
+     "wax": true,
+     "tag": "KING",
+     "x": 0.35,
+     "emote": "idle",
+     "scale": 1.6,
+     "y": 1240
+    },
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "emote": "idle",
+     "scale": 1.4,
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "One figure held a yellow umbrella. Which one?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "lamp",
+     "x": 0.16
+    },
+    {
+     "t": "umbrella",
+     "x": 0.45,
+     "y": 1170,
+     "px": 15
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.8,
+     "emote": "idle",
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

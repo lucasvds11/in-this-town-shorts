@@ -22,7 +22,7 @@ Read cases 001 to 010 before writing. They are the approved reference.
 
 ## Puzzle types
 
-contradiction with a stated time or fact (001, 008), odd shadow or reflection (002), memory: what is missing (003), follow the trace (004), spot the impostor against a reference (005), match the mark (006), fake photo (007), count the evidence (009), the victim did it (010), wet or dry (011), who is not surprised (012), a clue from the first scene (013), wrong weight (014), map and route (015), order of events (016), two suspects who blame each other (017).
+contradiction with a stated time or fact (001, 008), odd shadow or reflection (002), memory: what is missing (003), follow the trace (004), spot the impostor against a reference (005), match the mark (006), fake photo (007), count the evidence (009), the victim did it (010), wet or dry (011), who is not surprised (012), a clue from the first scene (013), wrong weight (014), map and route (015), order of events (016), two suspects who blame each other (017), living statue: whose eyes move (018).
 Not used yet: which object does not belong, mirror writing, a sign with a mistake.
 
 ## Cast (keep look, tag and voice)
@@ -56,10 +56,12 @@ x is a fraction of the width (0 to 1), y is a pixel (0 to 1920). People stand at
 
 bg: day, dusk, night, snow, lineup, museum, room, cutaway (inside left, street right), dark.
 
-Person: `x`, `emote` (idle, talk, shock, arrest, point, point_left, smile), `color`, `hat`, `hair`, `beard`, `mustache`, `glasses`, `monocle` (left, right), `apron`, `coat`, `medal`, `bag` (plain, moon), `shoes` [[r,g,b] or null, same], `pants`, `shadow` (human, goat), `sweat`, `look` (-1, 0, 1), `tag`, `tag_size`, `bubble` (use \n for two lines), `scale` (1.5 in groups, 1.9 alone), `y`, `still`.
+More hats: crown, straw, pirate, wizard, helmet (astronaut).
+
+Person: `x`, `emote` (idle, talk, shock, arrest, point, point_left, smile), `color`, `hat`, `hair`, `beard`, `mustache`, `glasses`, `monocle` (left, right), `apron`, `coat`, `medal`, `bag` (plain, moon), `shoes` [[r,g,b] or null, same], `pants`, `shadow` (human, goat), `sweat`, `look` (-1, 0, 1), `tag`, `tag_size`, `bubble` (use \n for two lines), `wax` (never moves or blinks), `follow` (eyes follow a swinging sprite, 2.2 is clear), `boxers`, `scale` (1.5 in groups, 1.9 alone), `y`, `still`.
 Left and right on screen are mirrored for the person: `shoes[0]` is on the left of the picture, which is the person's right foot.
 
-Props (`t`): umbrella (x, y, px, bitten), sprite, board (text, size), sign, moon, chalk_moon, lamp, clocktower (hands "9:00" or null), house (color, door, snow), footprints (from, to, n), snowman, chalk_snowman, tub, table (w), shelf (6 items), photo, portrait, face (missing tooth 0 to 4), bite_plate (ridge), cheese_mayor, napkins, wall_window (broken, shards street or inside), pedestal (empty), eyes, bars, tent, boat, goat, pony, deputy (chew), puddle (w, drops), map (y, h, places [[name, fx, fy, colour]], route, umbrella), river (missing), bridge (s), icecream (y, s, melt 0 to 1, cherry, empty), cottage (y, s, windows, color, roof, door, plate, pots, umbrella in a window), fountain (y, s, missing). `"front": true` draws a prop in front of the people.
+Props (`t`): umbrella (x, y, px, bitten), sprite, board (text, size), sign, moon, chalk_moon, lamp, clocktower (hands "9:00" or null), house (color, door, snow), footprints (from, to, n), snowman, chalk_snowman, tub, table (w), shelf (6 items), photo, portrait, face (missing tooth 0 to 4), bite_plate (ridge), cheese_mayor, napkins, wall_window (broken, shards street or inside), pedestal (empty), eyes, bars, tent, boat, goat, pony, deputy (chew), puddle (w, drops), map (y, h, places [[name, fx, fy, colour]], route, umbrella), river (missing), bridge (s), icecream (y, s, melt 0 to 1, cherry, empty), cottage (y, s, windows, color, roof, door, plate, pots, umbrella in a window), fountain (y, s, missing), plinth (y, w, base, text). A sprite with `swing` hangs on a string and moves left and right. `"front": true` draws a prop in front of the people.
 
 Sprite names: umbrella, crown, vase, teapot, fish, cactus, trumpet, pickle, donut, napkin, shoe, book, cat, soup, carrot, key, cheese, cake, magnifier, egg, paint, cherry.
 Anything else can be drawn inside the JSON, so no case is limited to this list:

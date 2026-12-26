@@ -15,6 +15,7 @@ from render import W, H, FPS, HORIZON, FOOT, font
 INK = (40, 40, 60)
 YELLOW = (255, 210, 40)
 SKIN = (255, 214, 170)
+SWING = 2.2  # speed of a swinging sprite and of the eyes that follow it
 
 # ---------------------------------------------------------------- sprites
 PAL = {
@@ -163,6 +164,22 @@ def hat(d, kind, x, ht, hw, u):
     elif kind == "bun":
         d.rectangle([x - 30 * u, top - 40 * u, x + 30 * u, top + 6 * u], fill=(120, 120, 134))
         d.rectangle([x - hw * .5, top, x + hw * .5, top + 24 * u], fill=(120, 120, 134))
+    elif kind == "pirate":
+        d.rectangle([x - hw * .74, top - 22 * u, x + hw * .74, top + 12 * u], fill=(34, 32, 48))
+        d.rectangle([x - hw * .5, top - 48 * u, x + hw * .5, top - 18 * u], fill=(34, 32, 48))
+        d.rectangle([x - hw * .74, top + 6 * u, x + hw * .74, top + 13 * u], fill=(214, 54, 54))
+        d.rectangle([x - 13 * u, top - 38 * u, x + 13 * u, top - 16 * u], fill=(245, 245, 245))
+        d.rectangle([x - 7 * u, top - 16 * u, x + 7 * u, top - 8 * u], fill=(245, 245, 245))
+    elif kind == "wizard":
+        for i, w in enumerate((.5, .38, .26, .14)):
+            d.rectangle([x - hw * w, top - (i + 1) * 30 * u, x + hw * w, top - i * 30 * u + 1], fill=(66, 84, 180))
+        for a, b in ((-18, 20), (12, 48), (-4, 78)):
+            d.rectangle([x + (a - 5) * u, top - (b + 5) * u, x + (a + 5) * u, top - (b - 5) * u], fill=(240, 244, 255))
+        d.rectangle([x - hw * .7, top - 2 * u, x + hw * .7, top + 12 * u], fill=(50, 64, 146))
+    elif kind == "helmet":  # astronaut, open visor
+        d.rectangle([x - hw * .66, top - 26 * u, x + hw * .66, top + hw * 1.04], outline=(226, 230, 242), width=max(4, int(17 * u)))
+        d.rectangle([x + hw * .4, top - 62 * u, x + hw * .4 + 7 * u, top - 24 * u], fill=(160, 165, 185))
+        d.rectangle([x + hw * .4 - 6 * u, top - 74 * u, x + hw * .4 + 13 * u, top - 56 * u], fill=(214, 54, 54))
     elif kind == "straw":
         d.rectangle([x - hw * .42, top - 42 * u, x + hw * .42, top + 4 * u], fill=(226, 200, 140))
         d.rectangle([x - hw * .42, top - 14 * u, x + hw * .42, top - 2 * u], fill=(90, 140, 90))
@@ -194,7 +211,7 @@ def character(d, c, t, wall=False):
     u = s / 1.5
     color = tuple(c.get("color", [200, 80, 80]))
     emote = c.get("emote", "idle")
-    bob = 0 if c.get("still") else math.sin(t * 6 + x * .01) * 5 * u
+    bob = 0 if c.get("still") or c.get("wax") else math.sin(t * 6 + x * .01) * 5 * u
     foot = c.get("y", FOOT) + bob
     lw, lh, bw, bh, hw = 38 * s, 80 * s, 96 * s, 130 * s, 92 * s
     top = foot - lh - bh
@@ -231,6 +248,10 @@ def character(d, c, t, wall=False):
             d.rectangle([bx + 10 * u, top - 20 * u, bx + 24 * u, top - 8 * u], fill=(230, 208, 130))
         d.rectangle([bx - 6 * u, top + 6 * u, bx + 62 * u, top + 130 * u], fill=(120, 76, 50))
         d.rectangle([bx + 6 * u, top + 60 * u, bx + 50 * u, top + 110 * u], fill=(94, 58, 38))
+    if c.get("boxers"):  # white shorts with red dots
+        d.rectangle([x - lw - 8 * u, foot - lh, x + lw + 8 * u, foot - lh * .5], fill=(250, 250, 250), outline=INK, width=max(3, int(4 * u)))
+        for a, b in ((-.6, .86), (-.15, .68), (.3, .86), (.72, .66)):
+            d.rectangle([x + a * lw - 6 * u, foot - lh * b - 6 * u, x + a * lw + 6 * u, foot - lh * b + 6 * u], fill=(226, 60, 70))
     d.rectangle([x - bw / 2, top, x + bw / 2, top + bh], fill=color)
     if c.get("coat"):  # trench coat
         d.rectangle([x - bw / 2, top + bh, x + bw / 2, top + bh + 34 * u], fill=color)
@@ -269,7 +290,9 @@ def character(d, c, t, wall=False):
     d.rectangle([x - hw / 2, ht, x + hw / 2, ht + 22 * u], fill=tuple(c.get("hair", [70, 50, 40])))
     ey = ht + hw * .42
     look = c.get("look", 0) * 7 * u
-    blink = (t * .9 + x * .013) % 3.1 < .12
+    if c.get("follow"):  # the eyes follow a swinging sprite
+        look = c["follow"] * 7 * u * math.sin(t * SWING)
+    blink = (t * .9 + x * .013) % 3.1 < .12 and not c.get("wax")
     for ex in (-.22, .12):
         a = x + ex * hw + look
         if blink:
@@ -357,6 +380,9 @@ def prop(d, p, t, local, dur):
     y = p.get("y", 1190)
     if k == "sprite":
         by = math.sin(t * 5 + x) * 5 if p.get("float") else 0
+        if p.get("swing"):  # hangs on a string from above and moves left and right, swing = fraction of the width
+            x += p["swing"] * W * math.sin(t * SWING)
+            d.rectangle([x - 3, 0, x + 3, y - 3 * p.get("px", 10)], fill=(235, 235, 240))
         sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
     elif k == "umbrella":  # the running gag; y is the centre
         sprite(d, x, y, "umbrella_bitten" if p.get("bitten") else "umbrella", p.get("px", 10))
@@ -719,6 +745,12 @@ def prop(d, p, t, local, dur):
             d.rectangle([x - 164 * s, y - 84 * s, x + 164 * s, y - 66 * s], fill=wa)
             for a in (-120, -40, 40, 120):
                 d.rectangle([x + (a - 24) * s, y - 48 * s, x + (a + 24) * s, y - 20 * s], fill=dk)
+    elif k == "plinth":  # low museum pedestal under a figure, y = top edge
+        w = p.get("w", 230)
+        d.rectangle([x - w / 2, y, x + w / 2, y + 26], fill=(214, 218, 232))
+        d.rectangle([x - w / 2 + 12, y + 26, x + w / 2 - 12, p.get("base", 1300)], fill=(170, 176, 198))
+        if p.get("text"):
+            d.text((x, y + 13), p["text"], font=font(p.get("size", 26)), fill=INK, anchor="mm")
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False))
     elif k in ("goat", "pony", "boat"):
