@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Upload one case to YouTube. Runs in GitHub Actions (.github/workflows/upload.yml), standard library only.
+
+Reads upload_request.json:
+  {"mode": "check", "at": "..."}                            only tests the login and the channel, uploads nothing
+  {"mode": "upload", "key": "NNN-slug", "at": "..."}        uploads videos/crime-NNN-slug.mp4 as a public Short
+Writes upload_result.json (outcome of the newest request) and uploads.json (every uploaded case with its video id).
+One attempt per request. A case that is in uploads.json or already on the channel is never uploaded again.
+Login: the repository secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. They are never printed or stored.
+"""
+import datetime, json, os, re, time, urllib.error, urllib.parse, urllib.request
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+CHANNEL = "UCuJW4Y2mciA9VjXlu3hYFJg"  # Weird Town Tales, uploads to any other channel are refused
+TOKEN_URL = os.environ.get("TOKEN_URL", "https://oauth2.googleapis.com/token")
+API = os.environ.get("API_BASE", "https://www.googleapis.com")
+TAGS = ["shorts", "riddle", "detective", "mystery", "who is lying", "brain teaser", "weird town crimes"]
+
+
+class Stop(Exception):
+    pass
+
+
+def call(url, data=None, headers=None, method=None, timeout=60):
+    """Returns (status, headers, body). HTTP errors are returned, not raised."""
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.headers, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read()
+
+
+def reason(status, body):
+    """Short error text without project numbers."""
+    try:
+        e = json.loads(body)["error"]
+        if isinstance(e, str):
+            text = e
+        else:
+            text = f'{(e.get("errors") or [{}])[0].get("reason", "")}: {e.get("message", "")}'
+    except Exception:
+        text = "no details"
+    return f"HTTP {status} " + re.sub(r"\d{6,}", "...", re.sub(r"<[^>]+>", "", text))[:300]
+
+
+def login():
+    names = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"]
+    values = [os.environ.get(n, "").strip() for n in names]
+    missing = [n for n, v in zip(names, values) if not v]
+    if missing:
+        raise Stop("secrets missing: " + ", ".join(missing))
+    form = urllib.parse.urlencode({"client_id": values[0], "client_secret": values[1], "refresh_token": values[2],
+                                   "grant_type": "refresh_token"}).encode()
+    status, _, body = call(TOKEN_URL, form)
+    if status != 200:
+        raise Stop("login refused: " + reason(status, body))
+    return {"Authorization": "Bearer " + json.loads(body)["access_token"]}
+
+
+def get(auth, path, **query):
+    status, _, body = call(f"{API}/youtube/v3/{path}?{urllib.parse.urlencode(query)}", headers=auth)
+    if status != 200:
+        raise Stop(f"{path} refused: " + reason(status, body))
+    return json.loads(body).get("items", [])
+
+
+def recent_titles(auth):
+    items = get(auth, "playlistItems", part="snippet", playlistId="UU" + CHANNEL[2:], maxResults=50)
+    return {i["snippet"]["title"]: i["snippet"]["resourceId"]["videoId"] for i in items}
+
+
+def upload(auth, meta, path):
+    size = os.path.getsize(path)
+    start = {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
+             "X-Upload-Content-Length": str(size)}
+    status, headers, body = call(f"{API}/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                                 json.dumps(meta).encode(), start, "POST")
+    if status != 200 or not headers.get("Location"):
+        raise Stop("upload refused: " + reason(status, body))
+    session, data, sent = headers["Location"], open(path, "rb").read(), 0
+    for wait in (0, 5, 15, 45, 90):  # continues the same upload session after a network error, cannot create a second video
+        time.sleep(wait if API.startswith("https") else 0)
+        try:
+            if wait:
+                status, headers, body = call(session, b"", {**auth, "Content-Range": f"bytes */{size}"}, "PUT")
+                if status == 308:
+                    sent = int((headers.get("Range") or "bytes=0--1").rsplit("-", 1)[1]) + 1 if headers.get("Range") else 0
+            if not wait or status == 308:
+                status, headers, body = call(session, data[sent:], {**auth, "Content-Type": "video/mp4",
+                                             "Content-Range": f"bytes {sent}-{size - 1}/{size}"}, "PUT", 300)
+        except (urllib.error.URLError, OSError):
+            continue
+        if status in (200, 201):
+            return json.loads(body)
+        if status < 500 and status != 308:
+            raise Stop("upload refused: " + reason(status, body))
+    raise Stop("upload unclear: no final answer from YouTube, check the channel before trying again")
+
+
+def run(req):
+    mode, key = req.get("mode"), req.get("key", "")
+    done = json.load(open("uploads.json")) if os.path.exists("uploads.json") else {}
+    if mode == "upload":
+        if not re.fullmatch(r"\d{3}-[a-z0-9-]+", key):
+            raise Stop("bad case key")
+        if key in done:
+            return {"status": "skipped", "detail": "already uploaded", "video_id": done[key]["video_id"]}
+    elif mode != "check":
+        raise Stop("unknown mode")
+    auth = login()
+    ids = [c["id"] for c in get(auth, "channels", part="id", mine="true")]
+    if CHANNEL not in ids:
+        raise Stop("logged in to the wrong channel, please choose Weird Town Tales when allowing access")
+    if mode == "check":
+        return {"status": "ok", "detail": "login works, channel is Weird Town Tales"}
+    case, path = json.load(open(f"cases/{key}.json")), f"videos/crime-{key}.mp4"
+    title = case["title"] + " #shorts"
+    online = recent_titles(auth)
+    if title in online:
+        vid, status = online[title], "skipped"
+    else:
+        meta = {"snippet": {"title": title[:100], "description": case["description"], "tags": TAGS, "categoryId": "22",
+                            "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+        answer = upload(auth, meta, path)
+        vid, status = answer["id"], "uploaded"
+        privacy = answer.get("status", {}).get("privacyStatus")
+    done[key] = {"video_id": vid, "at": now()}
+    json.dump(done, open("uploads.json", "w"), indent=1)
+    if status == "skipped":
+        return {"status": status, "detail": "already on the channel", "video_id": vid}
+    return {"status": status, "detail": f"privacy: {privacy}", "video_id": vid, "url": f"https://www.youtube.com/shorts/{vid}"}
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
+if __name__ == "__main__":
+    request = json.load(open("upload_request.json"))
+    try:
+        result = run(request)
+    except Stop as e:
+        result = {"status": "failed", "detail": str(e)}
+    except Exception as e:  # the type only, so that no address or token can end up in the public log
+        result = {"status": "failed", "detail": f"unclear error: {type(e).__name__}"}
+    result = {"request": request, **result, "at": now()}
+    json.dump(result, open("upload_result.json", "w"), indent=1)
+    print(json.dumps(result, indent=1))
