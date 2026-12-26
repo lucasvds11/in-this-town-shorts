@@ -1,9 +1,9 @@
 {
  "request": {
   "mode": "check",
-  "at": "2026-12-26T21:28:24+00:00"
+  "at": "2026-12-26T21:29:38+00:00"
  },
  "status": "failed",
- "detail": "login refused: HTTP 401 invalid_client",
- "at": "2026-12-26T21:29:17+00:00"
+ "detail": "login refused: HTTP 401 invalid_client: The provided client secret is invalid. | YT_CLIENT_ID looks like a client id, YT_CLIENT_SECRET like a client secret, YT_REFRESH_TOKEN like a refresh token",
+ "at": "2026-12-26T21:30:04+00:00"
 }
