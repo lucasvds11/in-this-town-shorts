@@ -1,0 +1,513 @@
+{
+ "case": 17,
+ "slug": "blame-fountain",
+ "title": "Two neighbors, one stolen fountain, one terrible lie",
+ "description": "Magician or gardener? Who made it all up? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Both neighbors say they watched the theft from their own front window, and only the thief lies. The magician's house has four front windows. The gardener's house has none, so she could not have seen anything. Umbrella: in the upper left window of the magician's house.",
+ "scenes": [
+  {
+   "text": "Someone stole the town fountain. The water stayed.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "fountain",
+     "x": 0.5,
+     "y": 1235,
+     "s": 1.0,
+     "missing": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.15,
+     "emote": "point",
+     "scale": 1.25
+    },
+    {
+     "hat": "straw",
+     "color": [
+      232,
+      136,
+      96
+     ],
+     "apron": true,
+     "hair": [
+      170,
+      80,
+      40
+     ],
+     "tag": "GARDENER",
+     "x": 0.85,
+     "emote": "point_left",
+     "scale": 1.25
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "Only two people live on this square.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "cottage",
+     "x": 0.24,
+     "y": 1235,
+     "s": 0.95,
+     "color": [
+      206,
+      196,
+      226
+     ],
+     "roof": [
+      84,
+      70,
+      130
+     ],
+     "door": [
+      150,
+      70,
+      90
+     ],
+     "pots": [],
+     "umbrella": true,
+     "plate": "MAGICIAN"
+    },
+    {
+     "t": "cottage",
+     "x": 0.76,
+     "y": 1235,
+     "s": 0.95,
+     "color": [
+      232,
+      212,
+      176
+     ],
+     "roof": [
+      150,
+      84,
+      70
+     ],
+     "door": [
+      84,
+      140,
+      110
+     ],
+     "windows": false,
+     "pots": [
+      -1,
+      1
+     ],
+     "plate": "GARDENER"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "She did it. I saw it from my front window.",
+   "bg": "dusk",
+   "voice": "am_liam",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.45,
+     "emote": "point",
+     "scale": 1.9
+    }
+   ]
+  },
+  {
+   "text": "He did it. I saw it from my front window.",
+   "bg": "dusk",
+   "voice": "af_heart",
+   "props": [],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      232,
+      136,
+      96
+     ],
+     "apron": true,
+     "hair": [
+      170,
+      80,
+      40
+     ],
+     "tag": "GARDENER",
+     "x": 0.55,
+     "emote": "point_left",
+     "scale": 1.9
+    }
+   ]
+  },
+  {
+   "text": "One of you is lying. That is the thief.",
+   "bg": "dusk",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.18,
+     "emote": "idle",
+     "scale": 1.3,
+     "look": 1
+    },
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.5
+    },
+    {
+     "hat": "straw",
+     "color": [
+      232,
+      136,
+      96
+     ],
+     "apron": true,
+     "hair": [
+      170,
+      80,
+      40
+     ],
+     "tag": "GARDENER",
+     "x": 0.82,
+     "emote": "idle",
+     "scale": 1.3,
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "Who is lying?",
+   "bg": "day",
+   "props": [
+    {
+     "t": "cottage",
+     "x": 0.24,
+     "y": 1235,
+     "s": 0.95,
+     "color": [
+      206,
+      196,
+      226
+     ],
+     "roof": [
+      84,
+      70,
+      130
+     ],
+     "door": [
+      150,
+      70,
+      90
+     ],
+     "pots": [],
+     "umbrella": true,
+     "plate": "MAGICIAN"
+    },
+    {
+     "t": "cottage",
+     "x": 0.76,
+     "y": 1235,
+     "s": 0.95,
+     "color": [
+      232,
+      212,
+      176
+     ],
+     "roof": [
+      150,
+      84,
+      70
+     ],
+     "door": [
+      84,
+      140,
+      110
+     ],
+     "windows": false,
+     "pots": [
+      -1,
+      1
+     ],
+     "plate": "GARDENER"
+    }
+   ],
+   "chars": [],
+   "countdown": 4,
+   "cd_y": 470
+  },
+  {
+   "text": "The gardener's house has no windows.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "cottage",
+     "x": 0.24,
+     "y": 1235,
+     "s": 0.95,
+     "color": [
+      206,
+      196,
+      226
+     ],
+     "roof": [
+      84,
+      70,
+      130
+     ],
+     "door": [
+      150,
+      70,
+      90
+     ],
+     "pots": [],
+     "umbrella": true,
+     "plate": "MAGICIAN"
+    },
+    {
+     "t": "cottage",
+     "x": 0.76,
+     "y": 1235,
+     "s": 0.95,
+     "color": [
+      232,
+      212,
+      176
+     ],
+     "roof": [
+      150,
+      84,
+      70
+     ],
+     "door": [
+      84,
+      140,
+      110
+     ],
+     "windows": false,
+     "pots": [
+      -1,
+      1
+     ],
+     "plate": "GARDENER"
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.76,
+    "y": 1010,
+    "z": 1.5
+   },
+   "circle": {
+    "x": 0.76,
+    "y": 1030,
+    "r": 225
+   }
+  },
+  {
+   "text": "We found the fountain in her bathroom.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "fountain",
+     "x": 0.33,
+     "y": 1262,
+     "s": 1.25
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      232,
+      136,
+      96
+     ],
+     "apron": true,
+     "hair": [
+      170,
+      80,
+      40
+     ],
+     "tag": "GARDENER",
+     "x": 0.8,
+     "emote": "arrest",
+     "scale": 1.4
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.2,
+   "stamp_size": 130
+  },
+  {
+   "text": "I imagined it very clearly.",
+   "bg": "room",
+   "voice": "af_heart",
+   "props": [],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      232,
+      136,
+      96
+     ],
+     "apron": true,
+     "hair": [
+      170,
+      80,
+      40
+     ],
+     "tag": "GARDENER",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ]
+  },
+  {
+   "text": "The magician took the credit anyway.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "fountain",
+     "x": 0.68,
+     "y": 1240,
+     "s": 1.15
+    },
+    {
+     "t": "board",
+     "x": 0.68,
+     "y": 640,
+     "size": 50,
+     "text": "TA-DA!"
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      128,
+      66,
+      176
+     ],
+     "beard": [
+      40,
+      34,
+      50
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "tag": "MAGICIAN",
+     "x": 0.24,
+     "emote": "point",
+     "scale": 1.5
+    }
+   ]
+  },
+  {
+   "text": "The yellow umbrella had a window seat. Did you spot it?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.3,
+     "y": 1170,
+     "px": 15
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.74,
+     "emote": "idle",
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

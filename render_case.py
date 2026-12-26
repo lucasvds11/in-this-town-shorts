@@ -163,6 +163,10 @@ def hat(d, kind, x, ht, hw, u):
     elif kind == "bun":
         d.rectangle([x - 30 * u, top - 40 * u, x + 30 * u, top + 6 * u], fill=(120, 120, 134))
         d.rectangle([x - hw * .5, top, x + hw * .5, top + 24 * u], fill=(120, 120, 134))
+    elif kind == "straw":
+        d.rectangle([x - hw * .42, top - 42 * u, x + hw * .42, top + 4 * u], fill=(226, 200, 140))
+        d.rectangle([x - hw * .42, top - 14 * u, x + hw * .42, top - 2 * u], fill=(90, 140, 90))
+        d.rectangle([x - hw * .86, top - 2 * u, x + hw * .86, top + 12 * u], fill=(226, 200, 140))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -251,6 +255,10 @@ def character(d, c, t, wall=False):
         d.rectangle([L, top, L + ah, top + al], fill=color)
         d.rectangle([Rr, top + 10 * u, Rr + al * .95, top + 10 * u + ah], fill=color)
         d.rectangle([Rr + al * .95, top + 14 * u, Rr + al * 1.15, top + 36 * u], fill=SKIN)
+    elif emote == "point_left":
+        d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
+        d.rectangle([L + ah - al * .95, top + 10 * u, L + ah, top + 10 * u + ah], fill=color)
+        d.rectangle([L + ah - al * 1.15, top + 14 * u, L + ah - al * .95, top + 36 * u], fill=SKIN)
     else:
         d.rectangle([L, top, L + ah, top + al], fill=color)
         d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
@@ -655,6 +663,62 @@ def prop(d, p, t, local, dur):
             dashed(d, [(x - r, top - 2 * r), (x + r, top - 2 * r), (x + r, top), (x - r, top)], width=7, dash=14)
         elif p.get("cherry", True):
             sprite(d, x, top - r * 1.3, "cherry", 9 * s)
+    elif k == "cottage":  # big house front, y = ground, s = size, windows True or False, door, plate (text), umbrella True = in the upper left window
+        s = p.get("s", 1)
+        c = tuple(p.get("color", [226, 206, 180]))
+        dk = tuple(max(0, v - 34) for v in c)
+        d.rectangle([x + 84 * s, y - 590 * s, x + 134 * s, y - 440 * s], fill=(140, 84, 76))
+        d.polygon([(x - 235 * s, y - 400 * s), (x, y - 590 * s), (x + 235 * s, y - 400 * s)], fill=tuple(p.get("roof", [110, 70, 80])))
+        d.rectangle([x - 200 * s, y - 400 * s, x + 200 * s, y], fill=c)
+        for i, (a, b) in enumerate(((-170, -340), (60, -300), (-60, -260), (-176, -120), (110, -90), (90, -200), (-150, -210))):
+            d.rectangle([x + a * s, y + b * s, x + (a + 44) * s, y + (b + 10) * s], fill=dk)
+        d.rectangle([x - 48 * s, y - 170 * s, x + 48 * s, y], fill=tuple(p.get("door", [90, 120, 170])), outline=INK, width=5)
+        d.rectangle([x + 22 * s, y - 92 * s, x + 36 * s, y - 78 * s], fill=(250, 230, 120))
+        if p.get("windows", True):
+            for wx, wy in ((-160, -365), (70, -365), (-172, -165), (82, -165)):
+                x0, y0, ww = x + wx * s, y + wy * s, 90 * s
+                d.rectangle([x0, y0, x0 + ww, y0 + ww], fill=(250, 238, 200), outline=INK, width=6)
+                if p.get("umbrella") and (wx, wy) == (-160, -365):
+                    sprite(d, x0 + ww / 2, y0 + ww / 2 + 2, "umbrella", max(3, int(5 * s)))
+                else:
+                    d.rectangle([x0 + ww / 2 - 3, y0, x0 + ww / 2 + 3, y0 + ww], fill=INK)
+                    d.rectangle([x0, y0 + ww / 2 - 3, x0 + ww, y0 + ww / 2 + 3], fill=INK)
+        for sx in p.get("pots", []):
+            a = x + sx * 120 * s
+            d.rectangle([a - 26 * s, y - 40 * s, a + 26 * s, y], fill=(190, 100, 66))
+            for q, hh, col in ((-18, 84, (230, 90, 120)), (0, 104, (240, 240, 245)), (18, 78, (230, 90, 120))):
+                d.rectangle([a + (q - 3) * s, y - hh * s, a + (q + 3) * s, y - 40 * s], fill=(60, 130, 70))
+                d.rectangle([a + (q - 11) * s, y - (hh + 16) * s, a + (q + 11) * s, y - (hh - 6) * s], fill=col)
+        if p.get("plate"):
+            f = font(int(p.get("size", 34)))
+            tw = d.textlength(p["plate"], font=f)
+            yy = y - 212 * s
+            d.rectangle([x - tw / 2 - 16, yy - 28, x + tw / 2 + 16, yy + 28], fill=(250, 250, 250), outline=INK, width=5)
+            d.text((x, yy), p["plate"], font=f, fill=INK, anchor="mm")
+    elif k == "fountain":  # stone fountain, y = ground, s = size; missing=True shows a dashed outline and the water that stayed
+        s = p.get("s", 1)
+        if p.get("missing"):
+            for dy, ww in ((-16, .7), (0, 1), (16, 1), (32, .7)):
+                d.rectangle([x - 190 * ww * s, y + dy * s, x + 190 * ww * s, y + (dy + 17) * s], fill=(96, 172, 236))
+            d.rectangle([x - 90 * s, y - 2, x - 30 * s, y + 7 * s], fill=(200, 232, 255))
+            pts = [(-180, 0), (-180, -90), (-28, -90), (-28, -230), (-105, -230), (-105, -280), (-18, -280), (-18, -340),
+                   (18, -340), (18, -280), (105, -280), (105, -230), (28, -230), (28, -90), (180, -90), (180, 0)]
+            dashed(d, [(x + a * s, y + b * s) for a, b in pts])
+        else:
+            st, dk = (190, 196, 214), (146, 152, 176)
+            wa = (96, 172, 236)
+            d.rectangle([x - 28 * s, y - 230 * s, x + 28 * s, y - 60 * s], fill=dk)
+            d.rectangle([x - 18 * s, y - 340 * s, x + 18 * s, y - 270 * s], fill=dk)
+            d.rectangle([x - 105 * s, y - 280 * s, x + 105 * s, y - 230 * s], fill=st, outline=INK, width=4)
+            for i, a in enumerate((-92, -64, 56, 84)):
+                o = (t * 160 + i * 23) % 40
+                d.rectangle([x + a * s, y - 230 * s, x + (a + 10) * s, y - 80 * s], fill=wa)
+                d.rectangle([x + a * s, y - (225 - o) * s, x + (a + 10) * s, y - (207 - o) * s], fill=(210, 238, 255))
+            d.rectangle([x - 8 * s, y - (380 + 8 * math.sin(t * 9)) * s, x + 8 * s, y - 340 * s], fill=wa)
+            d.rectangle([x - 180 * s, y - 90 * s, x + 180 * s, y], fill=st, outline=INK, width=5)
+            d.rectangle([x - 164 * s, y - 84 * s, x + 164 * s, y - 66 * s], fill=wa)
+            for a in (-120, -40, 40, 120):
+                d.rectangle([x + (a - 24) * s, y - 48 * s, x + (a + 24) * s, y - 20 * s], fill=dk)
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False))
     elif k in ("goat", "pony", "boat"):
