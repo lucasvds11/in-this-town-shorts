@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 DRY = "--dry-run" in sys.argv
 BERLIN = ZoneInfo("Europe/Berlin")
-MAX_PER_DAY = 5
+MAX_PER_DAY = 7
 MIN_GAP_MIN = 90    # two uploads close together compete with each other
 WAIT_S = 480        # how long to wait for the answer from GitHub
 FIRST = "007"       # first case that went out with the own uploader, the older ones are not in uploads.json
