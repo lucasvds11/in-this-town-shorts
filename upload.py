@@ -17,6 +17,9 @@ API = os.environ.get("API_BASE", "https://www.googleapis.com")
 TAGS = ["shorts", "riddle", "detective", "mystery", "who is lying", "brain teaser", "weird town crimes"]
 
 
+LOGIN = {"expires_in_days": None}  # None: no end date, as it should be
+
+
 class Stop(Exception):
     pass
 
@@ -69,7 +72,10 @@ def login():
                                         "authorization_code", "redirect_uri": "https://developers.google.com/oauthplayground"})
         s2, _, b2 = call(TOKEN_URL, probe.encode())
         raise Stop("login refused: " + reason(status, body) + " | client test: " + reason(s2, b2) + " | " + shape(values))
-    return {"Authorization": "Bearer " + json.loads(body)["access_token"]}
+    answer = json.loads(body)
+    if "refresh_token_expires_in" in answer:  # only there while the Google app is in Testing, such a login dies after 7 days
+        LOGIN["expires_in_days"] = round(answer["refresh_token_expires_in"] / 86400, 1)
+    return {"Authorization": "Bearer " + answer["access_token"]}
 
 
 def get(auth, path, **query):
@@ -159,6 +165,6 @@ if __name__ == "__main__":
         result = {"status": "failed", "detail": str(e)}
     except Exception as e:  # the type only, so that no address or token can end up in the public log
         result = {"status": "failed", "detail": f"unclear error: {type(e).__name__}"}
-    result = {"request": request, **result, "at": now()}
+    result = {"request": request, **result, "login_expires_in_days": LOGIN["expires_in_days"], "at": now()}
     json.dump(result, open("upload_result.json", "w"), indent=1)
     print(json.dumps(result, indent=1))

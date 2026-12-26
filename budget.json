@@ -1,9 +1,0 @@
-{
- "full_speed_until": "2026-12-31",
- "limit": 100,
- "reserve": 2,
- "reset_day": 14,
- "used": 27,
- "used_at": "2026-12-26T12:03:00+00:00",
- "checked": false
-}
