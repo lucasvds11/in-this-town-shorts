@@ -41,7 +41,7 @@ def reason(status, body):
             text = f'{(e.get("errors") or [{}])[0].get("reason", "")}: {e.get("message", "")}'
     except Exception:
         text = "no details"
-    return f"HTTP {status} " + re.sub(r"\d{6,}", "...", re.sub(r"<[^>]+>", "", text))[:300]
+    return f"HTTP {status} " + re.sub(r"\d{6,}", "...", re.sub(r"<[^>]+>", "", text))[:200]
 
 
 def shape(values):
@@ -64,7 +64,11 @@ def login():
                                    "grant_type": "refresh_token"}).encode()
     status, _, body = call(TOKEN_URL, form)
     if status != 200:
-        raise Stop("login refused: " + reason(status, body) + " | " + shape(values))
+        # a made-up sign-in code tells whether the client itself is fine: then Google only complains about the code
+        probe = urllib.parse.urlencode({"client_id": values[0], "client_secret": values[1], "code": "4/0Atest", "grant_type":
+                                        "authorization_code", "redirect_uri": "https://developers.google.com/oauthplayground"})
+        s2, _, b2 = call(TOKEN_URL, probe.encode())
+        raise Stop("login refused: " + reason(status, body) + " | client test: " + reason(s2, b2) + " | " + shape(values))
     return {"Authorization": "Bearer " + json.loads(body)["access_token"]}
 
 
