@@ -6,7 +6,7 @@ usage: WEBHOOK_URL=... python3 publish.py [--dry-run]
 Order matters: the case is marked in published.json and pushed BEFORE the upload call, so a crash can
 skip a case but can never upload it twice. The webhook address is never stored in this public repo.
 """
-import datetime, glob, json, os, subprocess, sys, time
+import datetime, glob, json, math, os, subprocess, sys, time
 from zoneinfo import ZoneInfo
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +18,40 @@ MAX_PER_DAY = 5
 MAX_PER_24H = 5     # Zapier free plan: 5 YouTube uploads in any 24 hours, more are rejected and lost
 MIN_GAP_MIN = 90    # two uploads close together compete with each other
 MAX_WAIT_S = 480    # a slot that is only minutes too early waits instead of being skipped
+
+
+SLOTS = {5: [12, 14, 16, 18, 21], 4: [14, 16, 18, 21], 3: [14, 18, 21], 2: [18, 21], 1: [18], 0: []}  # hours, Berlin
+
+
+def day_quota(today, when, b):
+    """How many cases may go out today, so that the monthly upload tasks are used up exactly at the reset."""
+    if today <= datetime.date.fromisoformat(b["full_speed_until"]):
+        return MAX_PER_DAY
+    def nth(y, m):
+        return datetime.date(y + (m - 1) // 12, (m - 1) % 12 + 1, b["reset_day"])
+    this = nth(today.year, today.month)
+    start, end = (this, nth(today.year, today.month + 1)) if today >= this else (nth(today.year, today.month - 1), this)
+    used, since = 0, None
+    at = datetime.datetime.fromisoformat(b["used_at"])
+    if at.astimezone(BERLIN).date() >= start:
+        used, since = b["used"], at
+    for v in when.values():
+        d = v.astimezone(BERLIN).date()
+        if start <= d < today and (since is None or v > since):
+            used += 1
+    if since and since.astimezone(BERLIN).date() == today:  # today's earlier uploads are already inside "used"
+        used -= sum(v.astimezone(BERLIN).date() == today and v <= since for v in when.values())
+    left = b["limit"] - b["reserve"] - used
+    return max(0, min(MAX_PER_DAY, math.ceil(left / (end - today).days)))
+
+
+def slot_open(now, done, quota):
+    """The best hours come first. A slot outside the plan is used only to catch up after a failed upload."""
+    if done >= quota:
+        return False
+    t = now.astimezone(BERLIN)
+    hour = max([h for h in SLOTS[5] if (h, 30) <= (t.hour, t.minute)], default=0)
+    return hour in SLOTS[quota] or done + sum(h > hour for h in SLOTS[quota]) < quota
 
 
 def git(*a):
@@ -47,8 +81,11 @@ if "--requeue" in sys.argv:
     sys.exit(f"REQUEUED {key}")
 if today < START and not DRY:
     sys.exit(f"STOP: the series starts on {START}")
-if sum(v.astimezone(BERLIN).date() == today for v in when.values()) >= MAX_PER_DAY and not DRY:
-    sys.exit(f"STOP: {MAX_PER_DAY} cases were already published today")
+quota = day_quota(today, when, json.load(open("budget.json")))
+done = sum(v.astimezone(BERLIN).date() == today for v in when.values())
+print(f"plan for {today}: {quota} cases, {done} already published")
+if not slot_open(now, done, quota) and not DRY:
+    sys.exit("STOP: this slot stays free today, so that the monthly upload tasks last until the reset")
 if when and not DRY:
     last = max(when.values())
     if (now - last).total_seconds() < MIN_GAP_MIN * 60:
