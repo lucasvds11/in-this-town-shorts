@@ -1,12 +1,10 @@
 {
  "request": {
-  "mode": "upload",
-  "key": "007-left-shoes",
-  "at": "2026-12-26T22:03:21+00:00"
+  "mode": "check",
+  "at": "2026-12-26T22:06:26+00:00"
  },
- "status": "uploaded",
- "detail": "privacy: public",
- "video_id": "mUou24lD36E",
- "url": "https://www.youtube.com/shorts/mUou24lD36E",
- "at": "2026-12-26T22:04:05+00:00"
+ "status": "ok",
+ "detail": "login works, channel is Weird Town Tales",
+ "login_expires_in_days": null,
+ "at": "2026-12-26T22:06:48+00:00"
 }
