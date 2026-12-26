@@ -1,0 +1,853 @@
+{
+ "case": 15,
+ "slug": "missing-bridge",
+ "title": "This town had one bridge. Had.",
+ "description": "Guard, librarian or dentist? Who has the bridge? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The bridge vanished at noon and nobody can cross the river without it. Guard: jail to school, both west. Librarian: park to bakery, both east. Dentist: school (west) to park (east), so only she still had a bridge. Umbrella: drawn on the map near the school.",
+ "scenes": [
+  {
+   "text": "This town had one bridge. At noon, it vanished.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "river",
+     "x": 0.5,
+     "missing": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.13,
+     "emote": "shock",
+     "scale": 1.15,
+     "look": 1
+    }
+   ],
+   "shake": true
+  },
+  {
+   "text": "Without it, nobody can cross the river.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 430,
+     "h": 560,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Three suspects. Where did you walk this afternoon?",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 400,
+     "h": 440,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.12
+    }
+   ],
+   "speaker": "DETECTIVE DOT",
+   "voice": "bf_isabella"
+  },
+  {
+   "text": "From the jail to the school. I like corridors.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 400,
+     "h": 440,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "guard",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "tag": "GUARD",
+     "x": 0.25,
+     "emote": "talk",
+     "scale": 1.25
+    }
+   ],
+   "voice": "am_fenrir"
+  },
+  {
+   "text": "From the park to the bakery. Quietly.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 400,
+     "h": 440,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.75,
+     "emote": "talk",
+     "scale": 1.25
+    }
+   ],
+   "voice": "bf_emma"
+  },
+  {
+   "text": "From the school to the park. Lovely walk.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 400,
+     "h": 440,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.25
+    }
+   ],
+   "voice": "af_nova"
+  },
+  {
+   "text": "Who has the bridge?",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 535,
+     "h": 420,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1120,
+     "size": 40,
+     "text": "GUARD: JAIL TO SCHOOL\nLIBRARIAN: PARK TO BAKERY\nDENTIST: SCHOOL TO PARK"
+    }
+   ],
+   "chars": [],
+   "countdown": 4,
+   "cd_y": 425
+  },
+  {
+   "text": "School to park. Straight across the river.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 430,
+     "h": 560,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ],
+     "route": [
+      [
+       0.14,
+       0.7
+      ],
+      [
+       0.86,
+       0.22
+      ]
+     ]
+    }
+   ],
+   "chars": [],
+   "circle": {
+    "x": 0.5,
+    "y": 688,
+    "r": 95,
+    "at": 1.0
+   },
+   "zoom": {
+    "x": 0.5,
+    "y": 700,
+    "z": 1.04
+   }
+  },
+  {
+   "text": "Only the thief still had a bridge.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "guard",
+     "color": [
+      70,
+      82,
+      124
+     ],
+     "tag": "GUARD",
+     "x": 0.19,
+     "emote": "shock"
+    },
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "tag": "DENTIST",
+     "x": 0.5,
+     "emote": "arrest"
+    },
+    {
+     "hat": "bun",
+     "color": [
+      134,
+      92,
+      168
+     ],
+     "glasses": true,
+     "tag": "LIBRARIAN",
+     "x": 0.81,
+     "emote": "shock"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.0,
+   "stamp_size": 130
+  },
+  {
+   "text": "I am a dentist. I do bridges.",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "bridge",
+     "x": 0.5,
+     "y": 1215,
+     "s": 1.9,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      240,
+      240,
+      246
+     ],
+     "hair": [
+      230,
+      190,
+      80
+     ],
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "y": 1210
+    }
+   ],
+   "voice": "af_nova",
+   "speaker": "DENTIST"
+  },
+  {
+   "text": "And who drew a yellow umbrella on the map?",
+   "bg": "room",
+   "props": [
+    {
+     "t": "map",
+     "x": 0.5,
+     "y": 440,
+     "h": 560,
+     "places": [
+      [
+       "JAIL",
+       0.13,
+       0.27,
+       [
+        150,
+        156,
+        180
+       ]
+      ],
+      [
+       "LIBRARY",
+       0.33,
+       0.38,
+       [
+        150,
+        110,
+        200
+       ]
+      ],
+      [
+       "SCHOOL",
+       0.14,
+       0.78,
+       [
+        230,
+        150,
+        70
+       ]
+      ],
+      [
+       "PARK",
+       0.86,
+       0.27,
+       [
+        110,
+        190,
+        110
+       ]
+      ],
+      [
+       "BAKERY",
+       0.68,
+       0.6,
+       [
+        236,
+        140,
+        130
+       ]
+      ],
+      [
+       "TOWN HALL",
+       0.84,
+       0.78,
+       [
+        240,
+        220,
+        120
+       ]
+      ]
+     ],
+     "umbrella": [
+      0.36,
+      0.84
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.5
+  }
+ ]
+}

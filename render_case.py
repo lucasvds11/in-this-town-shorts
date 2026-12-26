@@ -578,6 +578,55 @@ def prop(d, p, t, local, dur):
             ph = (t * 1.6 + i / 3) % 1
             hy = p["drops"]
             d.rectangle([x - 30 + i * 30, yy - 30 - hy * (1 - ph), x - 20 + i * 30, yy - 12 - hy * (1 - ph)], fill=(96, 172, 236))
+    elif k == "map":  # town map: y = top edge, h, river in the middle, places [[name, fx, fy, colour]], route, umbrella [fx, fy]
+        w, h = p.get("w", 940), p.get("h", 400)
+        x0 = x - w / 2
+        d.rectangle([x0, y, x0 + w, y + h], fill=(240, 222, 176), outline=(120, 84, 50), width=10)
+        for i in range(int((h - 20) // 20)):
+            o = 14 * math.sin(i * .7)
+            d.rectangle([x + o - 38, y + 10 + i * 20, x + o + 38, y + 30 + i * 20], fill=(86, 160, 228))
+            if i % 3 == 1:
+                d.rectangle([x + o - 18, y + 16 + i * 20, x + o + 8, y + 21 + i * 20], fill=(190, 226, 250))
+        if p.get("route"):  # [[fx, fy], [fx, fy]] drawn on while the scene runs
+            (a, b), (c, e) = p["route"]
+            g = ease((local - p.get("route_at", .2)) / .9)
+            n = 15
+            for i in range(n):
+                if i / (n - 1) <= g:
+                    qx, qy = x0 + (a + (c - a) * i / (n - 1)) * w, y + (b + (e - b) * i / (n - 1)) * h
+                    d.rectangle([qx - 9, qy - 9, qx + 9, qy + 9], fill=(214, 40, 50))
+        f = font(p.get("size", 34))
+        for name, fx, fy, col in p["places"]:
+            cx, cy = x0 + fx * w, y + fy * h
+            d.rectangle([cx - 30, cy - 34, cx + 30, cy + 8], fill=tuple(col), outline=INK, width=4)
+            d.polygon([(cx - 42, cy - 32), (cx, cy - 66), (cx + 42, cy - 32)], fill=(130, 70, 70), outline=INK)
+            d.rectangle([cx - 8, cy - 16, cx + 8, cy + 6], fill=INK)
+            d.text((cx, cy + 32), name, font=f, fill=INK, anchor="mm")
+        if p.get("umbrella"):
+            sprite(d, x0 + p["umbrella"][0] * w, y + p["umbrella"][1] * h, "umbrella", p.get("umbrella_px", 4))
+    elif k == "river":  # river across the ground with two bridge stumps; missing=True shows a dashed outline
+        for i in range(12):
+            r = 190 + i * 9
+            yy = HORIZON + i * 80
+            d.rectangle([x - r, yy, x + r, yy + 80], fill=(70, 144, 216))
+            o = (t * 40 + i * 70) % (2 * r - 90)
+            d.rectangle([x - r + o, yy + 30, x - r + o + 80, yy + 38], fill=(160, 210, 246))
+        for sx in (-1, 1):
+            a = x + sx * 245
+            d.rectangle([a - 60, HORIZON + 20, a + 60, HORIZON + 50], fill=(150, 100, 60), outline=INK, width=5)
+            d.rectangle([a - sx * 38 - 14, HORIZON - 70, a - sx * 38 + 14, HORIZON + 50], fill=(120, 78, 46), outline=INK, width=5)
+        if p.get("missing"):
+            pts = [(x - 180, HORIZON + 40), (x - 180, HORIZON), (x - 90, HORIZON - 70), (x + 90, HORIZON - 70), (x + 180, HORIZON), (x + 180, HORIZON + 40),
+                   (x + 80, HORIZON - 20), (x - 80, HORIZON - 20)]
+            dashed(d, pts)
+    elif k == "bridge":  # the stolen bridge, s = size
+        s = p.get("s", 1)
+        for i in range(9):
+            yy = y - (16 - (i - 4) ** 2) * 2.4 * s
+            cx = x + (i - 4) * 44 * s
+            d.rectangle([cx - 21 * s, yy, cx + 21 * s, yy + 34 * s], fill=(170, 114, 68), outline=(90, 56, 34), width=max(2, int(4 * s)))
+            d.rectangle([cx - 5 * s, yy - 46 * s, cx + 5 * s, yy], fill=(120, 78, 46))
+            d.rectangle([cx - 22 * s, yy - 56 * s, cx + 22 * s, yy - 42 * s], fill=(120, 78, 46))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False))
     elif k in ("goat", "pony", "boat"):
