@@ -1,0 +1,930 @@
+{
+ "case": 27,
+ "slug": "lake-plug",
+ "title": "Why is this lake empty? Follow the fishing lines",
+ "description": "Plumber, bachelor or accountant? Which line did you follow? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Three tangled fishing lines, one hook holds the plug. The plumber's line ends at the boot on the right, the bachelor's line at the teapot in the middle, and only the accountant's line crosses the whole picture to the plug on the left. The plumber has the obvious motive, but his line holds a boot. Umbrella: at the far right on the shore in the fish scene. It lies on the lake bed and is dry.",
+ "scenes": [
+  {
+   "text": "Someone pulled the plug out of the lake.",
+   "bg": "lakebed",
+   "shake": true,
+   "props": [
+    {
+     "t": "drain",
+     "x": 0.5,
+     "y": 1150,
+     "w": 520,
+     "missing": true
+    },
+    {
+     "t": "sprite",
+     "name": "fish",
+     "x": 0.13,
+     "y": 1010,
+     "px": 13,
+     "float": true,
+     "pal": {
+      "C": [
+       240,
+       150,
+       90
+      ],
+      "B": [
+       214,
+       110,
+       60
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "name": "fish",
+     "x": 0.86,
+     "y": 1000,
+     "px": 15,
+     "float": true
+    }
+   ]
+  },
+  {
+   "text": "The fish have filed a complaint.",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.93,
+     "y": 1010,
+     "px": 6
+    },
+    {
+     "t": "sprite",
+     "name": "fish",
+     "x": 0.24,
+     "y": 1200,
+     "px": 20,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "fish",
+     "x": 0.76,
+     "y": 1235,
+     "px": 17,
+     "float": true,
+     "pal": {
+      "C": [
+       240,
+       150,
+       90
+      ],
+      "B": [
+       214,
+       110,
+       60
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "name": "fish",
+     "x": 0.55,
+     "y": 1030,
+     "px": 13,
+     "float": true,
+     "pal": {
+      "C": [
+       190,
+       150,
+       220
+      ],
+      "B": [
+       150,
+       110,
+       190
+      ]
+     }
+    },
+    {
+     "t": "quote",
+     "x": 0.36,
+     "y": 830,
+     "text": "WE LIVE HERE.",
+     "size": 74,
+     "tail": "down"
+    }
+   ]
+  },
+  {
+   "text": "Three anglers, three lines. One hooked the plug.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "drain",
+     "x": 0.74,
+     "y": 1220,
+     "w": 380,
+     "dry": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.32,
+     "scale": 1.9,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "A plug? On my day off? Never.",
+   "voice": "am_michael",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "pier",
+     "y": 1262,
+     "h": 44
+    },
+    {
+     "t": "rod",
+     "x": 0.6,
+     "y": 1115,
+     "x2": 0.86,
+     "y2": 720,
+     "w": 16
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.45,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "They told me there were plenty of fish.",
+   "voice": "am_liam",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "pier",
+     "y": 1262,
+     "h": 44
+    },
+    {
+     "t": "sprite",
+     "x": 0.2,
+     "y": 1160,
+     "px": 15,
+     "grid": [
+      ".RR.RR.",
+      "RRRYRRR",
+      ".RRRRR.",
+      "..RRR..",
+      "...D...",
+      ".D.D...",
+      "..DD.D.",
+      "...DD..",
+      "...D...",
+      "...D..."
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      232,
+      232,
+      240
+     ],
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "tie": [
+      220,
+      90,
+      140
+     ],
+     "tag": "BACHELOR",
+     "tag_size": 31,
+     "x": 0.58,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I caught nothing. I wrote it down twice.",
+   "voice": "bf_alice",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "pier",
+     "y": 1262,
+     "h": 44
+    },
+    {
+     "t": "board",
+     "x": 0.77,
+     "y": 850,
+     "text": "FISH: 0\nFISH: 0",
+     "size": 64
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      104,
+      110,
+      124
+     ],
+     "hat": "bun",
+     "hair": [
+      120,
+      120,
+      134
+     ],
+     "glasses": true,
+     "pants": [
+      70,
+      74,
+      90
+     ],
+     "tag": "ACCOUNTANT",
+     "tag_size": 28,
+     "x": 0.36,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Follow the lines. Who has the plug?",
+   "bg": "lakebed",
+   "countdown": 4,
+   "cd_y": 450,
+   "props": [
+    {
+     "t": "pier",
+     "y": 820,
+     "leg": 120
+    },
+    {
+     "t": "rod",
+     "x": 0.215,
+     "y": 735,
+     "x2": 0.27,
+     "y2": 640,
+     "front": true
+    },
+    {
+     "t": "rod",
+     "x": 0.555,
+     "y": 735,
+     "x2": 0.61,
+     "y2": 640,
+     "front": true
+    },
+    {
+     "t": "rod",
+     "x": 0.785,
+     "y": 735,
+     "x2": 0.73,
+     "y2": 640,
+     "front": true
+    },
+    {
+     "t": "plug",
+     "x": 0.15,
+     "y": 1265,
+     "s": 0.95
+    },
+    {
+     "t": "sprite",
+     "name": "teapot",
+     "x": 0.5,
+     "y": 1235,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.86,
+     "y": 1225,
+     "px": 15,
+     "pal": {
+      "R": [
+       130,
+       86,
+       50
+      ],
+      "W": [
+       60,
+       44,
+       36
+      ]
+     }
+    },
+    {
+     "t": "lines",
+     "paths": [
+      [
+       [
+        0.27,
+        640
+       ],
+       [
+        0.27,
+        840
+       ],
+       [
+        0.11,
+        920
+       ],
+       [
+        0.19,
+        1035
+       ],
+       [
+        0.42,
+        1085
+       ],
+       [
+        0.62,
+        1030
+       ],
+       [
+        0.8,
+        1080
+       ],
+       [
+        0.86,
+        1190
+       ]
+      ],
+      [
+       [
+        0.61,
+        640
+       ],
+       [
+        0.61,
+        840
+       ],
+       [
+        0.74,
+        950
+       ],
+       [
+        0.66,
+        1120
+       ],
+       [
+        0.38,
+        1165
+       ],
+       [
+        0.26,
+        1030
+       ],
+       [
+        0.4,
+        960
+       ],
+       [
+        0.5,
+        1060
+       ],
+       [
+        0.5,
+        1190
+       ]
+      ],
+      [
+       [
+        0.73,
+        640
+       ],
+       [
+        0.73,
+        830
+       ],
+       [
+        0.91,
+        900
+       ],
+       [
+        0.84,
+        1010
+       ],
+       [
+        0.64,
+        970
+       ],
+       [
+        0.46,
+        890
+       ],
+       [
+        0.25,
+        940
+       ],
+       [
+        0.09,
+        1060
+       ],
+       [
+        0.15,
+        1150
+       ]
+      ]
+     ],
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.15,
+     "y": 820,
+     "scale": 0.8,
+     "still": true
+    },
+    {
+     "color": [
+      232,
+      232,
+      240
+     ],
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "tie": [
+      220,
+      90,
+      140
+     ],
+     "tag": "BACHELOR",
+     "tag_size": 31,
+     "x": 0.49,
+     "y": 820,
+     "scale": 0.8,
+     "still": true
+    },
+    {
+     "color": [
+      104,
+      110,
+      124
+     ],
+     "hat": "bun",
+     "hair": [
+      120,
+      120,
+      134
+     ],
+     "glasses": true,
+     "pants": [
+      70,
+      74,
+      90
+     ],
+     "tag": "ACCOUNTANT",
+     "tag_size": 28,
+     "x": 0.85,
+     "y": 820,
+     "scale": 0.8,
+     "still": true
+    }
+   ]
+  },
+  {
+   "text": "This line goes straight to the accountant.",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "pier",
+     "y": 820,
+     "leg": 120
+    },
+    {
+     "t": "rod",
+     "x": 0.215,
+     "y": 735,
+     "x2": 0.27,
+     "y2": 640,
+     "front": true
+    },
+    {
+     "t": "rod",
+     "x": 0.555,
+     "y": 735,
+     "x2": 0.61,
+     "y2": 640,
+     "front": true
+    },
+    {
+     "t": "rod",
+     "x": 0.785,
+     "y": 735,
+     "x2": 0.73,
+     "y2": 640,
+     "front": true
+    },
+    {
+     "t": "plug",
+     "x": 0.15,
+     "y": 1265,
+     "s": 0.95
+    },
+    {
+     "t": "sprite",
+     "name": "teapot",
+     "x": 0.5,
+     "y": 1235,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.86,
+     "y": 1225,
+     "px": 15,
+     "pal": {
+      "R": [
+       130,
+       86,
+       50
+      ],
+      "W": [
+       60,
+       44,
+       36
+      ]
+     }
+    },
+    {
+     "t": "lines",
+     "paths": [
+      [
+       [
+        0.27,
+        640
+       ],
+       [
+        0.27,
+        840
+       ],
+       [
+        0.11,
+        920
+       ],
+       [
+        0.19,
+        1035
+       ],
+       [
+        0.42,
+        1085
+       ],
+       [
+        0.62,
+        1030
+       ],
+       [
+        0.8,
+        1080
+       ],
+       [
+        0.86,
+        1190
+       ]
+      ],
+      [
+       [
+        0.61,
+        640
+       ],
+       [
+        0.61,
+        840
+       ],
+       [
+        0.74,
+        950
+       ],
+       [
+        0.66,
+        1120
+       ],
+       [
+        0.38,
+        1165
+       ],
+       [
+        0.26,
+        1030
+       ],
+       [
+        0.4,
+        960
+       ],
+       [
+        0.5,
+        1060
+       ],
+       [
+        0.5,
+        1190
+       ]
+      ],
+      [
+       [
+        0.73,
+        640
+       ],
+       [
+        0.73,
+        830
+       ],
+       [
+        0.91,
+        900
+       ],
+       [
+        0.84,
+        1010
+       ],
+       [
+        0.64,
+        970
+       ],
+       [
+        0.46,
+        890
+       ],
+       [
+        0.25,
+        940
+       ],
+       [
+        0.09,
+        1060
+       ],
+       [
+        0.15,
+        1150
+       ]
+      ]
+     ],
+     "front": true,
+     "hot": 2,
+     "at": 0.1,
+     "time": 1.3
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "tag": "PLUMBER",
+     "x": 0.15,
+     "y": 820,
+     "scale": 0.8,
+     "still": true
+    },
+    {
+     "color": [
+      232,
+      232,
+      240
+     ],
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "tie": [
+      220,
+      90,
+      140
+     ],
+     "tag": "BACHELOR",
+     "tag_size": 31,
+     "x": 0.49,
+     "y": 820,
+     "scale": 0.8,
+     "still": true
+    },
+    {
+     "color": [
+      104,
+      110,
+      124
+     ],
+     "hat": "bun",
+     "hair": [
+      120,
+      120,
+      134
+     ],
+     "glasses": true,
+     "pants": [
+      70,
+      74,
+      90
+     ],
+     "tag": "ACCOUNTANT",
+     "tag_size": 28,
+     "x": 0.85,
+     "y": 820,
+     "scale": 0.8,
+     "still": true
+    }
+   ],
+   "circle": [
+    {
+     "x": 0.15,
+     "y": 1200,
+     "r": 100,
+     "at": 0.1
+    },
+    {
+     "x": 0.85,
+     "y": 640,
+     "r": 125,
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "text": "I was looking for liquid assets.",
+   "voice": "bf_alice",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "plug",
+     "x": 0.82,
+     "y": 1290,
+     "s": 1.6
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      104,
+      110,
+      124
+     ],
+     "hat": "bun",
+     "hair": [
+      120,
+      120,
+      134
+     ],
+     "glasses": true,
+     "pants": [
+      70,
+      74,
+      90
+     ],
+     "tag": "ACCOUNTANT",
+     "tag_size": 28,
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.0,
+   "stamp_size": 130
+  },
+  {
+   "text": "Deputy Goat is refilling the lake. With a teapot.",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "puddle",
+     "x": 0.72,
+     "y": 1290,
+     "w": 330
+    },
+    {
+     "t": "deputy",
+     "x": 0.34
+    },
+    {
+     "t": "sprite",
+     "name": "teapot",
+     "x": 0.51,
+     "y": 1140,
+     "px": 15
+    },
+    {
+     "t": "sprite",
+     "x": 0.635,
+     "y": 1195,
+     "px": 12,
+     "float": true,
+     "grid": [
+      "B...",
+      "....",
+      ".B..",
+      "....",
+      ".B..",
+      "....",
+      "..B."
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "On the lake bed: a yellow umbrella. Completely dry. How?",
+   "bg": "lakebed",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.3,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.74,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6
+  }
+ ]
+}

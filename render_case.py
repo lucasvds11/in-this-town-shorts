@@ -180,6 +180,27 @@ def background(bg, seed=3):
             for _ in range(46):
                 a, b = rnd.randint(0, W), rnd.randint(1175, H)
                 d.rectangle([a, b, a + rnd.randint(40, 130), b + 8], fill=(220, 168, 94))
+        elif bg == "lakebed":  # a lake without water: far shore with firs, wet marks of the old water level, mud
+            ys = np.linspace(0, 1, H)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((120, 190, 226)) * (1 - ys) + np.array((250, 236, 214)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            rnd = random.Random(seed)
+            for i in range(19):
+                a, b = i * 60 + rnd.randint(-14, 14), rnd.randint(110, 190)
+                for j in range(4):
+                    q = 14 + j * 12
+                    d.rectangle([a - q, 800 - b + j * b / 4, a + q, 800 - b + (j + 1) * b / 4 + 2], fill=(54, 112, 92) if i % 2 else (44, 96, 82))
+            d.rectangle([0, 780, W, 830], fill=(112, 176, 96))
+            for i, col in enumerate(((170, 150, 116), (152, 130, 100), (134, 112, 86))):
+                d.rectangle([0, 822 + i * 52, W, 874 + i * 52], fill=col)
+                d.rectangle([0, 822 + i * 52, W, 828 + i * 52], fill=tuple(v + 20 for v in col))
+            d.rectangle([0, 978, W, H], fill=(112, 90, 72))
+            for _ in range(70):
+                a, b = rnd.randint(-20, W), rnd.randint(990, H)
+                q = rnd.randint(30, 110)
+                d.rectangle([a, b, a + q, b + 7], fill=(96, 76, 62))
+                if rnd.random() < .5:
+                    d.rectangle([a + q - 7, b, a + q, b + 34], fill=(96, 76, 62))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1256,6 +1277,63 @@ def prop(d, p, t, local, dur):
         s = p.get("s", 60)
         for i in range(8):
             d.arc([x - s, y - s, x + s, y + s], i * 45, i * 45 + 45, fill=(224, 60, 60) if i % 2 else (250, 250, 250), width=int(s * .42))
+    elif k == "drain":  # plug hole in the ground, x, y = centre, w, dry = no water left, missing = dashed plug above it
+        w = p.get("w", 420)
+        h = w * .34
+        if not p.get("dry"):
+            for i, (q, col) in enumerate(((1.5, (70, 140, 200)), (1.28, (110, 186, 232)), (1.1, (70, 140, 200)))):
+                b = math.sin(t * 5 + i) * 8
+                d.ellipse([x - w * q / 2 - b, y - h * q / 2, x + w * q / 2 + b, y + h * q / 2], fill=col)
+        d.ellipse([x - w / 2, y - h / 2, x + w / 2, y + h / 2], fill=(214, 220, 234), outline=INK, width=6)
+        d.ellipse([x - w * .4, y - h * .37, x + w * .4, y + h * .4], fill=(24, 20, 36))
+        if not p.get("dry"):
+            for i in range(3):
+                a = (t * 260 + i * 120) % 360
+                q = .36 - i * .08
+                d.arc([x - w * q, y - h * q, x + w * q, y + h * q], a, a + 130, fill=(120, 200, 240), width=9)
+        if p.get("missing"):
+            q = w * .3
+            dashed(d, [(x - q, y - h * 1.9), (x + q, y - h * 1.9), (x + q * .8, y - h * .8), (x - q * .8, y - h * .8)])
+    elif k == "plug":  # rubber bath plug with a ring, y = bottom, s = size
+        s = p.get("s", 1)
+        d.ellipse([x - 26 * s, y - 128 * s, x + 26 * s, y - 76 * s], outline=(236, 240, 250), width=max(4, int(10 * s)))
+        for a, b, c, col in ((62, 78, 54, (60, 58, 74)), (54, 54, 28, (40, 38, 52)), (46, 28, 0, (40, 38, 52))):
+            d.rectangle([x - a * s, y - b * s, x + a * s, y - c * s], fill=col, outline=(20, 18, 30), width=max(2, int(4 * s)))
+        d.rectangle([x - 48 * s, y - 72 * s, x - 10 * s, y - 64 * s], fill=(120, 118, 138))
+    elif k == "pier":  # wooden pier, y = top edge, h = thickness, posts down to y + leg
+        h, leg = p.get("h", 34), p.get("leg", 150)
+        for a in range(60, W, 240):
+            d.rectangle([a - 16, y + h, a + 16, y + h + leg], fill=(110, 72, 44))
+        d.rectangle([0, y, W, y + h], fill=(160, 110, 68))
+        for a in range(0, W, 90):
+            d.rectangle([a, y, a + 5, y + h], fill=(122, 80, 48))
+        d.rectangle([0, y + h - 8, W, y + h], fill=(122, 80, 48))
+    elif k == "rod":  # fishing rod from the hand x, y to the tip x2, y2
+        x2, y2 = p["x2"] * W, p["y2"]
+        d.line([x, y, x2, y2], fill=(90, 56, 34), width=p.get("w", 12))
+        d.ellipse([x + (x2 - x) * .2 - 12, y + (y2 - y) * .2 - 12, x + (x2 - x) * .2 + 12, y + (y2 - y) * .2 + 12], fill=(200, 205, 220), outline=INK, width=3)
+    elif k == "lines":  # tangled fishing lines: paths = lists of [fx, y]; hot = index that is painted red while it is followed
+        def curve(pts):
+            q = [(a * W, b) for a, b in pts]
+            q = [q[0]] + q + [q[-1]]
+            out = []
+            for a, b, c, e in zip(q, q[1:], q[2:], q[3:]):
+                for i in range(24):
+                    u = i / 24
+                    out.append(tuple(.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - e[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + e[j]) * u ** 3) for j in (0, 1)))
+            return out + [q[-1]]
+        w = p.get("w", 8)
+        cs = [curve(a) for a in p["paths"]]
+        for c in cs:
+            d.line(c, fill=(58, 44, 40), width=w + 10, joint="curve")
+        for c in cs:
+            d.line(c, fill=(246, 246, 236), width=w, joint="curve")
+        if p.get("hot") is not None:
+            c = cs[p["hot"]]
+            n = int(len(c) * min(1, max(0, (local - p.get("at", .2)) / p.get("time", 1.3))))
+            if n > 1:
+                d.line(c[:n], fill=(255, 255, 255), width=w + 14, joint="curve")
+                d.line(c[:n], fill=(226, 40, 50), width=w + 4, joint="curve")
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
