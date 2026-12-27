@@ -429,6 +429,19 @@ def banner(d, x, y, w, h):
     d.text((x, y), "FINISH", font=font(int(h * .5)), fill=(200, 40, 50), anchor="mm")
 
 
+BOXERS = ["RRRRRRRRRRR", "WWWWWWWWWWW", "WRWWWRWWWRW", "WWWWWWWWWWW", "WWWRWWWRWWW", "WWWWW.WWWWW", "WRWWW.WWWRW", "WWWWW.WWWWW"]
+
+
+def boxers(d, x, y, px, wind, t):
+    """underwear hanging from y (top edge), blown to the right (wind 1), to the left (-1) or still (0)"""
+    for j, row in enumerate(BOXERS):
+        o = wind * px * j * (.75 + .2 * math.sin(t * 7 + x * .01 - j * .5))
+        for i, ch in enumerate(row):
+            if ch != ".":
+                a = x + (i - len(row) / 2) * px + o
+                d.rectangle([a, y + j * px, a + px, y + (j + 1) * px], fill=PAL[ch])
+
+
 def prop(d, p, t, local, dur):
     k = p["t"]
     x = p.get("x", .5) * W
@@ -866,6 +879,61 @@ def prop(d, p, t, local, dur):
             tw = d.textlength(p["label"], font=f)
             d.rectangle([x - tw / 2 - 18, y + h / 2 - 27, x + tw / 2 + 18, y + h / 2 + 27], fill=(250, 250, 250), outline=INK, width=5)
             d.text((x, y + h / 2), p["label"], font=f, fill=INK, anchor="mm")
+    elif k == "boxers":  # one pair of underwear, y = top edge, px, wind
+        boxers(d, x, y, p.get("px", 10), p.get("wind", 0), t)
+    elif k == "clothesline":  # y = ground, w, h, items = True (hanging) or False (only the pegs), wind
+        w, h, px = p.get("w", 760), p.get("h", 420), p.get("px", 14)
+        for sx in (-1, 1):
+            d.rectangle([x + sx * w / 2 - 9, y - h - 20, x + sx * w / 2 + 9, y], fill=(120, 78, 46))
+        d.rectangle([x - w / 2, y - h - 3, x + w / 2, y - h + 3], fill=(250, 250, 250))
+        for i, it in enumerate(p["items"]):
+            cx = x + (i - (len(p["items"]) - 1) / 2) * w / len(p["items"])
+            if it:
+                boxers(d, cx, y - h, px, p.get("wind", 0), t)
+            for sx in (-1, 1):
+                a = cx + sx * 4 * px
+                d.rectangle([a - .4 * px, y - h - .9 * px, a + .4 * px, y - h + .9 * px], fill=(236, 160, 30))
+    elif k == "flag":  # flagpole, y = ground, h, wind (1 right, -1 left), boxers True = underwear as a flag
+        h, wi = p.get("h", 560), p.get("wind", 1)
+        d.rectangle([x - 8, y - h, x + 8, y], fill=(200, 205, 220))
+        d.rectangle([x - 14, y - h - 20, x + 14, y - h], fill=YELLOW)
+        px = p.get("px", 12)
+        grid = BOXERS if p.get("boxers") else ["R" * 14] * 3 + ["W" * 14] * 3 + ["R" * 14] * 3
+        for i in range(len(grid[0])):
+            o = math.sin(t * 7 - i * .6) * i * .11 * px
+            a = x + wi * (8 + i * px)
+            for j in range(len(grid)):
+                if grid[j][i] != ".":
+                    yy = y - h + 10 + j * px + o
+                    d.rectangle([min(a, a + wi * px), yy, max(a, a + wi * px), yy + px], fill=PAL[grid[j][i]])
+    elif k == "sailboat":  # boat with underwear as the sail, y = bottom, s = size
+        s, b = p.get("s", 1), math.sin(t * 3) * 6
+        d.rectangle([x - 6 * s, y - 330 * s + b, x + 6 * s, y - 78 * s + b], fill=(90, 60, 40))
+        boxers(d, x + 14 * s, y - 310 * s + b, 22 * s, .4, t)
+        d.polygon([(x - 170 * s, y - 90 * s + b), (x + 170 * s, y - 90 * s + b), (x + 115 * s, y + b), (x - 115 * s, y + b)], fill=(140, 90, 50), outline=INK)
+    elif k == "smoke":  # chimney smoke, y = top of the chimney, s = size, wind
+        s, wi = p.get("s", 1), p.get("wind", 1)
+        for i in range(7):
+            ph = (t * .35 + i / 7) % 1
+            r = (14 + 26 * ph) * s
+            cx, cy = x + wi * 230 * ph * s, y - (20 + 95 * math.sqrt(ph)) * s
+            c = int(238 - 26 * ph)
+            d.rectangle([cx - r, cy - r, cx + r, cy + r], fill=(c, c, min(255, c + 8)))
+    elif k == "gust":  # streaks of wind across the sky between y and y + h
+        wi, rnd = p.get("wind", 1), random.Random(5)
+        for i in range(p.get("n", 7)):
+            sp, ln, yy = rnd.randint(420, 640), rnd.randint(90, 190), y + (i + .5) * p.get("h", 400) / p.get("n", 7)
+            a = (rnd.randint(0, W) + t * sp) % (W + 400) - 200
+            a = a if wi > 0 else W - a
+            d.rectangle([a - ln / 2, yy, a + ln / 2, yy + 6], fill=(214, 236, 252))
+    elif k == "barrel":  # wooden barrel, y = ground, w, h
+        w, h = p.get("w", 250), p.get("h", 230)
+        d.rectangle([x - w * .44, y - h, x + w * .44, y], fill=(150, 100, 60), outline=(96, 60, 36), width=6)
+        d.rectangle([x - w / 2, y - h * .82, x + w / 2, y - h * .18], fill=(150, 100, 60), outline=(96, 60, 36), width=6)
+        for a in (-.26, 0, .26):
+            d.rectangle([x + a * w - 3, y - h + 6, x + a * w + 3, y - 6], fill=(120, 78, 46))
+        for b in (.84, .24):
+            d.rectangle([x - w / 2, y - h * b, x + w / 2, y - h * b + 20], fill=(160, 165, 185))
     elif k == "podium":  # winners' podium 2, 1, 3; y = ground
         for sx, hh, lab, col in ((-1, 150, "2", (200, 205, 220)), (1, 100, "3", (206, 150, 96)), (0, 220, "1", YELLOW)):
             a = x + sx * 300

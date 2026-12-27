@@ -1,0 +1,724 @@
+{
+ "case": 22,
+ "slug": "underwear-wind",
+ "title": "Three neighbors blame the wind. The wind disagrees",
+ "description": "Beekeeper, sailor or poet? Whose story blows away? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The flag, the hanging laundry and all the chimney smoke blow to the right, and the narrator says the wind never turned. The beekeeper and the poet live to the right of the clothesline, so the wind can really have brought them a pair. The sailor lives to the left, against the wind, so he took his pair himself. Umbrella: standing still beside the poet's house in scene six.",
+ "scenes": [
+  {
+   "text": "Someone stole all of the mayor's underwear.",
+   "bg": "day",
+   "shake": true,
+   "props": [
+    {
+     "t": "clothesline",
+     "x": 0.5,
+     "y": 1240,
+     "w": 940,
+     "h": 480,
+     "px": 16,
+     "items": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "t": "barrel",
+     "x": 0.5,
+     "y": 1300,
+     "w": 290,
+     "h": 240,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.5,
+     "scale": 1.6,
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It hung here at noon. In a strong wind.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "gust",
+     "y": 440,
+     "h": 400
+    },
+    {
+     "t": "clothesline",
+     "x": 0.36,
+     "y": 1240,
+     "w": 660,
+     "h": 460,
+     "px": 13,
+     "wind": 1,
+     "items": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "t": "flag",
+     "x": 0.755,
+     "y": 1240,
+     "h": 700,
+     "px": 13
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Three neighbors, three pairs, one excuse.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "boxers",
+     "x": 0.78,
+     "y": 700,
+     "px": 14
+    },
+    {
+     "t": "boxers",
+     "x": 0.78,
+     "y": 870,
+     "px": 14
+    },
+    {
+     "t": "boxers",
+     "x": 0.78,
+     "y": 1040,
+     "px": 14
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.34,
+     "scale": 1.8,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "The wind did it. My bees are upset.",
+   "voice": "af_heart",
+   "bg": "day",
+   "props": [
+    {
+     "t": "gust",
+     "y": 420,
+     "h": 420,
+     "n": 6
+    },
+    {
+     "t": "cottage",
+     "x": 0.72,
+     "y": 1240,
+     "s": 1.1,
+     "color": [
+      236,
+      206,
+      120
+     ],
+     "roof": [
+      130,
+      80,
+      50
+     ],
+     "door": [
+      90,
+      60,
+      40
+     ]
+    },
+    {
+     "t": "smoke",
+     "x": 0.831,
+     "y": 591,
+     "s": 1.0
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      236,
+      190,
+      60
+     ],
+     "hair": [
+      150,
+      90,
+      50
+     ],
+     "tag": "BEEKEEPER",
+     "tag_size": 29,
+     "x": 0.3,
+     "scale": 1.6,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The wind did it. Very generous wind.",
+   "voice": "am_onyx",
+   "bg": "day",
+   "props": [
+    {
+     "t": "gust",
+     "y": 420,
+     "h": 420,
+     "n": 6
+    },
+    {
+     "t": "cottage",
+     "x": 0.28,
+     "y": 1240,
+     "s": 1.1,
+     "color": [
+      150,
+      190,
+      220
+     ],
+     "roof": [
+      60,
+      80,
+      130
+     ],
+     "door": [
+      240,
+      240,
+      245
+     ]
+    },
+    {
+     "t": "smoke",
+     "x": 0.391,
+     "y": 591,
+     "s": 1.0
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      52,
+      84,
+      140
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "tag": "SAILOR",
+     "x": 0.72,
+     "scale": 1.6,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The wind did it. I wrote it a poem.",
+   "voice": "bm_fable",
+   "bg": "day",
+   "props": [
+    {
+     "t": "gust",
+     "y": 420,
+     "h": 420,
+     "n": 6
+    },
+    {
+     "t": "cottage",
+     "x": 0.72,
+     "y": 1240,
+     "s": 1.1,
+     "color": [
+      214,
+      160,
+      180
+     ],
+     "roof": [
+      100,
+      50,
+      80
+     ],
+     "door": [
+      70,
+      50,
+      90
+     ]
+    },
+    {
+     "t": "smoke",
+     "x": 0.831,
+     "y": 591,
+     "s": 1.0
+    },
+    {
+     "t": "umbrella",
+     "x": 0.095,
+     "y": 1190,
+     "px": 10
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      150,
+      60,
+      90
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "tag": "POET",
+     "x": 0.3,
+     "scale": 1.6,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The wind never turned. Who is lying?",
+   "bg": "day",
+   "countdown": 4,
+   "cd_y": 450,
+   "props": [
+    {
+     "t": "gust",
+     "y": 560,
+     "h": 330,
+     "n": 6
+    },
+    {
+     "t": "cottage",
+     "x": 0.135,
+     "y": 1240,
+     "s": 0.56,
+     "color": [
+      150,
+      190,
+      220
+     ],
+     "roof": [
+      60,
+      80,
+      130
+     ],
+     "door": [
+      240,
+      240,
+      245
+     ],
+     "plate": "SAILOR",
+     "size": 32
+    },
+    {
+     "t": "smoke",
+     "x": 0.192,
+     "y": 909.5999999999999,
+     "s": 0.62
+    },
+    {
+     "t": "boxers",
+     "x": 0.135,
+     "y": 1254,
+     "px": 8
+    },
+    {
+     "t": "cottage",
+     "x": 0.63,
+     "y": 1240,
+     "s": 0.56,
+     "color": [
+      236,
+      206,
+      120
+     ],
+     "roof": [
+      130,
+      80,
+      50
+     ],
+     "door": [
+      90,
+      60,
+      40
+     ],
+     "plate": "BEEKEEPER",
+     "size": 32
+    },
+    {
+     "t": "smoke",
+     "x": 0.687,
+     "y": 909.5999999999999,
+     "s": 0.62
+    },
+    {
+     "t": "boxers",
+     "x": 0.63,
+     "y": 1254,
+     "px": 8
+    },
+    {
+     "t": "cottage",
+     "x": 0.87,
+     "y": 1240,
+     "s": 0.56,
+     "color": [
+      214,
+      160,
+      180
+     ],
+     "roof": [
+      100,
+      50,
+      80
+     ],
+     "door": [
+      70,
+      50,
+      90
+     ],
+     "plate": "POET",
+     "size": 32
+    },
+    {
+     "t": "smoke",
+     "x": 0.927,
+     "y": 909.5999999999999,
+     "s": 0.62
+    },
+    {
+     "t": "boxers",
+     "x": 0.87,
+     "y": 1254,
+     "px": 8
+    },
+    {
+     "t": "clothesline",
+     "x": 0.385,
+     "y": 1240,
+     "w": 240,
+     "h": 230,
+     "px": 5,
+     "items": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "t": "flag",
+     "x": 0.385,
+     "y": 1240,
+     "h": 520,
+     "px": 10
+    },
+    {
+     "t": "board",
+     "x": 0.385,
+     "y": 1120,
+     "text": "LAUNDRY",
+     "size": 30
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "It blows right. The sailor lives left.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "gust",
+     "y": 560,
+     "h": 330,
+     "n": 6
+    },
+    {
+     "t": "cottage",
+     "x": 0.135,
+     "y": 1240,
+     "s": 0.56,
+     "color": [
+      150,
+      190,
+      220
+     ],
+     "roof": [
+      60,
+      80,
+      130
+     ],
+     "door": [
+      240,
+      240,
+      245
+     ],
+     "plate": "SAILOR",
+     "size": 32
+    },
+    {
+     "t": "smoke",
+     "x": 0.192,
+     "y": 909.5999999999999,
+     "s": 0.62
+    },
+    {
+     "t": "boxers",
+     "x": 0.135,
+     "y": 1254,
+     "px": 8
+    },
+    {
+     "t": "cottage",
+     "x": 0.63,
+     "y": 1240,
+     "s": 0.56,
+     "color": [
+      236,
+      206,
+      120
+     ],
+     "roof": [
+      130,
+      80,
+      50
+     ],
+     "door": [
+      90,
+      60,
+      40
+     ],
+     "plate": "BEEKEEPER",
+     "size": 32
+    },
+    {
+     "t": "smoke",
+     "x": 0.687,
+     "y": 909.5999999999999,
+     "s": 0.62
+    },
+    {
+     "t": "boxers",
+     "x": 0.63,
+     "y": 1254,
+     "px": 8
+    },
+    {
+     "t": "cottage",
+     "x": 0.87,
+     "y": 1240,
+     "s": 0.56,
+     "color": [
+      214,
+      160,
+      180
+     ],
+     "roof": [
+      100,
+      50,
+      80
+     ],
+     "door": [
+      70,
+      50,
+      90
+     ],
+     "plate": "POET",
+     "size": 32
+    },
+    {
+     "t": "smoke",
+     "x": 0.927,
+     "y": 909.5999999999999,
+     "s": 0.62
+    },
+    {
+     "t": "boxers",
+     "x": 0.87,
+     "y": 1254,
+     "px": 8
+    },
+    {
+     "t": "clothesline",
+     "x": 0.385,
+     "y": 1240,
+     "w": 240,
+     "h": 230,
+     "px": 5,
+     "items": [
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "t": "flag",
+     "x": 0.385,
+     "y": 1240,
+     "h": 520,
+     "px": 10
+    },
+    {
+     "t": "board",
+     "x": 0.385,
+     "y": 1120,
+     "text": "LAUNDRY",
+     "size": 30
+    }
+   ],
+   "chars": [],
+   "circle": [
+    {
+     "x": 0.46,
+     "y": 775,
+     "r": 105
+    },
+    {
+     "x": 0.15,
+     "y": 1080,
+     "r": 148,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "text": "I needed a sail.",
+   "voice": "am_onyx",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "sailboat",
+     "x": 0.7,
+     "y": 1270,
+     "s": 1.15
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      52,
+      84,
+      140
+     ],
+     "beard": [
+      225,
+      225,
+      232
+     ],
+     "tag": "SAILOR",
+     "x": 0.27,
+     "scale": 1.6,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 520,
+   "stamp_at": 0.9,
+   "stamp_size": 130,
+   "hold": 0.6
+  },
+  {
+   "text": "The town has a new flag. The mayor salutes it.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "flag",
+     "x": 0.36,
+     "y": 1250,
+     "h": 800,
+     "px": 24,
+     "boxers": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.62
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.17,
+     "scale": 1.4,
+     "look": 1
+    }
+   ]
+  },
+  {
+   "text": "One yellow umbrella ignored the wind. Did you spot it?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.36,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
