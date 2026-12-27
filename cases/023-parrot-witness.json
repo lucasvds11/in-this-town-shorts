@@ -1,0 +1,679 @@
+{
+ "case": 23,
+ "slug": "parrot-witness",
+ "title": "The only witnesses are parrots, and two of them are lying",
+ "description": "Red, blue or green: which parrot do you believe? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Exactly two of the three parrots lie, and there is one thief. Red says the strongman did it, blue says he did not: one of these two must be true and the other one a lie. So the second liar is green. Green says the cashier did not do it, so she did. Check: if it was the strongman, red and green would be honest. If it was the clown, blue and green would be honest. Only the cashier leaves exactly two liars. Umbrella: at the far left next to the clown in scene three.",
+ "scenes": [
+  {
+   "text": "Someone stole an entire circus.",
+   "bg": "night",
+   "shake": true,
+   "props": [
+    {
+     "t": "bigtent",
+     "x": 0.5,
+     "y": 1230,
+     "s": 1.25,
+     "missing": true
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1090,
+     "text": "SHOW TONIGHT",
+     "size": 50
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Three parrots saw it. Exactly two are lying.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "night",
+   "props": [
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 690,
+     "px": 17,
+     "color": [
+      222,
+      60,
+      60
+     ]
+    },
+    {
+     "t": "parrot",
+     "x": 0.5,
+     "y": 690,
+     "px": 17,
+     "color": [
+      70,
+      130,
+      230
+     ]
+    },
+    {
+     "t": "parrot",
+     "x": 0.8,
+     "y": 690,
+     "px": 17,
+     "color": [
+      70,
+      180,
+      90
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "scale": 1.15,
+     "y": 1235
+    }
+   ]
+  },
+  {
+   "text": "One thief. Clown, strongman, or cashier.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.085,
+     "y": 1190,
+     "px": 10
+    }
+   ],
+   "chars": [
+    {
+     "hat": "clown",
+     "color": [
+      250,
+      200,
+      70
+     ],
+     "tag": "CLOWN",
+     "x": 0.27
+    },
+    {
+     "hat": "none",
+     "color": [
+      200,
+      60,
+      70
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "pants": [
+      60,
+      50,
+      70
+     ],
+     "tag": "STRONGMAN",
+     "tag_size": 27,
+     "x": 0.56
+    },
+    {
+     "hat": "long",
+     "color": [
+      90,
+      170,
+      170
+     ],
+     "glasses": true,
+     "tag": "CASHIER",
+     "tag_size": 32,
+     "x": 0.84
+    }
+   ]
+  },
+  {
+   "text": "The strongman did it!",
+   "voice": "am_puck",
+   "speed": 1.25,
+   "bg": "night",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 590,
+     "text": "RED PARROT",
+     "size": 66
+    },
+    {
+     "t": "parrot",
+     "x": 0.5,
+     "y": 930,
+     "px": 26,
+     "color": [
+      222,
+      60,
+      60
+     ],
+     "talk": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The strongman did not do it!",
+   "voice": "bm_fable",
+   "speed": 1.25,
+   "bg": "night",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 590,
+     "text": "BLUE PARROT",
+     "size": 66
+    },
+    {
+     "t": "parrot",
+     "x": 0.5,
+     "y": 930,
+     "px": 26,
+     "color": [
+      70,
+      130,
+      230
+     ],
+     "talk": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The cashier did not do it!",
+   "voice": "af_sky",
+   "speed": 1.25,
+   "bg": "night",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 590,
+     "text": "GREEN PARROT",
+     "size": 66
+    },
+    {
+     "t": "parrot",
+     "x": 0.5,
+     "y": 930,
+     "px": 26,
+     "color": [
+      70,
+      180,
+      90
+     ],
+     "talk": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Two lies. Who stole the circus?",
+   "bg": "night",
+   "countdown": 4,
+   "cd_y": 420,
+   "props": [
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 610,
+     "px": 8,
+     "color": [
+      222,
+      60,
+      60
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 610,
+     "text": "THE STRONGMAN\nDID IT",
+     "size": 44
+    },
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 768,
+     "px": 8,
+     "color": [
+      70,
+      130,
+      230
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 768,
+     "text": "THE STRONGMAN\nDID NOT DO IT",
+     "size": 44
+    },
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 926,
+     "px": 8,
+     "color": [
+      70,
+      180,
+      90
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 926,
+     "text": "THE CASHIER\nDID NOT DO IT",
+     "size": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "clown",
+     "color": [
+      250,
+      200,
+      70
+     ],
+     "tag": "CLOWN",
+     "x": 0.2,
+     "scale": 0.78,
+     "y": 1300
+    },
+    {
+     "hat": "none",
+     "color": [
+      200,
+      60,
+      70
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "pants": [
+      60,
+      50,
+      70
+     ],
+     "tag": "STRONGMAN",
+     "tag_size": 27,
+     "x": 0.5,
+     "scale": 0.78,
+     "y": 1300
+    },
+    {
+     "hat": "long",
+     "color": [
+      90,
+      170,
+      170
+     ],
+     "glasses": true,
+     "tag": "CASHIER",
+     "tag_size": 32,
+     "x": 0.8,
+     "scale": 0.78,
+     "y": 1300
+    }
+   ]
+  },
+  {
+   "text": "Red and blue disagree. One is honest.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 610,
+     "px": 8,
+     "color": [
+      222,
+      60,
+      60
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 610,
+     "text": "THE STRONGMAN\nDID IT",
+     "size": 44
+    },
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 768,
+     "px": 8,
+     "color": [
+      70,
+      130,
+      230
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 768,
+     "text": "THE STRONGMAN\nDID NOT DO IT",
+     "size": 44
+    },
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 926,
+     "px": 8,
+     "color": [
+      70,
+      180,
+      90
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 926,
+     "text": "THE CASHIER\nDID NOT DO IT",
+     "size": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "clown",
+     "color": [
+      250,
+      200,
+      70
+     ],
+     "tag": "CLOWN",
+     "x": 0.2,
+     "scale": 0.78,
+     "y": 1300
+    },
+    {
+     "hat": "none",
+     "color": [
+      200,
+      60,
+      70
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "pants": [
+      60,
+      50,
+      70
+     ],
+     "tag": "STRONGMAN",
+     "tag_size": 27,
+     "x": 0.5,
+     "scale": 0.78,
+     "y": 1300
+    },
+    {
+     "hat": "long",
+     "color": [
+      90,
+      170,
+      170
+     ],
+     "glasses": true,
+     "tag": "CASHIER",
+     "tag_size": 32,
+     "x": 0.8,
+     "scale": 0.78,
+     "y": 1300
+    }
+   ],
+   "circle": [
+    {
+     "x": 0.2,
+     "y": 606,
+     "r": 78
+    },
+    {
+     "x": 0.2,
+     "y": 764,
+     "r": 78,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "text": "That makes green a liar. It was the cashier.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 610,
+     "px": 8,
+     "color": [
+      222,
+      60,
+      60
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 610,
+     "text": "THE STRONGMAN\nDID IT",
+     "size": 44
+    },
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 768,
+     "px": 8,
+     "color": [
+      70,
+      130,
+      230
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 768,
+     "text": "THE STRONGMAN\nDID NOT DO IT",
+     "size": 44
+    },
+    {
+     "t": "parrot",
+     "x": 0.2,
+     "y": 926,
+     "px": 8,
+     "color": [
+      70,
+      180,
+      90
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.62,
+     "y": 926,
+     "text": "THE CASHIER\nDID NOT DO IT",
+     "size": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "clown",
+     "color": [
+      250,
+      200,
+      70
+     ],
+     "tag": "CLOWN",
+     "x": 0.2,
+     "scale": 0.78,
+     "y": 1300
+    },
+    {
+     "hat": "none",
+     "color": [
+      200,
+      60,
+      70
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "mustache": true,
+     "pants": [
+      60,
+      50,
+      70
+     ],
+     "tag": "STRONGMAN",
+     "tag_size": 27,
+     "x": 0.5,
+     "scale": 0.78,
+     "y": 1300
+    },
+    {
+     "hat": "long",
+     "color": [
+      90,
+      170,
+      170
+     ],
+     "glasses": true,
+     "tag": "CASHIER",
+     "tag_size": 32,
+     "x": 0.8,
+     "scale": 0.78,
+     "y": 1300
+    }
+   ],
+   "circle": [
+    {
+     "x": 0.2,
+     "y": 922,
+     "r": 78
+    },
+    {
+     "x": 0.8,
+     "y": 1140,
+     "r": 130,
+     "at": 1.5
+    }
+   ]
+  },
+  {
+   "text": "A customer wanted one circus. I sold it.",
+   "voice": "af_sarah",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      90,
+      170,
+      170
+     ],
+     "glasses": true,
+     "tag": "CASHIER",
+     "tag_size": 32,
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.6,
+   "stamp_size": 130
+  },
+  {
+   "text": "Deputy Goat bought it. For one carrot.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "bigtent",
+     "x": 0.5,
+     "y": 1180,
+     "s": 1.2
+    },
+    {
+     "t": "deputy",
+     "x": 0.42
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.62,
+     "y": 1220,
+     "px": 10
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "One suspect stood next to a yellow umbrella. Who?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.36,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

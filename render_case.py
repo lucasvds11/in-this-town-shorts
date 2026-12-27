@@ -190,6 +190,13 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - hw * .42, top - 42 * u, x + hw * .42, top + 4 * u], fill=(226, 200, 140))
         d.rectangle([x - hw * .42, top - 14 * u, x + hw * .42, top - 2 * u], fill=(90, 140, 90))
         d.rectangle([x - hw * .86, top - 2 * u, x + hw * .86, top + 12 * u], fill=(226, 200, 140))
+    elif kind == "clown":  # green curls, tiny hat and a red nose
+        for sx in (-1, 1):
+            d.rectangle([x + sx * hw * .62 - 26 * u, top - 14 * u, x + sx * hw * .62 + 26 * u, top + 52 * u], fill=(84, 190, 100))
+            d.rectangle([x + sx * hw * .62 - 14 * u, top - 30 * u, x + sx * hw * .62 + 14 * u, top + 66 * u], fill=(84, 190, 100))
+        d.rectangle([x - 26 * u, top - 46 * u, x + 26 * u, top + 2 * u], fill=(130, 90, 190))
+        d.rectangle([x - 42 * u, top - 4 * u, x + 42 * u, top + 6 * u], fill=(130, 90, 190))
+        d.rectangle([x - 13 * u, top + hw * .52, x + 13 * u, top + hw * .52 + 24 * u], fill=(226, 40, 50))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -934,6 +941,28 @@ def prop(d, p, t, local, dur):
             d.rectangle([x + a * w - 3, y - h + 6, x + a * w + 3, y - 6], fill=(120, 78, 46))
         for b in (.84, .24):
             d.rectangle([x - w / 2, y - h * b, x + w / 2, y - h * b + 20], fill=(160, 165, 185))
+    elif k == "bigtent":  # circus tent, y = ground, s = size, missing=True shows a dashed outline
+        s = p.get("s", 1)
+        P = lambda a, b: (x + a * s, y - b * s)
+        if p.get("missing"):
+            dashed(d, [P(-300, 0), P(-300, 230), P(-350, 230), P(0, 480), P(350, 230), P(300, 230), P(300, 0)])
+        else:
+            for i in range(10):
+                d.rectangle([*P(-300 + i * 60, 230), *P(-240 + i * 60, 0)], fill=(214, 54, 54) if i % 2 else (245, 245, 245))
+            for i in range(10):
+                d.polygon([P(-350 + i * 70, 230), P(-280 + i * 70, 230), P(0, 480)], fill=(245, 245, 245) if i % 2 else (214, 54, 54))
+                d.polygon([P(-350 + i * 70, 232), P(-280 + i * 70, 232), P(-315 + i * 70, 190)], fill=YELLOW)
+            d.polygon([P(-60, 0), P(-60, 110), P(0, 170), P(60, 110), P(60, 0)], fill=(60, 40, 90))
+            d.rectangle([*P(-5, 550), *P(5, 478)], fill=(200, 205, 220))
+            d.polygon([P(5, 550), P(5, 506), P(80, 528)], fill=YELLOW)
+    elif k == "parrot":  # x, y = centre, px, color, talk = moving beak, perch
+        px, c = p.get("px", 14), tuple(p.get("color", [214, 54, 54]))
+        up = p.get("talk") and math.sin(t * 14) > 0
+        if p.get("perch", True):
+            d.rectangle([x - 8 * px, y + 7 * px, x + 8 * px, y + 8 * px], fill=(150, 100, 60))
+        sprite(d, x, y, ["...CC......", "..CCCCC....", "..CCCCCC...", "..CCWKCOO..", "..CCWWCOOO." if up else "..CCWWCOOO.", "..CCCCC.KK." if up else "..CCCCC..O.",
+                         ".DCCCCC..O." if up else ".DCCCCC....", ".DDCCCC....", ".DDDCCC....", ".DDDCCC....", ".DDDCC.....", "..DDCC.....", "..D.SS.....", ".DD.SS.....", ".DD........", ".D........."],
+               px, {"C": c, "D": tuple(max(0, v - 46) for v in c)})
     elif k == "podium":  # winners' podium 2, 1, 3; y = ground
         for sx, hh, lab, col in ((-1, 150, "2", (200, 205, 220)), (1, 100, "3", (206, 150, 96)), (0, 220, "1", YELLOW)):
             a = x + sx * 300
