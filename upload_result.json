@@ -1,10 +1,13 @@
 {
  "request": {
-  "mode": "check",
-  "at": "2026-12-26T22:06:26+00:00"
+  "mode": "upload",
+  "key": "008-clock-hands",
+  "at": "2026-12-27T09:38:41+00:00"
  },
- "status": "ok",
- "detail": "login works, channel is Weird Town Tales",
+ "status": "uploaded",
+ "detail": "privacy: public",
+ "video_id": "GXxyIKrUGkY",
+ "url": "https://www.youtube.com/shorts/GXxyIKrUGkY",
  "login_expires_in_days": null,
- "at": "2026-12-26T22:06:48+00:00"
+ "at": "2026-12-27T09:39:02+00:00"
 }
