@@ -127,6 +127,37 @@ def background(bg, seed=3):
                 d.rectangle([0, y, 540, y + 4], fill=(200, 174, 124))
             d.rectangle([0, 1240, 540, H], fill=(120, 84, 56))
             d.rectangle([0, 520, 560, 562], fill=(150, 70, 60))
+        elif bg in ("mountain", "summit"):  # snowy peaks above a meadow, or up in the snow above the clouds
+            ys = np.linspace(0, 1, H)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((92, 168, 236)) * (1 - ys) + np.array((226, 240, 255)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            far = bg == "summit"
+            for px, py, pw, col in ((190, 520, 420, (128, 142, 180)), (900, 470, 460, (128, 142, 180)), (560, 640, 380, (104, 118, 160))):
+                py += 330 if far else 0
+                d.polygon([(px, py), (px - pw, 1240), (px + pw, 1240)], fill=col)
+                d.polygon([(px, py), (px + pw, 1240), (px + pw * .2, 1240)], fill=tuple(v - 18 for v in col))
+                k = .3
+                q = (1240 - py) * k
+                d.polygon([(px, py), (px - pw * k, py + q), (px - pw * k * .5, py + q * .8), (px - pw * k * .1, py + q * 1.15), (px + pw * k * .4, py + q * .8), (px + pw * k, py + q)], fill=(248, 250, 255))
+            if far:
+                for a, b, w in ((60, 1010, 330), (430, 1060, 420), (830, 1000, 320)):
+                    d.rectangle([a, b, a + w, b + 70], fill=(250, 252, 255))
+                    d.rectangle([a + 50, b - 40, a + w - 70, b], fill=(250, 252, 255))
+            d.rectangle([0, 1200, W, H], fill=(236, 242, 252) if far else (98, 168, 92))
+            d.rectangle([0, 1200, W, 1222], fill=(252, 254, 255) if far else (126, 196, 110))
+        elif bg == "cave":  # inside a cave, daylight at the left
+            img = Image.new("RGB", (W, H), (78, 70, 92))
+            d = ImageDraw.Draw(img)
+            rnd = random.Random(seed)
+            for _ in range(60):
+                a, b = rnd.randint(0, W), rnd.randint(330, 1180)
+                d.rectangle([a, b, a + rnd.randint(30, 90), b + 14], fill=(90, 82, 106))
+            for i in range(9):
+                a, b = 60 + i * 120, 90 + rnd.randint(0, 110)
+                d.polygon([(a - 60, 330), (a + 60, 330), (a, 330 + b)], fill=(58, 50, 72))
+            d.rectangle([0, 0, W, 332], fill=(58, 50, 72))
+            d.rectangle([0, 1240, W, H], fill=(56, 48, 66))
+            d.rectangle([0, 1240, W, 1262], fill=(98, 88, 114))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -197,6 +228,16 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - 26 * u, top - 46 * u, x + 26 * u, top + 2 * u], fill=(130, 90, 190))
         d.rectangle([x - 42 * u, top - 4 * u, x + 42 * u, top + 6 * u], fill=(130, 90, 190))
         d.rectangle([x - 13 * u, top + hw * .52, x + 13 * u, top + hw * .52 + 24 * u], fill=(226, 40, 50))
+    elif kind == "alpine":  # green felt hat with a feather
+        d.rectangle([x + hw * .22, top - 92 * u, x + hw * .34, top - 10 * u], fill=(245, 245, 245))
+        d.rectangle([x + hw * .22, top - 92 * u, x + hw * .34, top - 66 * u], fill=(214, 54, 54))
+        d.rectangle([x - hw * .4, top - 48 * u, x + hw * .4, top + 4 * u], fill=(52, 116, 74))
+        d.rectangle([x - hw * .4, top - 14 * u, x + hw * .4, top + 2 * u], fill=(226, 190, 90))
+        d.rectangle([x - hw * .66, top, x + hw * .66, top + 14 * u], fill=(40, 94, 60))
+    elif kind == "hood":  # woollen hood around the head
+        d.rectangle([x - hw * .6, top - 26 * u, x + hw * .6, top + 16 * u], fill=(92, 112, 160))
+        for sx in (-1, 1):
+            d.rectangle([x + sx * hw * .53 - hw * .08, top, x + sx * hw * .53 + hw * .08, top + hw * 1.02], fill=(92, 112, 160))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -974,6 +1015,45 @@ def prop(d, p, t, local, dur):
             a = 45 + i * 90
             b = y + 40 * (1 - abs(a - W / 2) / (W / 2))
             d.polygon([(a - 30, b), (a + 30, b), (a, b + 58)], fill=((214, 54, 54), (70, 130, 220), (250, 250, 250), (84, 170, 90))[i % 4])
+    elif k == "ledge":  # rock ledge with grass, x = centre, y = top edge, w, h
+        w, h = p.get("w", 420), p.get("h", 70)
+        d.rectangle([x - w / 2, y, x + w / 2, y + h], fill=(124, 116, 132))
+        d.rectangle([x - w / 2 + 30, y + h, x + w / 2 - 30, y + h + 26], fill=(104, 96, 114))
+        d.rectangle([x - w / 2, y, x + w / 2, y + 18], fill=(98, 168, 92))
+    elif k == "sheep":  # x, y = ground, s = size, flip True = looks left
+        s, f = p.get("s", 1), -1 if p.get("flip") else 1
+        b = 0 if p.get("still") else abs(math.sin(t * 3 + x)) * 5
+
+        def box(a0, b0, a1, b1, col):
+            xs = sorted((x + f * a0 * s, x + f * a1 * s))
+            d.rectangle([xs[0], y - b1 * s - b, xs[1], y - b0 * s - b], fill=col)
+        for a in (-52, -24, 18, 44):
+            box(a, 0, a + 14, 44, (50, 46, 60))
+        box(-76, 36, 66, 116, (246, 244, 238))
+        box(-60, 26, 52, 130, (246, 244, 238))
+        box(48, 78, 100, 134, (50, 46, 60))
+        box(44, 126, 90, 150, (246, 244, 238))
+        box(80, 108, 90, 118, (250, 250, 250))
+    elif k == "quote":  # speech bubble, x, y = centre, text, size, tail left, right or down; missing=True only a dashed outline
+        f = font(p.get("size", 44))
+        w, h = d.multiline_textbbox((0, 0), p["text"], font=f, spacing=10)[2:]
+        x0, y0, x1, y1 = x - w / 2 - 30, y - h / 2 - 24, x + w / 2 + 30, y + h / 2 + 24
+        if p.get("missing"):
+            dashed(d, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+        else:
+            q = {"left": [(x0 + 5, y - 18), (x0 + 5, y + 18), (x0 - 40, y + 10)], "right": [(x1 - 5, y - 18), (x1 - 5, y + 18), (x1 + 40, y + 10)],
+                 "down": [(x - 20, y1 - 5), (x + 20, y1 - 5), (x, y1 + 38)]}[p.get("tail", "down")]
+            d.rounded_rectangle([x0, y0, x1, y1], radius=26, fill=(255, 255, 255), outline=INK, width=6)
+            d.polygon(q, fill=(255, 255, 255))
+            d.line([q[0], q[2], q[1]], fill=INK, width=6)
+        d.multiline_text((x, y), p["text"], font=f, fill=(255, 255, 255) if p.get("missing") else INK, anchor="mm", align="center", spacing=10)
+    elif k == "jar":  # glass jar with a lid, y = bottom, s = size, text = label
+        s = p.get("s", 1)
+        d.rounded_rectangle([x - 80 * s, y - 200 * s, x + 80 * s, y], radius=int(22 * s), fill=(176, 216, 226), outline=INK, width=6)
+        d.rectangle([x - 58 * s, y - 180 * s, x - 42 * s, y - 40 * s], fill=(226, 244, 250))
+        d.rectangle([x - 70 * s, y - 236 * s, x + 70 * s, y - 196 * s], fill=(214, 54, 54), outline=INK, width=6)
+        d.rectangle([x - 66 * s, y - 128 * s, x + 66 * s, y - 60 * s], fill=(250, 250, 240), outline=INK, width=4)
+        d.text((x, y - 94 * s), p.get("text", "ECHO"), font=font(int(42 * s)), fill=INK, anchor="mm")
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):

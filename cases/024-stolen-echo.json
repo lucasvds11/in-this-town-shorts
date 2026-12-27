@@ -1,0 +1,521 @@
+{
+ "case": 24,
+ "slug": "stolen-echo",
+ "title": "This mountain used to answer back. Now it is silent",
+ "description": "Yodeler, hermit or shepherd? Who took the echo home? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The echo always repeated the last word, and now it is gone from the mountain, so it must answer wherever the thief is. The yodeler ends on yodeling and the shepherd on word, both said once. Only the hermit's last word comes twice: alone, alone. So the echo is in his cave. The yodeler has a motive, but nothing repeats after her. Umbrella: on top of the right peak in scene two.",
+ "scenes": [
+  {
+   "text": "Someone stole the mountain's echo.",
+   "bg": "mountain",
+   "shake": true,
+   "props": [
+    {
+     "t": "ledge",
+     "x": 0.2,
+     "y": 1180,
+     "w": 440,
+     "h": 120
+    },
+    {
+     "t": "quote",
+     "x": 0.33,
+     "y": 585,
+     "text": "HELLO!",
+     "size": 84,
+     "tail": "down"
+    },
+    {
+     "t": "quote",
+     "x": 0.76,
+     "y": 860,
+     "text": "...",
+     "size": 84,
+     "missing": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.24,
+     "y": 1180,
+     "scale": 1.3,
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "It always repeated your last word. Not anymore.",
+   "bg": "mountain",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.833,
+     "y": 442,
+     "px": 5
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 960,
+     "text": "ECHO POINT\nPLEASE SHOUT",
+     "size": 66
+    },
+    {
+     "t": "sheep",
+     "x": 0.2,
+     "y": 1290,
+     "s": 1
+    },
+    {
+     "t": "sheep",
+     "x": 0.8,
+     "y": 1300,
+     "s": 1.1,
+     "flip": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Three people live up here. Where were you?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "mountain",
+   "props": [
+    {
+     "t": "deputy",
+     "x": 0.76,
+     "chew": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.36,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "On the summit. It never liked my yodeling.",
+   "voice": "af_nova",
+   "bg": "summit",
+   "props": [],
+   "chars": [
+    {
+     "hat": "alpine",
+     "color": [
+      196,
+      70,
+      84
+     ],
+     "hair": [
+      226,
+      186,
+      90
+     ],
+     "tag": "YODELER",
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "In my cave. I live alone. Alone.",
+   "voice": "am_onyx",
+   "bg": "cave",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.82,
+     "w": 260
+    },
+    {
+     "t": "sprite",
+     "name": "soup",
+     "x": 0.82,
+     "y": 1090,
+     "px": 11
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      116,
+      104,
+      84
+     ],
+     "hair": [
+      196,
+      196,
+      204
+     ],
+     "beard": [
+      196,
+      196,
+      204
+     ],
+     "tag": "HERMIT",
+     "x": 0.38,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "With my sheep. They never say a word.",
+   "voice": "am_puck",
+   "bg": "mountain",
+   "props": [
+    {
+     "t": "sheep",
+     "x": 0.14,
+     "y": 1290,
+     "s": 1.25
+    },
+    {
+     "t": "sheep",
+     "x": 0.86,
+     "y": 1300,
+     "s": 1.35,
+     "flip": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "hood",
+     "color": [
+      214,
+      196,
+      160
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "tag": "SHEPHERD",
+     "pants": [
+      96,
+      76,
+      60
+     ],
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who has the echo?",
+   "countdown": 4,
+   "cd_y": 440,
+   "bg": "mountain",
+   "props": [
+    {
+     "t": "ledge",
+     "x": 0.17,
+     "y": 728,
+     "w": 350
+    },
+    {
+     "t": "ledge",
+     "x": 0.83,
+     "y": 1006,
+     "w": 350
+    },
+    {
+     "t": "quote",
+     "x": 0.61,
+     "y": 640,
+     "text": "On the summit. It never\nliked my yodeling.",
+     "size": 42,
+     "tail": "left"
+    },
+    {
+     "t": "quote",
+     "x": 0.4,
+     "y": 915,
+     "text": "In my cave.\nI live alone. Alone.",
+     "size": 42,
+     "tail": "right"
+    },
+    {
+     "t": "quote",
+     "x": 0.6,
+     "y": 1160,
+     "text": "With my sheep. They\nnever say a word.",
+     "size": 42,
+     "tail": "left"
+    }
+   ],
+   "chars": [
+    {
+     "hat": "alpine",
+     "color": [
+      196,
+      70,
+      84
+     ],
+     "hair": [
+      226,
+      186,
+      90
+     ],
+     "tag": "YODELER",
+     "x": 0.17,
+     "y": 728,
+     "scale": 0.8,
+     "still": true
+    },
+    {
+     "hat": "none",
+     "color": [
+      116,
+      104,
+      84
+     ],
+     "hair": [
+      196,
+      196,
+      204
+     ],
+     "beard": [
+      196,
+      196,
+      204
+     ],
+     "tag": "HERMIT",
+     "x": 0.83,
+     "y": 1006,
+     "scale": 0.8,
+     "still": true
+    },
+    {
+     "hat": "hood",
+     "color": [
+      214,
+      196,
+      160
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "tag": "SHEPHERD",
+     "pants": [
+      96,
+      76,
+      60
+     ],
+     "x": 0.17,
+     "y": 1290,
+     "scale": 0.8,
+     "still": true
+    }
+   ]
+  },
+  {
+   "text": "Alone. Alone. The second one was the echo.",
+   "bg": "mountain",
+   "props": [
+    {
+     "t": "ledge",
+     "x": 0.83,
+     "y": 1006,
+     "w": 350
+    },
+    {
+     "t": "quote",
+     "x": 0.4,
+     "y": 900,
+     "text": "I live alone.    Alone.",
+     "size": 46,
+     "tail": "right"
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      116,
+      104,
+      84
+     ],
+     "hair": [
+      196,
+      196,
+      204
+     ],
+     "beard": [
+      196,
+      196,
+      204
+     ],
+     "tag": "HERMIT",
+     "x": 0.83,
+     "y": 1006,
+     "scale": 0.8,
+     "still": true
+    }
+   ],
+   "zoom": {
+    "x": 0.53,
+    "y": 915,
+    "z": 1.18
+   },
+   "circle": {
+    "x": 0.548,
+    "y": 900,
+    "r": 106
+   }
+  },
+  {
+   "text": "It was good company. Company.",
+   "voice": "am_onyx",
+   "bg": "cave",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.78,
+     "w": 320
+    },
+    {
+     "t": "jar",
+     "x": 0.78,
+     "y": 1130,
+     "s": 1.3
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      116,
+      104,
+      84
+     ],
+     "hair": [
+      196,
+      196,
+      204
+     ],
+     "beard": [
+      196,
+      196,
+      204
+     ],
+     "tag": "HERMIT",
+     "x": 0.32,
+     "scale": 1.7,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 0.8,
+   "stamp_size": 130
+  },
+  {
+   "text": "The mountain got it back. It had the last word. Word.",
+   "bg": "mountain",
+   "props": [
+    {
+     "t": "ledge",
+     "x": 0.2,
+     "y": 1180,
+     "w": 440,
+     "h": 120
+    },
+    {
+     "t": "quote",
+     "x": 0.33,
+     "y": 585,
+     "text": "HELLO!",
+     "size": 84,
+     "tail": "down"
+    },
+    {
+     "t": "quote",
+     "x": 0.76,
+     "y": 860,
+     "text": "HELLO!",
+     "size": 64
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.24,
+     "y": 1180,
+     "scale": 1.3,
+     "emote": "smile"
+    }
+   ]
+  },
+  {
+   "text": "A yellow umbrella climbed up there first. Did you spot it?",
+   "bg": "summit",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.3,
+     "y": 1130,
+     "px": 17
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.74,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
