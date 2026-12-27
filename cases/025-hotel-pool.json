@@ -1,0 +1,530 @@
+{
+ "case": 25,
+ "slug": "hotel-pool",
+ "title": "The hotel pool is missing, and the third floor is splashing",
+ "description": "Swimmer, countess or astronaut? Who is hiding on the third floor? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The splashing comes from the third floor, so the thief lives there. Every room looks straight at the giraffe statue: floor 1 sees the legs, floor 2 the belly, floor 3 the neck, floor 4 the head. The swimmer says floor one and sees legs, the astronaut says floor four and sees the head, both true. The countess says floor two, but her window shows the neck, so she lives on the third floor. The swimmer has a motive, but her view fits. Umbrella: in the left window of the top floor of the hotel in scene three.",
+ "scenes": [
+  {
+   "text": "Someone stole the hotel swimming pool.",
+   "bg": "day",
+   "shake": true,
+   "props": [
+    {
+     "t": "pool",
+     "x": 0.62,
+     "y": 1330,
+     "w": 720,
+     "h": 170,
+     "missing": true
+    },
+    {
+     "t": "divingboard",
+     "x": 0.13,
+     "y": 1270,
+     "h": 330,
+     "w": 380
+    },
+    {
+     "t": "board",
+     "x": 0.78,
+     "y": 1000,
+     "text": "POOL",
+     "size": 80
+    },
+    {
+     "t": "sprite",
+     "x": 0.75,
+     "y": 1262,
+     "px": 10,
+     "grid": [
+      ".YYY....",
+      "YYKY....",
+      "OYYY...Y",
+      ".YYYYYYY",
+      ".YYYYYYY",
+      "..YYYYY."
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "swim",
+     "color": [
+      60,
+      190,
+      180
+     ],
+     "pants": [
+      60,
+      190,
+      180
+     ],
+     "shoes": [
+      null,
+      null
+     ],
+     "x": 0.38,
+     "y": 916,
+     "scale": 1.25,
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "That night, the third floor started splashing.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "hotel",
+     "x": 0.5,
+     "y": 1250,
+     "u": 170,
+     "w": 560,
+     "splash": 3
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Every room looks straight at a giraffe statue.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "hotel",
+     "x": 0.29,
+     "y": 1250,
+     "u": 170,
+     "w": 440,
+     "umbrella": 4
+    },
+    {
+     "t": "giraffe",
+     "x": 0.74,
+     "y": 1250,
+     "u": 170
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Floor one. I came for the pool. Obviously.",
+   "voice": "af_sky",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "giraffe_view",
+     "x": 0.75,
+     "y": 850,
+     "w": 380,
+     "h": 400,
+     "floor": 1
+    }
+   ],
+   "chars": [
+    {
+     "hat": "swim",
+     "color": [
+      60,
+      190,
+      180
+     ],
+     "pants": [
+      60,
+      190,
+      180
+     ],
+     "shoes": [
+      null,
+      null
+     ],
+     "tag": "SWIMMER",
+     "x": 0.27,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Floor two. I never touch water.",
+   "voice": "bf_emma",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "giraffe_view",
+     "x": 0.28,
+     "y": 850,
+     "w": 380,
+     "h": 400,
+     "floor": 3
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      206,
+      70,
+      130
+     ],
+     "hair": [
+      236,
+      236,
+      242
+     ],
+     "monocle": "right",
+     "pants": [
+      120,
+      40,
+      84
+     ],
+     "tag": "COUNTESS",
+     "tag_size": 32,
+     "x": 0.72,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Floor four. I asked for something higher.",
+   "voice": "am_puck",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "giraffe_view",
+     "x": 0.75,
+     "y": 850,
+     "w": 380,
+     "h": 400,
+     "floor": 4
+    }
+   ],
+   "chars": [
+    {
+     "hat": "helmet",
+     "color": [
+      232,
+      234,
+      244
+     ],
+     "pants": [
+      210,
+      214,
+      230
+     ],
+     "tag": "ASTRONAUT",
+     "tag_size": 29,
+     "x": 0.27,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who is really on the third floor?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dusk",
+   "countdown": 4,
+   "cd_y": 450,
+   "props": [
+    {
+     "t": "hotel",
+     "x": 0.155,
+     "y": 1250,
+     "u": 165,
+     "w": 270,
+     "sign": false
+    },
+    {
+     "t": "giraffe",
+     "x": 0.385,
+     "y": 1250,
+     "u": 165
+    },
+    {
+     "t": "board",
+     "x": 0.645,
+     "y": 660,
+     "text": "ASTRONAUT\nFLOOR 4",
+     "size": 36,
+     "fill": [
+      232,
+      234,
+      244
+     ]
+    },
+    {
+     "t": "giraffe_view",
+     "x": 0.87,
+     "y": 660,
+     "w": 164,
+     "h": 160,
+     "floor": 4
+    },
+    {
+     "t": "board",
+     "x": 0.645,
+     "y": 890,
+     "text": "COUNTESS\nFLOOR 2",
+     "size": 36,
+     "fill": [
+      250,
+      190,
+      216
+     ]
+    },
+    {
+     "t": "giraffe_view",
+     "x": 0.87,
+     "y": 890,
+     "w": 164,
+     "h": 160,
+     "floor": 3
+    },
+    {
+     "t": "board",
+     "x": 0.645,
+     "y": 1120,
+     "text": "SWIMMER\nFLOOR 1",
+     "size": 36,
+     "fill": [
+      170,
+      232,
+      226
+     ]
+    },
+    {
+     "t": "giraffe_view",
+     "x": 0.87,
+     "y": 1120,
+     "w": 164,
+     "h": 160,
+     "floor": 1
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Floor two sees the belly. She sees the neck.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "hotel",
+     "x": 0.155,
+     "y": 1250,
+     "u": 165,
+     "w": 270,
+     "sign": false
+    },
+    {
+     "t": "giraffe",
+     "x": 0.385,
+     "y": 1250,
+     "u": 165
+    },
+    {
+     "t": "board",
+     "x": 0.645,
+     "y": 660,
+     "text": "ASTRONAUT\nFLOOR 4",
+     "size": 36,
+     "fill": [
+      232,
+      234,
+      244
+     ]
+    },
+    {
+     "t": "giraffe_view",
+     "x": 0.87,
+     "y": 660,
+     "w": 164,
+     "h": 160,
+     "floor": 4
+    },
+    {
+     "t": "board",
+     "x": 0.645,
+     "y": 890,
+     "text": "COUNTESS\nFLOOR 2",
+     "size": 36,
+     "fill": [
+      250,
+      190,
+      216
+     ]
+    },
+    {
+     "t": "giraffe_view",
+     "x": 0.87,
+     "y": 890,
+     "w": 164,
+     "h": 160,
+     "floor": 3
+    },
+    {
+     "t": "board",
+     "x": 0.645,
+     "y": 1120,
+     "text": "SWIMMER\nFLOOR 1",
+     "size": 36,
+     "fill": [
+      170,
+      232,
+      226
+     ]
+    },
+    {
+     "t": "giraffe_view",
+     "x": 0.87,
+     "y": 1120,
+     "w": 164,
+     "h": 160,
+     "floor": 1
+    }
+   ],
+   "chars": [],
+   "circle": [
+    {
+     "x": 0.36,
+     "y": 1005,
+     "r": 105
+    },
+    {
+     "x": 0.862,
+     "y": 890,
+     "r": 122,
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "text": "I booked a room with a pool.",
+   "voice": "bf_emma",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "pool",
+     "x": 0.5,
+     "y": 1300,
+     "w": 900,
+     "h": 180,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      206,
+      70,
+      130
+     ],
+     "hair": [
+      236,
+      236,
+      242
+     ],
+     "monocle": "right",
+     "pants": [
+      120,
+      40,
+      84
+     ],
+     "tag": "COUNTESS",
+     "tag_size": 32,
+     "x": 0.5,
+     "scale": 1.8,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.2,
+   "stamp_size": 130,
+   "hold": 0.6
+  },
+  {
+   "text": "Deputy Goat is the lifeguard now. Nobody feels safe.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "pool",
+     "x": 0.66,
+     "y": 1320,
+     "w": 680,
+     "h": 150,
+     "front": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.2
+    },
+    {
+     "t": "lifebuoy",
+     "x": 0.45,
+     "y": 980,
+     "s": 80
+    }
+   ],
+   "chars": [
+    {
+     "hat": "swim",
+     "color": [
+      60,
+      190,
+      180
+     ],
+     "pants": [
+      60,
+      190,
+      180
+     ],
+     "shoes": [
+      null,
+      null
+     ],
+     "x": 0.72,
+     "y": 1318,
+     "scale": 1.3,
+     "emote": "idle",
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "A yellow umbrella checked in too. On which floor?",
+   "bg": "night",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.34,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

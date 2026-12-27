@@ -158,6 +158,13 @@ def background(bg, seed=3):
             d.rectangle([0, 0, W, 332], fill=(58, 50, 72))
             d.rectangle([0, 1240, W, H], fill=(56, 48, 66))
             d.rectangle([0, 1240, W, 1262], fill=(98, 88, 114))
+        elif bg == "hotel":  # hotel room with striped wallpaper and a carpet
+            d.rectangle([0, 0, W, 1240], fill=(228, 196, 160))
+            for x in range(0, W, 108):
+                d.rectangle([x, 0, x + 50, 1240], fill=(216, 178, 142))
+            d.rectangle([0, 1130, W, 1240], fill=(134, 84, 66))
+            d.rectangle([0, 1130, W, 1144], fill=(164, 108, 84))
+            d.rectangle([0, 1240, W, H], fill=(112, 40, 58))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -228,6 +235,12 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - 26 * u, top - 46 * u, x + 26 * u, top + 2 * u], fill=(130, 90, 190))
         d.rectangle([x - 42 * u, top - 4 * u, x + 42 * u, top + 6 * u], fill=(130, 90, 190))
         d.rectangle([x - 13 * u, top + hw * .52, x + 13 * u, top + hw * .52 + 24 * u], fill=(226, 40, 50))
+    elif kind == "swim":  # rubber bathing cap with goggles pushed up
+        d.rectangle([x - hw * .52, top - 22 * u, x + hw * .52, top + 24 * u], fill=(40, 160, 190))
+        d.rectangle([x - hw * .4, top - 36 * u, x + hw * .4, top - 20 * u], fill=(40, 160, 190))
+        d.rectangle([x - hw * .52, top - 4 * u, x + hw * .52, top + 6 * u], fill=(30, 30, 50))
+        for sx in (-1, 1):
+            d.rectangle([x + sx * 24 * u - 18 * u, top - 12 * u, x + sx * 24 * u + 18 * u, top + 14 * u], fill=(250, 220, 90), outline=(30, 30, 50), width=max(3, int(5 * u)))
     elif kind == "alpine":  # green felt hat with a feather
         d.rectangle([x + hw * .22, top - 92 * u, x + hw * .34, top - 10 * u], fill=(245, 245, 245))
         d.rectangle([x + hw * .22, top - 92 * u, x + hw * .34, top - 66 * u], fill=(214, 54, 54))
@@ -488,6 +501,49 @@ def boxers(d, x, y, px, wind, t):
             if ch != ".":
                 a = x + (i - len(row) / 2) * px + o
                 d.rectangle([a, y + j * px, a + px, y + (j + 1) * px], fill=PAL[ch])
+
+
+GIRAFFE_SPOTS = [(-.38, 1.3), (-.12, 1.5), (.14, 1.28), (.3, 1.56), (-.3, 1.7), (.02, 1.74), (.31, 2.12), (.24, 2.4), (.34, 2.68), (.25, 2.92), (-.42, .8), (.15, .7), (.36, .85), (-.19, .62)]
+
+
+def giraffe(d, x, y, u):
+    """giraffe statue, y = ground, u = height of one hotel floor: legs on floor 1, belly 2, neck 3, head 4"""
+    def r(a, b, c, e, col):
+        d.rectangle([x + a * u, y - e * u, x + c * u, y - b * u], fill=col)
+    c1, c2, c3 = (240, 200, 110), (160, 100, 50), (206, 164, 84)
+    r(-.62, 0, .56, .1, (150, 154, 176))
+    for a, col in ((-.25, c3), (.1, c3), (-.48, c1), (.31, c1)):
+        r(a, .1, a + .13, 1.2, col)
+        r(a, .1, a + .13, .22, c2)
+    r(-.6, 1.35, -.5, 1.75, c2)
+    r(-.5, 1.12, .46, 1.86, c1)
+    r(.2, 1.8, .44, 3.2, c1)
+    r(.12, 1.95, .2, 3.3, c2)
+    r(.14, 3.14, .5, 3.6, c1)
+    r(.5, 3.14, .8, 3.38, c1)
+    r(.7, 3.26, .75, 3.32, INK)
+    r(.38, 3.4, .45, 3.49, INK)
+    r(-.02, 3.42, .14, 3.54, c3)
+    for a in (.2, .36):
+        r(a, 3.6, a + .05, 3.76, c1)
+        r(a - .02, 3.76, a + .07, 3.84, c2)
+    for a, b in GIRAFFE_SPOTS:
+        q = .035 if b < 1 else .055
+        r(a - q, b - q, a + q, b + q, c2)
+
+
+def giraffe_view(d, x, y, w, h, floor):
+    """window with the straight view from one hotel floor onto the giraffe, x, y = centre"""
+    lay = Image.new("RGB", (int(w), int(h)), (126, 200, 246))
+    ld = ImageDraw.Draw(lay)
+    if floor == 1:
+        ld.rectangle([0, h * .93, w, h], fill=(98, 168, 92))
+    giraffe(ld, w / 2 - (0, 0, 0, .24, .32)[floor] * h, h * floor, h)
+    d._image.paste(lay, (int(x - w / 2), int(y - h / 2)))
+    k = max(8, int(h * .05))
+    d.rectangle([x - w / 2 - k, y - h / 2 - k, x + w / 2 + k, y + h / 2 + k], outline=(250, 250, 250), width=k)
+    d.rectangle([x - w / 2 - k - 4, y - h / 2 - k - 4, x + w / 2 + k + 4, y + h / 2 + k + 4], outline=INK, width=5)
+    d.rectangle([x - w / 2 - 2 * k, y + h / 2 + k, x + w / 2 + 2 * k, y + h / 2 + 2 * k], fill=(250, 250, 250), outline=INK, width=4)
 
 
 def prop(d, p, t, local, dur):
@@ -1054,6 +1110,56 @@ def prop(d, p, t, local, dur):
         d.rectangle([x - 70 * s, y - 236 * s, x + 70 * s, y - 196 * s], fill=(214, 54, 54), outline=INK, width=6)
         d.rectangle([x - 66 * s, y - 128 * s, x + 66 * s, y - 60 * s], fill=(250, 250, 240), outline=INK, width=4)
         d.text((x, y - 94 * s), p.get("text", "ECHO"), font=font(int(42 * s)), fill=INK, anchor="mm")
+    elif k == "giraffe":  # y = ground, u = floor height
+        giraffe(d, x, y, p.get("u", 165))
+    elif k == "giraffe_view":  # window, y = centre, w, h, floor 1 to 4
+        giraffe_view(d, x, y, p.get("w", 360), p.get("h", 360), p["floor"])
+    elif k == "hotel":  # four floors, y = ground, u = floor height, w, splash = floor with water, umbrella = floor
+        u, w = p.get("u", 165), p.get("w", 340)
+        d.rectangle([x - w / 2 - 14, y - 4 * u - 24, x + w / 2 + 14, y - 4 * u], fill=(120, 50, 62))
+        for f in range(1, 5):
+            a = y - f * u
+            d.rectangle([x - w / 2, a, x + w / 2, a + u], fill=(232, 170, 150) if f % 2 else (222, 154, 136))
+            d.rectangle([x - w / 2, a + u - 8, x + w / 2, a + u], fill=(250, 240, 226))
+            d.text((x - w / 2 + 34, a + u / 2), str(f), font=font(int(u * .34)), fill=INK, anchor="mm")
+            for i in range(2):
+                wx = x - w / 2 + 68 + (w - 80) * (i + .5) / 2
+                ww = (w - 80) * .36
+                wet = p.get("splash") == f
+                d.rectangle([wx - ww / 2, a + u * .2, wx + ww / 2, a + u * .76], fill=(255, 226, 130) if not wet else (90, 180, 240), outline=INK, width=5)
+                if wet:
+                    for j in range(4):
+                        yy = (t * 240 + j * 61 + i * 33) % (y - a - u * .76)
+                        d.rectangle([wx - ww / 2 + j * ww / 4 + 6, a + u * .76 + yy, wx - ww / 2 + j * ww / 4 + 16, a + u * .76 + yy + 22], fill=(110, 200, 250))
+                if p.get("umbrella") == f and i == 0:
+                    sprite(d, wx + ww * .2, a + u * .76 - 28, "umbrella", 4)
+        if p.get("sign", True):
+            d.text((x, y - 4 * u - 60), "HOTEL", font=font(int(w * .19)), fill=(255, 236, 160), anchor="mm", stroke_width=6, stroke_fill=(120, 50, 62))
+    elif k == "pool":  # swimming pool, y = bottom, w, h, missing = only a dry outline is left
+        w, h = p.get("w", 600), p.get("h", 130)
+        if p.get("missing"):
+            d.rectangle([x - w / 2, y - h, x + w / 2, y], fill=(150, 112, 78))
+            d.rectangle([x - w / 2, y - h, x + w / 2, y - h + 22], fill=(118, 84, 58))
+            dashed(d, [(x - w / 2, y - h), (x + w / 2, y - h), (x + w / 2, y), (x - w / 2, y)])
+        else:
+            d.rectangle([x - w / 2, y - h, x + w / 2, y], fill=(240, 244, 250), outline=INK, width=6)
+            for i in range(int(w // 60)):
+                if i % 2:
+                    d.rectangle([x - w / 2 + i * 60, y - h * .55, x - w / 2 + i * 60 + 60, y - 8], fill=(90, 170, 220))
+            for i in range(int(w // 40)):
+                b = math.sin(t * 4 + i) * 7
+                d.rectangle([x - w / 2 + i * 40 + 6, y - h - 14 + b, min(x + w / 2 - 6, x - w / 2 + i * 40 + 46), y - h * .55], fill=(70, 170, 236))
+    elif k == "divingboard":  # tower at x, y = ground, h, board sticks out w to the right
+        h, w = p.get("h", 300), p.get("w", 330)
+        for a in (-60, 40):
+            d.rectangle([x + a, y - h, x + a + 20, y], fill=(200, 205, 220), outline=INK, width=4)
+        for b in range(50, int(h), 55):
+            d.rectangle([x - 40, y - b, x + 40, y - b + 12], fill=(200, 205, 220))
+        d.rectangle([x - 80, y - h - 24, x + w, y - h], fill=(250, 250, 250), outline=INK, width=5)
+    elif k == "lifebuoy":
+        s = p.get("s", 60)
+        for i in range(8):
+            d.arc([x - s, y - s, x + s, y + s], i * 45, i * 45 + 45, fill=(224, 60, 60) if i % 2 else (250, 250, 250), width=int(s * .42))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
