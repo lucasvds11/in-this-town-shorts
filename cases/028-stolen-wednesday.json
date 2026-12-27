@@ -1,0 +1,654 @@
+{
+ "case": 28,
+ "slug": "stolen-wednesday",
+ "title": "Someone stole Wednesday, and three bean plants know who did it",
+ "description": "Bus driver, novelist or retiree? Who had one day more? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Wednesday was stolen, so the whole town had only Monday, Tuesday, Thursday and Friday. Only the thief still had a Wednesday. All beans were planted on Monday and grow exactly one leaf a day, so on Friday a normal plant has four leaves. The novelist's and the retiree's plants have four. The bus driver's plant has five, so it lived through one day more, at his place. The novelist has the obvious motive (her book was due on Wednesday), but her plant has only four leaves. The plants are about equally tall, so only counting helps. Umbrella: at the far right behind the novelist in scene six.",
+ "scenes": [
+  {
+   "text": "Someone stole Wednesday.",
+   "bg": "dusk",
+   "shake": true,
+   "props": [
+    {
+     "t": "week",
+     "x": 0.5,
+     "y": 535,
+     "w": 940,
+     "missing": 2
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.5,
+     "scale": 1.45,
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "The town went straight from Tuesday to Thursday.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "clocktower",
+     "x": 0.5,
+     "hands": "12:00"
+    },
+    {
+     "t": "board",
+     "x": 0.175,
+     "y": 900,
+     "text": "TUESDAY",
+     "size": 54
+    },
+    {
+     "t": "board",
+     "x": 0.815,
+     "y": 900,
+     "text": "THURSDAY",
+     "size": 52
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Only the thief still had a Wednesday.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "week",
+     "x": 0.69,
+     "y": 690,
+     "w": 520,
+     "missing": 2
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.24,
+     "scale": 1.8,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "Three suspects. Their beans grow one leaf a day.",
+   "bg": "greenhouse",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 720,
+     "text": "BEAN CLUB\nALL PLANTED MONDAY\nONE LEAF A DAY",
+     "size": 66
+    }
+   ],
+   "chars": [
+    {
+     "hat": "guard",
+     "color": [
+      56,
+      140,
+      120
+     ],
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "pants": [
+      40,
+      60,
+      80
+     ],
+     "tie": [
+      230,
+      190,
+      60
+     ],
+     "tag": "BUS DRIVER",
+     "tag_size": 29,
+     "x": 0.18,
+     "scale": 1.2
+    },
+    {
+     "hat": "none",
+     "color": [
+      60,
+      50,
+      70
+     ],
+     "hair": [
+      170,
+      60,
+      50
+     ],
+     "glasses": true,
+     "scarf": [
+      230,
+      110,
+      90
+     ],
+     "pants": [
+      90,
+      70,
+      60
+     ],
+     "tag": "NOVELIST",
+     "tag_size": 31,
+     "x": 0.5,
+     "scale": 1.2
+    },
+    {
+     "hat": "none",
+     "color": [
+      196,
+      150,
+      110
+     ],
+     "hair": [
+      236,
+      236,
+      242
+     ],
+     "mustache": true,
+     "glasses": true,
+     "pants": [
+      120,
+      120,
+      130
+     ],
+     "tag": "RETIREE",
+     "tag_size": 33,
+     "x": 0.82,
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "I drive the bus every single day.",
+   "voice": "am_echo",
+   "bg": "greenhouse",
+   "props": [
+    {
+     "t": "bean",
+     "x": 0.76,
+     "y": 1250,
+     "s": 1.35,
+     "leaves": 5,
+     "h": 330,
+     "side": 1,
+     "pot": [
+      70,
+      130,
+      200
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "guard",
+     "color": [
+      56,
+      140,
+      120
+     ],
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "pants": [
+      40,
+      60,
+      80
+     ],
+     "tie": [
+      230,
+      190,
+      60
+     ],
+     "tag": "BUS DRIVER",
+     "tag_size": 29,
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "My book was due on Wednesday. Tragic.",
+   "voice": "bf_lily",
+   "bg": "greenhouse",
+   "props": [
+    {
+     "t": "bean",
+     "x": 0.25,
+     "y": 1250,
+     "s": 1.35,
+     "leaves": 4,
+     "h": 360,
+     "side": -1,
+     "pot": [
+      200,
+      104,
+      70
+     ]
+    },
+    {
+     "t": "umbrella",
+     "x": 0.915,
+     "y": 1195,
+     "px": 8
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      60,
+      50,
+      70
+     ],
+     "hair": [
+      170,
+      60,
+      50
+     ],
+     "glasses": true,
+     "scarf": [
+      230,
+      110,
+      90
+     ],
+     "pants": [
+      90,
+      70,
+      60
+     ],
+     "tag": "NOVELIST",
+     "tag_size": 31,
+     "x": 0.62,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I am retired. I did not notice.",
+   "voice": "bm_daniel",
+   "bg": "greenhouse",
+   "props": [
+    {
+     "t": "bean",
+     "x": 0.76,
+     "y": 1250,
+     "s": 1.35,
+     "leaves": 4,
+     "h": 320,
+     "side": 1,
+     "pot": [
+      150,
+      100,
+      180
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "none",
+     "color": [
+      196,
+      150,
+      110
+     ],
+     "hair": [
+      236,
+      236,
+      242
+     ],
+     "mustache": true,
+     "glasses": true,
+     "pants": [
+      120,
+      120,
+      130
+     ],
+     "tag": "RETIREE",
+     "tag_size": 33,
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "It is Friday. Who had a Wednesday?",
+   "bg": "greenhouse",
+   "countdown": 4,
+   "cd_y": 450,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.5,
+     "w": 980
+    },
+    {
+     "t": "bean",
+     "x": 0.18,
+     "y": 1138,
+     "s": 1.0,
+     "leaves": 5,
+     "h": 330,
+     "side": 1,
+     "pot": [
+      70,
+      130,
+      200
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.18,
+     "y": 1196,
+     "text": "BUS DRIVER",
+     "size": 38,
+     "fill": [
+      190,
+      216,
+      246
+     ]
+    },
+    {
+     "t": "bean",
+     "x": 0.5,
+     "y": 1138,
+     "s": 1.0,
+     "leaves": 4,
+     "h": 360,
+     "side": -1,
+     "pot": [
+      200,
+      104,
+      70
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1196,
+     "text": "NOVELIST",
+     "size": 38,
+     "fill": [
+      250,
+      206,
+      180
+     ]
+    },
+    {
+     "t": "bean",
+     "x": 0.82,
+     "y": 1138,
+     "s": 1.0,
+     "leaves": 4,
+     "h": 320,
+     "side": 1,
+     "pot": [
+      150,
+      100,
+      180
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.82,
+     "y": 1196,
+     "text": "RETIREE",
+     "size": 38,
+     "fill": [
+      224,
+      200,
+      240
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Five leaves. Everyone else has four.",
+   "bg": "greenhouse",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.5,
+     "w": 980
+    },
+    {
+     "t": "bean",
+     "x": 0.18,
+     "y": 1138,
+     "s": 1.0,
+     "leaves": 5,
+     "h": 330,
+     "side": 1,
+     "pot": [
+      70,
+      130,
+      200
+     ],
+     "count": true
+    },
+    {
+     "t": "board",
+     "x": 0.18,
+     "y": 1196,
+     "text": "BUS DRIVER",
+     "size": 38,
+     "fill": [
+      190,
+      216,
+      246
+     ]
+    },
+    {
+     "t": "bean",
+     "x": 0.5,
+     "y": 1138,
+     "s": 1.0,
+     "leaves": 4,
+     "h": 360,
+     "side": -1,
+     "pot": [
+      200,
+      104,
+      70
+     ],
+     "count": true
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1196,
+     "text": "NOVELIST",
+     "size": 38,
+     "fill": [
+      250,
+      206,
+      180
+     ]
+    },
+    {
+     "t": "bean",
+     "x": 0.82,
+     "y": 1138,
+     "s": 1.0,
+     "leaves": 4,
+     "h": 320,
+     "side": 1,
+     "pot": [
+      150,
+      100,
+      180
+     ],
+     "count": true
+    },
+    {
+     "t": "board",
+     "x": 0.82,
+     "y": 1196,
+     "text": "RETIREE",
+     "size": 38,
+     "fill": [
+      224,
+      200,
+      240
+     ]
+    }
+   ],
+   "chars": [],
+   "circle": {
+    "x": 0.185,
+    "y": 873,
+    "r": 185
+   }
+  },
+  {
+   "text": "I needed a day off.",
+   "voice": "am_echo",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "week",
+     "x": 0.8,
+     "y": 1000,
+     "w": 230,
+     "days": [
+      "WED"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "guard",
+     "color": [
+      56,
+      140,
+      120
+     ],
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "pants": [
+      40,
+      60,
+      80
+     ],
+     "tie": [
+      230,
+      190,
+      60
+     ],
+     "tag": "BUS DRIVER",
+     "tag_size": 29,
+     "x": 0.4,
+     "scale": 1.9,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 0.9,
+   "stamp_size": 130,
+   "hold": 0.5
+  },
+  {
+   "text": "Wednesday is back. Nobody had missed it.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "week",
+     "x": 0.5,
+     "y": 535,
+     "w": 940
+    },
+    {
+     "t": "deputy",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.3,
+     "scale": 1.4
+    }
+   ]
+  },
+  {
+   "text": "A yellow umbrella visited the bean club. Where?",
+   "bg": "greenhouse",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.34,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}

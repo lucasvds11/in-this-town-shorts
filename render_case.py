@@ -201,6 +201,27 @@ def background(bg, seed=3):
                 d.rectangle([a, b, a + q, b + 7], fill=(96, 76, 62))
                 if rnd.random() < .5:
                     d.rectangle([a + q - 7, b, a + q, b + 34], fill=(96, 76, 62))
+        elif bg == "greenhouse":  # glass walls and roof, blurred green outside, stone floor
+            img = Image.new("RGB", (W, H), (190, 226, 222))
+            d = ImageDraw.Draw(img)
+            rnd = random.Random(seed)
+            for _ in range(70):
+                a, b = rnd.randint(-60, W), rnd.randint(860, 1180)
+                d.rectangle([a, b, a + rnd.randint(60, 170), 1240], fill=rnd.choice(((160, 208, 182), (148, 200, 172), (172, 216, 190))))
+            for x in range(0, W + 1, 216):
+                d.rectangle([x - 7, 560, x + 7, 1240], fill=(244, 248, 246))
+                d.line([W / 2 + (x - W / 2) * .35, 0, x, 560], fill=(244, 248, 246), width=12)
+            for y in (550, 890):
+                d.rectangle([0, y, W, y + 16], fill=(244, 248, 246))
+            for x in range(40, W, 432):
+                d.line([x, 840, x + 110, 640], fill=(222, 242, 240), width=14)
+            d.rectangle([0, 1160, W, 1240], fill=(176, 116, 92))
+            for y in (1160, 1200):
+                d.rectangle([0, y, W, y + 5], fill=(150, 94, 74))
+                for x in range(0 if y == 1160 else 60, W, 120):
+                    d.rectangle([x, y, x + 5, y + 40], fill=(150, 94, 74))
+            d.rectangle([0, 1240, W, H], fill=(104, 108, 112))
+            d.rectangle([0, 1240, W, 1262], fill=(140, 146, 148))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -727,6 +748,41 @@ def prop(d, p, t, local, dur):
             d.line([x, cy, x + 54 * math.cos(ah), cy + 54 * math.sin(ah)], fill=INK, width=14)
             d.line([x, cy, x + 82 * math.cos(am), cy + 82 * math.sin(am)], fill=INK, width=10)
         d.rectangle([x - 8, cy - 8, x + 8, cy + 8], fill=(200, 50, 50))
+    elif k == "week":  # big wall calendar with one page per day, y = centre, w, missing = index that was torn out
+        w, days = p.get("w", 900), p.get("days", ["MON", "TUE", "WED", "THU", "FRI"])
+        q = w / len(days)
+        d.rectangle([x - w / 2 - 24, y - q * .72 - 24, x + w / 2 + 24, y + q * .72 + 24], fill=(126, 84, 58), outline=INK, width=8)
+        for i, day in enumerate(days):
+            x0, x1, y0, y1 = x - w / 2 + i * q + 9, x - w / 2 + (i + 1) * q - 9, y - q * .72, y + q * .72
+            if i == p.get("missing"):
+                d.rectangle([x0, y0, x1, y1], fill=(84, 54, 38))
+                for j in range(5):  # torn paper at the top
+                    e = (x1 - x0) / 5
+                    d.rectangle([x0 + j * e, y0, x0 + (j + 1) * e, y0 + (14, 30, 18, 34, 12)[j]], fill=(250, 250, 250))
+                dashed(d, [(x0 + 8, y0 + 46), (x1 - 8, y0 + 46), (x1 - 8, y1 - 8), (x0 + 8, y1 - 8)], width=6, dash=16)
+            else:
+                d.rectangle([x0, y0, x1, y1], fill=(250, 250, 250))
+                d.rectangle([x0, y0, x1, y0 + q * .3], fill=(214, 54, 54))
+                d.text(((x0 + x1) / 2, y + q * .15), day, font=font(int(q * .36)), fill=INK, anchor="mm")
+    elif k == "bean":  # bean plant on a stick, y = bottom of the pot, s = size, leaves = number, h = stem height, side = first leaf 1 right or -1 left, pot = colour, count True = number on every leaf
+        s, n, h, sd = p.get("s", 1), p["leaves"], p.get("h", 300), p.get("side", 1)
+        pc = tuple(p.get("pot", [200, 104, 70]))
+        top = y - 100 * s
+        d.rectangle([x - 5 * s, top - (h + 40) * s, x + 5 * s, top], fill=(196, 160, 110))
+        pts = [(x + 15 * s * math.sin(i * .55 + sd), top - h * s * i / 40) for i in range(41)]
+        d.line(pts, fill=(60, 140, 66), width=max(4, int(11 * s)))
+        leaf = ["..GGG..", ".GGGGG.", "GGGGGGG", "DDDDDDD", "GGGGGGG", ".GGGGG.", "..GGG.."]
+        for i in range(n):
+            f = .14 + .84 * (i + .35) / n + p.get("jit", [0] * n)[i]
+            lx, ly = pts[int(f * 40)]
+            m = sd if i % 2 == 0 else -sd
+            cx = lx + m * 62 * s
+            d.line([lx, ly, cx, ly], fill=(44, 110, 60), width=max(3, int(8 * s)))
+            sprite(d, cx, ly, leaf, max(3, int(11 * s)), {"G": [104, 194, 92], "D": [50, 124, 62]})
+            if p.get("count"):
+                d.text((cx, ly), str(i + 1), font=font(int(58 * s)), fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=INK)
+        d.rectangle([x - 62 * s, y - 84 * s, x + 62 * s, y], fill=pc)
+        d.rectangle([x - 76 * s, y - 112 * s, x + 76 * s, y - 80 * s], fill=tuple(min(255, v + 22) for v in pc))
     elif k == "house":  # small house with coloured door, base at y
         base = p.get("y", 1130)
         c = tuple(p.get("color", [200, 150, 120]))
