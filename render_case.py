@@ -7,7 +7,7 @@ Same needs as render.py. The schema is documented in CASES.md.
 """
 import json, math, os, random, subprocess, sys, wave
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render as R
 from render import W, H, FPS, HORIZON, FOOT, font
@@ -222,6 +222,17 @@ def background(bg, seed=3):
                     d.rectangle([x, y, x + 5, y + 40], fill=(150, 94, 74))
             d.rectangle([0, 1240, W, H], fill=(104, 108, 112))
             d.rectangle([0, 1240, W, 1262], fill=(140, 146, 148))
+        elif bg == "hall":  # village hall: blue diamond wallpaper, wooden floor
+            d.rectangle([0, 0, W, 1240], fill=(74, 92, 150))
+            for j, y in enumerate(range(0, 1240, 90)):
+                for x in range(45 if j % 2 else 0, W + 60, 90):
+                    d.polygon([(x, y - 13), (x + 13, y), (x, y + 13), (x - 13, y)], fill=(90, 109, 170))
+            d.rectangle([0, 1206, W, 1240], fill=(232, 236, 246))
+            d.rectangle([0, 1240, W, H], fill=(154, 104, 66))
+            for j, y in enumerate(range(1240, H, 62)):
+                d.rectangle([0, y, W, y + 5], fill=(128, 84, 52))
+                for x in range(140 if j % 2 else 320, W, 420):
+                    d.rectangle([x, y, x + 5, y + 62], fill=(128, 84, 52))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -321,6 +332,18 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - 50 * u, top - 52 * u, x + 50 * u, top + 8 * u], fill=(150, 220, 236), outline=(250, 200, 50), width=max(4, int(9 * u)))
         d.rectangle([x + hw * .56, top - 100 * u, x + hw * .56 + 14 * u, top + 60 * u], fill=(250, 200, 50))
         d.rectangle([x + hw * .56, top - 100 * u, x + hw * .56 + 14 * u, top - 80 * u], fill=(226, 60, 60))
+    elif kind in ("viking", "viking_short"):  # iron helmet with long or short horns
+        for sx in (-1, 1):
+            if kind == "viking":
+                q = ((.42, .86, -4, 26), (.68, .94, -58, 26), (.80, 1.02, -108, -50))
+            else:
+                q = ((.42, .72, -4, 24), (.58, .76, -30, 24))
+            for i, (a, b, e, f) in enumerate(q):
+                d.rectangle([min(x + sx * hw * a, x + sx * hw * b), top + e * u, max(x + sx * hw * a, x + sx * hw * b), top + f * u], fill=(250, 240, 214) if i < len(q) - 1 else (226, 204, 160))
+        d.rectangle([x - hw * .4, top - 42 * u, x + hw * .4, top - 18 * u], fill=(160, 165, 185))
+        d.rectangle([x - hw * .54, top - 22 * u, x + hw * .54, top + 20 * u], fill=(160, 165, 185))
+        d.rectangle([x - hw * .54, top + 6 * u, x + hw * .54, top + 20 * u], fill=(206, 150, 60))
+        d.rectangle([x - 8 * u, top - 42 * u, x + 8 * u, top + 20 * u], fill=(206, 150, 60))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -482,6 +505,17 @@ def character(d, c, t, wall=False):
     for q in {"glasses": [(-56, -18, -8, 36), (8, -18, 56, 36), (-8, -4, 8, 8), (-69, -4, -56, 8), (56, -4, 69, 8)],
               "mask": [(-50, -20, 50, 36)], "bandana": [(-69, 26, 69, 80)]}.get(c.get("burn"), []):
         d.rectangle([x + q[0] * u, ey + q[1] * u, x + q[2] * u, ey + q[3] * u], fill=SKIN)
+    if c.get("braids"):  # two stiff braids that stick out sideways, colour
+        cb = tuple(c["braids"])
+        for sx in (-1, 1):
+            for i, (a, b, e, f, col) in enumerate(((.46, .74, .30, .56, cb), (.70, .98, .36, .62, tuple(max(0, v - 26) for v in cb)), (.94, 1.18, .44, .70, cb),
+                                                  (1.14, 1.23, .48, .72, (214, 54, 54)), (1.20, 1.40, .42, .80, cb))):
+                d.rectangle([min(x + sx * hw * a, x + sx * hw * b), ht + hw * e, max(x + sx * hw * a, x + sx * hw * b), ht + hw * f], fill=col)
+    if c.get("fur"):  # fur collar
+        d.rectangle([x - bw * .56, top - 4 * u, x + bw * .56, top + 30 * u], fill=tuple(c["fur"]))
+        for i in range(6):
+            a = x - bw * .56 + i * bw * 1.12 / 6
+            d.rectangle([a + 4 * u, top + 28 * u, a + bw * .13, top + 42 * u], fill=tuple(c["fur"]))
     if c.get("scarf"):  # bandana around the neck
         d.rectangle([x - hw * .5, top - 6 * u, x + hw * .5, top + 20 * u], fill=tuple(c["scarf"]))
         d.polygon([(x - 44 * u, top + 18 * u), (x + 44 * u, top + 18 * u), (x, top + 62 * u)], fill=tuple(c["scarf"]))
@@ -1390,6 +1424,19 @@ def prop(d, p, t, local, dur):
             if n > 1:
                 d.line(c[:n], fill=(255, 255, 255), width=w + 14, joint="curve")
                 d.line(c[:n], fill=(226, 40, 50), width=w + 4, joint="curve")
+    elif k == "wall_hole":  # hole in the wall with exactly the outline of char, y = foot, s = scale
+        wall_hole(d, x, p.get("y", FOOT), p["char"], p.get("s", 1.5), p.get("rubble", True))
+    elif k == "door":  # loose door, x = centre, y = bottom, w, h, color; missing = dashed outline on the wall
+        w, h = p.get("w", 270), p.get("h", 520)
+        if p.get("missing"):
+            dashed(d, [(x - w / 2, y - h), (x + w / 2, y - h), (x + w / 2, y), (x - w / 2, y)], width=10, dash=26)
+        else:
+            c = tuple(p.get("color", (190, 62, 58)))
+            dk = tuple(max(0, v - 42) for v in c)
+            d.rectangle([x - w / 2, y - h, x + w / 2, y], fill=c, outline=INK, width=7)
+            for a, b in ((.90, .56), (.44, .10)):
+                d.rectangle([x - w * .32, y - h * a, x + w * .32, y - h * b], outline=dk, width=9)
+            d.ellipse([x + w * .34, y - h * .52, x + w * .34 + 26, y - h * .52 + 26], fill=YELLOW, outline=INK, width=4)
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
@@ -1402,6 +1449,34 @@ def prop(d, p, t, local, dur):
         d.rectangle([p.get("x0", 0) * W - 9, 620, p.get("x1", 1) * W + 9, 646], fill=(70, 74, 96))
     else:
         raise SystemExit(f"unknown prop {k}")
+
+
+_holes = {}
+
+
+def wall_hole(d, x, y, char, s, rubble=True):
+    """a person ran through the wall: hole with exactly the outline of char, x = centre, y = foot, s = scale"""
+    key = (x, y, s, json.dumps(char, sort_keys=True))
+    if key not in _holes:
+        key_col = (255, 0, 255)
+        lay = Image.new("RGB", (W, H), key_col)
+        character_at(ImageDraw.Draw(lay), char, x, y, s)
+        m = Image.fromarray((np.any(np.array(lay) != key_col, axis=2) * 255).astype(np.uint8))
+        _holes[key] = (m, m.filter(ImageFilter.MaxFilter(2 * int(5 * s) + 1)))
+    m, edge = _holes[key]
+    d._image.paste((236, 226, 214), (0, 0), edge)  # broken plaster
+    out = R.base_image("day", 3).copy()
+    od = ImageDraw.Draw(out)
+    od.rectangle([0, y - 150 * s, W, H], fill=(98, 168, 92))
+    od.rectangle([0, y - 150 * s, W, y - 150 * s + 14], fill=(126, 196, 110))
+    od.rectangle([0, 0, W, y - 150 * s - 1], fill=(150, 214, 250))
+    d._image.paste(out, (0, 0), m)
+    if rubble:
+        rnd = random.Random(4)
+        for _ in range(11):
+            a, q = x + rnd.randint(-150, 150) * s, rnd.randint(12, 26) * s
+            b = y + rnd.randint(0, 26) * s
+            d.rectangle([a, b - q * .6, a + q, b], fill=rnd.choice(((236, 226, 214), (206, 196, 190), (74, 92, 150))), outline=INK, width=2)
 
 
 def character_at(sd, c, px, foot, scale):

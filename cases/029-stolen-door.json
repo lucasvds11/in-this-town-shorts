@@ -1,0 +1,1097 @@
+{
+ "case": 29,
+ "slug": "stolen-door",
+ "title": "This thief left through the wall, and the wall took notes",
+ "description": "Locksmith, florist or pianist? Who fits the hole? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The thief ran through the wall and left a hole with an exact outline: long horns and braids that stick out on both sides. The locksmith has long horns but no braids. The florist has braids but short horns. Only the pianist has both. The locksmith has the obvious motive (doors), but there are no braids on his head, and the hole shows them clearly. The hole is drawn from the pianist's own figure, so size and shape match exactly. Umbrella: in the flower vase on the table in the florist scene, scene five.",
+ "scenes": [
+  {
+   "text": "Someone stole a door and left through the wall.",
+   "bg": "hall",
+   "shake": true,
+   "props": [
+    {
+     "t": "door",
+     "x": 0.24,
+     "y": 1236,
+     "w": 300,
+     "h": 560,
+     "missing": true
+    },
+    {
+     "t": "board",
+     "x": 0.24,
+     "y": 590,
+     "text": "EXIT",
+     "size": 60
+    },
+    {
+     "t": "wall_hole",
+     "x": 0.69,
+     "y": 1262,
+     "s": 1.85,
+     "char": {
+      "hat": "viking",
+      "color": [
+       70,
+       130,
+       150
+      ],
+      "hair": [
+       236,
+       200,
+       96
+      ],
+      "pants": [
+       96,
+       74,
+       60
+      ],
+      "shoes": [
+       [
+        70,
+        48,
+        36
+       ],
+       [
+        70,
+        48,
+        36
+       ]
+      ],
+      "braids": [
+       236,
+       200,
+       96
+      ],
+      "fur": [
+       110,
+       84,
+       66
+      ]
+     }
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Good news. The thief was wearing a costume.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "wall_hole",
+     "x": 0.73,
+     "y": 1262,
+     "s": 1.55,
+     "char": {
+      "hat": "viking",
+      "color": [
+       70,
+       130,
+       150
+      ],
+      "hair": [
+       236,
+       200,
+       96
+      ],
+      "pants": [
+       96,
+       74,
+       60
+      ],
+      "shoes": [
+       [
+        70,
+        48,
+        36
+       ],
+       [
+        70,
+        48,
+        36
+       ]
+      ],
+      "braids": [
+       236,
+       200,
+       96
+      ],
+      "fur": [
+       110,
+       84,
+       66
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.24,
+     "scale": 1.75,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "Bad news. Everyone came as a viking.",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 430
+    },
+    {
+     "t": "sprite",
+     "x": 0.335,
+     "y": 640,
+     "px": 13,
+     "grid": [
+      "..RRR..",
+      ".RWRRR.",
+      "RRWRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      ".RRRRR.",
+      "..RRR..",
+      "...R...",
+      "...W...",
+      "...W...",
+      "....W..",
+      "....W..",
+      "...W...",
+      "...W..."
+     ],
+     "pal": {
+      "R": [
+       214,
+       54,
+       54
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.665,
+     "y": 620,
+     "px": 13,
+     "grid": [
+      "..RRR..",
+      ".RWRRR.",
+      "RRWRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      ".RRRRR.",
+      "..RRR..",
+      "...R...",
+      "...W...",
+      "...W...",
+      "....W..",
+      "....W..",
+      "...W...",
+      "...W..."
+     ],
+     "pal": {
+      "R": [
+       240,
+       130,
+       180
+      ]
+     },
+     "float": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking",
+     "color": [
+      96,
+      132,
+      96
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "beard": [
+      90,
+      60,
+      40
+     ],
+     "fur": [
+      150,
+      120,
+      92
+     ],
+     "tag": "LOCKSMITH",
+     "tag_size": 30,
+     "x": 0.17,
+     "scale": 1.15
+    },
+    {
+     "hat": "viking_short",
+     "color": [
+      196,
+      92,
+      110
+     ],
+     "hair": [
+      206,
+      92,
+      44
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      206,
+      92,
+      44
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "tag": "FLORIST",
+     "tag_size": 34,
+     "x": 0.48,
+     "scale": 1.15
+    },
+    {
+     "hat": "viking",
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "hair": [
+      236,
+      200,
+      96
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      236,
+      200,
+      96
+     ],
+     "fur": [
+      110,
+      84,
+      66
+     ],
+     "tag": "PIANIST",
+     "tag_size": 36,
+     "x": 0.81,
+     "scale": 1.15
+    }
+   ]
+  },
+  {
+   "text": "I open doors. I do not collect them.",
+   "voice": "am_eric",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 430
+    },
+    {
+     "t": "sprite",
+     "x": 0.84,
+     "y": 760,
+     "px": 16,
+     "grid": [
+      "..RRR..",
+      ".RWRRR.",
+      "RRWRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      ".RRRRR.",
+      "..RRR..",
+      "...R...",
+      "...W...",
+      "...W...",
+      "....W..",
+      "....W..",
+      "...W...",
+      "...W..."
+     ],
+     "pal": {
+      "R": [
+       84,
+       170,
+       90
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.76,
+     "y": 1090,
+     "px": 15,
+     "name": "cheese"
+    },
+    {
+     "t": "table",
+     "x": 0.78,
+     "w": 360
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking",
+     "color": [
+      96,
+      132,
+      96
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "beard": [
+      90,
+      60,
+      40
+     ],
+     "fur": [
+      150,
+      120,
+      92
+     ],
+     "tag": "LOCKSMITH",
+     "tag_size": 30,
+     "x": 0.34,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I had the viking idea first. Ask anyone.",
+   "voice": "bf_alice",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 430
+    },
+    {
+     "t": "umbrella",
+     "x": 0.215,
+     "y": 985,
+     "px": 11
+    },
+    {
+     "t": "sprite",
+     "x": 0.2,
+     "y": 1042,
+     "px": 16,
+     "grid": [
+      "..R...V..",
+      "RYR.VYV.P",
+      "..R..V.PY",
+      "..G..G..P",
+      ".PG..G..G",
+      "PYPG.G.G.",
+      ".P.GGGGG.",
+      "..CCCCCC.",
+      "..CWCCCC.",
+      "..CWCCCC.",
+      "..CCCCCC."
+     ]
+    },
+    {
+     "t": "table",
+     "x": 0.2,
+     "w": 360
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking_short",
+     "color": [
+      196,
+      92,
+      110
+     ],
+     "hair": [
+      206,
+      92,
+      44
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      206,
+      92,
+      44
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "tag": "FLORIST",
+     "tag_size": 34,
+     "x": 0.66,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I only came for the cheese cubes.",
+   "voice": "bm_lewis",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 430
+    },
+    {
+     "t": "sprite",
+     "x": 0.88,
+     "y": 700,
+     "px": 16,
+     "grid": [
+      "..RRR..",
+      ".RWRRR.",
+      "RRWRRRR",
+      "RRRRRRR",
+      "RRRRRRR",
+      ".RRRRR.",
+      "..RRR..",
+      "...R...",
+      "...W...",
+      "...W...",
+      "....W..",
+      "....W..",
+      "...W...",
+      "...W..."
+     ],
+     "pal": {
+      "R": [
+       70,
+       130,
+       220
+      ]
+     },
+     "float": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking",
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "hair": [
+      236,
+      200,
+      96
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      236,
+      200,
+      96
+     ],
+     "fur": [
+      110,
+      84,
+      66
+     ],
+     "tag": "PIANIST",
+     "tag_size": 36,
+     "x": 0.45,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who fits the hole?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "hall",
+   "countdown": 4,
+   "cd_y": 560,
+   "props": [
+    {
+     "t": "wall_hole",
+     "x": 0.144,
+     "y": 1262,
+     "s": 1.0,
+     "char": {
+      "hat": "viking",
+      "color": [
+       70,
+       130,
+       150
+      ],
+      "hair": [
+       236,
+       200,
+       96
+      ],
+      "pants": [
+       96,
+       74,
+       60
+      ],
+      "shoes": [
+       [
+        70,
+        48,
+        36
+       ],
+       [
+        70,
+        48,
+        36
+       ]
+      ],
+      "braids": [
+       236,
+       200,
+       96
+      ],
+      "fur": [
+       110,
+       84,
+       66
+      ]
+     },
+     "rubble": false
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking",
+     "color": [
+      96,
+      132,
+      96
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "beard": [
+      90,
+      60,
+      40
+     ],
+     "fur": [
+      150,
+      120,
+      92
+     ],
+     "tag": "LOCKSMITH",
+     "tag_size": 30,
+     "x": 0.357,
+     "scale": 1.0
+    },
+    {
+     "hat": "viking_short",
+     "color": [
+      196,
+      92,
+      110
+     ],
+     "hair": [
+      206,
+      92,
+      44
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      206,
+      92,
+      44
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "tag": "FLORIST",
+     "tag_size": 34,
+     "x": 0.575,
+     "scale": 1.0
+    },
+    {
+     "hat": "viking",
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "hair": [
+      236,
+      200,
+      96
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      236,
+      200,
+      96
+     ],
+     "fur": [
+      110,
+      84,
+      66
+     ],
+     "tag": "PIANIST",
+     "tag_size": 36,
+     "x": 0.83,
+     "scale": 1.0
+    }
+   ]
+  },
+  {
+   "text": "Long horns and braids. The pianist has both.",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "wall_hole",
+     "x": 0.27,
+     "y": 1262,
+     "s": 1.6,
+     "char": {
+      "hat": "viking",
+      "color": [
+       70,
+       130,
+       150
+      ],
+      "hair": [
+       236,
+       200,
+       96
+      ],
+      "pants": [
+       96,
+       74,
+       60
+      ],
+      "shoes": [
+       [
+        70,
+        48,
+        36
+       ],
+       [
+        70,
+        48,
+        36
+       ]
+      ],
+      "braids": [
+       236,
+       200,
+       96
+      ],
+      "fur": [
+       110,
+       84,
+       66
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking",
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "hair": [
+      236,
+      200,
+      96
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      236,
+      200,
+      96
+     ],
+     "fur": [
+      110,
+      84,
+      66
+     ],
+     "tag": "PIANIST",
+     "tag_size": 36,
+     "x": 0.74,
+     "scale": 1.6,
+     "emote": "shock"
+    }
+   ],
+   "circle": [
+    {
+     "x": 0.27,
+     "y": 800,
+     "r": 225
+    },
+    {
+     "x": 0.74,
+     "y": 800,
+     "r": 225,
+     "at": 1.3
+    }
+   ]
+  },
+  {
+   "text": "I had to. Somebody stole the door.",
+   "voice": "bm_lewis",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "door",
+     "x": 0.8,
+     "y": 1262,
+     "w": 300,
+     "h": 580
+    }
+   ],
+   "chars": [
+    {
+     "hat": "viking",
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "hair": [
+      236,
+      200,
+      96
+     ],
+     "pants": [
+      96,
+      74,
+      60
+     ],
+     "shoes": [
+      [
+       70,
+       48,
+       36
+      ],
+      [
+       70,
+       48,
+       36
+      ]
+     ],
+     "braids": [
+      236,
+      200,
+      96
+     ],
+     "fur": [
+      110,
+      84,
+      66
+     ],
+     "tag": "PIANIST",
+     "tag_size": 36,
+     "x": 0.35,
+     "scale": 1.65,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 465,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.6
+  },
+  {
+   "text": "The town kept the hole. Guests must bring horns.",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "wall_hole",
+     "x": 0.27,
+     "y": 1262,
+     "s": 1.6,
+     "char": {
+      "hat": "viking",
+      "color": [
+       70,
+       130,
+       150
+      ],
+      "hair": [
+       236,
+       200,
+       96
+      ],
+      "pants": [
+       96,
+       74,
+       60
+      ],
+      "shoes": [
+       [
+        70,
+        48,
+        36
+       ],
+       [
+        70,
+        48,
+        36
+       ]
+      ],
+      "braids": [
+       236,
+       200,
+       96
+      ],
+      "fur": [
+       110,
+       84,
+       66
+      ]
+     },
+     "rubble": false
+    },
+    {
+     "t": "board",
+     "x": 0.27,
+     "y": 560,
+     "text": "ENTRANCE",
+     "size": 60
+    },
+    {
+     "t": "deputy",
+     "x": 0.76
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "One yellow umbrella came without a costume. Where?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.3,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.74,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
