@@ -165,6 +165,21 @@ def background(bg, seed=3):
             d.rectangle([0, 1130, W, 1240], fill=(134, 84, 66))
             d.rectangle([0, 1130, W, 1144], fill=(164, 108, 84))
             d.rectangle([0, 1240, W, H], fill=(112, 40, 58))
+        elif bg == "desert":  # hot sky, table mountains and dunes
+            ys = np.linspace(0, 1, H)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((70, 176, 206)) * (1 - ys) + np.array((255, 226, 160)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            for a, b, w in ((-60, 930, 330), (760, 880, 380)):
+                d.rectangle([a, b, a + w, 1240], fill=(206, 116, 84))
+                d.rectangle([a - 40, b + 110, a + w + 40, 1240], fill=(190, 102, 76))
+                d.rectangle([a, b, a + w, b + 18], fill=(224, 138, 100))
+            d.rectangle([0, 1150, W, H], fill=(236, 188, 112))
+            for a, b, w in ((0, 1128, 420), (90, 1106, 210), (560, 1134, 520), (700, 1116, 240)):
+                d.rectangle([a, b, a + w, 1152], fill=(236, 188, 112))
+            rnd = random.Random(seed)
+            for _ in range(46):
+                a, b = rnd.randint(0, W), rnd.randint(1175, H)
+                d.rectangle([a, b, a + rnd.randint(40, 130), b + 8], fill=(220, 168, 94))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -251,6 +266,19 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - hw * .6, top - 26 * u, x + hw * .6, top + 16 * u], fill=(92, 112, 160))
         for sx in (-1, 1):
             d.rectangle([x + sx * hw * .53 - hw * .08, top, x + sx * hw * .53 + hw * .08, top + hw * 1.02], fill=(92, 112, 160))
+    elif kind == "cowboy":  # wide brown hat
+        d.rectangle([x - hw * .44, top - 58 * u, x + hw * .44, top + 4 * u], fill=(150, 96, 56))
+        d.rectangle([x - hw * .44, top - 70 * u, x - hw * .12, top - 56 * u], fill=(150, 96, 56))
+        d.rectangle([x + hw * .12, top - 70 * u, x + hw * .44, top - 56 * u], fill=(150, 96, 56))
+        d.rectangle([x - hw * .44, top - 14 * u, x + hw * .44, top - 2 * u], fill=(240, 210, 140))
+        d.rectangle([x - hw * .9, top - 2 * u, x + hw * .9, top + 12 * u], fill=(150, 96, 56))
+        for sx in (-1, 1):
+            d.rectangle([x + sx * hw * .87 - hw * .07, top - 18 * u, x + sx * hw * .87 + hw * .07, top + 6 * u], fill=(150, 96, 56))
+    elif kind == "diver":  # rubber hood, diving mask pushed up, snorkel
+        d.rectangle([x - hw * .54, top - 26 * u, x + hw * .54, top + 20 * u], fill=(34, 40, 62))
+        d.rectangle([x - 50 * u, top - 52 * u, x + 50 * u, top + 8 * u], fill=(150, 220, 236), outline=(250, 200, 50), width=max(4, int(9 * u)))
+        d.rectangle([x + hw * .56, top - 100 * u, x + hw * .56 + 14 * u, top + 60 * u], fill=(250, 200, 50))
+        d.rectangle([x + hw * .56, top - 100 * u, x + hw * .56 + 14 * u, top - 80 * u], fill=(226, 60, 60))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -288,6 +316,41 @@ def bib(d, x, y, num, px):
                     d.rectangle([a, b, a + px, b + px], fill=(200, 40, 50))
 
 
+def sunglasses(d, x, y, u, dash=False):
+    """two big squares, a bridge and two arms; same shape as the pale mark burn = "glasses" """
+    if dash:
+        for q in (-56, 8):
+            dashed(d, [(x + q * u, y - 27 * u), (x + (q + 48) * u, y - 27 * u), (x + (q + 48) * u, y + 27 * u), (x + q * u, y + 27 * u)], fill=(200, 80, 40), dash=16)
+        return
+    for q in ((-56, -27, -8, 27), (8, -27, 56, 27), (-8, -13, 8, -1), (-69, -13, -56, -1), (56, -13, 69, -1)):
+        d.rectangle([x + q[0] * u, y + q[1] * u, x + q[2] * u, y + q[3] * u], fill=(24, 24, 44))
+    for q in (-46, 18):
+        d.rectangle([x + q * u, y - 18 * u, x + (q + 12) * u, y - 8 * u], fill=(130, 150, 210))
+
+
+def sun(d, x, y, s, t, glasses=False):
+    """the sun with a face, s = size; glasses True, False or "dashed" """
+    u = s / 138
+    for i in range(12):
+        a = i * math.pi / 6 + t * .25
+        r0, r1 = s * .8, s * (.98 + .05 * math.sin(t * 5 + i))
+        d.line([x + r0 * math.cos(a), y + r0 * math.sin(a), x + r1 * math.cos(a), y + r1 * math.sin(a)], fill=(255, 196, 40), width=int(s * .09))
+    d.rectangle([x - s * .5, y - s * .6, x + s * .5, y + s * .6], fill=(255, 214, 50))
+    d.rectangle([x - s * .6, y - s * .5, x + s * .6, y + s * .5], fill=(255, 214, 50))
+    ey = y - s * .1
+    if glasses is True:
+        sunglasses(d, x, ey, u)
+        d.rectangle([x - s * .2, y + s * .28, x + s * .2, y + s * .34], fill=(150, 70, 20))
+        d.rectangle([x + s * .2, y + s * .22, x + s * .26, y + s * .3], fill=(150, 70, 20))
+        return
+    for sx in (-1, 1):  # squinting eyes, angry brows
+        d.rectangle([x + sx * 32 * u - 12 * u, ey - 4 * u, x + sx * 32 * u + 12 * u, ey + 5 * u], fill=INK)
+        d.line([x + sx * 46 * u, ey - 22 * u, x + sx * 16 * u, ey - 10 * u], fill=INK, width=int(7 * u))
+    if glasses == "dashed":
+        sunglasses(d, x, ey, u, True)
+    d.rectangle([x - s * .16, y + s * .26, x + s * .16, y + s * .33], fill=(150, 70, 20))
+
+
 def character(d, c, t, wall=False):
     x = c.get("x", .5) * W
     s = c.get("scale", 1.5)
@@ -300,6 +363,7 @@ def character(d, c, t, wall=False):
     top = foot - lh - bh
     ht = top - hw
     ah = 30 * s
+    skin = (226, 98, 84) if c.get("burn") else SKIN  # burn = sunburned
     if c.get("shadow"):  # shadow on the wall behind: "human" or "goat"
         sh = (138, 146, 172)
         ox, oy = 62 * u, -46 * u
@@ -323,7 +387,7 @@ def character(d, c, t, wall=False):
         if shoes[side]:
             d.rectangle([a - (6 * u if side == 0 else 0), foot - 24 * u, b + (6 * u if side else 0), foot], fill=tuple(shoes[side]))
         else:
-            d.rectangle([a, foot - 22 * u, b, foot], fill=SKIN)
+            d.rectangle([a, foot - 22 * u, b, foot], fill=skin)
     if c.get("bag"):  # backpack behind right shoulder; bag = "plain" or "moon"
         bx = x + bw / 2 + ah
         if c["bag"] == "moon":
@@ -358,20 +422,30 @@ def character(d, c, t, wall=False):
     elif emote == "point":
         d.rectangle([L, top, L + ah, top + al], fill=color)
         d.rectangle([Rr, top + 10 * u, Rr + al * .95, top + 10 * u + ah], fill=color)
-        d.rectangle([Rr + al * .95, top + 14 * u, Rr + al * 1.15, top + 36 * u], fill=SKIN)
+        d.rectangle([Rr + al * .95, top + 14 * u, Rr + al * 1.15, top + 36 * u], fill=skin)
     elif emote == "point_left":
         d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
         d.rectangle([L + ah - al * .95, top + 10 * u, L + ah, top + 10 * u + ah], fill=color)
-        d.rectangle([L + ah - al * 1.15, top + 14 * u, L + ah - al * .95, top + 36 * u], fill=SKIN)
+        d.rectangle([L + ah - al * 1.15, top + 14 * u, L + ah - al * .95, top + 36 * u], fill=skin)
     else:
         d.rectangle([L, top, L + ah, top + al], fill=color)
         d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
-        d.rectangle([L, top + al, L + ah, top + al + 22 * u], fill=SKIN)
-        d.rectangle([Rr, top + al, Rr + ah, top + al + 22 * u], fill=SKIN)
+        d.rectangle([L, top + al, L + ah, top + al + 22 * u], fill=skin)
+        d.rectangle([Rr, top + al, Rr + ah, top + al + 22 * u], fill=skin)
     # head
-    d.rectangle([x - hw / 2, ht, x + hw / 2, top], fill=SKIN)
+    d.rectangle([x - hw / 2, ht, x + hw / 2, top], fill=skin)
     d.rectangle([x - hw / 2, ht, x + hw / 2, ht + 22 * u], fill=tuple(c.get("hair", [70, 50, 40])))
     ey = ht + hw * .42
+    # pale mark in the sunburn: "glasses" (two squares, bridge, arms), "mask" (one window) or "bandana" (mouth and chin)
+    for q in {"glasses": [(-56, -18, -8, 36), (8, -18, 56, 36), (-8, -4, 8, 8), (-69, -4, -56, 8), (56, -4, 69, 8)],
+              "mask": [(-50, -20, 50, 36)], "bandana": [(-69, 26, 69, 80)]}.get(c.get("burn"), []):
+        d.rectangle([x + q[0] * u, ey + q[1] * u, x + q[2] * u, ey + q[3] * u], fill=SKIN)
+    if c.get("scarf"):  # bandana around the neck
+        d.rectangle([x - hw * .5, top - 6 * u, x + hw * .5, top + 20 * u], fill=tuple(c["scarf"]))
+        d.polygon([(x - 44 * u, top + 18 * u), (x + 44 * u, top + 18 * u), (x, top + 62 * u)], fill=tuple(c["scarf"]))
+    if c.get("tie"):  # shirt and tie
+        d.polygon([(x - 34 * u, top), (x + 34 * u, top), (x, top + 66 * u)], fill=(250, 250, 250))
+        d.rectangle([x - 9 * u, top, x + 9 * u, top + 72 * u], fill=tuple(c["tie"]))
     look = c.get("look", 0) * 7 * u
     if c.get("follow"):  # the eyes follow a swinging sprite
         look = c["follow"] * 7 * u * math.sin(t * SWING)
@@ -392,6 +466,8 @@ def character(d, c, t, wall=False):
         d.rectangle([a - 14 * u, ey - 12 * u, a + 28 * u, ey + 30 * u], outline=(226, 170, 20), width=max(4, int(8 * u)))
         cx = a - 14 * u if c["monocle"] == "left" else a + 24 * u
         d.rectangle([cx, ey + 30 * u, cx + 5 * u, top + 24 * u], fill=(226, 170, 20))
+    if c.get("shades"):  # the sun's sunglasses on a person
+        sunglasses(d, x, ey + 9 * u, u * 1.02)
     my = ht + hw * .72
     if c.get("beard"):
         d.rectangle([x - hw * .5, my - 12 * u, x + hw * .5, top + 16 * u], fill=tuple(c["beard"]))
@@ -431,7 +507,7 @@ def character(d, c, t, wall=False):
                     if (i + j) % 2:
                         a = x - hw * .62 + i * cell
                         d.rectangle([a, yy + j * 12 * u, a + cell, yy + (j + 1) * 12 * u], fill=INK)
-        d.rectangle([x - hw * .4, ey - 12 * u, x + hw * .4, ey + 30 * u], fill=SKIN)
+        d.rectangle([x - hw * .4, ey - 12 * u, x + hw * .4, ey + 30 * u], fill=skin)
         for ex in (-.22, .12):
             d.rectangle([x + ex * hw, ey, x + ex * hw + 13 * u, ey + 18 * u], fill=(30, 30, 50))
     if c.get("bubble"):
@@ -558,6 +634,26 @@ def prop(d, p, t, local, dur):
         sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
     elif k == "umbrella":  # the running gag; y is the centre
         sprite(d, x, y, "umbrella_bitten" if p.get("bitten") else "umbrella", p.get("px", 10))
+    elif k == "sun":  # x, y = centre, s = size, glasses true, false or "dashed"
+        sun(d, x, y, p.get("s", 380), t, p.get("glasses", False))
+    elif k == "billboard":  # advert with the sun in sunglasses, y = ground
+        for sx in (-1, 1):
+            d.rectangle([x + sx * 250 - 18, y - 260, x + sx * 250 + 18, y], fill=(130, 86, 50))
+        d.rectangle([x - 400, y - 800, x + 400, y - 200], fill=(90, 190, 220), outline=INK, width=10)
+        d.rectangle([x - 394, y - 330, x + 394, y - 206], fill=(250, 250, 250))
+        sun(d, x, y - 565, 210, 0, True)
+        d.text((x, y - 268), p.get("text", "VISIT OUR SUN"), font=font(70), fill=(214, 54, 54), anchor="mm")
+    elif k == "saguaro":  # tall cactus, y = ground, s = size, burn = sunburned
+        s = p.get("s", 1)
+        c, c2 = ((226, 98, 84), (190, 70, 64)) if p.get("burn") else ((84, 170, 90), (44, 110, 60))
+        for q in ((-34, 0, 34, 330), (-110, 130, -34, 176), (-110, 130, -66, 250), (34, 90, 110, 136), (66, 90, 110, 220)):
+            d.rectangle([x + q[0] * s, y - q[3] * s, x + q[2] * s, y - q[1] * s], fill=c)
+        for a in (-14, 12):
+            d.rectangle([x + a * s, y - 310 * s, x + (a + 5) * s, y], fill=c2)
+        if p.get("face"):
+            for a in (-20, 10):
+                d.rectangle([x + a * s, y - 270 * s, x + (a + 10) * s, y - 254 * s], fill=INK)
+            d.rectangle([x - 12 * s, y - 232 * s, x + 12 * s, y - 224 * s], fill=INK)
     elif k == "moon":
         s = p.get("s", 120)
         y = p.get("y", 440)

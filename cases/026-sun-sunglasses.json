@@ -1,0 +1,617 @@
+{
+ "case": 26,
+ "slug": "sun-sunglasses",
+ "title": "Somebody robbed the sun, and now this whole town is sunburned",
+ "description": "Cowgirl, weatherman or diver? Who robbed the sun? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The sun's sunglasses were the only pair in town, the sun burned everybody and the thief wore them all day. So the thief has pale skin in the shape of the glasses: two squares, a bridge and two arms. The billboard in scene two shows the shape. The cowgirl is pale around the mouth, from the bandana that now hangs around her neck, and her eyes are burned. The diver has one big pale window with the nose in it and no arms, from the mask on his forehead. Only the weatherman has two squares with a bridge and arms, and he wears nothing that explains them. Umbrella: at the far right behind the small cactus in scene three.",
+ "scenes": [
+  {
+   "text": "Someone stole the sun's sunglasses.",
+   "bg": "desert",
+   "shake": true,
+   "props": [
+    {
+     "t": "sun",
+     "x": 0.5,
+     "y": 740,
+     "s": 395,
+     "glasses": "dashed"
+    },
+    {
+     "t": "saguaro",
+     "x": 0.12,
+     "y": 1290,
+     "s": 0.8
+    },
+    {
+     "t": "saguaro",
+     "x": 0.9,
+     "y": 1240,
+     "s": 0.5
+    }
+   ]
+  },
+  {
+   "text": "They were the only pair in town.",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "billboard",
+     "x": 0.5,
+     "y": 1290
+    }
+   ]
+  },
+  {
+   "text": "So it burned everybody. Even the cactus.",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "sun",
+     "x": 0.74,
+     "y": 600,
+     "s": 250
+    },
+    {
+     "t": "umbrella",
+     "x": 0.93,
+     "y": 1112,
+     "px": 7
+    },
+    {
+     "t": "saguaro",
+     "x": 0.84,
+     "y": 1190,
+     "s": 0.55,
+     "burn": true
+    },
+    {
+     "t": "saguaro",
+     "x": 0.2,
+     "y": 1230,
+     "s": 0.7,
+     "burn": true
+    },
+    {
+     "t": "saguaro",
+     "x": 0.5,
+     "y": 1310,
+     "s": 1.5,
+     "burn": true,
+     "face": true
+    }
+   ]
+  },
+  {
+   "text": "The thief wore them all day.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "deputy",
+     "x": 0.75,
+     "chew": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "burn": true,
+     "x": 0.34,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I herd cactuses. They are slow.",
+   "voice": "af_bella",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "saguaro",
+     "x": 0.14,
+     "y": 1270,
+     "s": 0.75,
+     "burn": true
+    },
+    {
+     "t": "saguaro",
+     "x": 0.87,
+     "y": 1290,
+     "s": 0.95,
+     "burn": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "cowboy",
+     "color": [
+      196,
+      120,
+      150
+     ],
+     "hair": [
+      150,
+      70,
+      40
+     ],
+     "pants": [
+      70,
+      90,
+      140
+     ],
+     "scarf": [
+      60,
+      130,
+      190
+     ],
+     "burn": "bandana",
+     "tag": "COWGIRL",
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I am looking for the sea. Still.",
+   "voice": "am_liam",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "footprints",
+     "from": [
+      -0.02,
+      1230
+     ],
+     "to": [
+      0.4,
+      1262
+     ],
+     "n": 8,
+     "color": [
+      196,
+      144,
+      76
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "diver",
+     "color": [
+      34,
+      40,
+      62
+     ],
+     "hair": [
+      34,
+      40,
+      62
+     ],
+     "pants": [
+      34,
+      40,
+      62
+     ],
+     "shoes": [
+      [
+       250,
+       200,
+       50
+      ],
+      [
+       250,
+       200,
+       50
+      ]
+     ],
+     "burn": "mask",
+     "tag": "DIVER",
+     "x": 0.56,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "My forecast said cool. I stand by it.",
+   "voice": "am_michael",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.76,
+     "y": 800,
+     "text": "TODAY:\nCOOL",
+     "size": 80
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      110,
+      120
+     ],
+     "hair": [
+      236,
+      196,
+      96
+     ],
+     "pants": [
+      44,
+      80,
+      90
+     ],
+     "tie": [
+      214,
+      54,
+      54
+     ],
+     "burn": "glasses",
+     "tag": "WEATHERMAN",
+     "tag_size": 27,
+     "x": 0.32,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who wore them?",
+   "bg": "desert",
+   "countdown": 4,
+   "cd_y": 500,
+   "props": [],
+   "chars": [
+    {
+     "hat": "cowboy",
+     "color": [
+      196,
+      120,
+      150
+     ],
+     "hair": [
+      150,
+      70,
+      40
+     ],
+     "pants": [
+      70,
+      90,
+      140
+     ],
+     "scarf": [
+      60,
+      130,
+      190
+     ],
+     "burn": "bandana",
+     "tag": "COWGIRL",
+     "x": 0.18,
+     "scale": 1.9,
+     "y": 1400,
+     "still": true
+    },
+    {
+     "color": [
+      60,
+      110,
+      120
+     ],
+     "hair": [
+      236,
+      196,
+      96
+     ],
+     "pants": [
+      44,
+      80,
+      90
+     ],
+     "tie": [
+      214,
+      54,
+      54
+     ],
+     "burn": "glasses",
+     "tag": "WEATHERMAN",
+     "tag_size": 27,
+     "x": 0.5,
+     "scale": 1.9,
+     "y": 1400,
+     "still": true
+    },
+    {
+     "hat": "diver",
+     "color": [
+      34,
+      40,
+      62
+     ],
+     "hair": [
+      34,
+      40,
+      62
+     ],
+     "pants": [
+      34,
+      40,
+      62
+     ],
+     "shoes": [
+      [
+       250,
+       200,
+       50
+      ],
+      [
+       250,
+       200,
+       50
+      ]
+     ],
+     "burn": "mask",
+     "tag": "DIVER",
+     "x": 0.82,
+     "scale": 1.9,
+     "y": 1400,
+     "still": true
+    }
+   ]
+  },
+  {
+   "text": "Two pale squares. He wore sunglasses.",
+   "bg": "desert",
+   "props": [],
+   "chars": [
+    {
+     "hat": "cowboy",
+     "color": [
+      196,
+      120,
+      150
+     ],
+     "hair": [
+      150,
+      70,
+      40
+     ],
+     "pants": [
+      70,
+      90,
+      140
+     ],
+     "scarf": [
+      60,
+      130,
+      190
+     ],
+     "burn": "bandana",
+     "tag": "COWGIRL",
+     "x": 0.18,
+     "scale": 1.9,
+     "y": 1400,
+     "still": true
+    },
+    {
+     "color": [
+      60,
+      110,
+      120
+     ],
+     "hair": [
+      236,
+      196,
+      96
+     ],
+     "pants": [
+      44,
+      80,
+      90
+     ],
+     "tie": [
+      214,
+      54,
+      54
+     ],
+     "burn": "glasses",
+     "tag": "WEATHERMAN",
+     "tag_size": 27,
+     "x": 0.5,
+     "scale": 1.9,
+     "y": 1400,
+     "still": true
+    },
+    {
+     "hat": "diver",
+     "color": [
+      34,
+      40,
+      62
+     ],
+     "hair": [
+      34,
+      40,
+      62
+     ],
+     "pants": [
+      34,
+      40,
+      62
+     ],
+     "shoes": [
+      [
+       250,
+       200,
+       50
+      ],
+      [
+       250,
+       200,
+       50
+      ]
+     ],
+     "burn": "mask",
+     "tag": "DIVER",
+     "x": 0.82,
+     "scale": 1.9,
+     "y": 1400,
+     "still": true
+    }
+   ],
+   "zoom": {
+    "x": 0.5,
+    "y": 890,
+    "z": 1.9
+   },
+   "circle": {
+    "x": 0.5,
+    "y": 920,
+    "r": 112
+   }
+  },
+  {
+   "text": "I said it would be cool. I was cool.",
+   "voice": "am_michael",
+   "bg": "lineup",
+   "chars": [
+    {
+     "color": [
+      60,
+      110,
+      120
+     ],
+     "hair": [
+      236,
+      196,
+      96
+     ],
+     "pants": [
+      44,
+      80,
+      90
+     ],
+     "tie": [
+      214,
+      54,
+      54
+     ],
+     "burn": "glasses",
+     "tag": "WEATHERMAN",
+     "tag_size": 27,
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk",
+     "shades": true
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 500,
+   "stamp_at": 1.6,
+   "stamp_size": 130,
+   "props": []
+  },
+  {
+   "text": "The sun has them back. It looks amazing.",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "sun",
+     "x": 0.5,
+     "y": 715,
+     "s": 365,
+     "glasses": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.16
+    }
+   ],
+   "chars": [
+    {
+     "hat": "diver",
+     "color": [
+      34,
+      40,
+      62
+     ],
+     "hair": [
+      34,
+      40,
+      62
+     ],
+     "pants": [
+      34,
+      40,
+      62
+     ],
+     "shoes": [
+      [
+       250,
+       200,
+       50
+      ],
+      [
+       250,
+       200,
+       50
+      ]
+     ],
+     "burn": "mask",
+     "x": 0.84,
+     "scale": 1.2,
+     "emote": "point_left",
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "The only shade was a yellow umbrella. Where?",
+   "bg": "desert",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.32,
+     "y": 1130,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "burn": true,
+     "x": 0.74,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.5
+  }
+ ]
+}
