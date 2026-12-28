@@ -1,0 +1,1131 @@
+{
+ "case": 36,
+ "slug": "ghost-bedsheet",
+ "title": "Who steals from a ghost? Look closely at these three sheets",
+ "description": "Golfer, butler or duchess? Whose sheet did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The ghost looked out of two big round eye holes side by side, as his portrait in scene three shows. All three suspects own a white sheet, so only the holes count. The golfer's flag has a single hole, from his ball. The butler's curtain has many tiny moth holes, and none of them is as big as an eye hole, a big hole cannot shrink. Only the duchess's tablecloth has exactly two big round holes, as far apart as in the portrait. They sit one above the other, because the sheet lies on the table sideways. The butler has the obvious suspicion against him (it is always the butler), but his holes do not fit. Red telephone: on the floor at the far right in the butler scene (scene six), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole a ghost's bedsheet.",
+   "bg": "castle",
+   "shake": true,
+   "props": [
+    {
+     "t": "torch",
+     "x": 0.36,
+     "y": 640
+    },
+    {
+     "t": "torch",
+     "x": 0.64,
+     "y": 640
+    },
+    {
+     "t": "ballchain",
+     "x": 0.42,
+     "y": 1130,
+     "s": 1.1
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..Y..",
+      "..O..",
+      ".WWW.",
+      ".WWW.",
+      ".WWW.",
+      ".WWW.",
+      "SSSSS",
+      "..S..",
+      ".SSS."
+     ],
+     "x": 0.2,
+     "y": 800,
+     "px": 20,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "book",
+     "x": 0.5,
+     "y": 800,
+     "px": 15,
+     "float": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      120,
+      150
+     ],
+     "apron": true,
+     "hat": "long",
+     "hair": [
+      90,
+      50,
+      40
+     ],
+     "x": 0.77,
+     "scale": 1.6,
+     "emote": "shock",
+     "look": -1
+    }
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "I have nothing to wear.",
+   "voice": "bm_daniel",
+   "speaker": "GHOST",
+   "bg": "castle",
+   "props": [
+    {
+     "t": "sprite",
+     "px": 26,
+     "grid": [
+      "HHHHHHHHHHHHHHHH",
+      "HNNNNNNNNNNNNNNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNSSSSSSSSSSSSNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNKKKKKKKKKKKKNH",
+      "HNNNNNNNNNNNNNNH",
+      "HHHHHHHHHHHHHHHH",
+      "HH............HH"
+     ],
+     "pal": {
+      "H": [
+       110,
+       70,
+       46
+      ],
+      "N": [
+       150,
+       98,
+       62
+      ],
+      "K": [
+       52,
+       34,
+       40
+      ]
+     },
+     "x": 0.5,
+     "y": 970
+    },
+    {
+     "t": "sprite",
+     "px": 16,
+     "grid": [
+      "......SS......",
+      ".....S..S.....",
+      "........S.....",
+      ".......S......",
+      "......SS......",
+      "....SS..SS....",
+      "..SS......SS..",
+      "SSSSSSSSSSSSSS"
+     ],
+     "x": 0.5,
+     "y": 868
+    },
+    {
+     "t": "ballchain",
+     "x": 0.9,
+     "y": 1180,
+     "s": 0.85
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "He wore it for three hundred years.",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      "OOOOOOOOOOOOOOOO",
+      "OYYYYYYYYYYYYYYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYQQQQQQQQQQQQYO",
+      "OYYYYYYYYYYYYYYO",
+      "OOOOOOOOOOOOOOOO"
+     ],
+     "pal": {
+      "Q": [
+       70,
+       40,
+       66
+      ]
+     },
+     "x": 0.5,
+     "y": 850,
+     "px": 40
+    },
+    {
+     "t": "ghost",
+     "still": true,
+     "x": 0.5,
+     "y": 1146.0,
+     "s": 1.3209302325581396
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1290,
+     "text": "THE GHOST, 1726",
+     "size": 46
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Three suspects, three white sheets. One is his.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "castle",
+   "props": [
+    {
+     "t": "torch",
+     "x": 0.36,
+     "y": 640
+    },
+    {
+     "t": "torch",
+     "x": 0.64,
+     "y": 640
+    },
+    {
+     "t": "sprite",
+     "name": "magnifier",
+     "x": 0.74,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "A hole in one. I am very proud.",
+   "voice": "bm_lewis",
+   "bg": "day",
+   "props": [
+    {
+     "t": "bedsheet",
+     "as": "flag",
+     "x": 0.64,
+     "y": 560,
+     "w": 462,
+     "h": 440,
+     "ground": 1262,
+     "holes": [
+      [
+       66.0,
+       187.00000000000003,
+       29.700000000000003
+      ]
+     ],
+     "back": [
+      150,
+      206,
+      240
+     ]
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "......ZZ",
+      ".....ZZ.",
+      ".....ZZ.",
+      "....ZZ..",
+      "....ZZ..",
+      "...ZZ...",
+      "...ZZ...",
+      "..ZZ....",
+      "..ZZ....",
+      "SSS.....",
+      "SSS....."
+     ],
+     "pal": {
+      "Z": [
+       206,
+       212,
+       226
+      ]
+     },
+     "x": 0.6,
+     "y": 1165,
+     "px": 18
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".WW.",
+      "WWWW",
+      "WWWL",
+      ".LL."
+     ],
+     "x": 0.72,
+     "y": 1246,
+     "px": 8
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      190,
+      110
+     ],
+     "pants": [
+      230,
+      210,
+      150
+     ],
+     "hair": [
+      196,
+      120,
+      60
+     ],
+     "mustache": true,
+     "scarf": [
+      250,
+      240,
+      220
+     ],
+     "tag": "GOLFER",
+     "tag_size": 36,
+     "x": 0.25,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I am the butler. Do not say it.",
+   "voice": "bm_fable",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "bedsheet",
+     "as": "curtain",
+     "x": 0.67,
+     "y": 560,
+     "w": 482,
+     "h": 459,
+     "holes": [
+      [
+       -172.5,
+       103.49999999999999,
+       10.35
+      ],
+      [
+       -110.39999999999999,
+       287.5,
+       13.799999999999999
+      ],
+      [
+       -34.5,
+       149.5,
+       9.2
+      ],
+      [
+       27.599999999999998,
+       368.0,
+       12.649999999999999
+      ],
+      [
+       80.5,
+       80.5,
+       11.5
+      ],
+      [
+       138.0,
+       241.49999999999997,
+       14.95
+      ],
+      [
+       193.2,
+       390.99999999999994,
+       10.35
+      ],
+      [
+       -195.49999999999997,
+       402.49999999999994,
+       11.5
+      ],
+      [
+       -69.0,
+       420.9,
+       9.2
+      ],
+      [
+       172.5,
+       138.0,
+       8.049999999999999
+      ]
+     ],
+     "back": [
+      24,
+      30,
+      70
+     ]
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "N.....N",
+      "NN.K.NN",
+      "NNNKNNN",
+      ".NNKNN.",
+      "NN.K.NN"
+     ],
+     "x": 0.33,
+     "y": 620,
+     "px": 8,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "N.....N",
+      "NN.K.NN",
+      "NNNKNNN",
+      ".NNKNN.",
+      "NN.K.NN"
+     ],
+     "x": 0.86,
+     "y": 1090,
+     "px": 8,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "N.....N",
+      "NN.K.NN",
+      "NNNKNNN",
+      ".NNKNN.",
+      "NN.K.NN"
+     ],
+     "x": 0.6,
+     "y": 1110,
+     "px": 8,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.93,
+     "y": 1238,
+     "px": 6
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      44,
+      44,
+      60
+     ],
+     "pants": [
+      30,
+      30,
+      44
+     ],
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "BUTLER",
+     "tag_size": 36,
+     "x": 0.25,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "My dinner guests never stay long.",
+   "voice": "bf_emma",
+   "bg": "castle",
+   "props": [
+    {
+     "t": "bedsheet",
+     "as": "table",
+     "x": 0.7,
+     "y": 960,
+     "w": 528,
+     "h": 275,
+     "ground": 1262,
+     "holes": [
+      [
+       -140.8,
+       79.2,
+       28.6
+      ],
+      [
+       -140.8,
+       184.8,
+       28.6
+      ]
+     ],
+     "back": [
+      24,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "soup",
+     "x": 0.63,
+     "y": 892,
+     "px": 14
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..Y..",
+      "..O..",
+      ".WWW.",
+      ".WWW.",
+      ".WWW.",
+      ".WWW.",
+      "SSSSS",
+      "..S..",
+      ".SSS."
+     ],
+     "x": 0.8,
+     "y": 862,
+     "px": 16
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      150,
+      50,
+      90
+     ],
+     "pants": [
+      110,
+      34,
+      68
+     ],
+     "hat": "bun",
+     "hair": [
+      70,
+      40,
+      60
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "monocle": "right",
+     "tag": "DUCHESS",
+     "tag_size": 34,
+     "x": 0.23,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Which sheet belongs to the ghost?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "museum",
+   "countdown": 3,
+   "props": [
+    {
+     "t": "bedsheet",
+     "as": "flag",
+     "x": 0.19,
+     "y": 640,
+     "w": 260,
+     "h": 248,
+     "ground": 1200,
+     "holes": [
+      [
+       37.2,
+       105.4,
+       16.74
+      ]
+     ],
+     "back": [
+      86,
+      92,
+      126
+     ]
+    },
+    {
+     "t": "bedsheet",
+     "as": "curtain",
+     "x": 0.5,
+     "y": 640,
+     "w": 260,
+     "h": 248,
+     "holes": [
+      [
+       -93.0,
+       55.8,
+       5.58
+      ],
+      [
+       -59.519999999999996,
+       155.0,
+       7.4399999999999995
+      ],
+      [
+       -18.6,
+       80.6,
+       4.96
+      ],
+      [
+       14.879999999999999,
+       198.4,
+       6.82
+      ],
+      [
+       43.4,
+       43.4,
+       6.2
+      ],
+      [
+       74.4,
+       130.2,
+       8.06
+      ],
+      [
+       104.16,
+       210.8,
+       5.58
+      ],
+      [
+       -105.4,
+       217.0,
+       6.2
+      ],
+      [
+       -37.2,
+       226.92,
+       4.96
+      ],
+      [
+       93.0,
+       74.4,
+       4.34
+      ]
+     ],
+     "back": [
+      24,
+      30,
+      70
+     ]
+    },
+    {
+     "t": "bedsheet",
+     "as": "table",
+     "x": 0.81,
+     "y": 820,
+     "w": 297,
+     "h": 155,
+     "ground": 1200,
+     "holes": [
+      [
+       -79.36,
+       44.64,
+       16.12
+      ],
+      [
+       -79.36,
+       104.16,
+       16.12
+      ]
+     ],
+     "back": [
+      24,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "soup",
+     "x": 0.81,
+     "y": 773,
+     "px": 11
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      190,
+      110
+     ],
+     "pants": [
+      230,
+      210,
+      150
+     ],
+     "hair": [
+      196,
+      120,
+      60
+     ],
+     "mustache": true,
+     "scarf": [
+      250,
+      240,
+      220
+     ],
+     "tag": "GOLFER",
+     "tag_size": 44,
+     "x": 0.17,
+     "scale": 0.85,
+     "y": 1290
+    },
+    {
+     "color": [
+      44,
+      44,
+      60
+     ],
+     "pants": [
+      30,
+      30,
+      44
+     ],
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "BUTLER",
+     "tag_size": 44,
+     "x": 0.5,
+     "scale": 0.85,
+     "y": 1290
+    },
+    {
+     "color": [
+      150,
+      50,
+      90
+     ],
+     "pants": [
+      110,
+      34,
+      68
+     ],
+     "hat": "bun",
+     "hair": [
+      70,
+      40,
+      60
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "monocle": "right",
+     "tag": "DUCHESS",
+     "tag_size": 42,
+     "x": 0.83,
+     "scale": 0.85,
+     "y": 1290
+    }
+   ]
+  },
+  {
+   "text": "The duchess. Two eye holes, just sideways.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "bedsheet",
+     "as": "flag",
+     "x": 0.19,
+     "y": 640,
+     "w": 260,
+     "h": 248,
+     "ground": 1200,
+     "holes": [
+      [
+       37.2,
+       105.4,
+       16.74
+      ]
+     ],
+     "back": [
+      86,
+      92,
+      126
+     ]
+    },
+    {
+     "t": "bedsheet",
+     "as": "curtain",
+     "x": 0.5,
+     "y": 640,
+     "w": 260,
+     "h": 248,
+     "holes": [
+      [
+       -93.0,
+       55.8,
+       5.58
+      ],
+      [
+       -59.519999999999996,
+       155.0,
+       7.4399999999999995
+      ],
+      [
+       -18.6,
+       80.6,
+       4.96
+      ],
+      [
+       14.879999999999999,
+       198.4,
+       6.82
+      ],
+      [
+       43.4,
+       43.4,
+       6.2
+      ],
+      [
+       74.4,
+       130.2,
+       8.06
+      ],
+      [
+       104.16,
+       210.8,
+       5.58
+      ],
+      [
+       -105.4,
+       217.0,
+       6.2
+      ],
+      [
+       -37.2,
+       226.92,
+       4.96
+      ],
+      [
+       93.0,
+       74.4,
+       4.34
+      ]
+     ],
+     "back": [
+      24,
+      30,
+      70
+     ]
+    },
+    {
+     "t": "bedsheet",
+     "as": "table",
+     "x": 0.81,
+     "y": 820,
+     "w": 297,
+     "h": 155,
+     "ground": 1200,
+     "holes": [
+      [
+       -79.36,
+       44.64,
+       16.12
+      ],
+      [
+       -79.36,
+       104.16,
+       16.12
+      ]
+     ],
+     "back": [
+      24,
+      26,
+      44
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "soup",
+     "x": 0.81,
+     "y": 773,
+     "px": 11
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      190,
+      110
+     ],
+     "pants": [
+      230,
+      210,
+      150
+     ],
+     "hair": [
+      196,
+      120,
+      60
+     ],
+     "mustache": true,
+     "scarf": [
+      250,
+      240,
+      220
+     ],
+     "tag": "GOLFER",
+     "tag_size": 44,
+     "x": 0.17,
+     "scale": 0.85,
+     "y": 1290
+    },
+    {
+     "color": [
+      44,
+      44,
+      60
+     ],
+     "pants": [
+      30,
+      30,
+      44
+     ],
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "BUTLER",
+     "tag_size": 44,
+     "x": 0.5,
+     "scale": 0.85,
+     "y": 1290
+    },
+    {
+     "color": [
+      150,
+      50,
+      90
+     ],
+     "pants": [
+      110,
+      34,
+      68
+     ],
+     "hat": "bun",
+     "hair": [
+      70,
+      40,
+      60
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "monocle": "right",
+     "tag": "DUCHESS",
+     "tag_size": 42,
+     "x": 0.83,
+     "scale": 0.85,
+     "y": 1290
+    }
+   ],
+   "zoom": {
+    "x": 0.74,
+    "y": 1010,
+    "z": 1.7,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.7365,
+    "y": 894,
+    "r": 82
+   },
+   "hold": 0.35
+  },
+  {
+   "text": "It stared at the guests. They ate less.",
+   "voice": "bf_emma",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      150,
+      50,
+      90
+     ],
+     "pants": [
+      110,
+      34,
+      68
+     ],
+     "hat": "bun",
+     "hair": [
+      70,
+      40,
+      60
+     ],
+     "fur": [
+      236,
+      226,
+      210
+     ],
+     "monocle": "right",
+     "tag": "DUCHESS",
+     "tag_size": 34,
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.6,
+   "stamp_size": 130,
+   "hold": 0.5
+  },
+  {
+   "text": "The ghost got it back. With gravy.",
+   "bg": "castle",
+   "props": [
+    {
+     "t": "torch",
+     "x": 0.36,
+     "y": 640
+    },
+    {
+     "t": "torch",
+     "x": 0.64,
+     "y": 640
+    },
+    {
+     "t": "ghost",
+     "x": 0.42,
+     "y": 1250,
+     "s": 1.35,
+     "stain": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.84
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Then the red telephone rang. Who calls a ghost?",
+   "bg": "castle",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "torch",
+     "x": 0.36,
+     "y": 640
+    },
+    {
+     "t": "torch",
+     "x": 0.64,
+     "y": 640
+    },
+    {
+     "t": "ghost",
+     "x": 0.7,
+     "y": 1240,
+     "s": 1.15,
+     "stain": true
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.26,
+     "y": 1140,
+     "px": 26
+    }
+   ],
+   "chars": [],
+   "hold": 0.7
+  }
+ ]
+}

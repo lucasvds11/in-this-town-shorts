@@ -345,6 +345,29 @@ def background(bg, seed=3):
             for a in range(0, W, 180):
                 d.rectangle([a, 1240, a + 6, H], fill=(108, 118, 140))
             d.rectangle([0, 1240, W, 1254], fill=(150, 160, 182))
+        elif bg == "castle":  # great hall of an old castle at night: stone blocks, arched windows with the moon, torches, red carpet
+            d.rectangle([0, 0, W, 1240], fill=(74, 80, 112))
+            rnd = random.Random(seed)
+            for j, y in enumerate(range(0, 1240, 80)):
+                for a in range(-(j % 2) * 80, W, 160):
+                    q = rnd.randint(-7, 9)
+                    d.rectangle([a + 4, y + 4, a + 156, y + 76], fill=(86 + q, 92 + q, 126 + q))
+            for a in (190, 890):
+                for i, r in enumerate((60, 84, 100)):
+                    d.rectangle([a - r, 440 + i * 26, a + r, 760], fill=(50, 54, 82))
+                for i, r in enumerate((44, 68, 84)):
+                    d.rectangle([a - r, 456 + i * 26, a + r, 744], fill=(24, 30, 70))
+                for _ in range(7):
+                    b, c = rnd.randint(a - 70, a + 66), rnd.randint(520, 730)
+                    d.rectangle([b, c, b + 5, c + 5], fill=(214, 222, 250))
+                d.rectangle([a - 5, 456, a + 5, 744], fill=(50, 54, 82))
+                d.rectangle([a - 84, 620, a + 84, 630], fill=(50, 54, 82))
+            d.rectangle([916, 530, 956, 570], fill=(255, 240, 180))
+            d.rectangle([0, 1240, W, H], fill=(58, 60, 84))
+            d.rectangle([0, 1240, W, 1254], fill=(104, 110, 142))
+            d.rectangle([120, 1254, W - 120, H], fill=(140, 40, 56))
+            for a in (120, W - 136):
+                d.rectangle([a, 1254, a + 16, H], fill=(222, 170, 60))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -814,6 +837,12 @@ def giraffe_view(d, x, y, w, h, floor):
     d.rectangle([x - w / 2 - k, y - h / 2 - k, x + w / 2 + k, y + h / 2 + k], outline=(250, 250, 250), width=k)
     d.rectangle([x - w / 2 - k - 4, y - h / 2 - k - 4, x + w / 2 + k + 4, y + h / 2 + k + 4], outline=INK, width=5)
     d.rectangle([x - w / 2 - 2 * k, y + h / 2 + k, x + w / 2 + 2 * k, y + h / 2 + 2 * k], fill=(250, 250, 250), outline=INK, width=4)
+
+
+def _round_hole(d, x, y, r, col):
+    """blocky circle"""
+    for a, b in ((1, .45), (.82, .75), (.45, 1)):
+        d.rectangle([x - r * a, y - r * b, x + r * a, y + r * b], fill=col)
 
 
 def prop(d, p, t, local, dur):
@@ -1829,6 +1858,60 @@ def prop(d, p, t, local, dur):
             tw = d.textlength(p["label"], font=f)
             d.rectangle([x - w / 2, y - h / 2 - 26, x - w / 2 + tw + 36, y - h / 2 + 28], fill=(250, 250, 250), outline=INK, width=6)
             d.text((x - w / 2 + 18, y - h / 2 + 1), p["label"], font=f, fill=INK, anchor="lm")
+    elif k == "torch":  # burning torch on the wall, y = centre of the holder
+        d.rectangle([x - 9, y, x + 9, y + 90], fill=(110, 72, 44))
+        d.rectangle([x - 22, y - 8, x + 22, y + 12], fill=(60, 60, 80))
+        for i, (r, h, col) in enumerate(((26, 74, (236, 110, 40)), (17, 50, (255, 180, 50)), (8, 26, (255, 240, 170)))):
+            f = 9 * math.sin(t * 9 + x + i)
+            d.rectangle([x - r, y - 8 - h * .7, x + r, y - 8], fill=col)
+            d.rectangle([x - r * .55 + f * .4, y - 8 - h - f, x + r * .55 + f * .4, y - 8], fill=col)
+    elif k == "ghost":  # classic bedsheet ghost, y = bottom, s = size, stain = gravy on the sheet, still
+        s = p.get("s", 1)
+        y += 0 if p.get("still") else math.sin(t * 3) * 12
+        for r, b in ((70, 430), (110, 410), (136, 376), (150, 330)):
+            d.rectangle([x - r * s, y - b * s, x + r * s, y - 40 * s], fill=(246, 246, 250))
+        for i in range(5):
+            a = x + (-150 + i * 60) * s
+            q = 0 if i % 2 == 0 else 34 * s
+            d.rectangle([a, y - 60 * s, a + 60 * s, y - q], fill=(246, 246, 250))
+        for a in (-96, 20, 100):
+            d.rectangle([x + a * s, y - 210 * s, x + (a + 8) * s, y - 50 * s], fill=(214, 218, 234))
+        for a in (-48, 48):
+            _round_hole(d, x + a * s, y - 310 * s, 26 * s, (24, 26, 44))
+        if p.get("stain"):
+            for a, b, r in ((70, 170, 30), (-60, 120, 22), (10, 214, 16), (112, 262, 13)):
+                _round_hole(d, x + a * s, y - b * s, r * s, (150, 92, 44))
+    elif k == "bedsheet":  # white sheet with holes. y = top edge, w, h, holes = [[dx, dy, r]] from the middle of the top edge
+        # as = "curtain" (on a rod), "flag" (on a golf pole at the left, ground = y of its foot) or "table" (cloth over a table), back = colour behind the holes
+        w, h, how = p.get("w", 420), p.get("h", 460), p.get("as", "curtain")
+        if how == "curtain":
+            d.rectangle([x - w / 2 - 34, y - 22, x + w / 2 + 34, y - 4], fill=(222, 170, 60))
+            for sx in (-1, 1):
+                d.rectangle([x + sx * (w / 2 + 34) - 15, y - 30, x + sx * (w / 2 + 34) + 15, y + 4], fill=(222, 170, 60))
+        elif how == "flag":
+            d.rectangle([x - w / 2 - 18, y - 40, x - w / 2, p.get("ground", 1262)], fill=(240, 220, 90))
+            d.rectangle([x - w / 2 - 27, y - 58, x - w / 2 + 9, y - 34], fill=(214, 54, 54))
+        else:
+            for sx in (-1, 1):
+                d.rectangle([x + sx * (w / 2 - 40) - 16, y + h - 10, x + sx * (w / 2 - 40) + 16, p.get("ground", 1262)], fill=(96, 60, 40))
+        d.rectangle([x - w / 2, y, x + w / 2, y + h], fill=(246, 246, 250))
+        n = max(2, int(w / 100))
+        for i in range(1, n):
+            a = x - w / 2 + i * w / n
+            d.rectangle([a - 4, y + 34, a + 4, y + h - 20], fill=(222, 226, 240))
+        if how == "table":
+            d.rectangle([x - w / 2 - 14, y - 26, x + w / 2 + 14, y + 6], fill=(255, 255, 255))
+            d.rectangle([x - w / 2 - 14, y + 6, x + w / 2 + 14, y + 14], fill=(214, 218, 234))
+        for a, b, r in p.get("holes", []):
+            _round_hole(d, x + a, y + b, r, tuple(p.get("back", (24, 26, 44))))
+    elif k == "ballchain":  # chain and iron ball that float in the air, x, y = centre of the ball, s
+        s = p.get("s", 1)
+        y += math.sin(t * 5) * 10
+        for i in range(6):
+            a, b = x - (70 + i * 34) * s, y - (30 + i * 26) * s + math.sin(t * 6 + i) * 8
+            d.rectangle([a - 20 * s, b - 14 * s, a + 20 * s, b + 14 * s], outline=(176, 182, 204), width=int(9 * s))
+        _round_hole(d, x, y, 66 * s, (48, 50, 70))
+        d.rectangle([x - 34 * s, y - 40 * s, x - 14 * s, y - 20 * s], fill=(130, 136, 164))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
