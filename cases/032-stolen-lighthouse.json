@@ -1,0 +1,1711 @@
+{
+ "case": 32,
+ "slug": "stolen-lighthouse",
+ "title": "How do you hide a whole lighthouse on a small boat?",
+ "description": "Pillow man, lamp dealer or tourist? Which boat would you have stopped? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "All three boats are the same rented model, so the same load means the same depth. The pillow boat and the lamp boat float high: the red paint and the white line above it are out of the water. The tourist claims to carry only a sandwich, but his boat lies so deep that the red paint and the white line are under water. Only something as heavy as a lighthouse does that. The pillow man has the tallest load and the lamp dealer the obvious motive, but both boats are light. Red telephone: at the far left on the horizon in the lamp dealer scene (scene five), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the lighthouse.",
+   "bg": "harbor_night",
+   "shake": true,
+   "props": [
+    {
+     "t": "moon",
+     "x": 0.17,
+     "y": 500,
+     "s": 110
+    },
+    {
+     "t": "ledge",
+     "x": 0.5,
+     "y": 1190,
+     "w": 640,
+     "h": 300
+    },
+    {
+     "t": "stairs",
+     "x": 0.5,
+     "y": 1190,
+     "h": 410
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      246,
+      206,
+      70
+     ],
+     "beard": [
+      236,
+      236,
+      242
+     ],
+     "pants": [
+      60,
+      70,
+      110
+     ],
+     "x": 0.5,
+     "y": 782,
+     "scale": 1.15,
+     "emote": "shock"
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "text": "The keeper was still upstairs.",
+   "bg": "harbor_night",
+   "props": [
+    {
+     "t": "stairs",
+     "x": 0.5,
+     "y": 1960,
+     "h": 900
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      246,
+      206,
+      70
+     ],
+     "beard": [
+      236,
+      236,
+      242
+     ],
+     "pants": [
+      60,
+      70,
+      110
+     ],
+     "x": 0.5,
+     "y": 1064,
+     "scale": 1.8,
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "Only three boats left the harbor. All the same model.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "boat_load",
+     "x": 0.6,
+     "y": 905,
+     "s": 0.42,
+     "sink": 28,
+     "color": [
+      92,
+      170,
+      120
+     ],
+     "cargo": [
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -114,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 92,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -96,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 8,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -108,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -60,
+       "dy": -166,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      }
+     ],
+     "char": {
+      "color": [
+       176,
+       150,
+       214
+      ],
+      "hair": [
+       150,
+       80,
+       40
+      ],
+      "mustache": true,
+      "pants": [
+       90,
+       80,
+       130
+      ],
+      "tag_size": 28,
+      "emote": "idle",
+      "scale": 0.42,
+      "dx": 62
+     }
+    },
+    {
+     "t": "boat_load",
+     "x": 0.755,
+     "y": 925,
+     "s": 0.42,
+     "sink": 24,
+     "color": [
+      240,
+      196,
+      80
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": -118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         250,
+         220,
+         110
+        ]
+       }
+      },
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": 118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         240,
+         150,
+         110
+        ]
+       }
+      }
+     ],
+     "char": {
+      "hat": "long",
+      "color": [
+       60,
+       60,
+       84
+      ],
+      "glasses": true,
+      "pants": [
+       50,
+       50,
+       70
+      ],
+      "tag_size": 26,
+      "emote": "idle",
+      "scale": 0.42,
+      "dx": 0
+     }
+    },
+    {
+     "t": "boat_load",
+     "x": 0.91,
+     "y": 905,
+     "s": 0.42,
+     "sink": 94,
+     "color": [
+      150,
+      120,
+      200
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..TTTTTT..",
+        ".TTTTTTTT.",
+        "GGGGGGGGGG",
+        "RRYRRYYRRY",
+        "TTTTTTTTTT",
+        ".TTTTTTTT."
+       ],
+       "dx": 100,
+       "dy": -27,
+       "px": 8
+      }
+     ],
+     "char": {
+      "hat": "straw",
+      "color": [
+       240,
+       128,
+       96
+      ],
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "pants": [
+       220,
+       200,
+       150
+      ],
+      "tag_size": 32,
+      "emote": "idle",
+      "scale": 0.42,
+      "dx": -40
+     }
+    },
+    {
+     "t": "pier",
+     "y": 1262,
+     "h": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.27,
+     "scale": 1.75,
+     "emote": "point"
+    }
+   ]
+  },
+  {
+   "text": "Forty pillows. I sell sleep.",
+   "voice": "bm_lewis",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "boat_load",
+     "x": 0.5,
+     "y": 1255,
+     "s": 2.2,
+     "sink": 28,
+     "color": [
+      92,
+      170,
+      120
+     ],
+     "cargo": [
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -114,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 92,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -96,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 8,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -108,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -60,
+       "dy": -166,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      }
+     ],
+     "char": {
+      "color": [
+       176,
+       150,
+       214
+      ],
+      "hair": [
+       150,
+       80,
+       40
+      ],
+      "mustache": true,
+      "pants": [
+       90,
+       80,
+       130
+      ],
+      "tag": "PILLOW MAN",
+      "tag_size": 28,
+      "emote": "talk",
+      "scale": 1.75,
+      "dx": 62
+     }
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "I sell lamps. Small ones.",
+   "voice": "bf_lily",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.1,
+     "y": 868,
+     "px": 5,
+     "float": true
+    },
+    {
+     "t": "boat_load",
+     "x": 0.5,
+     "y": 1255,
+     "s": 2.2,
+     "sink": 24,
+     "color": [
+      240,
+      196,
+      80
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": -118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         250,
+         220,
+         110
+        ]
+       }
+      },
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": 118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         240,
+         150,
+         110
+        ]
+       }
+      }
+     ],
+     "char": {
+      "hat": "long",
+      "color": [
+       60,
+       60,
+       84
+      ],
+      "glasses": true,
+      "pants": [
+       50,
+       50,
+       70
+      ],
+      "tag": "LAMP DEALER",
+      "tag_size": 26,
+      "emote": "talk",
+      "scale": 1.75,
+      "dx": 0
+     }
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Just me and a sandwich. I travel light.",
+   "voice": "am_eric",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "boat_load",
+     "x": 0.5,
+     "y": 1255,
+     "s": 2.2,
+     "sink": 94,
+     "color": [
+      150,
+      120,
+      200
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..TTTTTT..",
+        ".TTTTTTTT.",
+        "GGGGGGGGGG",
+        "RRYRRYYRRY",
+        "TTTTTTTTTT",
+        ".TTTTTTTT."
+       ],
+       "dx": 100,
+       "dy": -27,
+       "px": 8
+      }
+     ],
+     "char": {
+      "hat": "straw",
+      "color": [
+       240,
+       128,
+       96
+      ],
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "pants": [
+       220,
+       200,
+       150
+      ],
+      "tag": "TOURIST",
+      "tag_size": 32,
+      "emote": "talk",
+      "scale": 1.75,
+      "dx": -40
+     }
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Which boat is hiding a lighthouse?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "boat_load",
+     "x": 0.175,
+     "y": 1235,
+     "s": 0.95,
+     "sink": 28,
+     "color": [
+      92,
+      170,
+      120
+     ],
+     "cargo": [
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -114,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 92,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -96,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 8,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -108,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -60,
+       "dy": -166,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      }
+     ],
+     "char": {
+      "color": [
+       176,
+       150,
+       214
+      ],
+      "hair": [
+       150,
+       80,
+       40
+      ],
+      "mustache": true,
+      "pants": [
+       90,
+       80,
+       130
+      ],
+      "tag": "PILLOW MAN",
+      "tag_size": 28,
+      "emote": "idle",
+      "scale": 1.0,
+      "dx": 62
+     }
+    },
+    {
+     "t": "boat_load",
+     "x": 0.5,
+     "y": 1235,
+     "s": 0.95,
+     "sink": 24,
+     "color": [
+      240,
+      196,
+      80
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": -118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         250,
+         220,
+         110
+        ]
+       }
+      },
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": 118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         240,
+         150,
+         110
+        ]
+       }
+      }
+     ],
+     "char": {
+      "hat": "long",
+      "color": [
+       60,
+       60,
+       84
+      ],
+      "glasses": true,
+      "pants": [
+       50,
+       50,
+       70
+      ],
+      "tag": "LAMP DEALER",
+      "tag_size": 26,
+      "emote": "idle",
+      "scale": 1.0,
+      "dx": 0
+     }
+    },
+    {
+     "t": "boat_load",
+     "x": 0.825,
+     "y": 1235,
+     "s": 0.95,
+     "sink": 94,
+     "color": [
+      150,
+      120,
+      200
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..TTTTTT..",
+        ".TTTTTTTT.",
+        "GGGGGGGGGG",
+        "RRYRRYYRRY",
+        "TTTTTTTTTT",
+        ".TTTTTTTT."
+       ],
+       "dx": 100,
+       "dy": -27,
+       "px": 8
+      }
+     ],
+     "char": {
+      "hat": "straw",
+      "color": [
+       240,
+       128,
+       96
+      ],
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "pants": [
+       220,
+       200,
+       150
+      ],
+      "tag": "TOURIST",
+      "tag_size": 32,
+      "emote": "idle",
+      "scale": 1.0,
+      "dx": -40
+     }
+    }
+   ],
+   "chars": [],
+   "countdown": 4,
+   "cd_y": 480
+  },
+  {
+   "text": "The sandwich boat. It lies far too deep.",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "boat_load",
+     "x": 0.175,
+     "y": 1235,
+     "s": 0.95,
+     "sink": 28,
+     "color": [
+      92,
+      170,
+      120
+     ],
+     "cargo": [
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -114,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 92,
+       "dy": -28,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -96,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         206,
+         220
+        ],
+        "L": [
+         222,
+         170,
+         190
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": 8,
+       "dy": -74,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -108,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         196,
+         224,
+         250
+        ],
+        "L": [
+         160,
+         190,
+         226
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -12,
+       "dy": -120,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      },
+      {
+       "grid": [
+        ".WWWWWWWWW.",
+        "WWWWWWWWWWW",
+        "WWLWWWWWLWW",
+        "WWWWWWWWWWW",
+        ".LLLLLLLLL."
+       ],
+       "dx": -60,
+       "dy": -166,
+       "px": 9,
+       "pal": {
+        "W": [
+         250,
+         250,
+         252
+        ],
+        "L": [
+         206,
+         212,
+         230
+        ]
+       }
+      }
+     ],
+     "char": {
+      "color": [
+       176,
+       150,
+       214
+      ],
+      "hair": [
+       150,
+       80,
+       40
+      ],
+      "mustache": true,
+      "pants": [
+       90,
+       80,
+       130
+      ],
+      "tag": "PILLOW MAN",
+      "tag_size": 28,
+      "emote": "idle",
+      "scale": 1.0,
+      "dx": 62
+     }
+    },
+    {
+     "t": "boat_load",
+     "x": 0.5,
+     "y": 1235,
+     "s": 0.95,
+     "sink": 24,
+     "color": [
+      240,
+      196,
+      80
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": -118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         250,
+         220,
+         110
+        ]
+       }
+      },
+      {
+       "grid": [
+        "..YYYY..",
+        ".YYYYYY.",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "...NN...",
+        "...NN...",
+        "..NNNN.."
+       ],
+       "dx": 118,
+       "dy": -34,
+       "px": 9,
+       "pal": {
+        "Y": [
+         240,
+         150,
+         110
+        ]
+       }
+      }
+     ],
+     "char": {
+      "hat": "long",
+      "color": [
+       60,
+       60,
+       84
+      ],
+      "glasses": true,
+      "pants": [
+       50,
+       50,
+       70
+      ],
+      "tag": "LAMP DEALER",
+      "tag_size": 26,
+      "emote": "idle",
+      "scale": 1.0,
+      "dx": 0
+     }
+    },
+    {
+     "t": "boat_load",
+     "x": 0.825,
+     "y": 1235,
+     "s": 0.95,
+     "sink": 94,
+     "color": [
+      150,
+      120,
+      200
+     ],
+     "cargo": [
+      {
+       "grid": [
+        "..TTTTTT..",
+        ".TTTTTTTT.",
+        "GGGGGGGGGG",
+        "RRYRRYYRRY",
+        "TTTTTTTTTT",
+        ".TTTTTTTT."
+       ],
+       "dx": 100,
+       "dy": -27,
+       "px": 8
+      }
+     ],
+     "char": {
+      "hat": "straw",
+      "color": [
+       240,
+       128,
+       96
+      ],
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "pants": [
+       220,
+       200,
+       150
+      ],
+      "tag": "TOURIST",
+      "tag_size": 32,
+      "emote": "idle",
+      "scale": 1.0,
+      "dx": -40
+     }
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.76,
+    "y": 1130,
+    "z": 1.6,
+    "at": 0.15,
+    "time": 0.5
+   },
+   "circle": [
+    {
+     "x": 0.825,
+     "y": 1212,
+     "r": 112,
+     "at": 0.6
+    }
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "They told me it was a light house. They lied.",
+   "say": "They told me it was a light, house. They lied.",
+   "voice": "am_eric",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "lighthouse",
+     "x": 0.79,
+     "y": 1275,
+     "s": 0.9
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      240,
+      128,
+      96
+     ],
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "pants": [
+      220,
+      200,
+      150
+     ],
+     "tag": "TOURIST",
+     "tag_size": 32,
+     "x": 0.34,
+     "scale": 1.8,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.6,
+   "stamp_size": 130,
+   "hold": 0.6
+  },
+  {
+   "text": "The lighthouse is back. The keeper never noticed.",
+   "bg": "harbor_night",
+   "props": [
+    {
+     "t": "ledge",
+     "x": 0.5,
+     "y": 1240,
+     "w": 640,
+     "h": 300
+    },
+    {
+     "t": "lighthouse",
+     "x": 0.5,
+     "y": 1240,
+     "s": 1,
+     "lit": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "A red telephone was drifting out there too. Did you spot it?",
+   "bg": "harbor_night",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1152,
+     "px": 22
+    },
+    {
+     "t": "pier",
+     "y": 1262,
+     "h": 44
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7
+  }
+ ]
+}

@@ -243,6 +243,29 @@ def background(bg, seed=3):
                 d.rectangle([a, b, a + q, b + 6], fill=rnd.choice(((180, 132, 84), (210, 164, 114), (170, 122, 78))))
             d.rectangle([0, 1330, W, H], fill=(92, 60, 44))
             d.rectangle([0, 1330, W, 1354], fill=(130, 86, 60))
+        elif bg in ("harbor", "harbor_night"):  # open sea up to the horizon, by day or by night
+            nt = bg == "harbor_night"
+            ca, cb = ((18, 22, 58), (62, 70, 124)) if nt else ((104, 184, 232), (236, 244, 240))
+            ys = np.clip(np.linspace(0, H / 820, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array(ca) * (1 - ys) + np.array(cb) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            rnd = random.Random(seed)
+            for _ in range(46 if nt else 7):
+                a, b = rnd.randint(0, W), rnd.randint(330, 740)
+                if nt:
+                    d.rectangle([a, b, a + 5, b + 5], fill=(220, 226, 250))
+                else:
+                    q = rnd.randint(90, 190)
+                    d.rectangle([a, b, a + q, b + 34], fill=(250, 252, 255))
+                    d.rectangle([a + 26, b - 22, a + q - 34, b], fill=(250, 252, 255))
+            for i in range(8):
+                k = i / 7
+                c0, c1 = ((40, 58, 112), (22, 32, 74)) if nt else ((70, 160, 196), (30, 98, 150))
+                d.rectangle([0, 820 + i * 138, W, H], fill=tuple(int(u * (1 - k) + v * k) for u, v in zip(c0, c1)))
+            for _ in range(90):
+                b = rnd.randint(834, H)
+                a, q = rnd.randint(-40, W), 20 + (b - 820) * rnd.uniform(.04, .1)
+                d.rectangle([a, b, a + q, b + 5], fill=(74, 94, 156) if nt else (130, 204, 224))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1533,6 +1556,61 @@ def prop(d, p, t, local, dur):
             for a, b in ((.90, .56), (.44, .10)):
                 d.rectangle([x - w * .32, y - h * a, x + w * .32, y - h * b], outline=dk, width=9)
             d.ellipse([x + w * .34, y - h * .52, x + w * .34 + 26, y - h * .52 + 26], fill=YELLOW, outline=INK, width=4)
+    elif k == "boat_load":  # rented boat, y = water level, s = size, sink = how deep it lies (28 empty, 100 heavy), char = person in it, cargo = [{grid or name, dx, dy, px, pal}] on its edge, night = night sea
+        s, nt = p.get("s", 1), p.get("night")
+        y += math.sin(t * 1.7 + x * .01) * 5 * s
+        top = y - (205 - p.get("sink", 28)) * s
+        for q in p.get("cargo", []):
+            sprite(d, x + q["dx"] * s, top + q["dy"] * s, q.get("grid") or q["name"], max(1, round(q.get("px", 10) * s)), q.get("pal"))
+        if p.get("char"):
+            c = dict(p["char"])
+            cs = c.get("scale", 1.0)
+            c.update({"x": (x + c.get("dx", 0) * s) / W, "y": top + 74 * cs, "still": True})
+            character(d, c, t)
+        col = tuple(p.get("color", [240, 200, 80]))
+        dk = tuple(max(0, v - 34) for v in col)
+
+        def edge(v):  # half width of the hull v below its edge
+            return (166 - 52 * (v / 205) ** 1.6) * s
+        for a, b, cc in ((0, 122, col), (122, 136, (250, 250, 250)), (136, 205, (206, 60, 56))):
+            pts = [(a + (b - a) * i / 6) for i in range(7)]
+            d.polygon([(x - edge(v), top + v * s) for v in pts] + [(x + edge(v), top + v * s) for v in reversed(pts)], fill=cc)
+        for v in (44, 82):
+            d.rectangle([x - edge(v), top + v * s, x + edge(v), top + (v + 5) * s], fill=dk)
+        d.rectangle([x - 174 * s, top - 8 * s, x + 174 * s, top + 14 * s], fill=(130, 86, 50))
+        # water in front of the hull
+        w0, n = 190 * s, 20
+        up = [(x - w0 + 2 * w0 * i / n, y + math.sin(t * 3 + i * .9) * 4 * s) for i in range(n + 1)]
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon(up + [(x + w0, y + 190 * s), (x - w0, y + 190 * s)], fill=255)
+        d._image.paste(background("harbor_night" if nt else "harbor"), (0, 0), m)
+        d.line(up, fill=(236, 248, 252), width=max(3, int(6 * s)))
+    elif k == "lighthouse":  # y = ground, s = size, lit = beam of light
+        s = p.get("s", 1)
+        if p.get("lit"):
+            for sx in (-1, 1):
+                d.polygon([(x, y - 640 * s), (x + sx * 900, y - 640 * s - 150), (x + sx * 900, y - 640 * s + 90)], fill=(255, 240, 170))
+        for i in range(6):
+            a, b = 112 - i * 9, 103 - i * 9
+            q0, q1 = y - i * 94 * s, y - (i + 1) * 94 * s
+            d.polygon([(x - a * s, q0), (x + a * s, q0), (x + b * s, q1), (x - b * s, q1)], fill=(250, 250, 250) if i % 2 else (52, 132, 148))
+        d.rectangle([x - 30 * s, y - 84 * s, x + 30 * s, y], fill=(70, 46, 50))
+        for v in (250, 440):
+            d.rectangle([x - 14 * s, y - (v + 40) * s, x + 14 * s, y - v * s], fill=INK)
+        d.rectangle([x - 88 * s, y - 582 * s, x + 88 * s, y - 562 * s], fill=INK)
+        d.rectangle([x - 44 * s, y - 690 * s, x + 44 * s, y - 582 * s], fill=(255, 226, 90), outline=INK, width=max(3, int(9 * s)))
+        d.polygon([(x - 66 * s, y - 688 * s), (x + 66 * s, y - 688 * s), (x, y - 756 * s)], fill=(52, 132, 148))
+    elif k == "stairs":  # spiral staircase without a house around it, y = ground, h = height
+        h, n = p.get("h", 560), max(4, int(p.get("h", 560) / 34))
+        steps = [(math.cos(i * .62), math.sin(i * .62), y - (i + 1) * h / n) for i in range(n)]
+        for front in (False, True):
+            if front:
+                d.rectangle([x - 11, y - h, x + 11, y], fill=(176, 182, 204))
+            for cx, sz, yy in steps:
+                if (sz >= 0) == front:
+                    a, b = sorted((x, x + cx * 112))
+                    d.rectangle([a - 16, yy, b + 16, yy + 16], fill=(222, 170, 112) if front else (146, 104, 74))
+        d.rectangle([x - 130, y - h - 4, x + 130, y - h + 18], fill=(222, 170, 112))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
