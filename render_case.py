@@ -57,6 +57,15 @@ SPRITES = {
     "nose": ["...TTT...", "..TTTTT..", "..TTTTT..", ".TTTTTTT.", "TTTTTTTTT", "TTNNTNNTT", "HTNNTNNTT", ".HHH.HHH."],
     "apple": ["...N.D.", "...ND..", ".RRRRR.", "RWRRRRR", "RWRRRRR", "RRRRRRR", ".RRRRR."],
     "telephone": [".RRRRRRRRR.", "RRRRRRRRRRR", "RR..RRR..RR", "....RRR....", "..RRWWWRR..", ".RRWKWKWRR.", ".RRWWWWWRR.", "RRRWKWKWRRR", "RRRRWWWRRRR", "RRRRRRRRRRR"],
+    # skeleton parts, used by the props dino and xray: B = bone colour, K = hole
+    "dino_skull": ["...B...B......BB..", "...BB..BB....BBBB.", "....BB..BB..BBBBBB", "....BBB.BBB.BBBBBB", ".....BBB.BBBBBBBBB", ".B....BBBBBBBBBBBB",
+                   ".BB...BBBBBBBBBBBB", ".BBB.BBBBKKBBBBBB.", "..BBBBBBBKKBBBBB..", ".BBBBBBBBBBBBBB...", "BBKBBBBBBBBBB.....", "BBBBBBBBBB........", "BB..BBBBBB........"],
+    "dino_ribs": ["..BBBBBBBBBBBBBB..", "BBBBBBBBBBBBBBBBBB", ".BB.BB.BB.BB.BB.BB", ".BB.BB.BB.BB.BB.BB", ".BB.BB.BB.BB.BB.BB", "BB.BB.BB.BB.BB.BB.",
+                  "BB.BB.BB.BB.BB.BB.", ".BB.BB.BB.BB.BB...", "..BB.BB.BB.BB....."],
+    "dino_tail": ["BB............", "BBBBB.........", ".BBBBBBB......", "....BBBBBBB...", ".......BBBBBB.", "...........BBB"],
+    "dino_leg": ["BBBB.", "BBBB.", ".BB..", ".BB..", ".BBB.", "..BB.", "..BB.", ".BBB.", "BBBBB"],
+    "bone": ["BB......BB", "BBB....BBB", ".BBBBBBBB.", ".BBBBBBBB.", "BBB....BBB", "BB......BB"],
+    "fishbone": ["......B.B.B.B.....", "..BBB.B.B.B.B...BB", ".BBBB.B.B.B.B..BB.", "BBKBBBBBBBBBBBBB..", "BBBBBBBBBBBBBBBB..", ".BBBB.B.B.B.B..BB.", "..BBB.B.B.B.B...BB", "......B.B.B.B....."],
     "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
 }
 
@@ -316,6 +325,26 @@ def background(bg, seed=3):
                 b = rnd.randint(724, H)
                 a, q = rnd.randint(-40, W), 20 + (b - 700) * rnd.uniform(.05, .13)
                 d.rectangle([a, b, a + q, b + 7], fill=(222, 160, 98))
+        elif bg == "airport":  # departure hall with big windows, a runway and a plane outside
+            d.rectangle([0, 0, W, 1240], fill=(226, 230, 236))
+            d.rectangle([0, 470, W, 960], fill=(150, 206, 240))
+            d.rectangle([0, 880, W, 960], fill=(128, 134, 148))
+            for a in range(20, W, 170):
+                d.rectangle([a, 916, a + 90, 926], fill=(236, 236, 240))
+            d.rectangle([560, 760, 960, 830], fill=(250, 250, 252))
+            d.polygon([(560, 830), (560, 680), (600, 680), (660, 770)], fill=(240, 140, 60))
+            d.polygon([(960, 760), (1010, 800), (1000, 830), (940, 830)], fill=(250, 250, 252))
+            d.polygon([(700, 806), (800, 806), (720, 880), (670, 880)], fill=(196, 202, 216))
+            for a in range(640, 940, 40):
+                d.rectangle([a, 780, a + 18, 800], fill=(70, 110, 160))
+            for a in range(-10, W + 1, 272):
+                d.rectangle([a, 470, a + 20, 960], fill=(168, 176, 192))
+            d.rectangle([0, 456, W, 476], fill=(168, 176, 192))
+            d.rectangle([0, 956, W, 980], fill=(168, 176, 192))
+            d.rectangle([0, 1240, W, H], fill=(120, 130, 152))
+            for a in range(0, W, 180):
+                d.rectangle([a, 1240, a + 6, H], fill=(108, 118, 140))
+            d.rectangle([0, 1240, W, 1254], fill=(150, 160, 182))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1757,6 +1786,49 @@ def prop(d, p, t, local, dur):
                 ph = (t * .35 + i / 4) % 1
                 b = y - (440 - 230 * ph) * s
                 d.rectangle([x - 34 * s, b, x - 14 * s, b + 22 * s], fill=(255, 210, 70))
+    elif k == "dino":  # skeleton with three horns, y = ground, px = cell, missing = dashed outline, wrong = head on the tail
+        px = p.get("px", 17)
+        if p.get("missing"):
+            out = [(-24, -20), (-23, -26), (-19, -21), (-16, -27), (-13, -22), (-8, -26), (-5, -22), (10, -21), (25, -13), (25, -11), (11, -12), (11, 0), (6, 0), (5, -9), (-3, -9), (-3, 0), (-8, 0), (-8, -11), (-13, -13), (-25, -13)]
+            dashed(d, [(x + a * px, y + b * px) for a, b in out], width=10, dash=28)
+        else:
+            parts = [("dino_ribs", 1, -13.4), ("dino_leg", -5, -4.5), ("dino_leg", 8.5, -4.5)]
+            parts += [("dino_skull", 18.5, -16.4), ("dino_tail_l", -15, -13.9)] if p.get("wrong") else [("dino_skull", -16, -16.4), ("dino_tail", 17, -13.9)]
+            for n, a, b in parts:
+                g = [r[::-1] for r in SPRITES["dino_tail"]] if n == "dino_tail_l" else SPRITES[n]
+                sprite(d, x + a * px, y + b * px, g, px, {"B": [238, 228, 200], "K": [60, 40, 50]})
+    elif k == "suitcase":  # closed, y = bottom, w, h, color
+        w, h, c = p.get("w", 300), p.get("h", 220), tuple(p.get("color", [170, 90, 60]))
+        dk = tuple(max(0, v - 45) for v in c)
+        d.rectangle([x - w * .16, y - h - 34, x + w * .16, y - h + 8], outline=INK, width=14)
+        d.rounded_rectangle([x - w / 2, y - h, x + w / 2, y], radius=22, fill=c, outline=INK, width=8)
+        for a in (-.3, .3):
+            d.rectangle([x + a * w - 15, y - h + 8, x + a * w + 15, y - 8], fill=dk)
+            d.rectangle([x + a * w - 19, y - h * .62, x + a * w + 19, y - h * .62 + 30], fill=(236, 200, 90))
+    elif k == "belt":  # conveyor belt, y = top edge, runs to the right
+        d.rectangle([0, y, W, y + 34], fill=(50, 52, 68))
+        for i in range(-1, 14):
+            a = i * 90 + (t * 60 if p.get("run", True) else 0) % 90
+            d.rectangle([a, y, a + 8, y + 34], fill=(84, 88, 108))
+        d.rectangle([0, y + 34, W, y + 120], fill=(150, 158, 178))
+        d.rectangle([0, y + 34, W, y + 44], fill=(190, 198, 214))
+    elif k == "xray":  # suitcase on the scanner screen, y = centre, w, h, items = [{name or grid, dx, dy, px, turn (quarter turns), pal}]
+        w, h = p.get("w", 760), p.get("h", 230)
+        d.rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2], fill=(12, 24, 44), outline=INK, width=8)
+        cw = w - 50
+        d.rounded_rectangle([x - cw / 2, y - h / 2 + 18, x + cw / 2, y + h / 2 - 18], radius=26, fill=(28, 74, 104), outline=(96, 176, 206), width=7)
+        for i in p.get("items", []):
+            g = i.get("grid") or SPRITES[i["name"]]
+            wd = max(len(r) for r in g)
+            g = [r.ljust(wd, ".") for r in g]
+            for _ in range(i.get("turn", 0)):
+                g = ["".join(r) for r in zip(*g[::-1])]
+            sprite(d, x + i.get("dx", 0), y + i.get("dy", 0), g, i.get("px", 8), {"B": [206, 240, 246], "K": [28, 74, 104], **i.get("pal", {})})
+        if p.get("label"):
+            f = font(p.get("label_size", 36))
+            tw = d.textlength(p["label"], font=f)
+            d.rectangle([x - w / 2, y - h / 2 - 26, x - w / 2 + tw + 36, y - h / 2 + 28], fill=(250, 250, 250), outline=INK, width=6)
+            d.text((x - w / 2 + 18, y - h / 2 + 1), p["label"], font=f, fill=INK, anchor="lm")
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):

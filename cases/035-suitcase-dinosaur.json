@@ -1,0 +1,837 @@
+{
+ "case": 35,
+ "slug": "suitcase-dinosaur",
+ "title": "Airport security found a dinosaur in a suitcase. Whose is it?",
+ "description": "Dogs, fish or soup? Whose suitcase did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The dinosaur had three horns and was packed into one suitcase, in pieces. The dog trainer's X-ray shows only small loose bones of one kind, a bowl and a ball. The fish seller has five complete fish with heads and no horns. Only the soup chef's suitcase holds a skull with three horns (turned on its side, half hidden among a pot and a spoon), and also the ribs, the legs and the tail, drawn from the same shapes as the skeleton in scene two. All three claims explain bones, so bones alone prove nothing. Red telephone: in the X-ray of the fish seller's suitcase (scene seven), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the dinosaur.",
+   "bg": "museum",
+   "shake": true,
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1170,
+     "w": 960
+    },
+    {
+     "t": "dino",
+     "x": 0.5,
+     "y": 1165,
+     "px": 18,
+     "missing": true
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 520,
+     "size": 56,
+     "text": "DINOSAUR"
+    }
+   ],
+   "chars": [],
+   "hold": 0.4
+  },
+  {
+   "text": "It had three horns and no enemies.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1170,
+     "w": 960
+    },
+    {
+     "t": "dino",
+     "x": 0.5,
+     "y": 1168,
+     "px": 18
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 520,
+     "size": 56,
+     "text": "DINOSAUR"
+    }
+   ],
+   "chars": [],
+   "hold": 0.3
+  },
+  {
+   "text": "The thief took it apart. It fits in one suitcase.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "airport",
+   "props": [
+    {
+     "t": "belt",
+     "y": 1120
+    },
+    {
+     "t": "suitcase",
+     "x": 0.17,
+     "y": 1122,
+     "w": 250,
+     "h": 180,
+     "color": [
+      196,
+      84,
+      120
+     ]
+    },
+    {
+     "t": "suitcase",
+     "x": 0.83,
+     "y": 1122,
+     "w": 250,
+     "h": 180,
+     "color": [
+      62,
+      120,
+      160
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Snacks. I have nine dogs.",
+   "voice": "af_heart",
+   "bg": "airport",
+   "props": [
+    {
+     "t": "belt",
+     "y": 1120
+    },
+    {
+     "t": "suitcase",
+     "x": 0.74,
+     "y": 1122,
+     "w": 360,
+     "h": 240,
+     "color": [
+      196,
+      84,
+      120
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.74,
+     "y": 822,
+     "px": 15,
+     "grid": [
+      "N......NN.",
+      "NN.....NNN",
+      "N......KNN",
+      "NNNNNNNNNK",
+      ".NNNNNNNN.",
+      ".NNNNNNN..",
+      ".N.N..N.N.",
+      ".N.N..N.N."
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      222,
+      96,
+      130
+     ],
+     "pants": [
+      70,
+      70,
+      110
+     ],
+     "hat": "long",
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "scarf": [
+      250,
+      214,
+      90
+     ],
+     "tag": "DOG TRAINER",
+     "tag_size": 29,
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Fish. Fresh on Monday. Today is Friday.",
+   "voice": "am_onyx",
+   "bg": "airport",
+   "props": [
+    {
+     "t": "belt",
+     "y": 1120
+    },
+    {
+     "t": "suitcase",
+     "x": 0.26,
+     "y": 1122,
+     "w": 360,
+     "h": 240,
+     "color": [
+      62,
+      120,
+      160
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      130,
+      150
+     ],
+     "pants": [
+      50,
+      60,
+      80
+     ],
+     "hat": "bucket",
+     "apron": true,
+     "beard": [
+      190,
+      190,
+      196
+     ],
+     "hair": [
+      150,
+      150,
+      156
+     ],
+     "tag": "FISH SELLER",
+     "tag_size": 31,
+     "x": 0.68,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Soup bones. It is a very old recipe.",
+   "voice": "bm_daniel",
+   "bg": "airport",
+   "props": [
+    {
+     "t": "belt",
+     "y": 1120
+    },
+    {
+     "t": "suitcase",
+     "x": 0.74,
+     "y": 1122,
+     "w": 360,
+     "h": 240,
+     "color": [
+      92,
+      132,
+      76
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      104,
+      150,
+      84
+     ],
+     "pants": [
+      60,
+      60,
+      70
+     ],
+     "hat": "chef",
+     "apron": true,
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "tag": "SOUP CHEF",
+     "tag_size": 34,
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who packed the dinosaur?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "airport",
+   "countdown": 4,
+   "cd_y": 425,
+   "props": [
+    {
+     "t": "xray",
+     "x": 0.5,
+     "y": 640,
+     "w": 860,
+     "h": 214,
+     "label": "DOG TRAINER",
+     "items": [
+      {
+       "dx": -300,
+       "dy": 24,
+       "px": 11,
+       "name": "bone"
+      },
+      {
+       "dx": -160,
+       "dy": -24,
+       "px": 11,
+       "name": "bone"
+      },
+      {
+       "dx": -150,
+       "dy": 54,
+       "px": 9,
+       "name": "bone"
+      },
+      {
+       "dx": 20,
+       "dy": 20,
+       "px": 12,
+       "turn": 1,
+       "name": "bone"
+      },
+      {
+       "dx": 140,
+       "dy": -34,
+       "px": 10,
+       "name": "bone"
+      },
+      {
+       "dx": 130,
+       "dy": 44,
+       "px": 11,
+       "name": "bone"
+      },
+      {
+       "dx": 310,
+       "dy": -34,
+       "px": 13,
+       "grid": [
+        "O......O",
+        "OOOOOOOO",
+        ".OOOOOO."
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 300,
+       "dy": 44,
+       "px": 12,
+       "grid": [
+        ".OOO.",
+        "OOOOO",
+        "OO.OO",
+        "OOOOO",
+        ".OOO."
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "t": "xray",
+     "x": 0.5,
+     "y": 880,
+     "w": 860,
+     "h": 214,
+     "label": "FISH SELLER",
+     "items": [
+      {
+       "dx": -275,
+       "dy": 24,
+       "px": 10,
+       "name": "fishbone"
+      },
+      {
+       "dx": -60,
+       "dy": -40,
+       "px": 9,
+       "name": "fishbone"
+      },
+      {
+       "dx": -30,
+       "dy": 42,
+       "px": 9,
+       "name": "fishbone"
+      },
+      {
+       "dx": 150,
+       "dy": 20,
+       "px": 8,
+       "grid": [
+        ".OOOOOOOOO.",
+        "OOOOOOOOOOO",
+        "OO..OOO..OO",
+        "....OOO....",
+        "..OO...OO..",
+        ".OO.O.O.OO.",
+        ".OO.....OO.",
+        "OOO.O.O.OOO",
+        "OOOO...OOOO",
+        "OOOOOOOOOOO"
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 306,
+       "dy": -40,
+       "px": 8,
+       "name": "fishbone"
+      },
+      {
+       "dx": 296,
+       "dy": 40,
+       "px": 8,
+       "name": "fishbone"
+      }
+     ]
+    },
+    {
+     "t": "xray",
+     "x": 0.5,
+     "y": 1120,
+     "w": 860,
+     "h": 214,
+     "label": "SOUP CHEF",
+     "items": [
+      {
+       "dx": -350,
+       "dy": 22,
+       "px": 11,
+       "name": "dino_leg"
+      },
+      {
+       "dx": -215,
+       "dy": 22,
+       "px": 10,
+       "name": "dino_ribs"
+      },
+      {
+       "dx": -44,
+       "dy": 14,
+       "px": 15,
+       "grid": [
+        "...OO...",
+        "OOOOOOOO",
+        ".O....O.",
+        "OO....OO",
+        ".O....O.",
+        ".O....O.",
+        ".OOOOOO."
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 130,
+       "dy": -2,
+       "px": 9,
+       "turn": 1,
+       "name": "dino_skull"
+      },
+      {
+       "dx": 245,
+       "dy": 4,
+       "px": 14,
+       "grid": [
+        ".OO.",
+        "OOOO",
+        "OOOO",
+        ".OO.",
+        ".OO.",
+        ".OO.",
+        ".OO.",
+        ".OO.",
+        ".OO."
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 328,
+       "dy": -34,
+       "px": 9,
+       "name": "dino_tail"
+      },
+      {
+       "dx": 330,
+       "dy": 42,
+       "px": 8,
+       "turn": 1,
+       "name": "dino_leg"
+      }
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Three horns. In the soup chef's suitcase.",
+   "bg": "airport",
+   "props": [
+    {
+     "t": "xray",
+     "x": 0.5,
+     "y": 880,
+     "w": 860,
+     "h": 214,
+     "label": "FISH SELLER",
+     "items": [
+      {
+       "dx": -275,
+       "dy": 24,
+       "px": 10,
+       "name": "fishbone"
+      },
+      {
+       "dx": -60,
+       "dy": -40,
+       "px": 9,
+       "name": "fishbone"
+      },
+      {
+       "dx": -30,
+       "dy": 42,
+       "px": 9,
+       "name": "fishbone"
+      },
+      {
+       "dx": 150,
+       "dy": 20,
+       "px": 8,
+       "grid": [
+        ".OOOOOOOOO.",
+        "OOOOOOOOOOO",
+        "OO..OOO..OO",
+        "....OOO....",
+        "..OO...OO..",
+        ".OO.O.O.OO.",
+        ".OO.....OO.",
+        "OOO.O.O.OOO",
+        "OOOO...OOOO",
+        "OOOOOOOOOOO"
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 306,
+       "dy": -40,
+       "px": 8,
+       "name": "fishbone"
+      },
+      {
+       "dx": 296,
+       "dy": 40,
+       "px": 8,
+       "name": "fishbone"
+      }
+     ]
+    },
+    {
+     "t": "xray",
+     "x": 0.5,
+     "y": 1120,
+     "w": 860,
+     "h": 214,
+     "label": "SOUP CHEF",
+     "items": [
+      {
+       "dx": -350,
+       "dy": 22,
+       "px": 11,
+       "name": "dino_leg"
+      },
+      {
+       "dx": -215,
+       "dy": 22,
+       "px": 10,
+       "name": "dino_ribs"
+      },
+      {
+       "dx": -44,
+       "dy": 14,
+       "px": 15,
+       "grid": [
+        "...OO...",
+        "OOOOOOOO",
+        ".O....O.",
+        "OO....OO",
+        ".O....O.",
+        ".O....O.",
+        ".OOOOOO."
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 130,
+       "dy": -2,
+       "px": 9,
+       "turn": 1,
+       "name": "dino_skull"
+      },
+      {
+       "dx": 245,
+       "dy": 4,
+       "px": 14,
+       "grid": [
+        ".OO.",
+        "OOOO",
+        "OOOO",
+        ".OO.",
+        ".OO.",
+        ".OO.",
+        ".OO.",
+        ".OO.",
+        ".OO."
+       ],
+       "pal": {
+        "O": [
+         240,
+         160,
+         70
+        ]
+       }
+      },
+      {
+       "dx": 328,
+       "dy": -34,
+       "px": 9,
+       "name": "dino_tail"
+      },
+      {
+       "dx": 330,
+       "dy": 42,
+       "px": 8,
+       "turn": 1,
+       "name": "dino_leg"
+      }
+     ]
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.42,
+    "y": 1080,
+    "z": 1.22,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.62,
+    "y": 1118,
+    "r": 104
+   },
+   "hold": 0.4
+  },
+  {
+   "text": "It was only slightly past its date.",
+   "voice": "bm_daniel",
+   "bg": "airport",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.74,
+     "y": 1010,
+     "px": 17,
+     "name": "dino_skull",
+     "pal": {
+      "B": [
+       238,
+       228,
+       200
+      ],
+      "K": [
+       60,
+       40,
+       50
+      ]
+     }
+    },
+    {
+     "t": "belt",
+     "y": 1120
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      104,
+      150,
+      84
+     ],
+     "pants": [
+      60,
+      60,
+      70
+     ],
+     "hat": "chef",
+     "apron": true,
+     "mustache": true,
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "tag": "SOUP CHEF",
+     "tag_size": 34,
+     "x": 0.27,
+     "scale": 1.75,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.3,
+   "stamp_size": 130,
+   "hold": 0.5
+  },
+  {
+   "text": "Deputy Goat put it back together. Almost.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1170,
+     "w": 960
+    },
+    {
+     "t": "dino",
+     "x": 0.5,
+     "y": 1168,
+     "px": 17,
+     "wrong": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.3
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 520,
+     "size": 56,
+     "text": "DINOSAUR"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "One suitcase also held a red telephone. Whose?",
+   "bg": "airport",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "belt",
+     "y": 1120
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 24
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7
+  }
+ ]
+}
