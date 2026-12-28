@@ -1,0 +1,1340 @@
+{
+ "case": 31,
+ "slug": "stolen-gravity",
+ "title": "Gravity has been stolen. Please hold on to something",
+ "description": "Who still had gravity, and where did the red telephone hide before the end? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Without gravity nothing falls, so whoever has it still has things that fall. The juggler's balls hang in the air without moving down. The waiter's soup floats above the empty bowl. Only in the egg cook's hourglass does the sand still run down, and between her statement and the countdown the upper half gets emptier. The juggler has the obvious motive (juggling is easy now), but nothing falls near him. Everybody is tied to the ground, so standing proves nothing. New running object of season 2: a red telephone, at the upper left in the waiter scene (scene five), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole gravity.",
+   "bg": "day",
+   "shake": true,
+   "props": [
+    {
+     "t": "adrift",
+     "char": {
+      "hat": "top",
+      "color": [
+       60,
+       56,
+       96
+      ],
+      "monocle": "left",
+      "mustache": true,
+      "medal": true,
+      "emote": "shock"
+     },
+     "x": 0.66,
+     "y": 625,
+     "s": 1.2,
+     "rot": 152
+    },
+    {
+     "t": "adrift",
+     "goat": true,
+     "x": 0.23,
+     "y": 760,
+     "s": 1.25,
+     "rot": -32
+    },
+    {
+     "t": "adrift",
+     "char": {
+      "hat": "chef",
+      "color": [
+       226,
+       112,
+       104
+      ],
+      "apron": true,
+      "emote": "shock"
+     },
+     "x": 0.72,
+     "y": 1130,
+     "s": 0.85,
+     "rot": -74
+    },
+    {
+     "t": "sprite",
+     "name": "donut",
+     "x": 0.47,
+     "y": 470,
+     "px": 10,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "cat",
+     "x": 0.25,
+     "y": 1120,
+     "px": 15,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "shoe",
+     "x": 0.92,
+     "y": 900,
+     "px": 10,
+     "float": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.45
+  },
+  {
+   "text": "Nothing falls down anymore. Not even the apples.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "tree",
+     "x": 0.5,
+     "y": 1262,
+     "s": 1.25
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.15,
+     "y": 1090,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.3,
+     "y": 1180,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.68,
+     "y": 1010,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.84,
+     "y": 1130,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.9,
+     "y": 860,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.12,
+     "y": 800,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.42,
+     "y": 800,
+     "px": 10
+    },
+    {
+     "t": "sprite",
+     "name": "apple",
+     "x": 0.6,
+     "y": 690,
+     "px": 10
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "So we tied down three suspects.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "house",
+     "x": 0.84,
+     "color": [
+      120,
+      150,
+      170
+     ],
+     "door": [
+      190,
+      70,
+      60
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "magnifier",
+     "x": 0.78,
+     "y": 800,
+     "px": 14,
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "name": "book",
+     "x": 0.15,
+     "y": 640,
+     "px": 12,
+     "float": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "talk",
+     "tied": true
+    }
+   ]
+  },
+  {
+   "text": "Juggling has never been this easy.",
+   "voice": "am_echo",
+   "bg": "night",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 400
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.14,
+     "y": 900,
+     "px": 26,
+     "pal": {
+      "Z": [
+       214,
+       54,
+       54
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.24,
+     "y": 640,
+     "px": 26,
+     "pal": {
+      "Z": [
+       70,
+       130,
+       220
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.76,
+     "y": 620,
+     "px": 26,
+     "pal": {
+      "Z": [
+       255,
+       210,
+       40
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.88,
+     "y": 880,
+     "px": 26,
+     "pal": {
+      "Z": [
+       84,
+       170,
+       90
+      ]
+     },
+     "float": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      120,
+      50
+     ],
+     "pants": [
+      60,
+      130,
+      140
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "scarf": [
+      250,
+      220,
+      90
+     ],
+     "tag": "JUGGLER",
+     "tag_size": 34,
+     "tied": true,
+     "x": 0.5,
+     "scale": 1.8,
+     "emote": "arrest"
+    }
+   ]
+  },
+  {
+   "text": "Your soup is up there, sir.",
+   "voice": "bm_fable",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      "WWWWWWWWWW",
+      "WLLLLLLLLW",
+      ".WWWWWWWW.",
+      "..WWWWWW.."
+     ],
+     "x": 0.78,
+     "y": 1068,
+     "px": 20
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.73,
+     "y": 918.0,
+     "px": 12,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.8425,
+     "y": 830.5,
+     "px": 10,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.755,
+     "y": 730.5,
+     "px": 7,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.855,
+     "y": 655.5,
+     "px": 6,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".OO.",
+      "OOOO",
+      ".OO."
+     ],
+     "x": 0.71125,
+     "y": 799.25,
+     "px": 12,
+     "float": true
+    },
+    {
+     "t": "table",
+     "x": 0.78,
+     "w": 330
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.1,
+     "y": 600,
+     "px": 6,
+     "float": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      245,
+      245,
+      248
+     ],
+     "pants": [
+      40,
+      40,
+      56
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "WAITER",
+     "tied": true,
+     "x": 0.33,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Quiet, please. My egg needs three minutes.",
+   "voice": "af_kore",
+   "bg": "room",
+   "props": [
+    {
+     "t": "hourglass",
+     "x": 0.84,
+     "y": 1092,
+     "s": 1.1,
+     "level": 0.85
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..WWWW..",
+      ".WWWWWW.",
+      ".WWWWWW.",
+      "BBBBBBBB",
+      ".BBBBBB.",
+      "...BB...",
+      ".BBBBBB."
+     ],
+     "x": 0.655,
+     "y": 1048,
+     "px": 12
+    },
+    {
+     "t": "table",
+     "x": 0.76,
+     "w": 420
+    }
+   ],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      110,
+      120,
+      200
+     ],
+     "pants": [
+      80,
+      60,
+      90
+     ],
+     "apron": true,
+     "tag": "EGG COOK",
+     "tag_size": 32,
+     "tied": true,
+     "x": 0.31,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who still has gravity?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "museum",
+   "countdown": 4,
+   "cd_y": 450,
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.07,
+     "y": 740,
+     "px": 17,
+     "pal": {
+      "Z": [
+       214,
+       54,
+       54
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.12,
+     "y": 640,
+     "px": 17,
+     "pal": {
+      "Z": [
+       70,
+       130,
+       220
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.21,
+     "y": 600,
+     "px": 17,
+     "pal": {
+      "Z": [
+       255,
+       210,
+       40
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.28,
+     "y": 700,
+     "px": 17,
+     "pal": {
+      "Z": [
+       84,
+       170,
+       90
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "WWWWWWWWWW",
+      "WLLLLLLLLW",
+      ".WWWWWWWW.",
+      "..WWWWWW.."
+     ],
+     "x": 0.56,
+     "y": 1000,
+     "px": 11
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.528,
+     "y": 904.0,
+     "px": 7,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.6000000000000001,
+     "y": 848.0,
+     "px": 5,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.544,
+     "y": 784.0,
+     "px": 4,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.6080000000000001,
+     "y": 736.0,
+     "px": 3,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".OO.",
+      "OOOO",
+      ".OO."
+     ],
+     "x": 0.516,
+     "y": 828.0,
+     "px": 6,
+     "float": true
+    },
+    {
+     "t": "hourglass",
+     "x": 0.895,
+     "y": 1092,
+     "s": 0.74,
+     "level": 0.42
+    },
+    {
+     "t": "table",
+     "x": 0.895,
+     "w": 170
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      120,
+      50
+     ],
+     "pants": [
+      60,
+      130,
+      140
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "scarf": [
+      250,
+      220,
+      90
+     ],
+     "tag": "JUGGLER",
+     "tag_size": 34,
+     "tied": true,
+     "x": 0.15,
+     "scale": 1.1
+    },
+    {
+     "color": [
+      245,
+      245,
+      248
+     ],
+     "pants": [
+      40,
+      40,
+      56
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "WAITER",
+     "tied": true,
+     "x": 0.41,
+     "scale": 1.1
+    },
+    {
+     "hat": "long",
+     "color": [
+      110,
+      120,
+      200
+     ],
+     "pants": [
+      80,
+      60,
+      90
+     ],
+     "apron": true,
+     "tag": "EGG COOK",
+     "tag_size": 32,
+     "tied": true,
+     "x": 0.71,
+     "scale": 1.1
+    }
+   ]
+  },
+  {
+   "text": "The egg cook. Her sand is still falling.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.07,
+     "y": 740,
+     "px": 17,
+     "pal": {
+      "Z": [
+       214,
+       54,
+       54
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.12,
+     "y": 640,
+     "px": 17,
+     "pal": {
+      "Z": [
+       70,
+       130,
+       220
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.21,
+     "y": 600,
+     "px": 17,
+     "pal": {
+      "Z": [
+       255,
+       210,
+       40
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".ZZZ.",
+      "ZWZZZ",
+      "ZZZZZ",
+      "ZZZZZ",
+      ".ZZZ."
+     ],
+     "x": 0.28,
+     "y": 700,
+     "px": 17,
+     "pal": {
+      "Z": [
+       84,
+       170,
+       90
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "WWWWWWWWWW",
+      "WLLLLLLLLW",
+      ".WWWWWWWW.",
+      "..WWWWWW.."
+     ],
+     "x": 0.56,
+     "y": 1000,
+     "px": 11
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.528,
+     "y": 904.0,
+     "px": 7,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.6000000000000001,
+     "y": 848.0,
+     "px": 5,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.544,
+     "y": 784.0,
+     "px": 4,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..ZZZ..",
+      ".ZZZZZ.",
+      "ZZWZZZZ",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ.",
+      "..ZZZ.."
+     ],
+     "x": 0.6080000000000001,
+     "y": 736.0,
+     "px": 3,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ]
+     },
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".OO.",
+      "OOOO",
+      ".OO."
+     ],
+     "x": 0.516,
+     "y": 828.0,
+     "px": 6,
+     "float": true
+    },
+    {
+     "t": "hourglass",
+     "x": 0.895,
+     "y": 1092,
+     "s": 0.74,
+     "level": 0.42
+    },
+    {
+     "t": "table",
+     "x": 0.895,
+     "w": 170
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      120,
+      50
+     ],
+     "pants": [
+      60,
+      130,
+      140
+     ],
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "scarf": [
+      250,
+      220,
+      90
+     ],
+     "tag": "JUGGLER",
+     "tag_size": 34,
+     "tied": true,
+     "x": 0.15,
+     "scale": 1.1
+    },
+    {
+     "color": [
+      245,
+      245,
+      248
+     ],
+     "pants": [
+      40,
+      40,
+      56
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "WAITER",
+     "tied": true,
+     "x": 0.41,
+     "scale": 1.1
+    },
+    {
+     "hat": "long",
+     "color": [
+      110,
+      120,
+      200
+     ],
+     "pants": [
+      80,
+      60,
+      90
+     ],
+     "apron": true,
+     "tag": "EGG COOK",
+     "tag_size": 32,
+     "tied": true,
+     "x": 0.71,
+     "scale": 1.1
+    }
+   ],
+   "zoom": {
+    "x": 0.8,
+    "y": 1000,
+    "z": 1.9,
+    "at": 0.15,
+    "time": 0.5
+   },
+   "circle": [
+    {
+     "x": 0.895,
+     "y": 996,
+     "r": 106,
+     "at": 0.6
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "It just fell into my hands.",
+   "voice": "af_kore",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      "HHHHHHHHHHHH",
+      "HTTTTTTTTTTH",
+      "HTTTTTTTTTTH",
+      "HTTTTTTTTTTH",
+      "HTTTTTTTTTTH",
+      "HTTTTTTTTTTH",
+      "HHHHHHHHHHHH"
+     ],
+     "x": 0.77,
+     "y": 1185,
+     "px": 26
+    },
+    {
+     "t": "board",
+     "x": 0.77,
+     "y": 1185,
+     "text": "GRAVITY",
+     "size": 50
+    }
+   ],
+   "chars": [
+    {
+     "hat": "long",
+     "color": [
+      110,
+      120,
+      200
+     ],
+     "pants": [
+      80,
+      60,
+      90
+     ],
+     "apron": true,
+     "tag": "EGG COOK",
+     "tag_size": 32,
+     "x": 0.31,
+     "scale": 1.75,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.1,
+   "stamp_size": 130,
+   "hold": 0.6
+  },
+  {
+   "text": "Gravity is back. The mayor landed in the soup.",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      "SSSSSSSSSSSSSSSS",
+      ".ZZZZZZZZZZZZZZ.",
+      ".KKKKKKKKKKKKKK.",
+      ".KSKKKKKKKKKKKK.",
+      ".KSKKKKKKKKKKKK.",
+      ".KSKKKKKKKKKKKK.",
+      ".KKKKKKKKKKKKKK.",
+      "..KKKKKKKKKKKK.."
+     ],
+     "x": 0.64,
+     "y": 1165,
+     "px": 27,
+     "pal": {
+      "Z": [
+       232,
+       110,
+       50
+      ],
+      "K": [
+       70,
+       74,
+       96
+      ]
+     },
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.64,
+     "y": 1258,
+     "scale": 1.75,
+     "emote": "idle"
+    },
+    {
+     "color": [
+      245,
+      245,
+      248
+     ],
+     "pants": [
+      40,
+      40,
+      56
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "tie": [
+      30,
+      30,
+      46
+     ],
+     "tag": "WAITER",
+     "x": 0.2,
+     "scale": 1.5,
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "But this red telephone was there too. Who is calling?",
+   "bg": "dusk",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.31,
+     "y": 1120,
+     "px": 27
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7
+  }
+ ]
+}

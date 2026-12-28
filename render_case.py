@@ -55,6 +55,8 @@ SPRITES = {
     "potato3": [".TTTTT...", "TTTTTTT..", "TTTTTTTT.", "HTTTNTTTT", "HTTTTTTTT", ".HTTTTTTT", "..HTTTTT.", "...HHHH.."],
     "potato4": ["...TTT...", "..TTTTT..", "..NNTTT..", ".TNNTTTT.", "TTTTTTTTT", "TTTTTNNTT", "HHTTTNNTT", ".HHHHHHT."],
     "nose": ["...TTT...", "..TTTTT..", "..TTTTT..", ".TTTTTTT.", "TTTTTTTTT", "TTNNTNNTT", "HTNNTNNTT", ".HHH.HHH."],
+    "apple": ["...N.D.", "...ND..", ".RRRRR.", "RWRRRRR", "RWRRRRR", "RRRRRRR", ".RRRRR."],
+    "telephone": [".RRRRRRRRR.", "RRRRRRRRRRR", "RR..RRR..RR", "....RRR....", "..RRWWWRR..", ".RRWKWKWRR.", ".RRWWWWWRR.", "RRRWKWKWRRR", "RRRRWWWRRRR", "RRRRRRRRRRR"],
     "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
 }
 
@@ -505,6 +507,12 @@ def character(d, c, t, wall=False):
         d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
         d.rectangle([L, top + al, L + ah, top + al + 22 * u], fill=skin)
         d.rectangle([Rr, top + al, Rr + ah, top + al + 22 * u], fill=skin)
+    if c.get("tied"):  # tied to the ground with a rope over the shoes and two pegs
+        for sx in (-1, 1):
+            a = x + sx * (lw + 62 * u)
+            d.line([x + sx * lw, foot - 34 * u, a, foot + 4 * u], fill=(246, 226, 170), width=int(12 * u))
+            d.rectangle([a - 9 * u, foot - 22 * u, a + 9 * u, foot + 26 * u], fill=(110, 72, 44), outline=INK, width=max(2, int(3 * u)))
+        d.rectangle([x - lw - 10 * u, foot - 42 * u, x + lw + 10 * u, foot - 28 * u], fill=(246, 226, 170))
     # head
     d.rectangle([x - hw / 2, ht, x + hw / 2, top], fill=skin)
     d.rectangle([x - hw / 2, ht, x + hw / 2, ht + 22 * u], fill=tuple(c.get("hair", [70, 50, 40])))
@@ -1472,6 +1480,46 @@ def prop(d, p, t, local, dur):
         pts = [(x + r * (1 - i / 150) * math.cos(i * .21 + 1.57), y - r + r * (1 - i / 150) * math.sin(i * .21 + 1.57)) for i in range(132)]
         d.line(pts, fill=(34, 34, 50), width=int(9 * s), joint="curve")
         d.line([(a - 3 * s, b - 10 * s) for a, b in pts[8:110]], fill=(250, 220, 90), width=int(4 * s), joint="curve")
+    elif k == "adrift":  # something without gravity: char (a person) or goat True, x, y = centre, s = size, rot = angle, drifts slowly
+        key = json.dumps({a: p.get(a) for a in ("char", "goat", "s", "rot")}, sort_keys=True)
+        if key not in _adrift:
+            lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            if p.get("goat"):
+                deputy_goat(ImageDraw.Draw(lay), W / 2, 0, still=True)
+            else:
+                character_at(ImageDraw.Draw(lay), p["char"], W / 2, FOOT, 1.5)
+            lay = lay.crop(lay.getbbox())
+            q = p.get("s", 1)
+            lay = lay.resize((int(lay.width * q), int(lay.height * q)), Image.LANCZOS)
+            _adrift[key] = lay.rotate(p.get("rot", 0), expand=True, resample=Image.BICUBIC)
+        lay = _adrift[key]
+        lay = lay.rotate(math.sin(t * 1.3 + x) * 5, expand=True, resample=Image.BICUBIC)
+        a, b = x + math.sin(t * .9 + x) * 12, y + math.sin(t * 1.5 + x * 2) * 16
+        d._image.paste(lay, (int(a - lay.width / 2), int(b - lay.height / 2)), lay)
+    elif k == "hourglass":  # y = bottom, s = size, level = sand left on top 0 to 1, fall False = the sand stands still
+        s, lv = p.get("s", 1), p.get("level", .7)
+        h, r, m = 116 * s, 62 * s, y - 130 * s
+        d.polygon([(x - r, m - h), (x + r, m - h), (x + 8 * s, m), (x + r, m + h), (x - r, m + h), (x - 8 * s, m)], fill=(206, 234, 242))
+        sand, a = (240, 176, 60), h * .82 * lv ** .5
+        d.polygon([(x - 8 * s - (r - 8 * s) * a / h, m - a), (x + 8 * s + (r - 8 * s) * a / h, m - a), (x + 7 * s, m), (x - 7 * s, m)], fill=sand)
+        a = h * (.16 + .5 * (1 - lv))
+        q = r - (r - 8 * s) * a / h * .5
+        d.polygon([(x - r + 4 * s, m + h), (x - q + 4 * s, m + h - a * .5), (x, m + h - a), (x + q - 4 * s, m + h - a * .5), (x + r - 4 * s, m + h)], fill=sand)
+        if p.get("fall", True):
+            d.rectangle([x - 5 * s, m - 4 * s, x + 5 * s, m + h - a + 4 * s], fill=sand)
+            for i in range(4):  # dark grains that run down with the stream
+                b = m + ((t * 150 * s + i * h / 4) % max(1, h - a))
+                d.rectangle([x - 5 * s, b, x + 5 * s, b + 9 * s], fill=(196, 126, 30))
+        d.line([(x - r, m - h), (x - 8 * s, m), (x - r, m + h)], fill=INK, width=max(3, int(6 * s)), joint="curve")
+        d.line([(x + r, m - h), (x + 8 * s, m), (x + r, m + h)], fill=INK, width=max(3, int(6 * s)), joint="curve")
+        for b in (m - h - 14 * s, m + h):
+            d.rectangle([x - 78 * s, b, x + 78 * s, b + 16 * s], fill=(150, 96, 56), outline=INK, width=max(2, int(4 * s)))
+    elif k == "tree":  # fruit tree, y = ground, s = size
+        s = p.get("s", 1)
+        d.rectangle([x - 34 * s, y - 300 * s, x + 34 * s, y], fill=(120, 78, 48))
+        d.rectangle([x + 10 * s, y - 300 * s, x + 34 * s, y], fill=(98, 62, 38))
+        for a, b, e, g, col in ((-210, -470, 210, -270, (58, 140, 76)), (-150, -580, 160, -330, (74, 160, 88)), (-90, -640, 100, -560, (74, 160, 88)), (-170, -430, -60, -390, (98, 184, 108)), (20, -540, 120, -500, (98, 184, 108))):
+            d.rectangle([x + a * s, y + b * s, x + e * s, y + g * s], fill=col)
     elif k == "wall_hole":  # hole in the wall with exactly the outline of char, y = foot, s = scale
         wall_hole(d, x, p.get("y", FOOT), p["char"], p.get("s", 1.5), p.get("rubble", True))
     elif k == "door":  # loose door, x = centre, y = bottom, w, h, color; missing = dashed outline on the wall
@@ -1500,6 +1548,7 @@ def prop(d, p, t, local, dur):
 
 
 _snaps = {}
+_adrift = {}
 _holes = {}
 
 
@@ -1708,6 +1757,12 @@ def build_audio(case, voices, sr, starts, vdurs, total):
         for j in range(s.get("countdown", 0)):
             add(pluck(880, sr, int(.12 * sr), .2), st + vdurs[i] + j)
             add(pluck(660, sr, int(.1 * sr), .1), st + vdurs[i] + j + .5)
+        if s.get("ring") is not None:  # old telephone, rings twice from this second on
+            m = int(.42 * sr)
+            tt = np.arange(m) / sr
+            bell = (np.sin(2 * np.pi * 1180 * tt) + np.sin(2 * np.pi * 1490 * tt)) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 22 * tt))) * np.minimum(1, (m - np.arange(m)) / (.08 * sr))
+            for a in (0, .55):
+                add((bell * .055).astype(np.float32), st + s["ring"] + a)
         if s.get("circle"):
             for h, a in ((1046.5, 0), (1568, .09)):
                 add(pluck(h, sr, int(.5 * sr), .13), st + .25 + a)
