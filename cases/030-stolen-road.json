@@ -1,0 +1,1186 @@
+{
+ "case": 30,
+ "slug": "stolen-road",
+ "title": "Nobody can leave this town today. Somebody took the road",
+ "description": "Four photos, one thief. Who did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "An umbrella was left at every crime scene, so its owner was at every crime scene. Four photos: the mayor is missing at the finish line, the baker at the fountain, the mailman in the desert, all others appear only once. Exactly one figure is in all four, the one who is not on the list of suspects and stands half behind the others. Detective Dot is in none of the photos. The bite marks and the white hair from older cases fit as well.",
+ "scenes": [
+  {
+   "text": "Someone stole the only road out of town.",
+   "bg": "day",
+   "shake": true,
+   "props": [
+    {
+     "t": "road",
+     "x": 0.5,
+     "missing": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.2,
+     "y": 1030,
+     "px": 18,
+     "grid": [
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H",
+      "H"
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.2,
+     "y": 880,
+     "text": "WAY OUT",
+     "size": 54
+    },
+    {
+     "t": "umbrella",
+     "x": 0.9,
+     "y": 1150,
+     "px": 11
+    },
+    {
+     "t": "sprite",
+     "px": 14,
+     "pal": {
+      "Q": [
+       150,
+       70,
+       60
+      ],
+      "q": [
+       112,
+       48,
+       44
+      ]
+     },
+     "grid": [
+      "....KKKK....",
+      "....K..K....",
+      "QQQQQQQQQQQQ",
+      "QYQQQQQQQQYQ",
+      "QQQQQQQQQQQQ",
+      "qqqqqYYqqqqq",
+      "QQQQQQQQQQQQ",
+      "QQQQQQQQQQQQ",
+      "QYQQQQQQQQYQ",
+      "QQQQQQQQQQQQ"
+     ],
+     "x": 0.28,
+     "y": 1200
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.52,
+     "emote": "shock",
+     "scale": 1.5
+    }
+   ]
+  },
+  {
+   "text": "And left a yellow umbrella. Again.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "road",
+     "x": 0.5,
+     "missing": true
+    },
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 1010,
+     "px": 34
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.5,
+    "y": 1000,
+    "z": 1.12,
+    "at": 0.2,
+    "time": 0.8
+   }
+  },
+  {
+   "text": "Its owner was at every crime scene.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "snapshot",
+     "x": 0.262,
+     "y": 560,
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "finish",
+        "x": 0.5,
+        "missing": true
+       },
+       {
+        "t": "umbrella",
+        "x": 0.84,
+        "y": 1190,
+        "px": 9
+       }
+      ],
+      "chars": []
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.738,
+     "y": 560,
+     "scene": {
+      "bg": "mountain",
+      "props": [
+       {
+        "t": "umbrella",
+        "x": 0.3,
+        "y": 1180,
+        "px": 10
+       },
+       {
+        "t": "sheep",
+        "x": 0.7,
+        "y": 1280,
+        "s": 1.2
+       }
+      ],
+      "chars": []
+     },
+     "w": 474,
+     "h": 348
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.45
+    }
+   ]
+  },
+  {
+   "text": "I attend most crimes. People wave.",
+   "voice": "bm_george",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 430
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "tag": "MAYOR"
+    }
+   ]
+  },
+  {
+   "text": "Crime scenes need buns.",
+   "voice": "af_bella",
+   "bg": "day",
+   "props": [
+    {
+     "t": "counter",
+     "x": 0.5,
+     "y": 1130,
+     "w": 900,
+     "h": 170,
+     "px": 13,
+     "items": [
+      "donut",
+      "donut",
+      null,
+      "donut",
+      "donut"
+     ],
+     "label": "CRIME BUNS",
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "chef",
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "apron": true,
+     "x": 0.5,
+     "emote": "talk",
+     "scale": 1.9,
+     "tag": "BAKER"
+    }
+   ]
+  },
+  {
+   "text": "I deliver the bad news.",
+   "voice": "am_puck",
+   "bg": "night",
+   "props": [
+    {
+     "t": "house",
+     "x": 0.84,
+     "color": [
+      120,
+      90,
+      130
+     ],
+     "door": [
+      190,
+      70,
+      60
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "x": 0.36,
+     "emote": "talk",
+     "scale": 1.9,
+     "tag": "MAILMAN"
+    }
+   ]
+  },
+  {
+   "text": "Four crimes. Who is in every photo?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "countdown": 4,
+   "cd_y": 424,
+   "props": [
+    {
+     "t": "snapshot",
+     "x": 0.262,
+     "y": 712,
+     "scene": {
+      "bg": "desert",
+      "props": [
+       {
+        "t": "sun",
+        "x": 0.62,
+        "y": 690,
+        "s": 95,
+        "glasses": "dashed"
+       },
+       {
+        "t": "deputy",
+        "x": 0.56
+       },
+       {
+        "t": "umbrella",
+        "x": 0.95,
+        "y": 1215,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "bun",
+        "color": [
+         134,
+         92,
+         168
+        ],
+        "glasses": true,
+        "x": 0.14,
+        "emote": "shock",
+        "scale": 1.15
+       },
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.42,
+        "emote": "idle",
+        "scale": 1.2
+       },
+       {
+        "hat": "chef",
+        "color": [
+         226,
+         112,
+         104
+        ],
+        "apron": true,
+        "x": 0.79,
+        "emote": "shock",
+        "scale": 1.15
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.738,
+     "y": 712,
+     "scene": {
+      "bg": "dusk",
+      "props": [
+       {
+        "t": "finish",
+        "x": 0.5,
+        "missing": true
+       },
+       {
+        "t": "deputy",
+        "x": 0.36
+       },
+       {
+        "t": "umbrella",
+        "x": 0.59,
+        "y": 1215,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "mail",
+        "color": [
+         72,
+         122,
+         214
+        ],
+        "x": 0.25,
+        "emote": "idle",
+        "scale": 1.2
+       },
+       {
+        "hat": "chef",
+        "color": [
+         226,
+         112,
+         104
+        ],
+        "apron": true,
+        "x": 0.73,
+        "emote": "shock",
+        "scale": 1.2
+       },
+       {
+        "hat": "bucket",
+        "color": [
+         74,
+         128,
+         108
+        ],
+        "beard": [
+         90,
+         60,
+         40
+        ],
+        "x": 0.91,
+        "emote": "idle",
+        "scale": 1.1
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.262,
+     "y": 1088,
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "fountain",
+        "x": 0.36,
+        "y": 1240,
+        "s": 0.95,
+        "missing": true
+       },
+       {
+        "t": "deputy",
+        "x": 0.85
+       },
+       {
+        "t": "umbrella",
+        "x": 0.07,
+        "y": 1200,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "beanie",
+        "color": [
+         92,
+         150,
+         214
+        ],
+        "mustache": true,
+        "x": 0.2,
+        "emote": "shock",
+        "scale": 1.15
+       },
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.58,
+        "emote": "shock",
+        "scale": 1.2
+       },
+       {
+        "hat": "mail",
+        "color": [
+         72,
+         122,
+         214
+        ],
+        "x": 0.76,
+        "emote": "idle",
+        "scale": 1.2
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.738,
+     "y": 1088,
+     "scene": {
+      "bg": "lakebed",
+      "props": [
+       {
+        "t": "drain",
+        "x": 0.64,
+        "y": 1262,
+        "w": 250,
+        "dry": true,
+        "missing": true
+       },
+       {
+        "t": "deputy",
+        "x": 0.38
+       },
+       {
+        "t": "umbrella",
+        "x": 0.77,
+        "y": 1100,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "mail",
+        "color": [
+         72,
+         122,
+         214
+        ],
+        "x": 0.13,
+        "emote": "idle",
+        "scale": 1.2
+       },
+       {
+        "hat": "chef",
+        "color": [
+         226,
+         112,
+         104
+        ],
+        "apron": true,
+        "x": 0.29,
+        "emote": "idle",
+        "scale": 1.15
+       },
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.88,
+        "emote": "shock",
+        "scale": 1.2
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Nobody ever suspects the deputy.",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "snapshot",
+     "x": 0.262,
+     "y": 712,
+     "scene": {
+      "bg": "desert",
+      "props": [
+       {
+        "t": "sun",
+        "x": 0.62,
+        "y": 690,
+        "s": 95,
+        "glasses": "dashed"
+       },
+       {
+        "t": "deputy",
+        "x": 0.56
+       },
+       {
+        "t": "umbrella",
+        "x": 0.95,
+        "y": 1215,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "bun",
+        "color": [
+         134,
+         92,
+         168
+        ],
+        "glasses": true,
+        "x": 0.14,
+        "emote": "shock",
+        "scale": 1.15
+       },
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.42,
+        "emote": "idle",
+        "scale": 1.2
+       },
+       {
+        "hat": "chef",
+        "color": [
+         226,
+         112,
+         104
+        ],
+        "apron": true,
+        "x": 0.79,
+        "emote": "shock",
+        "scale": 1.15
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.738,
+     "y": 712,
+     "scene": {
+      "bg": "dusk",
+      "props": [
+       {
+        "t": "finish",
+        "x": 0.5,
+        "missing": true
+       },
+       {
+        "t": "deputy",
+        "x": 0.36
+       },
+       {
+        "t": "umbrella",
+        "x": 0.59,
+        "y": 1215,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "mail",
+        "color": [
+         72,
+         122,
+         214
+        ],
+        "x": 0.25,
+        "emote": "idle",
+        "scale": 1.2
+       },
+       {
+        "hat": "chef",
+        "color": [
+         226,
+         112,
+         104
+        ],
+        "apron": true,
+        "x": 0.73,
+        "emote": "shock",
+        "scale": 1.2
+       },
+       {
+        "hat": "bucket",
+        "color": [
+         74,
+         128,
+         108
+        ],
+        "beard": [
+         90,
+         60,
+         40
+        ],
+        "x": 0.91,
+        "emote": "idle",
+        "scale": 1.1
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.262,
+     "y": 1088,
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "fountain",
+        "x": 0.36,
+        "y": 1240,
+        "s": 0.95,
+        "missing": true
+       },
+       {
+        "t": "deputy",
+        "x": 0.85
+       },
+       {
+        "t": "umbrella",
+        "x": 0.07,
+        "y": 1200,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "beanie",
+        "color": [
+         92,
+         150,
+         214
+        ],
+        "mustache": true,
+        "x": 0.2,
+        "emote": "shock",
+        "scale": 1.15
+       },
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.58,
+        "emote": "shock",
+        "scale": 1.2
+       },
+       {
+        "hat": "mail",
+        "color": [
+         72,
+         122,
+         214
+        ],
+        "x": 0.76,
+        "emote": "idle",
+        "scale": 1.2
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    },
+    {
+     "t": "snapshot",
+     "x": 0.738,
+     "y": 1088,
+     "scene": {
+      "bg": "lakebed",
+      "props": [
+       {
+        "t": "drain",
+        "x": 0.64,
+        "y": 1262,
+        "w": 250,
+        "dry": true,
+        "missing": true
+       },
+       {
+        "t": "deputy",
+        "x": 0.38
+       },
+       {
+        "t": "umbrella",
+        "x": 0.77,
+        "y": 1100,
+        "px": 8
+       }
+      ],
+      "chars": [
+       {
+        "hat": "mail",
+        "color": [
+         72,
+         122,
+         214
+        ],
+        "x": 0.13,
+        "emote": "idle",
+        "scale": 1.2
+       },
+       {
+        "hat": "chef",
+        "color": [
+         226,
+         112,
+         104
+        ],
+        "apron": true,
+        "x": 0.29,
+        "emote": "idle",
+        "scale": 1.15
+       },
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.88,
+        "emote": "shock",
+        "scale": 1.2
+       }
+      ]
+     },
+     "w": 474,
+     "h": 348
+    }
+   ],
+   "chars": [],
+   "circle": [
+    {
+     "x": 0.3053333333333334,
+     "y": 792,
+     "r": 70,
+     "at": 0.25
+    },
+    {
+     "x": 0.6935555555555556,
+     "y": 792,
+     "r": 70,
+     "at": 0.55
+    },
+    {
+     "x": 0.4326111111111111,
+     "y": 1168,
+     "r": 70,
+     "at": 0.85
+    },
+    {
+     "x": 0.7023333333333334,
+     "y": 1168,
+     "r": 70,
+     "at": 1.15
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "text": "Bite marks. White hair. Oh, Deputy.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "deputy",
+     "x": 0.74
+    },
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 860,
+     "px": 24,
+     "bitten": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 965,
+     "px": 8,
+     "pal": {
+      "W": [
+       250,
+       250,
+       255
+      ],
+      "L": [
+       190,
+       198,
+       218
+      ]
+     },
+     "grid": [
+      "...WWWWW...",
+      "..WWLWWWL..",
+      ".WWLWWLWWW.",
+      ".W.WWLWW.WL",
+      "WW.W.WLW.WW",
+      "W..W.WW...W",
+      "W.WW.W.W..W",
+      "..W..W.WW.W",
+      "..W.WW..W..",
+      ".W..W...W..",
+      "....W......"
+     ],
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.24,
+     "emote": "point",
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "text": "No more cases, no more Dot. He panicked.",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "road_roll",
+     "x": 0.62,
+     "y": 1275,
+     "s": 1.5
+    },
+    {
+     "t": "deputy",
+     "x": 0.3
+    }
+   ],
+   "chars": [],
+   "hold": 0.35
+  },
+  {
+   "text": "I was only buying milk. A lot of milk.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "day",
+   "props": [
+    {
+     "t": "road",
+     "x": 0.5
+    },
+    {
+     "t": "sprite",
+     "px": 14,
+     "pal": {
+      "Q": [
+       150,
+       70,
+       60
+      ],
+      "q": [
+       112,
+       48,
+       44
+      ]
+     },
+     "grid": [
+      "....KKKK....",
+      "....K..K....",
+      "QQQQQQQQQQQQ",
+      "QYQQQQQQQQYQ",
+      "QQQQQQQQQQQQ",
+      "qqqqqYYqqqqq",
+      "QQQQQQQQQQQQ",
+      "QQQQQQQQQQQQ",
+      "QYQQQQQQQQYQ",
+      "QQQQQQQQQQQQ"
+     ],
+     "x": 0.63,
+     "y": 1200
+    },
+    {
+     "t": "sprite",
+     "pal": {
+      "U": [
+       220,
+       232,
+       246
+      ],
+      "M": [
+       250,
+       250,
+       252
+      ]
+     },
+     "grid": [
+      "..RRR..",
+      "..UUU..",
+      "..UUU..",
+      ".UMMMU.",
+      "UMMMMMU",
+      "UMMMMMU",
+      "UMBBBMU",
+      "UMBBBMU",
+      "UMMMMMU",
+      "UMMMMMU",
+      "UUUUUUU"
+     ],
+     "x": 0.77,
+     "y": 1215,
+     "px": 9
+    },
+    {
+     "t": "sprite",
+     "pal": {
+      "U": [
+       220,
+       232,
+       246
+      ],
+      "M": [
+       250,
+       250,
+       252
+      ]
+     },
+     "grid": [
+      "..RRR..",
+      "..UUU..",
+      "..UUU..",
+      ".UMMMU.",
+      "UMMMMMU",
+      "UMMMMMU",
+      "UMBBBMU",
+      "UMBBBMU",
+      "UMMMMMU",
+      "UMMMMMU",
+      "UUUUUUU"
+     ],
+     "x": 0.85,
+     "y": 1215,
+     "px": 9
+    },
+    {
+     "t": "sprite",
+     "pal": {
+      "U": [
+       220,
+       232,
+       246
+      ],
+      "M": [
+       250,
+       250,
+       252
+      ]
+     },
+     "grid": [
+      "..RRR..",
+      "..UUU..",
+      "..UUU..",
+      ".UMMMU.",
+      "UMMMMMU",
+      "UMMMMMU",
+      "UMBBBMU",
+      "UMBBBMU",
+      "UMMMMMU",
+      "UMMMMMU",
+      "UUUUUUU"
+     ],
+     "x": 0.93,
+     "y": 1215,
+     "px": 9
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.29,
+     "emote": "talk",
+     "scale": 1.9
+    }
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "She forgave him and stayed. Who gets the umbrella?",
+   "bg": "dusk",
+   "props": [
+    {
+     "t": "umbrella",
+     "x": 0.5,
+     "y": 1010,
+     "px": 17,
+     "bitten": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.72
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.27,
+     "emote": "smile",
+     "scale": 1.6,
+     "look": 1
+    }
+   ],
+   "stamp": "FORGIVEN",
+   "stamp_y": 560,
+   "stamp_at": 0.9,
+   "stamp_size": 110,
+   "hold": 0.7
+  }
+ ]
+}

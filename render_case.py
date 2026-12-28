@@ -233,6 +233,14 @@ def background(bg, seed=3):
                 d.rectangle([0, y, W, y + 5], fill=(128, 84, 52))
                 for x in range(140 if j % 2 else 320, W, 420):
                     d.rectangle([x, y, x + 5, y + 62], fill=(128, 84, 52))
+        elif bg == "cork":  # pin board in the detective's office
+            d.rectangle([0, 0, W, H], fill=(196, 148, 98))
+            rnd = random.Random(seed)
+            for _ in range(900):
+                a, b, q = rnd.randint(0, W), rnd.randint(0, H), rnd.choice((6, 8, 12))
+                d.rectangle([a, b, a + q, b + 6], fill=rnd.choice(((180, 132, 84), (210, 164, 114), (170, 122, 78))))
+            d.rectangle([0, 1330, W, H], fill=(92, 60, 44))
+            d.rectangle([0, 1330, W, 1354], fill=(130, 86, 60))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1424,6 +1432,46 @@ def prop(d, p, t, local, dur):
             if n > 1:
                 d.line(c[:n], fill=(255, 255, 255), width=w + 14, joint="curve")
                 d.line(c[:n], fill=(226, 40, 50), width=w + 4, joint="curve")
+    elif k == "snapshot":  # printed photo of a whole scene (bg, props, chars), x, y = centre, w, h, top = first row of the scene that is shown
+        w, h = p.get("w", 490), p.get("h", 360)
+        key = json.dumps(p, sort_keys=True)
+        if key not in _snaps:
+            full = world(p["scene"], 1.0, 1.0, 1000)
+            top = p.get("top", 560)
+            _snaps[key] = full.crop((0, top, W, int(top + W * h / w))).resize((w, h), Image.LANCZOS)
+        x0, y0 = int(x - w / 2), int(y - h / 2)
+        d.rectangle([x0 - 4, y0 + 2, x0 + w + 12, y0 + h + 12], fill=(140, 98, 62))
+        d.rectangle([x0 - 10, y0 - 10, x0 + w + 10, y0 + h + 10], fill=(250, 250, 250))
+        d._image.paste(_snaps[key], (x0, y0))
+        d.ellipse([x - 13, y0 - 20, x + 13, y0 + 6], fill=(214, 54, 54), outline=INK, width=3)
+    elif k == "road":  # road to the horizon, x = centre; missing = bare earth with a dashed outline
+        P = lambda q, yy: (x + q * (70 + (yy - HORIZON) * .52), yy)
+        gone = p.get("missing")
+        d.polygon([P(-1, HORIZON), P(1, HORIZON), P(1, H), P(-1, H)], fill=(150, 112, 78) if gone else (74, 76, 92))
+        if gone:
+            rnd = random.Random(6)
+            for _ in range(60):
+                yy = rnd.randint(HORIZON + 10, H - 20)
+                a = P(rnd.uniform(-.85, .85), yy)[0]
+                d.rectangle([a, yy, a + rnd.randint(14, 44), yy + 7], fill=(128, 94, 64))
+            for q in (-1, 1):
+                dashed(d, [P(q, HORIZON), P(q, H)], width=10, dash=30)
+        else:
+            yy = HORIZON + 16
+            while yy < H:
+                q = 26 + (yy - HORIZON) * .16
+                d.polygon([P(-.06, yy), P(.06, yy), P(.06, yy + q), P(-.06, yy + q)], fill=(250, 220, 90))
+                yy += q * 1.9
+    elif k == "road_roll":  # the road rolled up like a carpet, y = ground, s = size, loose end to the left
+        s = p.get("s", 1)
+        r = 150 * s
+        d.rectangle([x - 330 * s, y - 26 * s, x, y], fill=(74, 76, 92), outline=INK, width=4)
+        for i in range(3):
+            d.rectangle([x - (310 - i * 90) * s, y - 26 * s, x - (262 - i * 90) * s, y - 14 * s], fill=(250, 220, 90))
+        d.ellipse([x - r, y - 2 * r, x + r, y], fill=(74, 76, 92), outline=INK, width=6)
+        pts = [(x + r * (1 - i / 150) * math.cos(i * .21 + 1.57), y - r + r * (1 - i / 150) * math.sin(i * .21 + 1.57)) for i in range(132)]
+        d.line(pts, fill=(34, 34, 50), width=int(9 * s), joint="curve")
+        d.line([(a - 3 * s, b - 10 * s) for a, b in pts[8:110]], fill=(250, 220, 90), width=int(4 * s), joint="curve")
     elif k == "wall_hole":  # hole in the wall with exactly the outline of char, y = foot, s = scale
         wall_hole(d, x, p.get("y", FOOT), p["char"], p.get("s", 1.5), p.get("rubble", True))
     elif k == "door":  # loose door, x = centre, y = bottom, w, h, color; missing = dashed outline on the wall
@@ -1451,6 +1499,7 @@ def prop(d, p, t, local, dur):
         raise SystemExit(f"unknown prop {k}")
 
 
+_snaps = {}
 _holes = {}
 
 
