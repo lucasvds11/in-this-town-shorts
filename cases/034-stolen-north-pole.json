@@ -1,0 +1,619 @@
+{
+ "case": 34,
+ "slug": "stolen-north-pole",
+ "title": "Nobody can find the North Pole anymore. Two compasses can",
+ "description": "Barber, ice cream seller or camper? Which needle did you follow first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Every red needle points at the stolen pole, so the thief stands where the lines of both compasses meet. The left needle points at the barber and, further back, at the camper. The right needle points at the ice cream seller and, further back, at the camper. The barber has the obvious motive (a barber pole), but the right needle misses him completely. The ice cream seller is missed by the left needle. Only the camper is on both lines. All positions are the feet on the flat ground and the needles are drawn from the same numbers. Red telephone: at the far left half behind the cactus, in the ice cream scene (scene five), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the North Pole.",
+   "bg": "polar",
+   "shake": true,
+   "props": [
+    {
+     "t": "pole",
+     "x": 0.66,
+     "y": 1235,
+     "s": 1.15,
+     "missing": true
+    },
+    {
+     "t": "board",
+     "x": 0.66,
+     "y": 520,
+     "size": 56,
+     "text": "NORTH POLE"
+    },
+    {
+     "t": "polarbear",
+     "x": 0.27,
+     "y": 1262,
+     "s": 1.1
+    }
+   ],
+   "chars": [],
+   "hold": 0.4
+  },
+  {
+   "text": "I walked nine weeks. To a hole.",
+   "voice": "am_fenrir",
+   "bg": "polar",
+   "snowfall": true,
+   "props": [
+    {
+     "t": "pole",
+     "x": 0.78,
+     "y": 1240,
+     "s": 0.95,
+     "missing": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "hood",
+     "color": [
+      200,
+      70,
+      50
+     ],
+     "fur": [
+      240,
+      236,
+      226
+     ],
+     "beard": [
+      226,
+      232,
+      240
+     ],
+     "hair": [
+      90,
+      70,
+      60
+     ],
+     "tag": "EXPLORER",
+     "x": 0.34,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Red needles point at the pole. Now they point here.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dunes",
+   "props": [
+    {
+     "t": "compass",
+     "x": 0.73,
+     "y": 930,
+     "r": 210,
+     "to": [
+      1.6,
+      300
+     ],
+     "wobble": 5
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.27,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "My barber shop needs a pole. Coincidence.",
+   "voice": "bm_lewis",
+   "bg": "dunes",
+   "props": [
+    {
+     "t": "sprite",
+     "px": 22,
+     "x": 0.76,
+     "y": 1150,
+     "grid": [
+      "..RRRRRR",
+      "..RRRRRR",
+      "..RRRRRR",
+      "S.RRRRRR",
+      "SSRRRRRR",
+      "RRRRRRRR",
+      "RRRRRRRR",
+      "...SS...",
+      "...SS...",
+      ".SSSSSS."
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      240,
+      246
+     ],
+     "hair": [
+      200,
+      90,
+      40
+     ],
+     "glasses": true,
+     "x": 0.33,
+     "scale": 1.8,
+     "tag": "BARBER",
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I sell ice cream here. I am very rich.",
+   "voice": "af_sky",
+   "bg": "dunes",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.185,
+     "y": 985,
+     "px": 6
+    },
+    {
+     "t": "saguaro",
+     "x": 0.13,
+     "y": 1015,
+     "s": 0.7
+    },
+    {
+     "t": "sprite",
+     "px": 15,
+     "grid": [
+      "....RR....",
+      "..PPPPPP..",
+      ".PPWWPPPP.",
+      ".PPWPPPPP.",
+      ".PPPPPPPP.",
+      "WWWWWWWWWW",
+      "WWWWWWWWWW",
+      ".TTNTTNTT.",
+      ".TNTTNTTT.",
+      "..TTNTTN..",
+      "..TNTTNT..",
+      "...TTNT...",
+      "...TNTT...",
+      "....TT....",
+      "....TT...."
+     ],
+     "pal": {
+      "T": [
+       226,
+       170,
+       96
+      ],
+      "N": [
+       176,
+       116,
+       58
+      ]
+     },
+     "x": 0.37,
+     "y": 1021
+    },
+    {
+     "t": "table",
+     "x": 0.37,
+     "w": 190
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      240,
+      130,
+      170
+     ],
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "apron": true,
+     "x": 0.73,
+     "scale": 1.75,
+     "tag": "ICE CREAM",
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I am camping. The tent was a bargain.",
+   "voice": "am_eric",
+   "bg": "dunes",
+   "props": [
+    {
+     "t": "camptent",
+     "x": 0.66,
+     "y": 1190,
+     "s": 0.95
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      196,
+      176,
+      60
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "scarf": [
+      60,
+      110,
+      170
+     ],
+     "pants": [
+      110,
+      90,
+      60
+     ],
+     "x": 0.3,
+     "scale": 1.75,
+     "tag": "CAMPER",
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Two needles, one thief. Who has it?",
+   "bg": "dunes",
+   "countdown": 4,
+   "cd_y": 1190,
+   "props": [
+    {
+     "t": "compass",
+     "x": 0.14,
+     "y": 1190,
+     "r": 112,
+     "to": [
+      0.56,
+      825
+     ]
+    },
+    {
+     "t": "compass",
+     "x": 0.87,
+     "y": 1190,
+     "r": 112,
+     "to": [
+      0.56,
+      825
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      196,
+      176,
+      60
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "scarf": [
+      60,
+      110,
+      170
+     ],
+     "pants": [
+      110,
+      90,
+      60
+     ],
+     "x": 0.56,
+     "y": 825,
+     "scale": 0.85,
+     "tag": "CAMPER",
+     "tag_size": 48,
+     "emote": "idle"
+    },
+    {
+     "color": [
+      236,
+      240,
+      246
+     ],
+     "hair": [
+      200,
+      90,
+      40
+     ],
+     "glasses": true,
+     "x": 0.3668,
+     "y": 993,
+     "scale": 1,
+     "tag": "BARBER",
+     "tag_size": 42,
+     "emote": "idle"
+    },
+    {
+     "hat": "straw",
+     "color": [
+      240,
+      130,
+      170
+     ],
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "apron": true,
+     "x": 0.7398,
+     "y": 1037,
+     "scale": 1,
+     "tag": "ICE CREAM",
+     "tag_size": 42,
+     "emote": "idle"
+    }
+   ]
+  },
+  {
+   "text": "Both lines meet at the camper.",
+   "bg": "dunes",
+   "props": [
+    {
+     "t": "beam",
+     "x": 0.14,
+     "y": 1190,
+     "x2": 0.56,
+     "y2": 825
+    },
+    {
+     "t": "beam",
+     "x": 0.87,
+     "y": 1190,
+     "x2": 0.56,
+     "y2": 825
+    },
+    {
+     "t": "compass",
+     "x": 0.14,
+     "y": 1190,
+     "r": 112,
+     "to": [
+      0.56,
+      825
+     ]
+    },
+    {
+     "t": "compass",
+     "x": 0.87,
+     "y": 1190,
+     "r": 112,
+     "to": [
+      0.56,
+      825
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      196,
+      176,
+      60
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "scarf": [
+      60,
+      110,
+      170
+     ],
+     "pants": [
+      110,
+      90,
+      60
+     ],
+     "x": 0.56,
+     "y": 825,
+     "scale": 0.85,
+     "tag": "CAMPER",
+     "tag_size": 48,
+     "emote": "shock"
+    },
+    {
+     "color": [
+      236,
+      240,
+      246
+     ],
+     "hair": [
+      200,
+      90,
+      40
+     ],
+     "glasses": true,
+     "x": 0.3668,
+     "y": 993,
+     "scale": 1,
+     "tag": "BARBER",
+     "tag_size": 42,
+     "emote": "idle"
+    },
+    {
+     "hat": "straw",
+     "color": [
+      240,
+      130,
+      170
+     ],
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "apron": true,
+     "x": 0.7398,
+     "y": 1037,
+     "scale": 1,
+     "tag": "ICE CREAM",
+     "tag_size": 42,
+     "emote": "idle"
+    }
+   ],
+   "circle": {
+    "x": 0.56,
+    "y": 690,
+    "r": 165,
+    "at": 0.7
+   },
+   "zoom": {
+    "x": 0.5,
+    "y": 880,
+    "z": 1.03
+   },
+   "hold": 0.7
+  },
+  {
+   "text": "The tent came without a pole.",
+   "voice": "am_eric",
+   "bg": "dunes",
+   "props": [
+    {
+     "t": "camptent",
+     "x": 0.66,
+     "y": 1215,
+     "s": 0.86,
+     "open": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bucket",
+     "color": [
+      196,
+      176,
+      60
+     ],
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "scarf": [
+      60,
+      110,
+      170
+     ],
+     "pants": [
+      110,
+      90,
+      60
+     ],
+     "x": 0.24,
+     "scale": 1.6,
+     "emote": "talk"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_size": 120,
+   "stamp_at": 0.9,
+   "hold": 0.4
+  },
+  {
+   "text": "The pole is back. Deputy Goat licked it. Mistake.",
+   "bg": "polar",
+   "props": [
+    {
+     "t": "deputy",
+     "x": 0.42,
+     "still": true
+    },
+    {
+     "t": "pole",
+     "x": 0.62,
+     "y": 1240,
+     "s": 1.15
+    },
+    {
+     "t": "sprite",
+     "px": 9,
+     "x": 0.55,
+     "y": 1141,
+     "grid": [
+      "PPPPPPPPP",
+      "PPPPPPPPP"
+     ],
+     "front": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "A red telephone rang out here. Where did it hide?",
+   "bg": "dunes",
+   "ring": 0.2,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.3,
+     "y": 1140,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.74,
+     "scale": 1.6,
+     "look": -1
+    }
+   ]
+  }
+ ]
+}

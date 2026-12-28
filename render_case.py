@@ -280,6 +280,42 @@ def background(bg, seed=3):
                     d.rectangle([a - r, v, a + r, v + 12 * q], fill=(250, 252, 255))
             d.rectangle([0, 1090, W, H], fill=(230, 237, 249))
             d.rectangle([0, 1090, W, 1112], fill=(250, 252, 255))
+        elif bg == "polar":  # the far north at night: stars, green northern lights, flat ice
+            ys = np.clip(np.linspace(0, H / 1100, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((10, 16, 48)) * (1 - ys) + np.array((40, 84, 120)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            rnd = random.Random(seed)
+            for _ in range(60):
+                a, b = rnd.randint(0, W), rnd.randint(20, 900)
+                d.rectangle([a, b, a + 5, b + 5], fill=(214, 226, 250))
+            for x in range(0, W, 36):
+                for y0, amp, col in ((560, 70, (44, 150, 120)), (700, 50, (60, 190, 140))):
+                    b = y0 + amp * math.sin(x * .008 + y0)
+                    for j in range(5):
+                        q = tuple(int(v * (.45 + .11 * j)) for v in col)
+                        d.rectangle([x, b - 190 + j * 38, x + 35, b - 152 + j * 38], fill=q)
+            for a, b, w in ((-40, 1050, 260), (300, 1078, 200), (820, 1030, 320)):
+                d.rectangle([a, b, a + w, 1120], fill=(150, 190, 220))
+                d.rectangle([a, b, a + w, b + 14], fill=(226, 240, 250))
+            d.rectangle([0, 1110, W, H], fill=(188, 214, 236))
+            d.rectangle([0, 1110, W, 1128], fill=(236, 246, 253))
+            for _ in range(40):
+                a, b = rnd.randint(-30, W), rnd.randint(1150, H)
+                d.rectangle([a, b, a + rnd.randint(40, 150), b + 7], fill=(168, 198, 224))
+        elif bg == "dunes":  # wide flat desert in the evening, the ground starts at y 700
+            ys = np.clip(np.linspace(0, H / 700, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((108, 66, 132)) * (1 - ys) + np.array((255, 170, 120)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            for a, b, w in ((-60, 640, 300), (180, 664, 260), (640, 626, 240), (820, 656, 320)):
+                d.rectangle([a, b, a + w, 710], fill=(178, 96, 104))
+                d.rectangle([a, b, a + w, b + 10], fill=(204, 118, 110))
+            d.rectangle([0, 700, W, H], fill=(236, 178, 112))
+            d.rectangle([0, 700, W, 712], fill=(250, 204, 140))
+            rnd = random.Random(seed)
+            for _ in range(80):
+                b = rnd.randint(724, H)
+                a, q = rnd.randint(-40, W), 20 + (b - 700) * rnd.uniform(.05, .13)
+                d.rectangle([a, b, a + q, b + 7], fill=(222, 160, 98))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1639,6 +1675,65 @@ def prop(d, p, t, local, dur):
                     a, b = sorted((x, x + cx * 112))
                     d.rectangle([a - 16, yy, b + 16, yy + 16], fill=(222, 170, 112) if front else (146, 104, 74))
         d.rectangle([x - 130, y - h - 4, x + 130, y - h + 18], fill=(222, 170, 112))
+    elif k == "pole":  # the North Pole, y = ground, s = size, missing = dashed outline above a hole
+        s = p.get("s", 1)
+        w, h = 34 * s, 520 * s
+        if p.get("missing"):
+            d.rectangle([x - 84 * s, y - 20 * s, x + 84 * s, y + 22 * s], fill=(236, 246, 253))
+            d.rectangle([x - 66 * s, y - 10 * s, x + 66 * s, y + 14 * s], fill=(20, 34, 66))
+            dashed(d, [(x - w, y - h), (x + w, y - h), (x + w, y - 14 * s), (x - w, y - 14 * s)])
+        else:
+            d.rectangle([x - w, y - h, x + w, y], fill=(250, 250, 250))
+            for i in range(5):
+                b = y - h + i * h / 5
+                d.polygon([(x - w, b + h * .1), (x + w, b), (x + w, b + h * .1), (x - w, b + h * .2)], fill=(214, 54, 54))
+            d.rectangle([x - w, y - h, x + w, y], outline=INK, width=max(3, int(6 * s)))
+            r = 46 * s
+            d.ellipse([x - r, y - h - 2 * r + 8 * s, x + r, y - h + 8 * s], fill=(255, 206, 60), outline=INK, width=max(3, int(6 * s)))
+    elif k == "compass":  # x, y = centre, r = radius, to = [fx, y] the red needle points exactly there, wobble = degrees
+        r = p.get("r", 100)
+        a = math.atan2(p["to"][1] - y, p["to"][0] * W - x) + math.radians(p.get("wobble", 1)) * math.sin(t * 9)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(196, 146, 50), outline=INK, width=max(4, int(r * .06)))
+        d.ellipse([x - r * .82, y - r * .82, x + r * .82, y + r * .82], fill=(250, 248, 236))
+        for i in range(12):
+            q = i * math.pi / 6
+            d.line([x + r * .68 * math.cos(q), y + r * .68 * math.sin(q), x + r * .78 * math.cos(q), y + r * .78 * math.sin(q)], fill=(150, 140, 130), width=max(3, int(r * .04)))
+        dx, dy = math.cos(a) * r, math.sin(a) * r
+        for m, col in ((-.62, (150, 156, 176)), (.74, (220, 40, 48))):
+            d.polygon([(x + dx * m, y + dy * m), (x - dy * .15, y + dx * .15), (x + dy * .15, y - dx * .15)], fill=col)
+        d.ellipse([x - r * .09, y - r * .09, x + r * .09, y + r * .09], fill=INK)
+    elif k == "beam":  # red dashed line that grows from x, y to x2, y2
+        a = ease((local - p.get("at", .1)) / p.get("time", .5))
+        x2, y2 = p["x2"] * W, p["y2"]
+        n = int(math.hypot(x2 - x, y2 - y) / 34)
+        for i in range(int(n * a)):
+            q0, q1 = i / n, (i + .6) / n
+            e = [x + (x2 - x) * q0, y + (y2 - y) * q0, x + (x2 - x) * q1, y + (y2 - y) * q1]
+            d.line(e, fill=(255, 255, 255), width=20)
+            d.line(e, fill=(220, 40, 48), width=12)
+    elif k == "polarbear":  # looks to the right and down, y = ground, s = size
+        s = p.get("s", 1)
+        c, c2 = (248, 246, 236), (218, 218, 216)
+        for a in (-150, -86, 30, 92):
+            d.rectangle([x + a * s, y - 90 * s, x + (a + 48) * s, y], fill=c2 if a in (-86, 30) else c)
+        d.rectangle([x - 170 * s, y - 230 * s, x + 150 * s, y - 66 * s], fill=c)
+        d.rectangle([x - 190 * s, y - 200 * s, x - 168 * s, y - 166 * s], fill=c)
+        b = 5 * math.sin(t * 3) * s
+        d.rectangle([x + 110 * s, y - 250 * s + b, x + 236 * s, y - 136 * s + b], fill=c)
+        d.rectangle([x + 226 * s, y - 196 * s + b, x + 284 * s, y - 136 * s + b], fill=c2)
+        d.rectangle([x + 266 * s, y - 200 * s + b, x + 290 * s, y - 176 * s + b], fill=INK)
+        d.rectangle([x + 118 * s, y - 276 * s + b, x + 150 * s, y - 246 * s + b], fill=c2)
+        d.rectangle([x + 196 * s, y - 218 * s + b, x + 212 * s, y - 198 * s + b], fill=INK)
+    elif k == "camptent":  # y = ground, s = size, open = the front is open and shows what holds it up (pole true)
+        s = p.get("s", 1)
+        top = y - 520 * s
+        d.polygon([(x, top), (x - 330 * s, y), (x + 330 * s, y)], fill=(70, 140, 130), outline=INK)
+        d.polygon([(x, top), (x + 330 * s, y), (x + 200 * s, y)], fill=(52, 112, 108))
+        if p.get("open"):
+            d.polygon([(x, top + 50 * s), (x - 200 * s, y), (x + 200 * s, y)], fill=(40, 34, 56))
+            prop(d, {"t": "pole", "x": p.get("x", .5), "y": y, "s": 1.06 * s}, t, local, dur)
+        else:
+            d.line([x, top + 50 * s, x, y], fill=(38, 84, 84), width=int(8 * s))
     elif k == "volcano":  # y = ground, s = size, missing = dashed outline, smoke = False without smoke
         s = p.get("s", 1)
         rim = [(-92, -520), (-60, -494), (-24, -512), (14, -490), (52, -512), (92, -520)]
