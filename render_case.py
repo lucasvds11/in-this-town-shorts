@@ -266,6 +266,20 @@ def background(bg, seed=3):
                 b = rnd.randint(834, H)
                 a, q = rnd.randint(-40, W), 20 + (b - 820) * rnd.uniform(.04, .1)
                 d.rectangle([a, b, a + q, b + 5], fill=(74, 94, 156) if nt else (130, 204, 224))
+        elif bg == "snowfield":  # edge of town in deep snow: pale sky, white hills, firs with snow, no buildings
+            ys = np.clip(np.linspace(0, H / 1000, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((112, 150, 204)) * (1 - ys) + np.array((214, 226, 244)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            d.polygon([(0, 960), (260, 880), (560, 970), (840, 860), (W, 930), (W, H), (0, H)], fill=(196, 212, 236))
+            rnd = random.Random(seed)
+            for i in range(12):
+                a, b, q = i * 98 + rnd.randint(-20, 20), 1096 + rnd.randint(-14, 14), rnd.uniform(.8, 1.3)
+                for j in range(4):
+                    r, v = (16 + j * 13) * q, b - (150 - j * 36) * q
+                    d.rectangle([a - r, v, a + r, v + 38 * q], fill=(70, 116, 122))
+                    d.rectangle([a - r, v, a + r, v + 12 * q], fill=(250, 252, 255))
+            d.rectangle([0, 1090, W, H], fill=(230, 237, 249))
+            d.rectangle([0, 1090, W, 1112], fill=(250, 252, 255))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1147,6 +1161,20 @@ def prop(d, p, t, local, dur):
                 else:
                     d.rectangle([x0 + ww / 2 - 3, y0, x0 + ww / 2 + 3, y0 + ww], fill=INK)
                     d.rectangle([x0, y0 + ww / 2 - 3, x0 + ww, y0 + ww / 2 + 3], fill=INK)
+        if p.get("snow"):  # thick snow on the roof, the chimney and the window sills, icicles
+            W0 = (252, 253, 255)
+            d.rectangle([x + 78 * s, y - 616 * s, x + 140 * s, y - 584 * s], fill=W0)
+            d.polygon([(x - 247 * s, y - 408 * s), (x - 12 * s, y - 616 * s), (x + 12 * s, y - 616 * s), (x + 247 * s, y - 408 * s), (x + 176 * s, y - 424 * s), (x + 120 * s, y - 440 * s),
+                       (x + 40 * s, y - 470 * s), (x - 30 * s, y - 452 * s), (x - 110 * s, y - 446 * s), (x - 180 * s, y - 420 * s)], fill=W0)
+            d.line([(x - 247 * s, y - 408 * s), (x - 180 * s, y - 420 * s), (x - 110 * s, y - 446 * s), (x - 30 * s, y - 452 * s), (x + 40 * s, y - 470 * s), (x + 120 * s, y - 440 * s),
+                    (x + 176 * s, y - 424 * s), (x + 247 * s, y - 408 * s)], fill=(196, 212, 238), width=max(3, int(7 * s)))
+            for q, h in ((-205, 34), (-120, 22), (-30, 40), (52, 24), (140, 38), (208, 20)):
+                d.polygon([(x + (q - 7) * s, y - 400 * s), (x + (q + 7) * s, y - 400 * s), (x + q * s, y - (400 - h) * s)], fill=(214, 236, 250))
+        if p.get("drip"):  # melted snow drips from the edge of the roof
+            for i, q in enumerate((-216, -128, -36, 44, 128, 212)):
+                ph = (t * .8 + i * .37) % 1
+                b = y - 398 * s + ph * ph * 380 * s
+                d.rectangle([x + (q - 4) * s, b, x + (q + 4) * s, b + 16 * s], fill=(90, 170, 240))
         for sx in p.get("pots", []):
             a = x + sx * 120 * s
             d.rectangle([a - 26 * s, y - 40 * s, a + 26 * s, y], fill=(190, 100, 66))
@@ -1611,6 +1639,29 @@ def prop(d, p, t, local, dur):
                     a, b = sorted((x, x + cx * 112))
                     d.rectangle([a - 16, yy, b + 16, yy + 16], fill=(222, 170, 112) if front else (146, 104, 74))
         d.rectangle([x - 130, y - h - 4, x + 130, y - h + 18], fill=(222, 170, 112))
+    elif k == "volcano":  # y = ground, s = size, missing = dashed outline, smoke = False without smoke
+        s = p.get("s", 1)
+        rim = [(-92, -520), (-60, -494), (-24, -512), (14, -490), (52, -512), (92, -520)]
+        out = [(-330, 0), (-262, -120), (-190, -280), (-130, -430)] + rim + [(130, -430), (190, -280), (262, -120), (330, 0)]
+        P = lambda q: [(x + a * s, y + b * s) for a, b in q]
+        if p.get("smoke", True):
+            for i in range(7):
+                ph = (t * .22 + i / 7) % 1
+                r = (26 + 52 * ph) * s
+                cx, cy = x + math.sin(i * 2.4) * 50 * s * ph + 90 * s * ph, y - (535 + 130 * ph) * s
+                c = int(120 + 70 * ph)
+                d.rectangle([cx - r, cy - r, cx + r, cy + r], fill=(c, c - 8, c + 4))
+        if p.get("missing"):
+            dashed(d, P(out), width=11, dash=30)
+        else:
+            d.polygon(P(out), fill=(112, 78, 78))
+            d.polygon(P([(14, -490), (52, -512), (92, -520), (130, -430), (190, -280), (262, -120), (330, 0), (120, 0), (60, -220)]), fill=(92, 62, 66))
+            d.polygon(P([(-92, -520), (-60, -494), (-24, -512), (14, -490), (52, -512), (92, -520), (104, -490), (70, -440), (66, -300), (34, -290), (28, -410), (4, -420), (-4, -200), (-44, -190),
+                         (-46, -400), (-76, -430), (-86, -350), (-112, -350), (-108, -490)]), fill=(246, 110, 40))
+            for i in range(4):  # lava that glows on its way down
+                ph = (t * .35 + i / 4) % 1
+                b = y - (440 - 230 * ph) * s
+                d.rectangle([x - 34 * s, b, x - 14 * s, b + 22 * s], fill=(255, 210, 70))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
