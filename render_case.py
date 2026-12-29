@@ -409,6 +409,17 @@ def background(bg, seed=3):
             d.rectangle([0, 1240, W, 1258], fill=(166, 170, 184))
             for a in range(0, W, 216):
                 d.rectangle([a, 1258, a + 6, H], fill=(102, 106, 122))
+        elif bg == "gym":  # sports hall: cream wall with a blue stripe, basketball hoop, wooden floor from y 760
+            d.rectangle([0, 0, W, 760], fill=(236, 226, 200))
+            for i in range(4):
+                d.rectangle([60 + i * 250, 60, 270 + i * 250, 190], fill=(176, 220, 240), outline=(150, 140, 120), width=8)
+            d.rectangle([0, 560, W, 760], fill=(74, 128, 176))
+            d.rectangle([0, 548, W, 562], fill=(250, 250, 250))
+            d.rectangle([0, 744, W, 762], fill=(120, 84, 56))
+            d.rectangle([0, 762, W, H], fill=(214, 160, 98))
+            for i in range(-16, 17):  # boards run away from the camera
+                d.line([W / 2 + i * 62, 762, W / 2 + i * 190, H], fill=(200, 146, 86), width=4)
+            d.rectangle([0, 1000, W, 1010], fill=(236, 214, 176))
         elif bg in ("zoo", "zoo_yard"):  # zoo: wooden fence and round trees; zoo_yard = wide sandy ground from y 620 for things that lie on it
             g = 1240 if bg == "zoo" else 620
             ys = np.clip(np.linspace(0, H / g, H), 0, 1)[:, None, None]
@@ -815,6 +826,81 @@ def lifted_goat(d, p, x, t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     deputy_goat(ImageDraw.Draw(lay), x, t, p.get("chew", False), p.get("still", False))
     d._image.paste(lay, (0, -int(p["lift"])), lay)
+
+
+FRIDGE = [(232, 96, 88), (250, 206, 90), (120, 196, 150), (244, 244, 246), (112, 176, 232), (244, 156, 80), (164, 128, 212), (244, 160, 190)]
+_falls = {}
+
+
+def _fridge_poly(px, w, h, side, a):
+    """corners of a box that is tipped a radians over its lower corner px, side -1 falls to the left, 1 to the right; y up"""
+    c, s = math.cos(a), math.sin(a)
+    return [(px + side * (-u * c + v * s), u * s + v * c) for u, v in ((0, 0), (w, 0), (w, h), (0, h))]
+
+
+def _overlap(p, q):
+    """separating axis test for two convex shapes"""
+    for a in (p, q):
+        for i in range(4):
+            nx, ny = a[i][1] - a[i - 1][1], a[i - 1][0] - a[i][0]
+            pp, qq = [u * nx + v * ny for u, v in p], [u * nx + v * ny for u, v in q]
+            if max(pp) <= min(qq) + 1e-6 or max(qq) <= min(pp) + 1e-6:
+                return False
+    return True
+
+
+def fridge_angles(n, split, w, h, pitch):
+    """end angles: the first `split` fell to the left, the others to the right, every one leans on the next, the last one lies flat"""
+    key = (n, split, w, h, pitch)
+    if key not in _falls:
+        out = [math.pi / 2] * n
+        for side, order in ((-1, range(1, split)), (1, range(n - 2, split - 1, -1))):
+            for i in order:
+                piv = lambda j: j * pitch + (w if side > 0 else 0)
+                other = _fridge_poly(piv(i + side), w, h, side, out[i + side])
+                a = 0
+                while a < math.pi / 2 and not _overlap(_fridge_poly(piv(i), w, h, side, a), other):
+                    a += .01
+                out[i] = a
+        _falls[key] = out
+    return _falls[key]
+
+
+def fridges(d, p, x, y, local):
+    """a row of fridges as dominoes, x = left edge of the first, y = ground"""
+    n, w, h, pitch = p.get("n", 8), p.get("w", 62), p.get("h", 170), p.get("pitch", 88)
+    split, first = p.get("split"), p.get("first", 0)
+    ends = fridge_angles(n, split, w, h, pitch) if split is not None else [0] * n
+    k = w / 62
+    order = list(range(n)) if split is None else list(range(split)) + list(range(n - 1, split - 1, -1))
+    for i in order:
+        a, side = ends[i], -1 if split is not None and i < split else 1
+        if p.get("fall_at") is not None:  # they fall now, one after the other, starting at the split
+            far = split - 1 - i if side < 0 else i - split
+            q = min(1, max(0, (local - p["fall_at"] - far * .16) / .4))
+            a *= q * q
+        px = x + i * pitch + (w if side > 0 else 0)
+        c, s = math.cos(a), math.sin(a)
+        at = lambda u, v: (px + side * (-u * c + v * s), y - (u * s + v * c))
+        box = lambda u0, v0, u1, v1, col, **kw: d.polygon([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)], fill=col, **kw)
+        col = FRIDGE[(i + first) % len(FRIDGE)]
+        dk = tuple(max(0, v - 46) for v in col)
+        b = 4 * k
+        box(0, 0, w, h, INK)
+        box(b, b * 1.6, w - b, h * .62 - b / 2, col)
+        box(b, h * .62 + b / 2, w - b, h - b, col)
+        box(b, b, w - b, b * 2.6, dk)
+        g = (lambda u: u) if side > 0 else (lambda u: w - u)  # the handle is on the left side of every fridge
+        for v0, v1 in ((h * .36, h * .56), (h * .68, h * .82)):
+            box(g(w - 9 * k), v0, g(w - 17 * k), v1, (70, 74, 96))
+        if p.get("phone") == i:
+            sprite(d, x + i * pitch + w / 2, y - h - 22 * k, "telephone", max(4, int(5 * k)))
+    for q in p.get("marks", []):  # cross on the floor under gap number q[0] (0 = left of the first), colour, line down to y q[2]
+        mx = x + q[0] * pitch - (pitch - w) / 2
+        for sx in (-1, 1):
+            d.line([mx - sx * 20, y + 26, mx + sx * 20, y + 58], fill=INK, width=17)
+        for sx in (-1, 1):
+            d.line([mx - sx * 19, y + 27, mx + sx * 19, y + 57], fill=tuple(q[1]), width=10)
 
 
 def zebra(d, x, y, s, t, bare=False):
@@ -2122,6 +2208,8 @@ def prop(d, p, t, local, dur):
             d.rectangle([x - 22 * s, y - (92 - i * 15) * s, x + 22 * s, y - (84 - i * 15) * s], fill=(110, 116, 140))
         d.rectangle([x - 70 * s, y - 116 * s, x + 70 * s, y - 98 * s], fill=(60, 64, 86))
         d.ellipse([x - 34 * s, y - 24 * s, x + 34 * s, y + 2 * s], fill=(40, 40, 60))
+    elif k == "fridges":
+        fridges(d, p, x, y, local)
     elif k == "car":  # small car that looks to the left, y = ground, s = size, color
         s = p.get("s", 1)
         c = tuple(p.get("color", (240, 120, 70)))
@@ -2364,6 +2452,11 @@ def build_audio(case, voices, sr, starts, vdurs, total):
         for j in range(s.get("countdown", 0)):
             add(pluck(880, sr, int(.12 * sr), .2), st + vdurs[i] + j)
             add(pluck(660, sr, int(.1 * sr), .1), st + vdurs[i] + j + .5)
+        for j, at in enumerate(s.get("thud", [])):  # something heavy falls over
+            m = int(.22 * sr)
+            tt = np.arange(m) / sr
+            noise = np.random.RandomState(j).randn(m) * np.exp(-tt * 70) * .1
+            add((np.sin(2 * np.pi * (82 + 5 * (j % 3)) * tt) * np.exp(-tt * 18) * .32 + noise).astype(np.float32), st + at)
         if s.get("ring") is not None:  # old telephone, rings twice from this second on
             m = int(.42 * sr)
             tt = np.arange(m) / sr
