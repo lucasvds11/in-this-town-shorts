@@ -490,6 +490,54 @@ def background(bg, seed=3):
             d.rectangle([0, 1240, W, H], fill=(112, 84, 68))
             for i in range(6):
                 d.rectangle([0, 1240 + i * 120, W, 1248 + i * 120], fill=(92, 68, 58))
+        elif bg == "valley":  # railway valley: pale sky, blue peaks with snow, dark firs, gravel from y 1240
+            ys = np.clip(np.linspace(0, H / 1240, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((120, 196, 208)) * (1 - ys) + np.array((246, 236, 200)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            for cx, top, c in ((180, 620, (116, 140, 178)), (900, 560, (116, 140, 178)), (540, 720, (92, 118, 160))):
+                for i in range((1240 - top) // 28):
+                    b = top + i * 28
+                    d.rectangle([cx - 24 * (i + 1), b, cx + 24 * (i + 1), 1240], fill=c)
+                for i in range(5):
+                    d.rectangle([cx - 24 * (i + 1), top + i * 28, cx + 24 * (i + 1), top + i * 28 + 28], fill=(246, 248, 255))
+            rnd = random.Random(seed)
+            for a in range(-10, W + 60, 62):
+                b = rnd.randint(1000, 1070)
+                for i in range(4):
+                    d.rectangle([a - 14 - 10 * i, b + i * 42, a + 14 + 10 * i, 1240], fill=((38, 96, 88), (46, 110, 98))[a // 62 % 2])
+            d.rectangle([0, 1240, W, H], fill=(148, 134, 126))
+            d.rectangle([0, 1240, W, 1254], fill=(104, 168, 100))
+            for _ in range(120):
+                a, b = rnd.randint(0, W), rnd.randint(1270, H)
+                d.rectangle([a, b, a + rnd.randint(8, 22), b + 9], fill=rnd.choice(((124, 112, 108), (170, 156, 146))))
+        elif bg == "cliff":  # steep rock wall with moss, gravel from y 1240, for tunnels
+            d.rectangle([0, 0, W, 1240], fill=(126, 116, 140))
+            rnd = random.Random(seed)
+            for _ in range(150):
+                a, b = rnd.randint(-60, W), rnd.randint(0, 1200)
+                d.rectangle([a, b, a + rnd.randint(50, 170), b + rnd.randint(16, 52)], fill=rnd.choice(((114, 104, 130), (138, 128, 152), (120, 110, 134))))
+            for _ in range(14):
+                a, b = rnd.randint(-40, W), rnd.randint(330, 1190)
+                d.rectangle([a, b, a + rnd.randint(40, 110), b + 14], fill=(96, 156, 104))
+            d.rectangle([0, 1240, W, H], fill=(148, 134, 126))
+            d.rectangle([0, 1240, W, 1254], fill=(104, 168, 100))
+            for _ in range(120):
+                a, b = rnd.randint(0, W), rnd.randint(1270, H)
+                d.rectangle([a, b, a + rnd.randint(8, 22), b + 9], fill=rnd.choice(((124, 112, 108), (170, 156, 146))))
+        elif bg == "station":  # platform: tiled wall, roof beam, yellow line at the edge
+            d.rectangle([0, 0, W, 1240], fill=(236, 230, 212))
+            for b in range(0, 1240, 62):
+                for a in range(-60, W, 124):
+                    q = a + (62 if b // 62 % 2 else 0)
+                    d.rectangle([q, b, q + 118, b + 56], fill=(246, 242, 228))
+            d.rectangle([0, 960, W, 1240], fill=(66, 132, 122))
+            d.rectangle([0, 950, W, 968], fill=(40, 92, 88))
+            d.rectangle([0, 0, W, 330], fill=(40, 92, 88))
+            for a in range(0, W, 90):
+                d.rectangle([a, 330, a + 44, 366], fill=(40, 92, 88))
+            d.rectangle([0, 1240, W, H], fill=(128, 128, 142))
+            d.rectangle([0, 1330, W, 1356], fill=(240, 196, 60))
+            d.rectangle([0, 1356, W, H], fill=(100, 100, 116))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1186,6 +1234,137 @@ def clockwork(d, p, t, local):
         marks.append((x, y, r + 30, way, (255, 255, 255) if on else (240, 70, 60), 14))
     for m in marks:
         turn_arrow(d, *m)
+
+
+def rail_car(d, x, y, s, t=0, dash=False, dining=False):
+    """one railway car, x = left edge, y = top of the rail, 250 * s wide, all cars look the same; dining = tables behind the windows"""
+    if dash:
+        q = [(x, y - 172 * s), (x + 250 * s, y - 172 * s), (x + 250 * s, y - 22 * s), (x, y - 22 * s), (x, y - 172 * s)]
+        dashed(d, q, width=max(3, int(8 * s)), dash=max(8, int(22 * s)))
+        return
+    o = max(2, int(5 * s))
+    d.rectangle([x + 8 * s, y - 178 * s, x + 242 * s, y - 150 * s], fill=(96, 74, 90), outline=INK, width=o)
+    d.rectangle([x, y - 160 * s, x + 250 * s, y - 26 * s], fill=(240, 150, 60), outline=INK, width=o)
+    d.rectangle([x + o, y - 62 * s, x + 250 * s - o, y - 44 * s], fill=(252, 232, 190))
+    for i in range(3):
+        a = x + (24 + 72 * i) * s
+        d.rectangle([a, y - 138 * s, a + 56 * s, y - 78 * s], fill=(255, 236, 170) if dining else (156, 220, 236), outline=INK, width=o)
+        if dining:
+            d.rectangle([a + 8 * s, y - 100 * s, a + 48 * s, y - 92 * s], fill=(250, 250, 250))
+            d.rectangle([a + 22 * s, y - 92 * s, a + 34 * s, y - 82 * s], fill=(150, 98, 60))
+            d.rectangle([a + 20 * s, y - 118 * s, a + 36 * s, y - 102 * s], fill=(214, 54, 54))
+    for a in (56, 194):
+        _wheel(d, x + a * s, y - 24 * s, 24 * s, t)
+
+
+def _wheel(d, x, y, r, t):
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(50, 48, 66), outline=INK, width=2)
+    a, b = math.cos(t * 5) * r * .62, math.sin(t * 5) * r * .62
+    for p, q in ((a, b), (-b, a)):
+        d.line([x - p, y - q, x + p, y + q], fill=(190, 194, 210), width=max(2, int(r * .22)))
+
+
+def train(d, p, x, y, t):
+    """x = nose of the engine, y = top of the rail, s, cars, gap = index of a stolen car (0 is next to the engine), run = wheels turn"""
+    s, w = p.get("s", 1), t if p.get("run") else 0
+    o = max(2, int(5 * s))
+    step = 266 * s
+    a = x - 300 * s
+    n = p.get("cars", 5)
+    d.rectangle([a - n * step + 10 * s, y - 44 * s, x - 40 * s, y - 34 * s], fill=INK) if p.get("gap") is None else None
+    for i in range(n):
+        rail_car(d, a - (i + 1) * step, y, s, w, dash=p.get("gap") == i)
+    green, dark = (52, 128, 96), (34, 92, 72)
+    if p.get("run"):
+        for i in range(4):
+            q = (t * 1.4 + i / 4) % 1
+            r = (16 + 40 * q) * s
+            d.ellipse([a + (226 - 190 * q) * s - r, y - (226 + 120 * q) * s - r, a + (226 - 190 * q) * s + r, y - (226 + 120 * q) * s + r], fill=(250, 250, 252))
+    d.rectangle([a, y - 200 * s, a + 112 * s, y - 26 * s], fill=green, outline=INK, width=o)
+    d.rectangle([a - 10 * s, y - 216 * s, a + 122 * s, y - 194 * s], fill=dark, outline=INK, width=o)
+    d.rectangle([a + 26 * s, y - 172 * s, a + 88 * s, y - 112 * s], fill=(156, 220, 236), outline=INK, width=o)
+    d.rectangle([a + 110 * s, y - 136 * s, a + 272 * s, y - 44 * s], fill=green, outline=INK, width=o)
+    for b in (150, 200):
+        d.rectangle([a + b * s, y - 134 * s, a + (b + 10) * s, y - 46 * s], fill=YELLOW)
+    d.rectangle([a + 212 * s, y - 196 * s, a + 244 * s, y - 134 * s], fill=dark, outline=INK, width=o)
+    d.rectangle([a + 204 * s, y - 214 * s, a + 252 * s, y - 190 * s], fill=dark, outline=INK, width=o)
+    d.rectangle([a + 268 * s, y - 116 * s, a + 286 * s, y - 84 * s], fill=YELLOW, outline=INK, width=o)
+    d.polygon([(a + 262 * s, y - 46 * s), (a + 300 * s, y - 4 * s), (a + 240 * s, y - 4 * s)], fill=(214, 54, 54))
+    for b, r in ((50, 34), (134, 26), (206, 26)):
+        _wheel(d, a + b * s, y - r * s, r * s, w)
+
+
+def tunnel(d, p, x, y, t):
+    """railway tunnel from the front, x = centre, y = ground, s, num, bats, phone (hangs between the bats), home = somebody lives in it"""
+    s = p.get("s", 1)
+    for q, c in ((1, (196, 188, 196)), (.84, (24, 20, 38))):
+        r = 230 * s * q
+        d.ellipse([x - r, y - 330 * s - r, x + r, y - 330 * s + r], fill=c, outline=INK, width=max(3, int(6 * s)))
+        d.rectangle([x - r, y - 330 * s, x + r, y], fill=c)
+        for a in (x - r, x + r):
+            d.line([a, y - 330 * s, a, y], fill=INK, width=max(3, int(6 * s)))
+    for i in range(5):
+        for sx in (-1, 1):
+            b = y - 66 * s * (i + 1)
+            d.line([x + sx * 230 * s, b, x + sx * 194 * s, b], fill=INK, width=max(2, int(4 * s)))
+    if not p.get("home"):
+        for i in range(5):
+            b, k = y - 8 * s - i * 30 * s, 150 - 25 * i
+            d.rectangle([x - k * s, b - 10 * s, x + k * s, b], fill=(96, 72, 62))
+        for sx in (-1, 1):
+            d.line([x + sx * 104 * s, y, x + sx * 16 * s, y - 150 * s], fill=(170, 174, 194), width=max(3, int(10 * s)))
+    else:
+        d.rectangle([x - 3 * s, y - 520 * s, x + 3 * s, y - 440 * s], fill=(170, 174, 194))
+        d.polygon([(x - 26 * s, y - 440 * s), (x + 26 * s, y - 440 * s), (x + 56 * s, y - 396 * s), (x - 56 * s, y - 396 * s)], fill=(240, 120, 130))
+        d.rectangle([x - 22 * s, y - 396 * s, x + 22 * s, y - 382 * s], fill=(255, 240, 170))
+        d.rectangle([x - 150 * s, y - 26 * s, x + 150 * s, y], fill=(178, 70, 86))
+        for a in range(-140, 150, 40):
+            d.rectangle([x + a * s, y - 26 * s, x + (a + 14) * s, y], fill=(246, 210, 150))
+    for i, (a, b) in enumerate(((-112, 470), (-54, 500), (62, 502), (116, 464))):
+        by = y - b * s
+        if p.get("phone") and i == 2:  # upside down like the bats
+            sprite(d, x + a * s, by + 32 * s, SPRITES["telephone"][::-1], 6 * s)
+        elif p.get("bats"):
+            sprite(d, x + a * s, by + 34 * s, ["..V.V..", ".VVVVV.", "VVvvvVV", "VVvvvVV", "VVvvvVV", ".VYvYV.", "..vvv..", "..v.v.."], 8 * s, {"V": (112, 88, 150), "v": (150, 122, 186)})
+    if p.get("num"):
+        q = 54 * s
+        cy = y - 610 * s
+        d.rectangle([x - q, cy - q, x + q, cy + q], fill=(250, 250, 250), outline=INK, width=max(3, int(8 * s)))
+        d.text((x, cy), str(p["num"]), font=font(int(84 * s)), fill=INK, anchor="mm")
+
+
+def tunnel_side(d, p, y):
+    """rock at the left with the end of a tunnel seen from the side, x = right edge of the rock, y = rail; the track runs to the right"""
+    e = p.get("x", .25) * W
+    rnd = random.Random(5)
+    d.rectangle([0, 0, e, y + 14], fill=(126, 116, 140))
+    for _ in range(90):
+        a, b = rnd.randint(-40, int(e)), rnd.randint(500, int(y))
+        d.rectangle([a, b, min(e, a + rnd.randint(30, 90)), min(y + 14, b + rnd.randint(10, 30))], fill=rnd.choice(((114, 104, 130), (138, 128, 152))))
+    d.rectangle([e - 34, y - 122, e + 16, y + 14], fill=(24, 20, 38), outline=INK, width=4)
+    d.rectangle([e - 44, y - 146, e + 22, y - 112], fill=(196, 188, 196), outline=INK, width=4)
+    for a in range(int(e), W, 34):
+        d.rectangle([a, y + 6, a + 18, y + 18], fill=(96, 72, 62))
+    d.rectangle([e, y, W, y + 7], fill=(80, 82, 104))
+
+
+def viaduct(d, y):
+    """stone railway bridge across the whole picture, y = top of the rail"""
+    d.rectangle([0, y + 8, W, 1330], fill=(196, 170, 150))
+    for j, b in enumerate(range(int(y) + 50, 1330, 40)):
+        d.line([0, b, W, b], fill=(168, 142, 126), width=4)
+        for a in range(-60 + 45 * (j % 2), W, 90):
+            d.line([a, b, a, b + 40], fill=(168, 142, 126), width=4)
+    back = background("valley")
+    m = Image.new("L", (W, H), 0)
+    md = ImageDraw.Draw(m)
+    for c in (0, 360, 720, 1080):
+        md.ellipse([c - 130, y + 90, c + 130, y + 350], fill=255)
+        md.rectangle([c - 130, y + 220, c + 130, 1330], fill=255)
+        d.ellipse([c - 144, y + 76, c + 144, y + 364], fill=(150, 124, 112))
+    d._image.paste(back, (0, 0), m)
+    d.rectangle([0, y + 8, W, y + 44], fill=(150, 124, 112))
+    d.rectangle([0, y, W, y + 10], fill=(80, 82, 104))
 
 
 def ufo(d, x, y, s, t, dash=False, pilot=None, cup=False):
@@ -2588,6 +2767,16 @@ def prop(d, p, t, local, dur):
         if not p.get("missing"):
             for a in range(int(x - 330), int(x + 331), 120):
                 d.polygon([(a - 30, y + 24), (a + 30, y + 24), (a + 44, y + 330), (a - 44, y + 330)], fill=(240, 240, 244))
+    elif k == "train":  # steam engine that looks right and its cars, x = nose, y = top of the rail, go = pixels a second to the right
+        train(d, p, x + p.get("go", 0) * local, y, t)
+    elif k == "rail_car":  # single car, x = centre, y = top of the rail, s, dining
+        rail_car(d, x - 125 * p.get("s", 1), y, p.get("s", 1), 0, p.get("dash", False), p.get("dining", False))
+    elif k == "tunnel":
+        tunnel(d, p, x, y, t)
+    elif k == "tunnel_side":
+        tunnel_side(d, p, y)
+    elif k == "viaduct":
+        viaduct(d, y)
     elif k == "clockwork":
         clockwork(d, p, t, local)
     elif k == "gear":  # single gear, y = centre, r (multiple of 5), spin, turn = angle
