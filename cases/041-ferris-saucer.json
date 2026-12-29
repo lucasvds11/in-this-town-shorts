@@ -1,0 +1,622 @@
+{
+ "case": 41,
+ "slug": "ferris-saucer",
+ "title": "An alien parked his UFO at the funfair for five minutes. Big mistake",
+ "description": "UFO hunter, warden or tea lady? Who did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The saucer was parked above the Ferris wheel, so only the cabin at the top could reach it. After the theft the wheel made exactly half a turn and has been stuck since, because Deputy Goat ate the power cable, and nobody got off. Half a turn swaps top and bottom, in both directions. So the thief is now at the very bottom: the tea lady. The UFO hunter has the obvious motive and is at the top now, but at the time of the theft he was at the bottom. The warden is at the left now, so he was at the right. Opposite cabins have the same colour, so the colours in the earlier scenes give nothing away. Red telephone: in the purple cabin at the lower right of the wheel (countdown scene), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole a flying saucer.",
+   "bg": "fair",
+   "shake": true,
+   "props": [
+    {
+     "t": "ufo",
+     "x": 0.5,
+     "y": 640,
+     "s": 1.3,
+     "dash": true
+    }
+   ],
+   "chars": [
+    {
+     "skin": [
+      126,
+      204,
+      120
+     ],
+     "alien": true,
+     "color": [
+      90,
+      80,
+      150
+     ],
+     "pants": [
+      70,
+      62,
+      124
+     ],
+     "hair": [
+      126,
+      204,
+      120
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       250
+      ],
+      [
+       240,
+       240,
+       250
+      ]
+     ],
+     "x": 0.5,
+     "scale": 1.6,
+     "emote": "shock"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "I parked it above the Ferris wheel. Five minutes!",
+   "voice": "bm_lewis",
+   "bg": "fair",
+   "props": [
+    {
+     "t": "ferris",
+     "x": 0.68,
+     "y": 900,
+     "r": 235,
+     "w": 116
+    },
+    {
+     "t": "ufo",
+     "x": 0.68,
+     "y": 520,
+     "s": 0.62
+    }
+   ],
+   "chars": [
+    {
+     "skin": [
+      126,
+      204,
+      120
+     ],
+     "alien": true,
+     "color": [
+      90,
+      80,
+      150
+     ],
+     "pants": [
+      70,
+      62,
+      124
+     ],
+     "hair": [
+      126,
+      204,
+      120
+     ],
+     "shoes": [
+      [
+       240,
+       240,
+       250
+      ],
+      [
+       240,
+       240,
+       250
+      ]
+     ],
+     "tag": "ALIEN",
+     "tag_size": 40,
+     "x": 0.2,
+     "scale": 1.5,
+     "emote": "talk",
+     "look": 1
+    }
+   ]
+  },
+  {
+   "text": "Only the top cabin could reach it.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "fair_sky",
+   "props": [
+    {
+     "t": "ferris",
+     "x": 0.5,
+     "y": 1630,
+     "r": 770,
+     "w": 300,
+     "ground": 1950,
+     "load": {
+      "0": {
+       "mark": "?"
+      }
+     }
+    },
+    {
+     "t": "ufo",
+     "x": 0.5,
+     "y": 590,
+     "s": 1.1
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "After the theft: half a turn. Then Deputy Goat ate the cable.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "fair",
+   "props": [
+    {
+     "t": "ferris",
+     "x": 0.6,
+     "y": 760,
+     "r": 290,
+     "w": 140,
+     "turn": -0.5,
+     "by": 0.5,
+     "at": 0.5,
+     "time": 1.5
+    },
+    {
+     "t": "cable",
+     "x": 0.335,
+     "y": 1205
+    },
+    {
+     "t": "deputy",
+     "x": 0.2,
+     "chew": true
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "I hunt aliens. I missed it.",
+   "voice": "am_puck",
+   "bg": "fair_sky",
+   "props": [
+    {
+     "t": "cabin",
+     "x": 0.5,
+     "y": 850,
+     "w": 660,
+     "color": 0,
+     "name": "HUNTER",
+     "rider": {
+      "hat": "foil",
+      "color": [
+       96,
+       120,
+       84
+      ],
+      "hair": [
+       150,
+       84,
+       50
+      ],
+      "beard": [
+       150,
+       84,
+       50
+      ],
+      "emote": "talk"
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.67,
+     "y": 905,
+     "px": 13,
+     "pal": {
+      "M": [
+       70,
+       74,
+       100
+      ]
+     },
+     "grid": [
+      "MM..MM",
+      "MM..MM",
+      "MMMMMM",
+      "MMMMMM",
+      "CC..CC"
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "I only gave it a parking ticket.",
+   "voice": "bm_fable",
+   "bg": "fair_sky",
+   "props": [
+    {
+     "t": "cabin",
+     "x": 0.5,
+     "y": 850,
+     "w": 660,
+     "color": 2,
+     "name": "WARDEN",
+     "rider": {
+      "hat": "guard",
+      "color": [
+       240,
+       214,
+       60
+      ],
+      "hair": [
+       40,
+       36,
+       44
+      ],
+      "mustache": true,
+      "emote": "talk"
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.33,
+     "y": 890,
+     "px": 15,
+     "grid": [
+      "WWWWW",
+      "WSSSW",
+      "WWWWW",
+      "WSSWW",
+      "WWWWW",
+      "WRRRW"
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "I just came to drink my tea.",
+   "voice": "bf_lily",
+   "bg": "fair_sky",
+   "props": [
+    {
+     "t": "cabin",
+     "x": 0.5,
+     "y": 850,
+     "w": 660,
+     "color": 0,
+     "name": "TEA LADY",
+     "rider": {
+      "hat": "cozy",
+      "color": [
+       176,
+       130,
+       210
+      ],
+      "hair": [
+       226,
+       226,
+       234
+      ],
+      "glasses": true,
+      "emote": "talk"
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.68,
+     "y": 920,
+     "px": 15,
+     "pal": {
+      "M": [
+       250,
+       246,
+       252
+      ],
+      "Q": [
+       170,
+       100,
+       50
+      ]
+     },
+     "grid": [
+      "QQQQQ..",
+      "MMMMMMM",
+      "MPMPM.M",
+      "MMMMMMM",
+      ".MMM..."
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Nobody got off. Who took the saucer?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "fair",
+   "countdown": 4,
+   "cd_y": 800,
+   "props": [
+    {
+     "t": "ferris",
+     "x": 0.5,
+     "y": 800,
+     "r": 355,
+     "w": 170,
+     "load": {
+      "0": {
+       "rider": {
+        "hat": "foil",
+        "color": [
+         96,
+         120,
+         84
+        ],
+        "hair": [
+         150,
+         84,
+         50
+        ],
+        "beard": [
+         150,
+         84,
+         50
+        ]
+       },
+       "name": "HUNTER"
+      },
+      "4": {
+       "rider": {
+        "hat": "cozy",
+        "color": [
+         176,
+         130,
+         210
+        ],
+        "hair": [
+         226,
+         226,
+         234
+        ],
+        "glasses": true
+       },
+       "name": "TEA LADY"
+      },
+      "6": {
+       "rider": {
+        "hat": "guard",
+        "color": [
+         240,
+         214,
+         60
+        ],
+        "hair": [
+         40,
+         36,
+         44
+        ],
+        "mustache": true
+       },
+       "name": "WARDEN"
+      },
+      "3": {
+       "item": "telephone"
+      }
+     }
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Turn it back. The tea lady was on top.",
+   "bg": "fair",
+   "props": [
+    {
+     "t": "ferris",
+     "x": 0.5,
+     "y": 800,
+     "r": 355,
+     "w": 170,
+     "load": {
+      "0": {
+       "rider": {
+        "hat": "foil",
+        "color": [
+         96,
+         120,
+         84
+        ],
+        "hair": [
+         150,
+         84,
+         50
+        ],
+        "beard": [
+         150,
+         84,
+         50
+        ]
+       },
+       "name": "HUNTER"
+      },
+      "4": {
+       "rider": {
+        "hat": "cozy",
+        "color": [
+         176,
+         130,
+         210
+        ],
+        "hair": [
+         226,
+         226,
+         234
+        ],
+        "glasses": true
+       },
+       "name": "TEA LADY"
+      },
+      "6": {
+       "rider": {
+        "hat": "guard",
+        "color": [
+         240,
+         214,
+         60
+        ],
+        "hair": [
+         40,
+         36,
+         44
+        ],
+        "mustache": true
+       },
+       "name": "WARDEN"
+      },
+      "3": {
+       "item": "telephone"
+      }
+     },
+     "by": -0.5,
+     "at": 0.15,
+     "time": 1.35
+    }
+   ],
+   "chars": [],
+   "circle": {
+    "x": 0.5,
+    "y": 448,
+    "r": 116,
+    "at": 1.55
+   },
+   "hold": 0.7
+  },
+  {
+   "text": "I had a cup. I needed a saucer.",
+   "voice": "bf_lily",
+   "bg": "fair",
+   "props": [
+    {
+     "t": "ufo",
+     "x": 0.7,
+     "y": 1130,
+     "s": 1.0,
+     "cup": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "cozy",
+     "color": [
+      176,
+      130,
+      210
+     ],
+     "hair": [
+      226,
+      226,
+      234
+     ],
+     "glasses": true,
+     "tag": "TEA LADY",
+     "x": 0.24,
+     "scale": 1.75,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.7,
+   "stamp_size": 130,
+   "hold": 0.4
+  },
+  {
+   "text": "A red telephone rode along. In which cabin?",
+   "bg": "fair",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "ufo",
+     "x": 0.3,
+     "y": 660,
+     "s": 0.95,
+     "pilot": {
+      "skin": [
+       126,
+       204,
+       120
+      ],
+      "alien": true,
+      "color": [
+       90,
+       80,
+       150
+      ],
+      "pants": [
+       70,
+       62,
+       124
+      ],
+      "hair": [
+       126,
+       204,
+       120
+      ],
+      "shoes": [
+       [
+        240,
+        240,
+        250
+       ],
+       [
+        240,
+        240,
+        250
+       ]
+      ]
+     }
+    },
+    {
+     "t": "table",
+     "x": 0.3,
+     "w": 420
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.3,
+     "y": 1010,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.6
+  }
+ ]
+}

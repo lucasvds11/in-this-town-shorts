@@ -458,6 +458,25 @@ def background(bg, seed=3):
             for _ in range(46):
                 a, b = rnd.randint(-20, W), rnd.randint(g + 24, H)
                 d.rectangle([a, b, a + rnd.randint(18, 60), b + 7], fill=(210, 180, 124))
+        elif bg in ("fair", "fair_sky"):  # fairground in the evening: string lights and tents; fair_sky = only the sky
+            ys = np.clip(np.linspace(0, H / 1240, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((34, 28, 92)) * (1 - ys) + np.array((214, 104, 138)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            rnd = random.Random(seed)
+            for _ in range(60):
+                a, b = rnd.randint(0, W), rnd.randint(20, 1200 if bg == "fair_sky" else 760)
+                d.rectangle([a, b, a + 5, b + 5], fill=(236, 226, 250))
+            if bg == "fair":
+                for i, a in enumerate((70, 330, 760, 1010)):
+                    c = ((92, 54, 122), (112, 62, 130))
+                    for j in range(6):
+                        d.rectangle([a - 120 + j * 40, 1090, a - 80 + j * 40, 1240], fill=c[j % 2])
+                    d.polygon([(a - 145, 1090), (a, 980 - 30 * (i % 2)), (a + 145, 1090)], fill=(80, 46, 112))
+                for a in range(0, W, 36):
+                    b = 1010 + 40 * math.sin((a % 360) / 360 * math.pi)
+                    d.rectangle([a, b, a + 12, b + 12], fill=((255, 220, 120), (255, 150, 120), (150, 230, 220))[a // 36 % 3])
+                d.rectangle([0, 1240, W, H], fill=(76, 58, 96))
+                d.rectangle([0, 1240, W, 1254], fill=(122, 92, 132))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -569,6 +588,14 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - hw * .54, top - 22 * u, x + hw * .54, top + 20 * u], fill=(160, 165, 185))
         d.rectangle([x - hw * .54, top + 6 * u, x + hw * .54, top + 20 * u], fill=(206, 150, 60))
         d.rectangle([x - 8 * u, top - 42 * u, x + 8 * u, top + 20 * u], fill=(206, 150, 60))
+    elif kind == "foil":  # pointed hat made of kitchen foil
+        for i, w in enumerate((.58, .44, .30, .15)):
+            d.rectangle([x - hw * w, top + 10 * u - (i + 1) * 25 * u, x + hw * w, top + 10 * u - i * 25 * u + 1], fill=((206, 212, 228), (176, 184, 206))[i % 2])
+            d.rectangle([x - hw * w * .6, top - 4 * u - i * 25 * u, x - hw * w * .1, top + 2 * u - i * 25 * u], fill=(244, 248, 255))
+    elif kind == "cozy":  # knitted tea cozy with a pompom
+        for i, (w, c) in enumerate(((.60, (236, 120, 90)), (.56, (250, 236, 206)), (.46, (236, 120, 90)), (.30, (250, 236, 206)))):
+            d.rectangle([x - hw * w, top + 14 * u - (i + 1) * 20 * u, x + hw * w, top + 14 * u - i * 20 * u + 1], fill=c)
+        d.rectangle([x - 15 * u, top - 90 * u, x + 15 * u, top - 64 * u], fill=(90, 170, 170))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -653,7 +680,7 @@ def character(d, c, t, wall=False):
     top = foot - lh - bh
     ht = top - hw
     ah = 30 * s
-    skin = (226, 98, 84) if c.get("burn") else SKIN  # burn = sunburned
+    skin = (226, 98, 84) if c.get("burn") else tuple(c.get("skin", SKIN))  # burn = sunburned
     if c.get("shadow"):  # shadow on the wall behind: "human" or "goat"
         sh = (138, 146, 172)
         ox, oy = 62 * u, -46 * u
@@ -781,6 +808,16 @@ def character(d, c, t, wall=False):
         d.rectangle([cx, ey + 30 * u, cx + 5 * u, top + 24 * u], fill=(226, 170, 20))
     if c.get("shades"):  # the sun's sunglasses on a person
         sunglasses(d, x, ey + 9 * u, u * 1.02)
+    if c.get("alien"):  # big black eyes and two feelers
+        for sx in (-1, 1):
+            a = x + sx * hw * .24 + look
+            q = 3 * u if blink else 20 * u
+            d.ellipse([a - 19 * u, ey + 8 * u - q, a + 19 * u, ey + 8 * u + q], fill=(24, 22, 44))
+            if not blink:
+                d.rectangle([a - 9 * u, ey - 4 * u, a - 1 * u, ey + 4 * u], fill=(250, 250, 255))
+            b = x + sx * hw * .28
+            d.rectangle([b - 4 * u, ht - 44 * u, b + 4 * u, ht], fill=skin)
+            d.rectangle([b - 11 * u, ht - 62 * u, b + 11 * u, ht - 40 * u], fill=YELLOW)
     my = ht + hw * .72
     if c.get("beard"):
         d.rectangle([x - hw * .5, my - 12 * u, x + hw * .5, top + 16 * u], fill=tuple(c["beard"]))
@@ -943,6 +980,108 @@ def leaning_tower(d, x, y, h, lean=1, dash=False):
         for j in ((0,) if i == 0 else (-1, 0, 1)):
             c, r = x + off + j * ww * .29, ww * (.13 if i == 0 else .085)
             d.rectangle([c - r, a + th * .4, c + r, b - ln if i == 0 else b - th * .12], fill=(94, 74, 92))
+
+
+CABINS = [(226, 78, 84), (246, 196, 70), (70, 170, 170), (150, 110, 206)]
+
+
+def cabin(d, x, y, w, col, t, rider=None, item=None, name=None, mark=None):
+    """Ferris wheel cabin, x, y = centre, w = width; a person looks out of the window, or item = sprite name, mark = text in the window"""
+    h, k = w * 1.1, w / 190
+    x0, x1, y0, y1 = x - w / 2, x + w / 2, y - h / 2, y + h / 2
+    sill = y0 + h * .68
+    dk = tuple(int(v * .72) for v in col)
+    d.rectangle([x0 + 8 * k, y0 + h * .1, x1 - 8 * k, y1], fill=(98, 92, 156))
+    if rider:
+        s = .6 * k
+        box = [int(x0 + 8 * k), int(y0 + h * .1), int(x1 - 8 * k), int(sill)]
+        lay = d._image.copy()
+        ld = ImageDraw.Draw(lay)
+        ld._image = lay
+        c = dict(rider)
+        c.update({"x": x / W, "y": sill - 6 * k + 210 * s, "scale": s, "tag": None})
+        character(ld, c, t)
+        d._image.paste(lay.crop(box), box[:2])
+    if item:
+        q = max(3, int(6 * k))
+        sprite(d, x, sill - len(SPRITES[item]) * q / 2, item, q)
+    if mark:
+        d.text((x, (y0 + h * .16 + sill) / 2), mark, font=font(int(84 * k)), fill=YELLOW, anchor="mm")
+    for a in (x0 + 4 * k, x1 - 16 * k):
+        d.rectangle([a, y0 + h * .1, a + 12 * k, sill], fill=dk)
+    d.rectangle([x0, sill, x1, y1], fill=col, outline=INK, width=max(3, int(4 * k)))
+    d.rectangle([x0 - 4 * k, sill - 5 * k, x1 + 4 * k, sill + 5 * k], fill=dk)
+    d.polygon([(x0 - 6 * k, y0 + h * .16), (x0 + 26 * k, y0), (x1 - 26 * k, y0), (x1 + 6 * k, y0 + h * .16)], fill=col, outline=INK)
+    if name:
+        f = font(int(40 * k))
+        while d.textlength(name, font=f) > w - 26 * k:
+            f = font(f.size - 1)
+        tw = d.textlength(name, font=f)
+        cy = (sill + y1) / 2 + 2 * k
+        d.rectangle([x - tw / 2 - 7 * k, cy - 20 * k, x + tw / 2 + 7 * k, cy + 20 * k], fill=(250, 250, 250))
+        d.text((x, cy), name, font=f, fill=INK, anchor="mm")
+
+
+def ferris(d, p, x, y, t, local):
+    """Ferris wheel with 8 cabins that always hang upright, x, y = hub, r = radius, w = cabin width.
+    Cabin 0 is at the top, then clockwise. turn = in full turns, by = turns that follow from second at on, within time seconds"""
+    r, w = p.get("r", 355), p.get("w", 170)
+    q = min(1, max(0, (local - p.get("at", 0)) / p.get("time", 1)))
+    turn = p.get("turn", 0) + p.get("by", 0) * q * q * (3 - 2 * q)
+    k = r / 355
+    g = p.get("ground", 1270)
+    for sx in (-1, 1):
+        d.line([x, y, x + sx * (g - y) * .5, g], fill=(196, 190, 220), width=int(26 * k))
+    pos = [(x + r * math.sin(2 * math.pi * (i / 8 + turn)), y - r * math.cos(2 * math.pi * (i / 8 + turn))) for i in range(8)]
+    for a, b in pos:
+        d.line([x, y, a, b], fill=(150, 140, 186), width=int(9 * k))
+    for v, c in ((r, (244, 236, 250)), (r * .62, (170, 160, 204))):
+        d.ellipse([x - v, y - v, x + v, y + v], outline=c, width=int(12 * k))
+    for i in range(32):
+        a = 2 * math.pi * (i / 32 + turn)
+        b, c, e = x + (r - 6 * k) * math.sin(a), y - (r - 6 * k) * math.cos(a), 7 * k
+        d.rectangle([b - e, c - e, b + e, c + e], fill=(255, 214, 90) if (i + int(t * 3)) % 2 else (240, 130, 110))
+    d.ellipse([x - 40 * k, y - 40 * k, x + 40 * k, y + 40 * k], fill=YELLOW, outline=INK, width=int(6 * k))
+    for i, (a, b) in enumerate(pos):
+        o = p.get("load", {}).get(str(i), {})
+        cabin(d, a, b, w, CABINS[i % 4], t, o.get("rider"), o.get("item"), o.get("name"), o.get("mark"))
+
+
+def ufo(d, x, y, s, t, dash=False, pilot=None, cup=False):
+    """flying saucer, x, y = centre, s = size, pilot = person in the dome, cup = a giant tea cup stands on it instead of the dome"""
+    if dash:
+        pts = [(x + 230 * s * math.cos(a * math.pi / 18), y + 62 * s * math.sin(a * math.pi / 18)) for a in range(36)]
+        dome = [(x + 110 * s * math.cos(a * math.pi / 12), y - 50 * s + 130 * s * math.sin(a * math.pi / 12)) for a in range(12, 25)]
+        for q in (pts, dome):
+            for i in range(0, len(q) - 1, 2):
+                d.line([q[i], q[i + 1]], fill=(255, 255, 255), width=int(11 * s))
+        return
+    if cup:
+        d.ellipse([x + 80 * s, y - 220 * s, x + 200 * s, y - 100 * s], outline=(244, 240, 250), width=int(24 * s))
+        d.polygon([(x - 130 * s, y - 250 * s), (x + 130 * s, y - 250 * s), (x + 84 * s, y - 40 * s), (x - 84 * s, y - 40 * s)], fill=(250, 246, 252))
+        d.rectangle([x - 124 * s, y - 214 * s, x + 122 * s, y - 192 * s], fill=(236, 120, 160))
+        d.ellipse([x - 130 * s, y - 276 * s, x + 130 * s, y - 226 * s], fill=(214, 208, 226))
+        d.ellipse([x - 112 * s, y - 268 * s, x + 112 * s, y - 232 * s], fill=(170, 100, 50))
+        for i in range(3):
+            for j in range(4):
+                a = x + (i - 1) * 60 * s + 12 * s * math.sin(t * 3 + j + i)
+                d.rectangle([a - 7 * s, y - (312 + j * 24) * s, a + 7 * s, y - (296 + j * 24) * s], fill=(236, 226, 244))
+    else:
+        d.ellipse([x - 110 * s, y - 180 * s, x + 110 * s, y + 80 * s], fill=(110, 170, 200))
+        if pilot:
+            lay = d._image.copy()
+            character_at(ImageDraw.Draw(lay), pilot, x, y + 150 * s, .95 * s)
+            box = (int(x - 90 * s), int(y - 172 * s), int(x + 90 * s), int(y))
+            d._image.paste(lay.crop(box), box[:2])
+        d.arc([x - 110 * s, y - 180 * s, x + 110 * s, y + 80 * s], 180, 360, fill=(220, 244, 250), width=int(9 * s))
+        d.rectangle([x - 74 * s, y - 116 * s, x - 62 * s, y - 80 * s], fill=(244, 252, 255))
+    d.ellipse([x - 100 * s, y + 10 * s, x + 100 * s, y + 84 * s], fill=(96, 100, 136))
+    d.ellipse([x - 230 * s, y - 62 * s, x + 230 * s, y + 62 * s], fill=(176, 184, 210), outline=INK, width=max(3, int(5 * s)))
+    d.ellipse([x - 150 * s, y - 56 * s, x + 150 * s, y - 2 * s], fill=(206, 212, 232))
+    for i in range(7):
+        a = math.pi * (i + .5) / 7
+        b, c = x - 196 * s * math.cos(a), y + 4 * s + 34 * s * math.sin(a)
+        d.ellipse([b - 12 * s, c - 11 * s, b + 12 * s, c + 11 * s], fill=((120, 240, 150), (255, 220, 90))[(i + int(t * 4)) % 2])
 
 
 def zebra(d, x, y, s, t, bare=False):
@@ -2272,6 +2411,22 @@ def prop(d, p, t, local, dur):
             d.rectangle([x - 22 * s, y - (92 - i * 15) * s, x + 22 * s, y - (84 - i * 15) * s], fill=(110, 116, 140))
         d.rectangle([x - 70 * s, y - 116 * s, x + 70 * s, y - 98 * s], fill=(60, 64, 86))
         d.ellipse([x - 34 * s, y - 24 * s, x + 34 * s, y + 2 * s], fill=(40, 40, 60))
+    elif k == "ferris":
+        ferris(d, p, x, y, t, local)
+    elif k == "cabin":
+        cabin(d, x, y, p.get("w", 640), CABINS[p.get("color", 0)], t, p.get("rider"), p.get("item"), p.get("name"), p.get("mark"))
+    elif k == "ufo":
+        ufo(d, x, y + 10 * math.sin(t * 2.4), p.get("s", 1), t, p.get("dash", False), p.get("pilot"), p.get("cup", False))
+    elif k == "cable":  # bitten power cable with sparks, x, y = the gap, length to the left and the right edge
+        for a, b in ((0, x - 46), (x + 46, W)):
+            d.rectangle([a, y - 9, b, y + 9], fill=(30, 28, 44))
+        for sx in (-1, 1):
+            for j in (-8, 4):
+                d.rectangle([min(x + sx * 46, x + sx * 26), y + j, max(x + sx * 46, x + sx * 26), y + j + 5], fill=(240, 150, 60))
+        rnd = random.Random(int(t * 12))
+        for _ in range(7):
+            a, b = x + rnd.randint(-34, 34), y + rnd.randint(-46, 20)
+            d.rectangle([a - 6, b - 6, a + 6, b + 6], fill=rnd.choice((YELLOW, (255, 255, 255), (150, 220, 255))))
     elif k == "fridges":
         fridges(d, p, x, y, local)
     elif k == "car":  # small car that looks to the left, y = ground, s = size, color
