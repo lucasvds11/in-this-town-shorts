@@ -477,6 +477,19 @@ def background(bg, seed=3):
                     d.rectangle([a, b, a + 12, b + 12], fill=((255, 220, 120), (255, 150, 120), (150, 230, 220))[a // 36 % 3])
                 d.rectangle([0, 1240, W, H], fill=(76, 58, 96))
                 d.rectangle([0, 1240, W, 1254], fill=(122, 92, 132))
+        elif bg == "tower":  # attic of the clock tower: wooden planks, two windows with slats, beams
+            d.rectangle([0, 0, W, 1240], fill=(66, 78, 92))
+            rnd = random.Random(seed)
+            for i in range(12):
+                c = rnd.choice(((62, 74, 88), (70, 82, 98), (58, 70, 84)))
+                d.rectangle([i * 90, 0, i * 90 + 84, 1240], fill=c)
+            for a in (0, W - 34):
+                d.rectangle([a, 0, a + 34, 1240], fill=(96, 72, 62))
+            d.rectangle([0, 322, W, 352], fill=(96, 72, 62))
+            d.rectangle([0, 1180, W, 1240], fill=(82, 62, 56))
+            d.rectangle([0, 1240, W, H], fill=(112, 84, 68))
+            for i in range(6):
+                d.rectangle([0, 1240 + i * 120, W, 1248 + i * 120], fill=(92, 68, 58))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -596,6 +609,16 @@ def hat(d, kind, x, ht, hw, u):
         for i, (w, c) in enumerate(((.60, (236, 120, 90)), (.56, (250, 236, 206)), (.46, (236, 120, 90)), (.30, (250, 236, 206)))):
             d.rectangle([x - hw * w, top + 14 * u - (i + 1) * 20 * u, x + hw * w, top + 14 * u - i * 20 * u + 1], fill=c)
         d.rectangle([x - 15 * u, top - 90 * u, x + 15 * u, top - 64 * u], fill=(90, 170, 170))
+    elif kind == "conductor":  # high red cap with a gold band and a black peak
+        d.rectangle([x - hw * .5, top - 58 * u, x + hw * .5, top + 6 * u], fill=(196, 44, 54))
+        d.rectangle([x - hw * .5, top - 20 * u, x + hw * .5, top - 4 * u], fill=(250, 206, 80))
+        d.rectangle([x - hw * .6, top + 2 * u, x + hw * .6, top + 15 * u], fill=(30, 30, 46))
+    elif kind == "nightcap":  # striped, the tip hangs down on the right with a pompom
+        for i, w in enumerate((.54, .5, .42, .32)):
+            d.rectangle([x - hw * w, top + 14 * u - (i + 1) * 20 * u, x + hw * w, top + 14 * u - i * 20 * u + 1], fill=((250, 250, 250), (110, 150, 226))[i % 2])
+        d.rectangle([x + hw * .2, top - 66 * u, x + hw * .72, top - 46 * u], fill=(110, 150, 226))
+        d.rectangle([x + hw * .56, top - 50 * u, x + hw * .78, top + 16 * u], fill=(110, 150, 226))
+        d.rectangle([x + hw * .5, top + 12 * u, x + hw * .84, top + 40 * u], fill=(250, 250, 250))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -1045,6 +1068,124 @@ def ferris(d, p, x, y, t, local):
     for i, (a, b) in enumerate(pos):
         o = p.get("load", {}).get(str(i), {})
         cabin(d, a, b, w, CABINS[i % 4], t, o.get("rider"), o.get("item"), o.get("name"), o.get("mark"))
+
+
+BRASS = (206, 164, 84)
+TURNS = {1: (64, 190, 176), -1: (240, 120, 70)}  # colour of a gear that turns right, left
+
+
+def gear(d, x, y, r, n, a, col=BRASS):
+    """gear with n teeth, r = pitch radius, a = angle of the first tooth, clockwise"""
+    pts = []
+    step = 2 * math.pi / n
+    for i in range(n):
+        for f, q in ((-.34, r - 9), (-.17, r + 8), (.17, r + 8), (.34, r - 9)):
+            b = a + (i + f) * step
+            pts.append((x + q * math.cos(b), y + q * math.sin(b)))
+    d.polygon(pts, fill=col, outline=INK, width=4)
+    dk = tuple(int(v * .78) for v in col)
+    v = r * .72
+    d.ellipse([x - v, y - v, x + v, y + v], fill=dk)
+    for i in range(4):
+        b = a + i * math.pi / 2
+        d.line([x, y, x + v * math.cos(b), y + v * math.sin(b)], fill=col, width=max(8, int(r * .2)))
+    v = r * .2
+    d.ellipse([x - v, y - v, x + v, y + v], fill=INK)
+
+
+def turn_arrow(d, x, y, r, way, col=YELLOW, w=12):
+    """bent arrow over the top, way 1 = to the right (clockwise), -1 = to the left"""
+    for c, e in ((INK, 5), (col, 0)):
+        d.arc([x - r - w / 2 - e, y - r - w / 2 - e, x + r + w / 2 + e, y + r + w / 2 + e], 205, 335, fill=c, width=w + 2 * e)
+        b = math.radians(335 if way > 0 else 205)
+        tx, ty = -math.sin(b) * way, math.cos(b) * way
+        px, py, k = x + r * math.cos(b), y + r * math.sin(b), w * 1.7 + e
+        d.polygon([(px + tx * k * 1.5, py + ty * k * 1.5), (px + math.cos(b) * k, py + math.sin(b) * k), (px - math.cos(b) * k, py - math.sin(b) * k)], fill=c)
+
+
+def clock_face(d, x, y, r, minutes, bite=False):
+    """round clock, minutes = time since twelve, bite = the piece between twelve and one is eaten"""
+    before = d._image.copy() if bite else None
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(250, 244, 226), outline=INK, width=max(4, int(r * .05)))
+    f = font(int(r * .26))
+    for i in range(1, 13):
+        b = math.radians(i * 30 - 90)
+        d.text((x + r * .76 * math.cos(b), y + r * .76 * math.sin(b)), str(i), font=f, fill=INK, anchor="mm")
+    for b, q, w in ((minutes / 720, .44, .1), (minutes / 60, .62, .06)):
+        b = 2 * math.pi * b - math.pi / 2
+        d.line([x, y, x + r * q * math.cos(b), y + r * q * math.sin(b)], fill=INK if q > .5 else (200, 50, 60), width=int(r * w))
+    d.ellipse([x - r * .08, y - r * .08, x + r * .08, y + r * .08], fill=INK)
+    if bite:  # the background shows through again
+        mask = Image.new("L", d._image.size, 0)
+        md = ImageDraw.Draw(mask)
+        for a, q, e in ((-79, .98, .13), (-68, .84, .15), (-60, 1.0, .15), (-70, 1.06, .2)):
+            b = math.radians(a)
+            u, v = x + r * q * math.cos(b), y + r * q * math.sin(b)
+            md.ellipse([u - r * e, v - r * e, u + r * e, v + r * e], fill=255)
+        d._image.paste(before, (0, 0), mask)
+
+
+# clock gear and three chains of gears down to a crank each: [radius of the gears in between], angle of the first ones, crank
+CLOCKWORK = (540, 545, 150)
+CHAINS = [([60, 65, 65], [170, 115], (175, 925, 60)), ([85], [], (540, 925, 60)), ([85, 90], [25], (905, 925, 60))]
+
+
+def clockwork_layout():
+    out = []
+    for radii, angles, crank in CHAINS:
+        g = [CLOCKWORK]
+        for r, a in zip(radii, angles):
+            x, y, q = g[-1]
+            g.append((x + (q + r) * math.cos(math.radians(a)), y + (q + r) * math.sin(math.radians(a)), r))
+        # the last gear touches the one before and the crank gear
+        r, (x0, y0, r0), (x1, y1, r1) = radii[-1], g[-1], crank
+        a, b, c = r0 + r, r1 + r, math.hypot(x1 - x0, y1 - y0)
+        m = (a * a - b * b + c * c) / (2 * c)
+        h = math.sqrt(max(0, a * a - m * m)) * (1 if x1 < 540 else -1)
+        ex, ey = (x1 - x0) / c, (y1 - y0) / c
+        g.append((x0 + m * ex - h * ey, y0 + m * ey + h * ex, r))
+        g.append(crank)
+        out.append(g)
+    return out
+
+
+def clockwork(d, p, t, local):
+    """the tower clock and three cranks. spin = speed of the clock (1 forwards, -1 backwards), arrows = yellow arrows on the cranks and a red one
+    on the clock, light = list of chains (0 left, 1 middle, 2 right) whose gears light up one after the other from second at on"""
+    th = p.get("spin", 0) * local * .8
+    lit = p.get("light", [])
+    at, step = p.get("at", .1), p.get("step", .4)
+    marks = []
+    for c, g in enumerate(clockwork_layout()):
+        n = [round(q[2] / 5) for q in g]
+        ang = [th]
+        for i in range(1, len(g)):
+            f = math.atan2(g[i][1] - g[i - 1][1], g[i][0] - g[i - 1][0])
+            ang.append(f + math.pi - 2 * math.pi / n[i] * (.5 - (f - ang[-1]) * n[i - 1] / (2 * math.pi)))
+        for i in range(len(g) - 1, 0, -1):
+            j = len(g) - 1 - i  # 0 = crank
+            on = c in lit and local >= at + j * step
+            way = 1 if j % 2 == 0 else -1
+            gear(d, *g[i], n[i], ang[i], TURNS[way] if on else BRASS)
+            if on or (j == 0 and p.get("arrows")):
+                marks.append((g[i][0], g[i][1], g[i][2] * (.5 if j else 1.42), way, (255, 255, 255) if on else YELLOW, 10 if j else 12))
+            if j == 0:
+                x, y, r = g[i]
+                b = ang[i] + math.pi / 4
+                hx, hy = x + r * .95 * math.cos(b), y + r * .95 * math.sin(b)
+                d.line([x, y, hx, hy], fill=INK, width=20)
+                d.line([x, y, hx, hy], fill=(190, 196, 214), width=11)
+                d.ellipse([hx - 17, hy - 17, hx + 17, hy + 17], fill=(214, 54, 54), outline=INK, width=4)
+    x, y, r = CLOCKWORK
+    k = max((len(CHAINS[c][0]) + 1 for c in lit), default=0)
+    on = lit and local >= at + k * step
+    way = (1 if k % 2 == 0 else -1) if on else -1
+    gear(d, x, y, r, 30, th, TURNS[way] if on else BRASS)
+    clock_face(d, x, y, r * .84, 120 + th / (2 * math.pi) * 60)
+    if on or p.get("arrows"):
+        marks.append((x, y, r + 30, way, (255, 255, 255) if on else (240, 70, 60), 14))
+    for m in marks:
+        turn_arrow(d, *m)
 
 
 def ufo(d, x, y, s, t, dash=False, pilot=None, cup=False):
@@ -2447,6 +2588,14 @@ def prop(d, p, t, local, dur):
         if not p.get("missing"):
             for a in range(int(x - 330), int(x + 331), 120):
                 d.polygon([(a - 30, y + 24), (a + 30, y + 24), (a + 44, y + 330), (a - 44, y + 330)], fill=(240, 240, 244))
+    elif k == "clockwork":
+        clockwork(d, p, t, local)
+    elif k == "gear":  # single gear, y = centre, r (multiple of 5), spin, turn = angle
+        gear(d, x, y, p.get("r", 200), round(p.get("r", 200) / p.get("tooth", 10)), p.get("turn", 0) + p.get("spin", 0) * t)
+    elif k == "clock":  # big round clock, y = centre, r, from and to = minutes since twelve, within time seconds, bite
+        q = min(1, max(0, (local - p.get("at", 0)) / p.get("time", 1)))
+        m0 = p.get("from", 120)
+        clock_face(d, x, y, p.get("r", 300), m0 + (p.get("to", m0) - m0) * q, p.get("bite", False))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
