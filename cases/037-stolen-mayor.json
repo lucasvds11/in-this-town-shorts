@@ -1,0 +1,751 @@
+{
+ "case": 37,
+ "slug": "stolen-mayor",
+ "title": "The mayor is locked in a safe. Three dirty keys tell you who did it",
+ "description": "Safe seller, bodyguard or drummer? Who did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The thief locked the mayor in the safe and used the own house number as the code. Only the thief touched the keys, with chocolate fingers, and exactly the keys 1, 3 and 8 are dirty. The safe seller lives at 3883: then the 1 would be clean. The drummer lives at 1380: then the 0 would be dirty, but it is clean. Only the bodyguard's 8131 uses exactly 1, 3 and 8, the 1 was pressed twice. The safe seller has the obvious connection (he sells safes), the drummer a motive (the mayor hates her drums). Red telephone: on the ground at the far left in the drummer scene (scene seven), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the mayor.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "bunting",
+     "y": 440
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 800,
+     "px": 40,
+     "grid": [
+      "RRRRRRRRRRRR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR",
+      "RQQQQQQQQQQR"
+     ],
+     "pal": {
+      "Q": [
+       250,
+       236,
+       200
+      ],
+      "R": [
+       190,
+       60,
+       60
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 770,
+     "px": 22,
+     "float": true,
+     "pal": {
+      "K": [
+       44,
+       40,
+       72
+      ]
+     },
+     "grid": [
+      "..KKKKKK..",
+      "..KKKKKK..",
+      "..KKKKKK..",
+      "..RRRRRR..",
+      "KKKKKKKKKK"
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 905,
+     "px": 16,
+     "float": true,
+     "grid": [
+      "..NNN.NNN..",
+      ".NNNNNNNNN.",
+      "NNN.....NNN"
+     ]
+    },
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1010,
+     "w": 420,
+     "base": 1240
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1125,
+     "size": 52,
+     "text": "SPEECH"
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      90,
+      170,
+      120
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "straw",
+     "hair": [
+      120,
+      60,
+      40
+     ],
+     "tag": null,
+     "x": 0.13,
+     "scale": 1.1,
+     "emote": "shock",
+     "look": 1
+    },
+    {
+     "x": 0.87,
+     "scale": 1.1,
+     "emote": "shock",
+     "look": -1,
+     "color": [
+      210,
+      110,
+      70
+     ],
+     "hair": [
+      220,
+      220,
+      226
+     ],
+     "glasses": true
+    }
+   ],
+   "shake": true,
+   "hold": 0.25
+  },
+  {
+   "text": "We found him. Inside the bank's safe.",
+   "bg": "bank",
+   "props": [
+    {
+     "t": "safe",
+     "x": 0.5,
+     "y": 1262,
+     "s": 1.1,
+     "smudge": "138"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "It is quiet in here. I love it.",
+   "bg": "safe_inside",
+   "props": [],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "tag": "MAYOR",
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "smile"
+    }
+   ],
+   "voice": "bm_george"
+  },
+  {
+   "text": "The code is the thief's own house number.",
+   "bg": "bank",
+   "props": [
+    {
+     "t": "safe",
+     "x": 0.68,
+     "y": 1240,
+     "s": 0.8,
+     "smudge": "138"
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.25,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ],
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT"
+  },
+  {
+   "text": "Chocolate fingers. They pressed only three keys.",
+   "bg": "bank",
+   "props": [
+    {
+     "t": "keypad",
+     "x": 0.5,
+     "y": 850,
+     "w": 940,
+     "smudge": "138"
+    }
+   ],
+   "chars": [],
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "hold": 0.25
+  },
+  {
+   "text": "I sell safes. I never fill them.",
+   "bg": "brick",
+   "props": [
+    {
+     "t": "door",
+     "x": 0.7,
+     "y": 1240,
+     "w": 300,
+     "h": 540,
+     "color": [
+      70,
+      120,
+      180
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.7,
+     "y": 590,
+     "size": 84,
+     "text": "3883"
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      190,
+      70
+     ],
+     "pants": [
+      90,
+      70,
+      60
+     ],
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "glasses": true,
+     "tie": [
+      190,
+      50,
+      60
+     ],
+     "tag": "SAFE SELLER",
+     "x": 0.28,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 30
+    }
+   ],
+   "voice": "am_michael"
+  },
+  {
+   "text": "The mayor hates my drums. Everybody does.",
+   "bg": "brick",
+   "props": [
+    {
+     "t": "door",
+     "x": 0.3,
+     "y": 1240,
+     "w": 300,
+     "h": 540,
+     "color": [
+      220,
+      150,
+      50
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.065,
+     "y": 1212,
+     "px": 7
+    },
+    {
+     "t": "board",
+     "x": 0.3,
+     "y": 590,
+     "size": 84,
+     "text": "1380"
+    },
+    {
+     "t": "sprite",
+     "x": 0.3,
+     "y": 1185,
+     "px": 20,
+     "grid": [
+      "RRRRRRRRRR",
+      "WWWWWWWWWW",
+      "RYRRYYRRYR",
+      "RRYYRRYYRR",
+      "RYRRYYRRYR",
+      "WWWWWWWWWW"
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.3,
+     "y": 1095,
+     "px": 12,
+     "grid": [
+      "RRRRRRRRRR",
+      "WWWWWWWWWW",
+      "RYRRYYRRYR",
+      "RRYYRRYYRR",
+      "RYRRYYRRYR",
+      "WWWWWWWWWW"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      90,
+      130
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "beanie",
+     "hair": [
+      250,
+      220,
+      120
+     ],
+     "tag": "DRUMMER",
+     "x": 0.7,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 36
+    }
+   ],
+   "voice": "af_nova",
+   "speed": 1.2
+  },
+  {
+   "text": "I am his bodyguard. I blinked.",
+   "bg": "brick",
+   "props": [
+    {
+     "t": "door",
+     "x": 0.7,
+     "y": 1240,
+     "w": 300,
+     "h": 540,
+     "color": [
+      60,
+      130,
+      90
+     ]
+    },
+    {
+     "t": "board",
+     "x": 0.7,
+     "y": 590,
+     "size": 84,
+     "text": "8131"
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      36,
+      38,
+      52
+     ],
+     "pants": [
+      28,
+      28,
+      40
+     ],
+     "hair": [
+      34,
+      28,
+      30
+     ],
+     "tie": [
+      230,
+      230,
+      236
+     ],
+     "glasses": false,
+     "tag": "BODYGUARD",
+     "x": 0.28,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 33
+    }
+   ],
+   "voice": "am_onyx"
+  },
+  {
+   "text": "Which house number opens the safe?",
+   "bg": "brick",
+   "props": [
+    {
+     "t": "keypad",
+     "x": 0.5,
+     "y": 675,
+     "w": 640,
+     "smudge": "138"
+    },
+    {
+     "t": "board",
+     "x": 0.18,
+     "y": 912,
+     "size": 76,
+     "text": "3883"
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 912,
+     "size": 76,
+     "text": "8131"
+    },
+    {
+     "t": "board",
+     "x": 0.82,
+     "y": 912,
+     "size": 76,
+     "text": "1380"
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      190,
+      70
+     ],
+     "pants": [
+      90,
+      70,
+      60
+     ],
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "glasses": true,
+     "tie": [
+      190,
+      50,
+      60
+     ],
+     "tag": "SAFE SELLER",
+     "x": 0.18,
+     "scale": 0.78,
+     "tag_size": 46
+    },
+    {
+     "color": [
+      36,
+      38,
+      52
+     ],
+     "pants": [
+      28,
+      28,
+      40
+     ],
+     "hair": [
+      34,
+      28,
+      30
+     ],
+     "tie": [
+      230,
+      230,
+      236
+     ],
+     "glasses": false,
+     "tag": "BODYGUARD",
+     "x": 0.5,
+     "scale": 0.78,
+     "tag_size": 46
+    },
+    {
+     "color": [
+      230,
+      90,
+      130
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "beanie",
+     "hair": [
+      250,
+      220,
+      120
+     ],
+     "tag": "DRUMMER",
+     "x": 0.82,
+     "scale": 0.78,
+     "tag_size": 46
+    }
+   ],
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "countdown": 4,
+   "cd_y": 430
+  },
+  {
+   "text": "8, 1, 3, 1. The bodyguard.",
+   "bg": "brick",
+   "props": [
+    {
+     "t": "keypad",
+     "x": 0.5,
+     "y": 675,
+     "w": 640,
+     "smudge": "138"
+    },
+    {
+     "t": "board",
+     "x": 0.18,
+     "y": 912,
+     "size": 76,
+     "text": "3883"
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 912,
+     "size": 76,
+     "text": "8131"
+    },
+    {
+     "t": "board",
+     "x": 0.82,
+     "y": 912,
+     "size": 76,
+     "text": "1380"
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      190,
+      70
+     ],
+     "pants": [
+      90,
+      70,
+      60
+     ],
+     "hair": [
+      60,
+      40,
+      34
+     ],
+     "glasses": true,
+     "tie": [
+      190,
+      50,
+      60
+     ],
+     "tag": "SAFE SELLER",
+     "x": 0.18,
+     "scale": 0.78,
+     "tag_size": 46
+    },
+    {
+     "color": [
+      36,
+      38,
+      52
+     ],
+     "pants": [
+      28,
+      28,
+      40
+     ],
+     "hair": [
+      34,
+      28,
+      30
+     ],
+     "tie": [
+      230,
+      230,
+      236
+     ],
+     "glasses": false,
+     "tag": "BODYGUARD",
+     "x": 0.5,
+     "scale": 0.78,
+     "tag_size": 46
+    },
+    {
+     "color": [
+      230,
+      90,
+      130
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "beanie",
+     "hair": [
+      250,
+      220,
+      120
+     ],
+     "tag": "DRUMMER",
+     "x": 0.82,
+     "scale": 0.78,
+     "tag_size": 46
+    }
+   ],
+   "say": "Eight, one, three, one. The bodyguard.",
+   "circle": [
+    {
+     "x": 0.5,
+     "y": 912,
+     "r": 118
+    },
+    {
+     "x": 0.28453703703703703,
+     "y": 617,
+     "r": 50,
+     "at": 0.6
+    },
+    {
+     "x": 0.5,
+     "y": 617,
+     "r": 50,
+     "at": 0.6
+    },
+    {
+     "x": 0.5,
+     "y": 733,
+     "r": 50,
+     "at": 0.6
+    }
+   ],
+   "zoom": {
+    "x": 0.5,
+    "y": 820,
+    "z": 1.08,
+    "at": 0.1
+   },
+   "hold": 0.35
+  },
+  {
+   "text": "I promised to keep him safe.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      36,
+      38,
+      52
+     ],
+     "pants": [
+      28,
+      28,
+      40
+     ],
+     "hair": [
+      34,
+      28,
+      30
+     ],
+     "tie": [
+      230,
+      230,
+      236
+     ],
+     "glasses": false,
+     "tag": "BODYGUARD",
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest",
+     "tag_size": 33
+    }
+   ],
+   "voice": "am_onyx",
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.4
+  },
+  {
+   "text": "A red telephone hid on one doorstep. Whose?",
+   "bg": "bank",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1100,
+     "px": 26
+    },
+    {
+     "t": "deputy",
+     "x": 0.8
+    }
+   ],
+   "chars": [],
+   "ring": 0.1,
+   "hold": 0.4
+  }
+ ]
+}

@@ -368,6 +368,47 @@ def background(bg, seed=3):
             d.rectangle([120, 1254, W - 120, H], fill=(140, 40, 56))
             for a in (120, W - 136):
                 d.rectangle([a, 1254, a + 16, H], fill=(222, 170, 60))
+        elif bg == "bank":  # banking hall: green marble, white columns, checkered floor
+            d.rectangle([0, 0, W, 1240], fill=(62, 118, 104))
+            for y in range(0, 1240, 155):
+                d.rectangle([0, y, W, y + 5], fill=(74, 134, 118))
+            d.rectangle([0, 400, W, 440], fill=(214, 206, 184))
+            d.rectangle([0, 440, W, 452], fill=(170, 160, 138))
+            for a in (70, W - 70):
+                d.rectangle([a - 58, 452, a + 58, 1240], fill=(232, 226, 208))
+                for b in (-34, -4, 26):
+                    d.rectangle([a + b, 500, a + b + 8, 1190], fill=(204, 196, 176))
+                d.rectangle([a - 76, 452, a + 76, 492], fill=(214, 206, 184))
+                d.rectangle([a - 76, 1194, a + 76, 1240], fill=(214, 206, 184))
+            d.rectangle([0, 1240, W, H], fill=(206, 200, 184))
+            for j, y in enumerate(range(1240, H, 90)):
+                for a in range((j % 2) * 135, W, 270):
+                    d.rectangle([a, y, a + 134, y + 89], fill=(150, 160, 148))
+        elif bg == "safe_inside":  # inside a big steel safe: plates, rivets, shelves with gold bars
+            d.rectangle([0, 0, W, 1240], fill=(92, 102, 122))
+            for a in range(0, W, 270):
+                for y in range(0, 1240, 248):
+                    d.rectangle([a + 5, y + 5, a + 265, y + 243], fill=(108, 120, 142))
+                    for b, c in ((20, 20), (238, 20), (20, 216), (238, 216)):
+                        d.rectangle([a + b, y + c, a + b + 12, y + c + 12], fill=(146, 158, 180))
+            for y in (690, 960):
+                d.rectangle([640, y, W, y + 22], fill=(60, 68, 86))
+                for a in range(670, W - 60, 130):
+                    d.rectangle([a, y - 40, a + 106, y], fill=(255, 210, 40), outline=(206, 150, 30), width=6)
+                d.rectangle([735, y - 80, 841, y - 40], fill=(255, 210, 40), outline=(206, 150, 30), width=6)
+            d.rectangle([0, 1240, W, H], fill=(64, 72, 92))
+            d.rectangle([0, 1240, W, 1254], fill=(140, 152, 174))
+        elif bg == "brick":  # front of a brick house with a pavement
+            d.rectangle([0, 0, W, 1240], fill=(196, 160, 140))
+            rnd = random.Random(seed)
+            for j, y in enumerate(range(0, 1240, 40)):
+                for a in range(-(j % 2) * 50, W, 100):
+                    q = rnd.randint(-8, 8)
+                    d.rectangle([a + 3, y + 3, a + 97, y + 37], fill=(168 + q, 88 + q, 72 + q))
+            d.rectangle([0, 1240, W, H], fill=(120, 124, 140))
+            d.rectangle([0, 1240, W, 1258], fill=(166, 170, 184))
+            for a in range(0, W, 216):
+                d.rectangle([a, 1258, a + 6, H], fill=(102, 106, 122))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1667,6 +1708,37 @@ def prop(d, p, t, local, dur):
             d.rectangle([x + a * s, y + b * s, x + e * s, y + g * s], fill=col)
     elif k == "wall_hole":  # hole in the wall with exactly the outline of char, y = foot, s = scale
         wall_hole(d, x, p.get("y", FOOT), p["char"], p.get("s", 1.5), p.get("rubble", True))
+    elif k == "keypad":  # number keys 1 to 5 and 6 to 0, x, y = centre, w, smudge = string of the dirty keys
+        w = p.get("w", 800)
+        q = w / 5.5
+        x0, y0 = x - q * 2.5, y - q
+        d.rounded_rectangle([x - w / 2, y - q * 1.25, x + w / 2, y + q * 1.25], radius=int(q * .16), fill=(60, 66, 86), outline=INK, width=max(4, int(q * .06)))
+        for i, ch in enumerate("1234567890"):
+            a, b = x0 + (i % 5) * q, y0 + (i // 5) * q
+            m = q * .08
+            d.rounded_rectangle([a + m, b + m, a + q - m, b + q - m], radius=int(q * .1), fill=(244, 246, 250), outline=(176, 182, 200), width=max(2, int(q * .04)))
+            if ch in p.get("smudge", ""):  # chocolate finger marks beside the digit
+                rnd = random.Random(int(ch))
+                for ox, oy, r in ((.2, .27, .12), (.79, .75, .14), (.78, .24, .08), (.22, .76, .08)):
+                    ox += rnd.uniform(-.04, .04)
+                    _round_hole(d, a + q * ox, b + q * oy, q * r, (122, 72, 40))
+            d.text((a + q / 2, b + q / 2), ch, font=font(int(q * .52)), fill=INK, anchor="mm")
+    elif k == "safe":  # big closed safe with a wheel and a small keypad, y = ground, s = size, smudge
+        s = p.get("s", 1)
+        d.rectangle([x - 300 * s, y - 640 * s, x + 300 * s, y - 30 * s], fill=(96, 106, 130), outline=INK, width=int(10 * s))
+        for sx in (-1, 1):
+            d.rectangle([x + sx * 220 * s - 50 * s, y - 34 * s, x + sx * 220 * s + 50 * s, y], fill=(56, 62, 82))
+        d.rectangle([x - 250 * s, y - 590 * s, x + 250 * s, y - 80 * s], fill=(130, 142, 168), outline=(70, 78, 100), width=int(10 * s))
+        for b in (-510, -200):
+            d.rectangle([x - 280 * s, y + (b - 40) * s, x - 236 * s, y + (b + 40) * s], fill=(70, 78, 100))
+        cy = y - 220 * s
+        for i in range(4):
+            a = i * math.pi / 4 + .2
+            dx, dy = 104 * s * math.cos(a), 104 * s * math.sin(a)
+            d.line([x - dx, cy - dy, x + dx, cy + dy], fill=(214, 220, 234), width=int(16 * s))
+        d.ellipse([x - 78 * s, cy - 78 * s, x + 78 * s, cy + 78 * s], outline=(214, 220, 234), width=int(16 * s))
+        d.ellipse([x - 28 * s, cy - 28 * s, x + 28 * s, cy + 28 * s], fill=YELLOW, outline=INK, width=int(5 * s))
+        prop(d, {"t": "keypad", "x": x / W, "y": y - 460 * s, "w": 390 * s, "smudge": p.get("smudge", "")}, t, local, dur)
     elif k == "door":  # loose door, x = centre, y = bottom, w, h, color; missing = dashed outline on the wall
         w, h = p.get("w", 270), p.get("h", 520)
         if p.get("missing"):
