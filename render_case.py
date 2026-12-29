@@ -107,7 +107,22 @@ def background(bg, seed=3):
     else:
         img = Image.new("RGB", (W, H), (40, 40, 60))
         d = ImageDraw.Draw(img)
-        if bg == "lineup":
+        if bg in ("meadow", "meadow_close"):  # open field with low hills, close = the same field for people at scale 1.5 instead of 0.95
+            h0, k = (1000, 1) if bg == "meadow" else (843, 1.58)
+            for i in range(12):
+                d.rectangle([0, h0 * i // 12, W, h0], fill=(126 + 7 * i, 200 + 3 * i, 246))
+            for cx, cy, cw in ((190, 420, 190), (850, 520, 230), (300, 640, 130)):
+                d.rectangle([cx - cw / 2, cy, cx + cw / 2, cy + 34], fill=(250, 252, 255))
+                d.rectangle([cx - cw * .28, cy - 28, cx + cw * .3, cy], fill=(250, 252, 255))
+            for i, v in enumerate((30, 46, 62, 74, 66, 50, 34, 28, 40, 58, 70, 80, 72, 54, 38, 30)):
+                d.rectangle([i * W / 16, h0 - v * k, (i + 1) * W / 16, h0], fill=(120, 178, 138))
+            d.rectangle([0, h0, W, H], fill=(112, 184, 98))
+            d.rectangle([0, h0, W, h0 + 10], fill=(140, 206, 118))
+            rnd = random.Random(8)
+            for _ in range(90):
+                a, b = rnd.randint(0, W), rnd.randint(h0 + 30, 1900)
+                d.rectangle([a, b, a + 8, b + 16], fill=rnd.choice(((90, 158, 82), (90, 158, 82), (240, 226, 120))))
+        elif bg == "lineup":
             d.rectangle([0, 0, W, 1240], fill=(176, 184, 204))
             f = font(34)
             for i, y in enumerate(range(660, 1240, 110)):
@@ -698,6 +713,12 @@ def character(d, c, t, wall=False):
         d.rectangle([L, top, L + ah, top + al], fill=color)
         d.rectangle([Rr, top + 10 * u, Rr + al * .95, top + 10 * u + ah], fill=color)
         d.rectangle([Rr + al * .95, top + 14 * u, Rr + al * 1.15, top + 36 * u], fill=skin)
+    elif emote == "hold":  # flat hand to the right, toy = a tiny leaning tower stands on it and moves with the person
+        d.rectangle([L, top, L + ah, top + al], fill=color)
+        d.rectangle([Rr, top + 10 * u, Rr + al * .85, top + 10 * u + ah], fill=color)
+        d.rectangle([Rr + al * .85, top + 18 * u, Rr + al * 1.3, top + 38 * u], fill=skin)
+        if c.get("toy"):
+            leaning_tower(d, Rr + al * 1.05, top + 18 * u, 333 * s)
     elif emote == "point_left":
         d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
         d.rectangle([L + ah - al * .95, top + 10 * u, L + ah, top + 10 * u + ah], fill=color)
@@ -765,7 +786,7 @@ def character(d, c, t, wall=False):
         d.rectangle([x - hw * .5, my - 12 * u, x + hw * .5, top + 16 * u], fill=tuple(c["beard"]))
     if c.get("mustache"):
         d.rectangle([x - 34 * u, my - 14 * u, x + 34 * u, my - 2 * u], fill=(70, 50, 40))
-    if emote == "talk":
+    if emote == "talk" or c.get("speak"):
         o = 6 + 10 * abs(math.sin(t * 12))
         d.rectangle([x - 14 * u, my, x + 14 * u, my + o * u], fill=(120, 30, 40))
     elif emote in ("shock", "arrest"):
@@ -901,6 +922,27 @@ def fridges(d, p, x, y, local):
             d.line([mx - sx * 20, y + 26, mx + sx * 20, y + 58], fill=INK, width=17)
         for sx in (-1, 1):
             d.line([mx - sx * 19, y + 27, mx + sx * 19, y + 57], fill=tuple(q[1]), width=10)
+
+
+def leaning_tower(d, x, y, h, lean=1, dash=False):
+    """crooked round tower, x = middle of the foot, y = ground, h = height, lean = 1 to the right, -1 to the left"""
+    n, w = 7, h * .3
+    th = h / n
+    if dash:
+        q = lean * h * .2
+        dashed(d, [(x - w / 2, y), (x + w / 2, y), (x + w / 2 + q, y - h), (x - w / 2 + q, y - h)], width=10, dash=26)
+        return
+    ln = max(2, int(h * .008))
+    for i in range(n):
+        off = lean * h * .2 * i / (n - 1)
+        ww = w * (.74 if i == n - 1 else 1)
+        a, b = y - (i + 1) * th, y - i * th
+        d.rectangle([x + off - ww / 2, a, x + off + ww / 2, b], fill=(250, 238, 214), outline=INK, width=ln)
+        d.rectangle([x + off + ww * .28, a + ln, x + off + ww / 2 - ln, b - ln], fill=(222, 200, 168))
+        d.rectangle([x + off - ww * .56, a, x + off + ww * .56, a + th * .2], fill=(226, 130, 96), outline=INK, width=ln)
+        for j in ((0,) if i == 0 else (-1, 0, 1)):
+            c, r = x + off + j * ww * .29, ww * (.13 if i == 0 else .085)
+            d.rectangle([c - r, a + th * .4, c + r, b - ln if i == 0 else b - th * .12], fill=(94, 74, 92))
 
 
 def zebra(d, x, y, s, t, bare=False):
@@ -1092,6 +1134,28 @@ def prop(d, p, t, local, dur):
             x += p["swing"] * W * math.sin(t * SWING)
             d.rectangle([x - 3, 0, x + 3, y - 3 * p.get("px", 10)], fill=(235, 235, 240))
         sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
+    elif k == "leaning_tower":  # x = middle of the foot, y = ground, h, lean 1 or -1, dash = only the outline is left
+        leaning_tower(d, x, y, p.get("h", 760), p.get("lean", 1), p.get("dash", False))
+    elif k == "field_fence":  # wooden fence across the whole picture, y = ground, s
+        s = p.get("s", 1)
+        for i in range(-1, 9):
+            a = (p.get("off", 0) + i * 150) * s
+            d.rectangle([a - 11 * s, y - 172 * s, a + 11 * s, y], fill=(150, 98, 60), outline=INK, width=max(2, int(3 * s)))
+        for b in (146, 86):
+            d.rectangle([-10, y - b * s, W + 10, y - (b - 26) * s], fill=(178, 120, 76), outline=INK, width=max(2, int(3 * s)))
+    elif k == "gift_shelf":  # souvenir shop: three boards full of tiny towers, y = floor, w, phone = [board 0 to 2 from the top, place 0 to 3]
+        w = p.get("w", 560)
+        d.rectangle([x - w / 2, y - 800, x + w / 2, y], fill=(150, 100, 64), outline=INK, width=8)
+        for r in range(3):
+            b = y - 800 + (r + 1) * 250
+            d.rectangle([x - w / 2 + 18, b - 228, x + w / 2 - 18, b], fill=(104, 68, 48))
+            for i in range(4):
+                c = x - w / 2 + w * (i + .5) / 4
+                if p.get("phone") == [r, i]:
+                    sprite(d, c, b - 32, "telephone", 8)
+                else:
+                    leaning_tower(d, c - 14, b, 176)
+            d.rectangle([x - w / 2, b, x + w / 2, b + 20], fill=(206, 150, 96), outline=INK, width=4)
     elif k == "umbrella":  # the running gag; y is the centre
         sprite(d, x, y, "umbrella_bitten" if p.get("bitten") else "umbrella", p.get("px", 10))
     elif k == "sun":  # x, y = centre, s = size, glasses true, false or "dashed"

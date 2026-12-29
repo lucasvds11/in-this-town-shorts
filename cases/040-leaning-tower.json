@@ -1,0 +1,665 @@
+{
+ "case": 40,
+ "slug": "leaning-tower",
+ "title": "Three people hold a tiny tower. One of them weighs a thousand tons",
+ "description": "Newlywed, collector or tour guide? Who did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "All three claim that a tiny copy of the tower stands on their hand. A copy on the hand is close to us, so it covers the fence behind it: that is so for the collector and the tour guide. The newlywed's tower is covered by the rails of the fence, so it stands behind the fence, far away, and only looks small. It cannot be on his hand, so he is lying and it is the stolen tower. It also stands still while the two copies move with the hands. The collector has the obvious motive (he collects towers), but his copy hides the rails. Red telephone: on the middle shelf at the far right in the gift shop (scene three), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the leaning tower.",
+   "bg": "day",
+   "shake": true,
+   "thud": [
+    0.05
+   ],
+   "props": [
+    {
+     "t": "leaning_tower",
+     "x": 0.44,
+     "y": 1225,
+     "h": 790,
+     "dash": true
+    },
+    {
+     "t": "plinth",
+     "x": 0.44,
+     "y": 1225,
+     "w": 330,
+     "base": 1262
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      90,
+      80
+     ],
+     "pants": [
+      70,
+      90,
+      140
+     ],
+     "hat": "straw",
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "x": 0.17,
+     "scale": 1.05,
+     "emote": "point",
+     "look": 1
+    },
+    {
+     "color": [
+      90,
+      130,
+      210
+     ],
+     "pants": [
+      200,
+      180,
+      140
+     ],
+     "hair": [
+      240,
+      200,
+      90
+     ],
+     "shades": true,
+     "x": 0.86,
+     "scale": 1.05,
+     "emote": "point_left",
+     "look": -1
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Tourists had held it up for years.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.44,
+     "y": 1225,
+     "w": 330,
+     "base": 1262
+    },
+    {
+     "t": "leaning_tower",
+     "x": 0.44,
+     "y": 1225,
+     "h": 790
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      90,
+      80
+     ],
+     "pants": [
+      70,
+      90,
+      140
+     ],
+     "hat": "straw",
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "x": 0.17,
+     "scale": 1.05,
+     "emote": "point"
+    },
+    {
+     "color": [
+      90,
+      130,
+      210
+     ],
+     "pants": [
+      200,
+      180,
+      140
+     ],
+     "hair": [
+      240,
+      200,
+      90
+     ],
+     "shades": true,
+     "x": 0.86,
+     "scale": 1.05,
+     "emote": "point_left"
+    }
+   ]
+  },
+  {
+   "text": "Forty meters tall. The copies are not.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "room",
+   "props": [
+    {
+     "t": "board",
+     "x": 0.36,
+     "y": 400,
+     "text": "GIFT SHOP",
+     "size": 60
+    },
+    {
+     "t": "gift_shelf",
+     "x": 0.36,
+     "y": 1262,
+     "w": 600,
+     "phone": [
+      1,
+      3
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.82,
+     "scale": 1.5,
+     "emote": "talk",
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "A souvenir for my wife. Very small.",
+   "voice": "am_liam",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "leaning_tower",
+     "x": 0.5725,
+     "y": 973,
+     "h": 500
+    },
+    {
+     "t": "field_fence",
+     "y": 1049,
+     "s": 1.58,
+     "off": 70
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      50,
+      52,
+      76
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      176,
+      96,
+      44
+     ],
+     "tie": [
+      236,
+      120,
+      160
+     ],
+     "tag": "NEWLYWED",
+     "x": 0.36,
+     "scale": 1.5,
+     "emote": "hold",
+     "speak": true,
+     "tag_size": 34
+    }
+   ]
+  },
+  {
+   "text": "Tiny tower number nine. I need help.",
+   "voice": "bm_daniel",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "field_fence",
+     "y": 1049,
+     "s": 1.58,
+     "off": 70
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      150,
+      120,
+      60
+     ],
+     "pants": [
+      86,
+      70,
+      60
+     ],
+     "hair": [
+      226,
+      226,
+      232
+     ],
+     "glasses": true,
+     "mustache": true,
+     "tag": "COLLECTOR",
+     "x": 0.36,
+     "scale": 1.5,
+     "emote": "hold",
+     "speak": true,
+     "tag_size": 34,
+     "toy": true
+    }
+   ]
+  },
+  {
+   "text": "It is a pepper mill. Four coins.",
+   "voice": "af_sky",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "field_fence",
+     "y": 1049,
+     "s": 1.58,
+     "off": 70
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      160,
+      170
+     ],
+     "pants": [
+      236,
+      226,
+      200
+     ],
+     "hat": "straw",
+     "hair": [
+      60,
+      36,
+      30
+     ],
+     "scarf": [
+      236,
+      90,
+      70
+     ],
+     "tag": "TOUR GUIDE",
+     "x": 0.36,
+     "scale": 1.5,
+     "emote": "hold",
+     "speak": true,
+     "tag_size": 34,
+     "toy": true
+    }
+   ]
+  },
+  {
+   "bg": "meadow",
+   "props": [
+    {
+     "t": "leaning_tower",
+     "x": 0.2496,
+     "y": 1082,
+     "h": 316
+    },
+    {
+     "t": "field_fence",
+     "y": 1130,
+     "off": 70
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      50,
+      52,
+      76
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      176,
+      96,
+      44
+     ],
+     "tie": [
+      236,
+      120,
+      160
+     ],
+     "tag": "NEWLYWED",
+     "x": 0.115,
+     "scale": 0.95,
+     "emote": "hold",
+     "tag_size": 44
+    },
+    {
+     "color": [
+      150,
+      120,
+      60
+     ],
+     "pants": [
+      86,
+      70,
+      60
+     ],
+     "hair": [
+      226,
+      226,
+      232
+     ],
+     "glasses": true,
+     "mustache": true,
+     "tag": "COLLECTOR",
+     "x": 0.425,
+     "scale": 0.95,
+     "emote": "hold",
+     "toy": true,
+     "tag_size": 44
+    },
+    {
+     "color": [
+      60,
+      160,
+      170
+     ],
+     "pants": [
+      236,
+      226,
+      200
+     ],
+     "hat": "straw",
+     "hair": [
+      60,
+      36,
+      30
+     ],
+     "scarf": [
+      236,
+      90,
+      70
+     ],
+     "tag": "TOUR GUIDE",
+     "x": 0.735,
+     "scale": 0.95,
+     "emote": "hold",
+     "toy": true,
+     "tag_size": 44
+    }
+   ],
+   "text": "One of these is not small. Which one?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "countdown": 4,
+   "cd_y": 500
+  },
+  {
+   "bg": "meadow",
+   "props": [
+    {
+     "t": "leaning_tower",
+     "x": 0.2496,
+     "y": 1082,
+     "h": 316
+    },
+    {
+     "t": "field_fence",
+     "y": 1130,
+     "off": 70
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      50,
+      52,
+      76
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      176,
+      96,
+      44
+     ],
+     "tie": [
+      236,
+      120,
+      160
+     ],
+     "tag": "NEWLYWED",
+     "x": 0.115,
+     "scale": 0.95,
+     "emote": "hold",
+     "tag_size": 44
+    },
+    {
+     "color": [
+      150,
+      120,
+      60
+     ],
+     "pants": [
+      86,
+      70,
+      60
+     ],
+     "hair": [
+      226,
+      226,
+      232
+     ],
+     "glasses": true,
+     "mustache": true,
+     "tag": "COLLECTOR",
+     "x": 0.425,
+     "scale": 0.95,
+     "emote": "hold",
+     "toy": true,
+     "tag_size": 44
+    },
+    {
+     "color": [
+      60,
+      160,
+      170
+     ],
+     "pants": [
+      236,
+      226,
+      200
+     ],
+     "hat": "straw",
+     "hair": [
+      60,
+      36,
+      30
+     ],
+     "scarf": [
+      236,
+      90,
+      70
+     ],
+     "tag": "TOUR GUIDE",
+     "x": 0.735,
+     "scale": 0.95,
+     "emote": "hold",
+     "toy": true,
+     "tag_size": 44
+    }
+   ],
+   "text": "This one is behind the fence. It is huge.",
+   "zoom": {
+    "x": 0.2496,
+    "y": 1010,
+    "z": 1.9,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.2496,
+    "y": 1015,
+    "r": 100
+   },
+   "hold": 0.35
+  },
+  {
+   "text": "My wife wanted something small. From here, it is.",
+   "voice": "am_liam",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      50,
+      52,
+      76
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      176,
+      96,
+      44
+     ],
+     "tie": [
+      236,
+      120,
+      160
+     ],
+     "tag": "NEWLYWED",
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest",
+     "tag_size": 34
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 2.2,
+   "stamp_size": 130,
+   "hold": 0.4
+  },
+  {
+   "text": "The tower is back. Leaning the other way.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.56,
+     "y": 1225,
+     "w": 330,
+     "base": 1262
+    },
+    {
+     "t": "leaning_tower",
+     "x": 0.56,
+     "y": 1225,
+     "h": 790,
+     "lean": -1
+    },
+    {
+     "t": "deputy",
+     "x": 0.86
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      90,
+      80
+     ],
+     "pants": [
+      70,
+      90,
+      140
+     ],
+     "hat": "straw",
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "x": 0.14,
+     "scale": 1.05,
+     "emote": "shock"
+    }
+   ]
+  },
+  {
+   "text": "A red telephone was for sale too. Which shelf?",
+   "bg": "room",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.36,
+     "w": 560
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.36,
+     "y": 1000,
+     "px": 24
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.8,
+     "scale": 1.5,
+     "look": -1
+    }
+   ],
+   "hold": 0.6
+  }
+ ]
+}
