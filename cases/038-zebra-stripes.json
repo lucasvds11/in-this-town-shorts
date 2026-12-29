@@ -1,0 +1,763 @@
+{
+ "case": 38,
+ "slug": "zebra-stripes",
+ "title": "Is it still a zebra if somebody stole the stripes?",
+ "description": "Skier, unicyclist or pogo jumper? Who crossed the cement last? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Three visitors crossed the wet cement to the zebra, each exactly once, and the last one took the stripes. A later track cuts through the older ones, so the track that is never interrupted belongs to the last visitor. The ski lines are cut by the pogo prints in the middle and by the wheel at the lower left: the skier came first. The pogo prints cut the ski lines, but the wheel runs over a pogo print at the upper left: the pogo jumper came second. Only the wheel track is unbroken from end to end, so the unicyclist came last. The kinds of track (two lines, round prints, one tyre) belong clearly to the three people. Red telephone: in the cement at the right edge (scene four and countdown), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the zebra's stripes.",
+   "bg": "zoo",
+   "shake": true,
+   "props": [
+    {
+     "t": "zebra",
+     "x": 0.4,
+     "y": 1262,
+     "s": 1.55,
+     "bare": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      230,
+      190,
+      80
+     ],
+     "pants": [
+      80,
+      110,
+      90
+     ],
+     "hat": "straw",
+     "hair": [
+      90,
+      50,
+      40
+     ],
+     "x": 0.87,
+     "scale": 1.25,
+     "emote": "shock",
+     "look": -1
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "I feel like a horse.",
+   "voice": "bm_daniel",
+   "speaker": "ZEBRA",
+   "bg": "zoo",
+   "props": [
+    {
+     "t": "zebra",
+     "x": 0.32,
+     "y": 1266,
+     "s": 1.15,
+     "bare": true
+    },
+    {
+     "t": "pony",
+     "x": 0.8
+    }
+   ],
+   "chars": [],
+   "hold": 0.35
+  },
+  {
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "text": "Three visitors. The last one took the stripes.",
+   "bg": "zoo",
+   "props": [
+    {
+     "t": "zebra",
+     "x": 0.74,
+     "y": 1262,
+     "s": 0.85,
+     "bare": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.27,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "They all crossed wet cement.",
+   "bg": "zoo_yard",
+   "props": [
+    {
+     "t": "zebra",
+     "x": 0.5,
+     "y": 652,
+     "s": 0.42,
+     "bare": true
+    },
+    {
+     "t": "cement",
+     "y": 664,
+     "h": 560,
+     "tracks": [
+      {
+       "kind": "ski",
+       "path": [
+        [
+         0.17,
+         1.05
+        ],
+        [
+         0.8,
+         -0.05
+        ]
+       ]
+      },
+      {
+       "kind": "pogo",
+       "path": [
+        [
+         0.7985,
+         0.995
+        ],
+        [
+         0.699,
+         0.8212
+        ],
+        [
+         0.5994,
+         0.6474
+        ],
+        [
+         0.4999,
+         0.4736
+        ],
+        [
+         0.4003,
+         0.2998
+        ],
+        [
+         0.3008,
+         0.126
+        ]
+       ]
+      },
+      {
+       "kind": "wheel",
+       "path": [
+        [
+         0.5,
+         1.05
+        ],
+        [
+         0.44,
+         0.88
+        ],
+        [
+         0.27,
+         0.74
+        ],
+        [
+         0.14,
+         0.52
+        ],
+        [
+         0.22,
+         0.34
+        ],
+        [
+         0.4003,
+         0.2998
+        ],
+        [
+         0.49,
+         0.15
+        ],
+        [
+         0.5,
+         -0.05
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.915,
+     "y": 950,
+     "px": 6
+    }
+   ],
+   "chars": [],
+   "hold": 0.5
+  },
+  {
+   "text": "I am looking for snow. Nobody warned me.",
+   "voice": "am_puck",
+   "bg": "zoo",
+   "props": [
+    {
+     "t": "skis",
+     "x": 0.5,
+     "y": 1268,
+     "s": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      130,
+      200
+     ],
+     "pants": [
+      230,
+      80,
+      80
+     ],
+     "hat": "beanie",
+     "hair": [
+      230,
+      190,
+      90
+     ],
+     "scarf": [
+      250,
+      210,
+      70
+     ],
+     "tag": "SKIER",
+     "tag_size": 36,
+     "x": 0.5,
+     "scale": 1.75,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "One wheel. The other one was extra.",
+   "voice": "am_michael",
+   "bg": "zoo",
+   "props": [
+    {
+     "t": "unicycle",
+     "x": 0.5,
+     "y": 1290,
+     "s": 1.1,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      124,
+      84,
+      170
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hair": [
+      210,
+      90,
+      50
+     ],
+     "mustache": true,
+     "tie": [
+      230,
+      120,
+      40
+     ],
+     "tag": "UNICYCLIST",
+     "tag_size": 30,
+     "x": 0.5,
+     "y": 1215,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I cannot stop. I have tried.",
+   "voice": "af_sarah",
+   "bg": "zoo",
+   "props": [
+    {
+     "t": "pogo",
+     "x": 0.5,
+     "y": 1290,
+     "s": 1.15,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      92,
+      180,
+      130
+     ],
+     "pants": [
+      90,
+      60,
+      110
+     ],
+     "hat": "long",
+     "hair": [
+      60,
+      36,
+      30
+     ],
+     "tag": "POGO JUMPER",
+     "tag_size": 28,
+     "x": 0.5,
+     "y": 1172,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "text": "Who came last?",
+   "bg": "zoo_yard",
+   "props": [
+    {
+     "t": "zebra",
+     "x": 0.5,
+     "y": 652,
+     "s": 0.24,
+     "bare": true
+    },
+    {
+     "t": "cement",
+     "y": 664,
+     "h": 340,
+     "tracks": [
+      {
+       "kind": "ski",
+       "path": [
+        [
+         0.17,
+         1.05
+        ],
+        [
+         0.8,
+         -0.05
+        ]
+       ]
+      },
+      {
+       "kind": "pogo",
+       "path": [
+        [
+         0.7985,
+         0.995
+        ],
+        [
+         0.699,
+         0.8212
+        ],
+        [
+         0.5994,
+         0.6474
+        ],
+        [
+         0.4999,
+         0.4736
+        ],
+        [
+         0.4003,
+         0.2998
+        ],
+        [
+         0.3008,
+         0.126
+        ]
+       ]
+      },
+      {
+       "kind": "wheel",
+       "path": [
+        [
+         0.5,
+         1.05
+        ],
+        [
+         0.44,
+         0.88
+        ],
+        [
+         0.27,
+         0.74
+        ],
+        [
+         0.14,
+         0.52
+        ],
+        [
+         0.22,
+         0.34
+        ],
+        [
+         0.4003,
+         0.2998
+        ],
+        [
+         0.49,
+         0.15
+        ],
+        [
+         0.5,
+         -0.05
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.915,
+     "y": 838,
+     "px": 5
+    },
+    {
+     "t": "skis",
+     "x": 0.17,
+     "y": 1296,
+     "s": 0.56
+    },
+    {
+     "t": "unicycle",
+     "x": 0.5,
+     "y": 1282,
+     "s": 0.5,
+     "front": true
+    },
+    {
+     "t": "pogo",
+     "x": 0.83,
+     "y": 1300,
+     "s": 0.55,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      130,
+      200
+     ],
+     "pants": [
+      230,
+      80,
+      80
+     ],
+     "hat": "beanie",
+     "hair": [
+      230,
+      190,
+      90
+     ],
+     "scarf": [
+      250,
+      210,
+      70
+     ],
+     "tag": "SKIER",
+     "tag_size": 46,
+     "x": 0.17,
+     "scale": 0.8,
+     "y": 1290
+    },
+    {
+     "color": [
+      124,
+      84,
+      170
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hair": [
+      210,
+      90,
+      50
+     ],
+     "mustache": true,
+     "tie": [
+      230,
+      120,
+      40
+     ],
+     "tag": "UNICYCLIST",
+     "tag_size": 46,
+     "x": 0.5,
+     "scale": 0.8,
+     "y": 1250
+    },
+    {
+     "color": [
+      92,
+      180,
+      130
+     ],
+     "pants": [
+      90,
+      60,
+      110
+     ],
+     "hat": "long",
+     "hair": [
+      60,
+      36,
+      30
+     ],
+     "tag": "POGO JUMPER",
+     "tag_size": 43,
+     "x": 0.83,
+     "scale": 0.8,
+     "y": 1242
+    }
+   ],
+   "countdown": 4,
+   "cd_y": 412
+  },
+  {
+   "text": "The unicycle. Its track cuts through both others.",
+   "bg": "zoo_yard",
+   "props": [
+    {
+     "t": "zebra",
+     "x": 0.5,
+     "y": 652,
+     "s": 0.24,
+     "bare": true
+    },
+    {
+     "t": "cement",
+     "y": 664,
+     "h": 340,
+     "tracks": [
+      {
+       "kind": "ski",
+       "path": [
+        [
+         0.17,
+         1.05
+        ],
+        [
+         0.8,
+         -0.05
+        ]
+       ]
+      },
+      {
+       "kind": "pogo",
+       "path": [
+        [
+         0.7985,
+         0.995
+        ],
+        [
+         0.699,
+         0.8212
+        ],
+        [
+         0.5994,
+         0.6474
+        ],
+        [
+         0.4999,
+         0.4736
+        ],
+        [
+         0.4003,
+         0.2998
+        ],
+        [
+         0.3008,
+         0.126
+        ]
+       ]
+      },
+      {
+       "kind": "wheel",
+       "path": [
+        [
+         0.5,
+         1.05
+        ],
+        [
+         0.44,
+         0.88
+        ],
+        [
+         0.27,
+         0.74
+        ],
+        [
+         0.14,
+         0.52
+        ],
+        [
+         0.22,
+         0.34
+        ],
+        [
+         0.4003,
+         0.2998
+        ],
+        [
+         0.49,
+         0.15
+        ],
+        [
+         0.5,
+         -0.05
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.915,
+     "y": 838,
+     "px": 5
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.36,
+    "y": 830,
+    "z": 1.5,
+    "at": 0.1
+   },
+   "circle": [
+    {
+     "x": 0.31,
+     "y": 930,
+     "r": 66
+    },
+    {
+     "x": 0.4,
+     "y": 766,
+     "r": 66,
+     "at": 0.7
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "text": "I needed a crosswalk. Cars never stop.",
+   "voice": "am_michael",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      124,
+      84,
+      170
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hair": [
+      210,
+      90,
+      50
+     ],
+     "mustache": true,
+     "tie": [
+      230,
+      120,
+      40
+     ],
+     "tag": "UNICYCLIST",
+     "tag_size": 30,
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.6,
+   "stamp_size": 130,
+   "hold": 0.5
+  },
+  {
+   "text": "The zebra has them back. Cars stop for him.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "crosswalk",
+     "y": 1236,
+     "x": 0.5,
+     "missing": true
+    },
+    {
+     "t": "zebra",
+     "x": 0.29,
+     "y": 1300,
+     "s": 1.05
+    },
+    {
+     "t": "car",
+     "x": 0.79,
+     "y": 1310,
+     "s": 0.95
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "A red telephone got stuck in the cement. Where?",
+   "bg": "zoo",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.3,
+     "y": 1130,
+     "px": 26
+    },
+    {
+     "t": "deputy",
+     "x": 0.78
+    }
+   ],
+   "chars": [],
+   "hold": 0.7
+  }
+ ]
+}

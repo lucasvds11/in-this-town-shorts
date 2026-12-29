@@ -409,6 +409,29 @@ def background(bg, seed=3):
             d.rectangle([0, 1240, W, 1258], fill=(166, 170, 184))
             for a in range(0, W, 216):
                 d.rectangle([a, 1258, a + 6, H], fill=(102, 106, 122))
+        elif bg in ("zoo", "zoo_yard"):  # zoo: wooden fence and round trees; zoo_yard = wide sandy ground from y 620 for things that lie on it
+            g = 1240 if bg == "zoo" else 620
+            ys = np.clip(np.linspace(0, H / g, H), 0, 1)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((96, 190, 214)) * (1 - ys) + np.array((214, 240, 226)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            q = 1 if bg == "zoo" else .42
+            for i, a in enumerate(range(20, W + 160, 210)):
+                b, r = g - (430 + 60 * (i % 2)) * q, (150 - 20 * (i % 3)) * (1 if q == 1 else .7)
+                d.rectangle([a - 16, b, a + 16, g], fill=(120, 80, 56))
+                d.rectangle([a - r, b - r * .7, a + r, b + r * .7], fill=(60, 140, 104))
+                d.rectangle([a - r * .7, b - r, a + r * .7, b + r * .9], fill=(60, 140, 104))
+                d.rectangle([a - r * .6, b - r * .7, a, b - r * .3], fill=(86, 168, 120))
+            for b in (270, 130):
+                d.rectangle([0, g - b * q, W, g - (b - 34) * q], fill=(176, 120, 76))
+            for a in range(30, W, 170):
+                d.rectangle([a, g - 320 * q, a + 34, g], fill=(150, 98, 62))
+                d.rectangle([a, g - 320 * q, a + 34, g - 306 * q], fill=(200, 146, 98))
+            d.rectangle([0, g, W, H], fill=(226, 198, 142))
+            d.rectangle([0, g, W, g + 14], fill=(242, 218, 168))
+            rnd = random.Random(seed)
+            for _ in range(46):
+                a, b = rnd.randint(-20, W), rnd.randint(g + 24, H)
+                d.rectangle([a, b, a + rnd.randint(18, 60), b + 7], fill=(210, 180, 124))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -792,6 +815,93 @@ def lifted_goat(d, p, x, t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     deputy_goat(ImageDraw.Draw(lay), x, t, p.get("chew", False), p.get("still", False))
     d._image.paste(lay, (0, -int(p["lift"])), lay)
+
+
+def zebra(d, x, y, s, t, bare=False):
+    """zebra that looks to the right, bare = somebody took the stripes"""
+    w, k, g = (250, 250, 250), (34, 34, 50), (214, 216, 228)
+    b = 4 * math.sin(t * 3) * s
+
+    def box(a0, b0, a1, b1, col, dy=0.0):
+        d.rectangle([x + a0 * s, y + b0 * s + dy, x + a1 * s, y + b1 * s + dy], fill=col)
+    for a in (-150, -96, 52, 104):
+        box(a, -130, a + 40, 0, g if a in (-96, 52) else w)
+        if not bare:
+            for c in (-112, -80, -48):
+                box(a, c, a + 40, c + 14, k)
+        box(a - 2, -18, a + 42, 0, k)
+    box(-182, -262, -166, -150, g if bare else k, b)  # tail
+    box(-188, -160, -160, -128, k, b)
+    box(-166, -272, 156, -118, w, b)  # body
+    box(84, -392, 164, -240, w, b)  # neck
+    box(64, -412, 88, -250, g if bare else k, b)  # mane
+    box(84, -432, 236, -340, w, b)  # head
+    box(210, -404, 262, -340, k, b)  # muzzle
+    for a in (92, 130):
+        box(a, -466, a + 22, -428, w, b)
+        box(a + 6, -456, a + 16, -436, (240, 170, 180), b)
+    if not bare:
+        for i, a in enumerate(range(-150, 150, 38)):
+            box(a, -272, a + 17, -118 - (34 if i % 2 else 0), k, b)
+        for c in (-332, -300, -268):
+            box(88, c, 164, c + 14, k, b)
+        for a in (104, 136, 192):
+            box(a, -432, a + 13, -378 if a < 190 else -352, k, b)
+    if (t * .9) % 3.1 < .12:
+        box(160, -396, 178, -391, k, b)
+    else:
+        box(160, -406, 178, -382, k, b)
+
+
+_cement = {}
+
+
+def cement(d, y, h, tracks):
+    """wet cement seen from above. tracks = [{kind: ski, wheel or pogo, path: [[fx, fy], ...]}], fx = fraction of the width, fy = 0 top to 1 bottom.
+    Every track pushes up a light rim, so a later track cuts through the dark grooves of the older ones."""
+    key = json.dumps([y, h, tracks])
+    x0, x1 = int(.03 * W), int(.97 * W)
+    if key not in _cement:
+        rim, dark = (216, 218, 226), (88, 90, 108)
+        img = Image.new("RGB", (W, int(h)), (186, 188, 198))
+        c = ImageDraw.Draw(img)
+
+        def dot(a, b, q, col):
+            c.ellipse([a - q, b - q, a + q, b + q], fill=col)
+        rnd = random.Random(5)
+        for _ in range(90):
+            a, b = rnd.randint(0, W), rnd.randint(0, int(h))
+            c.rectangle([a, b, a + 7, b + 5], fill=(174, 176, 188))
+        for tr in tracks:
+            ctl = [(q[0] * W, q[1] * h) for q in tr["path"]]
+            if tr["kind"] == "pogo":  # one round print at every point of the path
+                for a, b in ctl:
+                    dot(a, b, 42, rim)
+                    dot(a, b, 31, dark)
+                    dot(a, b, 11, (150, 152, 170))
+                continue
+            pts = []
+            for i in range(len(ctl) - 1):  # smooth curve through all points
+                p, q, e, g = ctl[max(i - 1, 0)], ctl[i], ctl[i + 1], ctl[min(i + 2, len(ctl) - 1)]
+                n = max(2, int(math.hypot(e[0] - q[0], e[1] - q[1]) / 2))
+                for j in range(n):
+                    u = j / n
+                    pts.append(tuple(.5 * (2 * q[m] + (e[m] - p[m]) * u + (2 * p[m] - 5 * q[m] + 4 * e[m] - g[m]) * u * u + (3 * q[m] - p[m] - 3 * e[m] + g[m]) * u ** 3) for m in (0, 1)))
+            nor = []
+            for p, q in zip(pts, pts[1:]):
+                n = math.hypot(q[0] - p[0], q[1] - p[1]) or 1
+                nor.append((-(q[1] - p[1]) / n, (q[0] - p[0]) / n))
+            wd = 8 if tr["kind"] == "ski" else 16
+            for col, q in ((rim, wd + 10), (dark, wd)):
+                for o in ((-21, 21) if tr["kind"] == "ski" else (0,)):
+                    for (a, b), (e, g) in zip(pts, nor):
+                        dot(a + e * o, b + g * o, q, col)
+            if tr["kind"] == "wheel":  # tyre tread
+                for (a, b), (e, g) in list(zip(pts, nor))[::11]:
+                    c.line([a - e * 11, b - g * 11, a + e * 11, b + g * 11], fill=(150, 152, 170), width=5)
+        _cement[key] = img.crop((x0, 0, x1, int(h)))
+    d.rectangle([x0 - 16, y - 16, x1 + 16, y + h + 16], fill=(150, 98, 62))
+    d._image.paste(_cement[key], (x0, int(y)))
 
 
 # ---------------------------------------------------------------- props
@@ -1984,6 +2094,52 @@ def prop(d, p, t, local, dur):
             d.rectangle([a - 20 * s, b - 14 * s, a + 20 * s, b + 14 * s], outline=(176, 182, 204), width=int(9 * s))
         _round_hole(d, x, y, 66 * s, (48, 50, 70))
         d.rectangle([x - 34 * s, y - 40 * s, x - 14 * s, y - 20 * s], fill=(130, 136, 164))
+    elif k == "zebra":  # looks to the right, y = ground, s = size, bare = without stripes
+        zebra(d, x, y, p.get("s", 1), t, p.get("bare", False))
+    elif k == "cement":  # wet cement seen from above, y = top edge, h, tracks = list in the order of time (the last one lies on top)
+        cement(d, y, p["h"], p.get("tracks", []))
+    elif k == "unicycle":  # y = ground, s = size, spins
+        s = p.get("s", 1)
+        r = 74 * s
+        d.rectangle([x - 9 * s, y - 230 * s, x + 9 * s, y - r], fill=(196, 60, 70))
+        d.ellipse([x - r, y - 2 * r, x + r, y], outline=(36, 36, 52), width=int(18 * s))
+        for i in range(4):
+            a = t * 1.5 + i * math.pi / 4
+            d.line([x - math.cos(a) * r * .8, y - r - math.sin(a) * r * .8, x + math.cos(a) * r * .8, y - r + math.sin(a) * r * .8], fill=(150, 156, 176), width=max(2, int(4 * s)))
+        d.rectangle([x - 58 * s, y - r - 8 * s, x + 58 * s, y - r + 8 * s], fill=(90, 94, 116))
+    elif k == "skis":  # two skis under the feet and two poles, y = ground, s = size
+        s = p.get("s", 1)
+        for sx in (-1, 1):
+            a = x + sx * 128 * s
+            d.rectangle([a - 5 * s, y - 230 * s, a + 5 * s, y + 6 * s], fill=(90, 94, 116))
+            d.rectangle([a - 16 * s, y - 34 * s, a + 16 * s, y - 24 * s], fill=(40, 40, 60))
+            b = x + sx * 26 * s
+            d.polygon([(b - 15 * s, y - 14 * s), (b + 15 * s, y - 14 * s), (b + sx * 26 * s + 19 * s, y + 52 * s), (b + sx * 27 * s, y + 70 * s), (b + sx * 26 * s - 19 * s, y + 52 * s)], fill=(70, 150, 220), outline=INK)
+    elif k == "pogo":  # pogo stick, y = ground, s = size
+        s = p.get("s", 1)
+        d.rectangle([x - 9 * s, y - 190 * s, x + 9 * s, y - 20 * s], fill=(240, 150, 50))
+        for i in range(5):
+            d.rectangle([x - 22 * s, y - (92 - i * 15) * s, x + 22 * s, y - (84 - i * 15) * s], fill=(110, 116, 140))
+        d.rectangle([x - 70 * s, y - 116 * s, x + 70 * s, y - 98 * s], fill=(60, 64, 86))
+        d.ellipse([x - 34 * s, y - 24 * s, x + 34 * s, y + 2 * s], fill=(40, 40, 60))
+    elif k == "car":  # small car that looks to the left, y = ground, s = size, color
+        s = p.get("s", 1)
+        c = tuple(p.get("color", (240, 120, 70)))
+        d.rectangle([x - 110 * s, y - 230 * s, x + 130 * s, y - 130 * s], fill=c)
+        d.rectangle([x - 92 * s, y - 212 * s, x + 4 * s, y - 134 * s], fill=(190, 226, 242))
+        d.rectangle([x + 22 * s, y - 212 * s, x + 112 * s, y - 134 * s], fill=(190, 226, 242))
+        d.rectangle([x - 210 * s, y - 136 * s, x + 200 * s, y - 40 * s], fill=c)
+        d.rectangle([x - 218 * s, y - 62 * s, x + 208 * s, y - 40 * s], fill=(90, 94, 116))
+        d.rectangle([x - 212 * s, y - 118 * s, x - 184 * s, y - 88 * s], fill=(255, 236, 150))
+        for a in (-124, 116):
+            d.ellipse([x + (a - 48) * s, y - 96 * s, x + (a + 48) * s, y], fill=(40, 40, 60))
+            d.ellipse([x + (a - 20) * s, y - 68 * s, x + (a + 20) * s, y - 28 * s], fill=(190, 194, 210))
+    elif k == "crosswalk":  # street with a crosswalk, y = top edge, missing = only the empty street
+        d.rectangle([0, y, W, H], fill=(84, 88, 106))
+        d.rectangle([0, y, W, y + 14], fill=(170, 174, 188))
+        if not p.get("missing"):
+            for a in range(int(x - 330), int(x + 331), 120):
+                d.polygon([(a - 30, y + 24), (a + 30, y + 24), (a + 44, y + 330), (a - 44, y + 330)], fill=(240, 240, 244))
     elif k == "deputy":
         deputy_goat(d, x, t, p.get("chew", False), p.get("still", False)) if not p.get("lift") else lifted_goat(d, p, x, t)
     elif k in ("goat", "pony", "boat"):
