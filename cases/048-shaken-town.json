@@ -1,0 +1,899 @@
+{
+ "case": 48,
+ "slug": "shaken-town",
+ "title": "Someone stole a whole town, and now somebody keeps shaking it",
+ "description": "Drinks, maraca or present? Whose hand did you watch first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The stolen town was shrunk and hidden inside something that is being shaken, and the town can be seen on live television. Whenever the thief shakes, the town shakes in the same moment. In the countdown the three guests never shake at the same time. While the bartender or the birthday man shakes, the picture stands perfectly still. It only moves together with the maraca, every single time, so the town is in the maraca. The bartender sounds the most suspicious (never ask what is inside) and the present is the best hiding place by size, but both are shaken while the town is quiet. Red telephone: on the roof of the yellow house in the television picture (scenes two, three and countdown), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole an entire town.",
+   "bg": "meadow",
+   "shake": true,
+   "props": [
+    {
+     "t": "town_gone",
+     "y": 1180
+    }
+   ],
+   "chars": [
+    {
+     "hat": "mail",
+     "color": [
+      72,
+      122,
+      214
+     ],
+     "bag": "plain",
+     "x": 0.3,
+     "y": 1330,
+     "scale": 1.05,
+     "emote": "shock"
+    }
+   ],
+   "hold": 0.35,
+   "speed": 1.2
+  },
+  {
+   "text": "We are still inside it. It keeps shaking.",
+   "voice": "bm_george",
+   "speaker": "THE MAYOR",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "tv",
+     "x": 0.5,
+     "y": 800,
+     "w": 920,
+     "h": 760,
+     "top": 560,
+     "at": [
+      0.9,
+      2.0
+     ],
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "house",
+        "x": 0.17,
+        "y": 1200,
+        "color": [
+         236,
+         190,
+         120
+        ],
+        "door": [
+         70,
+         130,
+         200
+        ]
+       },
+       {
+        "t": "sprite",
+        "name": "telephone",
+        "x": 0.255,
+        "y": 868,
+        "px": 7
+       },
+       {
+        "t": "clocktower",
+        "x": 0.82,
+        "hands": "9:00"
+       }
+      ],
+      "chars": [
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.46,
+        "scale": 1.5,
+        "emote": "talk"
+       }
+      ]
+     },
+     "legs": true
+    }
+   ],
+   "chars": [],
+   "speed": 1.2
+  },
+  {
+   "text": "Somebody shrank it and hid it.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "tv",
+     "x": 0.66,
+     "y": 640,
+     "w": 520,
+     "h": 400,
+     "top": 620,
+     "at": [
+      1.3
+     ],
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "house",
+        "x": 0.17,
+        "y": 1200,
+        "color": [
+         236,
+         190,
+         120
+        ],
+        "door": [
+         70,
+         130,
+         200
+        ]
+       },
+       {
+        "t": "sprite",
+        "name": "telephone",
+        "x": 0.255,
+        "y": 868,
+        "px": 7
+       },
+       {
+        "t": "clocktower",
+        "x": 0.82,
+        "hands": "9:00"
+       }
+      ],
+      "chars": [
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.46,
+        "scale": 1.5,
+        "emote": "shock"
+       }
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.25,
+     "scale": 1.7,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "Three hotel guests are shaking something.",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       60,
+       64,
+       84
+      ],
+      "pants": [
+       40,
+       40,
+       56
+      ],
+      "hat": "long",
+      "hair": [
+       176,
+       66,
+       50
+      ],
+      "tie": [
+       214,
+       54,
+       70
+      ],
+      "tag": "BARTENDER",
+      "tag_size": 34
+     },
+     "item": "cocktail",
+     "x": 0.15,
+     "scale": 1.05,
+     "at": [
+      0.1,
+      1.7
+     ]
+    },
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       64,
+       160,
+       120
+      ],
+      "pants": [
+       70,
+       60,
+       96
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "glasses": true,
+      "scarf": [
+       246,
+       206,
+       90
+      ],
+      "tag": "MUSICIAN",
+      "tag_size": 36
+     },
+     "item": "maraca",
+     "x": 0.46,
+     "scale": 1.05,
+     "at": [
+      0.65,
+      2.25
+     ]
+    },
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       176,
+       110,
+       200
+      ],
+      "pants": [
+       110,
+       64,
+       130
+      ],
+      "hat": "party",
+      "hair": [
+       120,
+       80,
+       50
+      ],
+      "mustache": true,
+      "tag": "BIRTHDAY MAN",
+      "tag_size": 30
+     },
+     "item": "gift",
+     "x": 0.77,
+     "scale": 1.05,
+     "at": [
+      1.2
+     ]
+    }
+   ],
+   "chars": [],
+   "speed": 1.2
+  },
+  {
+   "text": "I shake drinks. Never ask what is inside.",
+   "voice": "af_nova",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       60,
+       64,
+       84
+      ],
+      "pants": [
+       40,
+       40,
+       56
+      ],
+      "hat": "long",
+      "hair": [
+       176,
+       66,
+       50
+      ],
+      "tie": [
+       214,
+       54,
+       70
+      ],
+      "tag": "BARTENDER",
+      "tag_size": 34
+     },
+     "item": "cocktail",
+     "x": 0.36,
+     "scale": 1.8,
+     "at": [
+      0.15,
+      1.0,
+      1.85,
+      2.7
+     ],
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "rattle": [
+    0.15,
+    1.0,
+    1.85
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "One maraca. I am a solo artist.",
+   "voice": "am_eric",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       64,
+       160,
+       120
+      ],
+      "pants": [
+       70,
+       60,
+       96
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "glasses": true,
+      "scarf": [
+       246,
+       206,
+       90
+      ],
+      "tag": "MUSICIAN",
+      "tag_size": 36
+     },
+     "item": "maraca",
+     "x": 0.36,
+     "scale": 1.8,
+     "at": [
+      0.15,
+      1.0,
+      1.85,
+      2.7
+     ],
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "rattle": [
+    0.15,
+    1.0,
+    1.85
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "My birthday present. I already hate it.",
+   "voice": "bm_fable",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       176,
+       110,
+       200
+      ],
+      "pants": [
+       110,
+       64,
+       130
+      ],
+      "hat": "party",
+      "hair": [
+       120,
+       80,
+       50
+      ],
+      "mustache": true,
+      "tag": "BIRTHDAY MAN",
+      "tag_size": 30
+     },
+     "item": "gift",
+     "x": 0.36,
+     "scale": 1.8,
+     "at": [
+      0.15,
+      1.0,
+      1.85,
+      2.7
+     ],
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "rattle": [
+    0.15,
+    1.0,
+    1.85
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "Watch the town. Who is shaking it?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "hotel",
+   "countdown": 4,
+   "cd_y": 808,
+   "props": [
+    {
+     "t": "tv",
+     "x": 0.5,
+     "y": 530,
+     "w": 600,
+     "h": 280,
+     "top": 735,
+     "at": [
+      0.9,
+      2.5,
+      4.9,
+      6.5
+     ],
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "house",
+        "x": 0.17,
+        "y": 1200,
+        "color": [
+         236,
+         190,
+         120
+        ],
+        "door": [
+         70,
+         130,
+         200
+        ]
+       },
+       {
+        "t": "sprite",
+        "name": "telephone",
+        "x": 0.255,
+        "y": 868,
+        "px": 7
+       },
+       {
+        "t": "clocktower",
+        "x": 0.82,
+        "hands": "9:00"
+       }
+      ],
+      "chars": [
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.46,
+        "scale": 1.5,
+        "emote": "shock"
+       }
+      ]
+     },
+     "legs": false
+    },
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       60,
+       64,
+       84
+      ],
+      "pants": [
+       40,
+       40,
+       56
+      ],
+      "hat": "long",
+      "hair": [
+       176,
+       66,
+       50
+      ],
+      "tie": [
+       214,
+       54,
+       70
+      ],
+      "tag": "BARTENDER",
+      "tag_size": 34
+     },
+     "item": "cocktail",
+     "x": 0.15,
+     "scale": 1.05,
+     "at": [
+      0.1,
+      3.3,
+      5.7
+     ]
+    },
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       64,
+       160,
+       120
+      ],
+      "pants": [
+       70,
+       60,
+       96
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "glasses": true,
+      "scarf": [
+       246,
+       206,
+       90
+      ],
+      "tag": "MUSICIAN",
+      "tag_size": 36
+     },
+     "item": "maraca",
+     "x": 0.46,
+     "scale": 1.05,
+     "at": [
+      0.9,
+      2.5,
+      4.9,
+      6.5
+     ]
+    },
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       176,
+       110,
+       200
+      ],
+      "pants": [
+       110,
+       64,
+       130
+      ],
+      "hat": "party",
+      "hair": [
+       120,
+       80,
+       50
+      ],
+      "mustache": true,
+      "tag": "BIRTHDAY MAN",
+      "tag_size": 30
+     },
+     "item": "gift",
+     "x": 0.77,
+     "scale": 1.05,
+     "at": [
+      1.7,
+      4.1,
+      7.3
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.1,
+   "speed": 1.2
+  },
+  {
+   "text": "The musician. He shakes, the town shakes.",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "tv",
+     "x": 0.5,
+     "y": 545,
+     "w": 620,
+     "h": 350,
+     "top": 680,
+     "at": [
+      0.2,
+      1.0,
+      1.8,
+      2.6
+     ],
+     "scene": {
+      "bg": "day",
+      "props": [
+       {
+        "t": "house",
+        "x": 0.17,
+        "y": 1200,
+        "color": [
+         236,
+         190,
+         120
+        ],
+        "door": [
+         70,
+         130,
+         200
+        ]
+       },
+       {
+        "t": "sprite",
+        "name": "telephone",
+        "x": 0.255,
+        "y": 868,
+        "px": 7
+       },
+       {
+        "t": "clocktower",
+        "x": 0.82,
+        "hands": "9:00"
+       }
+      ],
+      "chars": [
+       {
+        "hat": "top",
+        "color": [
+         60,
+         56,
+         96
+        ],
+        "monocle": "left",
+        "mustache": true,
+        "medal": true,
+        "x": 0.46,
+        "scale": 1.5,
+        "emote": "shock"
+       }
+      ]
+     },
+     "legs": false
+    },
+    {
+     "t": "shaker",
+     "char": {
+      "color": [
+       64,
+       160,
+       120
+      ],
+      "pants": [
+       70,
+       60,
+       96
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "glasses": true,
+      "scarf": [
+       246,
+       206,
+       90
+      ],
+      "tag": "MUSICIAN",
+      "tag_size": 36
+     },
+     "item": "maraca",
+     "x": 0.42,
+     "scale": 1.25,
+     "at": [
+      0.2,
+      1.0,
+      1.8,
+      2.6
+     ]
+    }
+   ],
+   "chars": [],
+   "circle": {
+    "x": 0.57,
+    "y": 912,
+    "r": 112
+   },
+   "rattle": [
+    1.0,
+    1.8
+   ],
+   "hold": 0.5,
+   "speed": 1.2
+  },
+  {
+   "text": "You cannot get this sound with beans.",
+   "voice": "am_eric",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      64,
+      160,
+      120
+     ],
+     "pants": [
+      70,
+      60,
+      96
+     ],
+     "hair": [
+      236,
+      236,
+      240
+     ],
+     "beard": [
+      236,
+      236,
+      240
+     ],
+     "glasses": true,
+     "scarf": [
+      246,
+      206,
+      90
+     ],
+     "tag": "MUSICIAN",
+     "tag_size": 36,
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.5,
+   "stamp_size": 130,
+   "hold": 0.35,
+   "speed": 1.2
+  },
+  {
+   "text": "The town is back. Deputy Goat is still dizzy.",
+   "bg": "day",
+   "props": [
+    {
+     "t": "house",
+     "x": 0.17,
+     "y": 1200,
+     "color": [
+      236,
+      190,
+      120
+     ],
+     "door": [
+      70,
+      130,
+      200
+     ]
+    },
+    {
+     "t": "clocktower",
+     "x": 0.82,
+     "hands": "9:00"
+    },
+    {
+     "t": "deputy",
+     "x": 0.45
+    },
+    {
+     "t": "dizzy",
+     "x": 0.513,
+     "y": 1015,
+     "r": 88
+    }
+   ],
+   "chars": [],
+   "speed": 1.2
+  },
+  {
+   "text": "A red telephone shook along. Where?",
+   "bg": "cork",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.32,
+     "w": 440
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7,
+   "speed": 1.2
+  }
+ ]
+}

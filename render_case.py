@@ -780,6 +780,14 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x + hw * .46, top, x + hw * .62, top + hw * 1.05], fill=(150, 70, 40))
 
 
+def party_hat(d, x, ht, hw, u):
+    """pointed paper hat with stripes and a pompom"""
+    for i in range(6):
+        a = hw * (.42 - .07 * i)
+        d.rectangle([x - a, ht - (i + 1) * 17 * u, x + a, ht - i * 17 * u + 2 * u], fill=(250, 206, 70) if i % 2 else (236, 92, 140))
+    d.rectangle([x - 13 * u, ht - 124 * u, x + 13 * u, ht - 100 * u], fill=(250, 250, 250))
+
+
 def bubble(d, x, y, text, size=42):
     lines = text.split("\n")
     f = font(size)
@@ -924,6 +932,12 @@ def character(d, c, t, wall=False):
         d.rectangle([Rr + al * .85, top + 18 * u, Rr + al * 1.3, top + 38 * u], fill=skin)
         if c.get("toy"):
             leaning_tower(d, Rr + al * 1.05, top + 18 * u, 333 * s)
+    elif emote == "shake":  # right hand holds something up and shakes it, see the prop shaker, lift = offset of the hand
+        q = c.get("lift", 0)
+        d.rectangle([L, top, L + ah, top + al], fill=color)
+        d.rectangle([L, top + al, L + ah, top + al + 22 * u], fill=skin)
+        d.polygon([(Rr, top + 4 * u), (Rr + al * .72, top - 24 * u + q), (Rr + al * .72, top - 24 * u + ah + q), (Rr, top + 4 * u + ah)], fill=color)
+        d.rectangle([Rr + al * .72, top - 26 * u + q, Rr + al * .72 + 30 * u, top + 24 * u + q], fill=skin)
     elif emote == "point_left":
         d.rectangle([Rr, top, Rr + ah, top + al], fill=color)
         d.rectangle([L + ah - al * .95, top + 10 * u, L + ah, top + 10 * u + ah], fill=color)
@@ -1025,7 +1039,10 @@ def character(d, c, t, wall=False):
         dy = (t * 60) % 40
         d.rectangle([x + hw * .36, ht + 30 * u + dy, x + hw * .36 + 12 * u, ht + 50 * u + dy], fill=(110, 190, 250))
     if c.get("hat"):
-        hat(d, c["hat"], x, ht, hw, u)
+        if c["hat"] == "party":
+            party_hat(d, x, ht, hw, u)
+        else:
+            hat(d, c["hat"], x, ht, hw, u)
     if c.get("tag"):  # line-up placard
         f = font(int(c.get("tag_size", 34) * u))
         tw = d.textlength(c["tag"], font=f)
@@ -1901,6 +1918,40 @@ def from_above(d, x, y, s, who):
 
 
 _stone = {}
+
+
+def shaking(p, local):
+    """offset -1 to 1 while something is shaken, 0 in between. p["at"] = start times in the scene, p["len"] = seconds of one shake"""
+    for a in p.get("at", []):
+        q = local - a
+        if 0 <= q < p.get("len", .55):
+            return math.cos(q * 2 * math.pi * 6)
+    return 0
+
+
+def held(d, x, y, s, kind):
+    """thing in the hand of a shaker, x, y = hand"""
+    def r(a, b, c, e, col, o=True):
+        d.rectangle([x + a * s, y + b * s, x + c * s, y + e * s], fill=col, outline=INK if o else None, width=max(2, int(4 * s)))
+    if kind == "maraca":
+        r(-9, -40, 9, 62, (150, 98, 58))
+        d.ellipse([x - 56 * s, y - 158 * s, x + 56 * s, y - 30 * s], fill=(236, 122, 60), outline=INK, width=max(2, int(4 * s)))
+        r(-54, -106, 54, -86, (250, 214, 90), False)
+        for a in (-34, -8, 18):
+            r(a, -136, a + 14, -122, (250, 240, 220), False)
+            r(a, -72, a + 14, -58, (250, 240, 220), False)
+    elif kind == "cocktail":
+        r(-38, -84, 38, 40, (196, 204, 220))
+        r(-46, -98, 46, -78, (150, 160, 184))
+        r(-30, -134, 30, -96, (196, 204, 220))
+        r(-16, -156, 16, -132, (150, 160, 184))
+        r(-26, -70, -14, 28, (240, 244, 252), False)
+    elif kind == "gift":
+        r(-62, -120, 62, 0, (86, 150, 214))
+        r(-10, -120, 10, 0, (250, 214, 90), False)
+        r(-62, -70, 62, -52, (250, 214, 90), False)
+        r(-34, -146, -4, -120, (250, 214, 90))
+        r(4, -146, 34, -120, (250, 214, 90))
 
 
 def prop(d, p, t, local, dur):
@@ -3259,6 +3310,47 @@ def prop(d, p, t, local, dur):
             water_wheel(d, x, y, r, t, g)
         else:
             windmill(d, x, y, r, t, g, p.get("spin", 0))
+    elif k == "shaker":  # person who shakes something, y = foot, scale, char = person, item = maraca, cocktail or gift, at = times, len, talk
+        q = shaking(p, local)
+        sc = p.get("scale", 1.5)
+        c = dict(p["char"], x=p.get("x", .5), y=p.get("y", FOOT) - abs(q) * 5 * sc, scale=sc, emote="shake", lift=q * 26 * sc, still=True, speak=p.get("talk", False))
+        top, hx = c["y"] - 210 * sc, x + 48 * sc + 72 * sc
+        held(d, hx + 10 * sc, top + 2 * sc + q * 26 * sc, sc * p.get("big", .9), p["item"])
+        character(d, c, t)
+    elif k == "tv":  # television with a live picture, y = centre, w, h, scene = {bg, props, chars}, top = first row that is shown, at and len = when the picture is shaken
+        w, h = int(p.get("w", 700)), int(p.get("h", 460))
+        q = shaking(p, local)
+        full = world(p["scene"], t, 1.0, 1000)
+        top = p.get("top", 620)
+        full = full.rotate(q * 7, center=(W / 2, top + W * h / w / 2), resample=Image.BILINEAR, translate=(0, q * 46), fillcolor=(20, 16, 34))
+        pic = full.crop((0, top, W, int(top + W * h / w))).resize((w, h), Image.LANCZOS)
+        x0, y0 = int(x - w / 2), int(y - h / 2)
+        if p.get("legs", True):
+            for sx in (-1, 1):
+                d.rectangle([x + sx * w * .32 - 14, y0 + h, x + sx * w * .32 + 14, y0 + h + 62], fill=(58, 44, 50))
+        for sx in (-1, 1):
+            if p.get("aerial"):
+                d.line([x, y0 - 24, x + sx * 90, y0 - 24 - p["aerial"]], fill=(58, 44, 50), width=9)
+        d.rectangle([x0 - 30, y0 - 30, x0 + w + 30, y0 + h + 34], fill=(96, 68, 60), outline=INK, width=7)
+        d.rectangle([x0 - 9, y0 - 9, x0 + w + 9, y0 + h + 9], fill=INK)
+        d._image.paste(pic, (x0, y0))
+        f = font(34)
+        d.rectangle([x0 + 12, y0 + 12, x0 + 142, y0 + 62], fill=(214, 40, 50))
+        d.ellipse([x0 + 24, y0 + 28, x0 + 42, y0 + 46], fill=(255, 255, 255) if t % 1 < .6 else (240, 130, 130))
+        d.text((x0 + 52, y0 + 38), "LIVE", font=f, fill=(255, 255, 255), anchor="lm")
+    elif k == "town_gone":  # dashed outlines of a whole town and bare earth where it stood, y = ground
+        for cx, w, h, roof in ((.17, 200, 210, 1), (.41, 170, 330, 1), (.62, 150, 560, 2), (.85, 220, 230, 1)):
+            cx *= W
+            d.polygon([(cx - w * .62, y), (cx + w * .62, y), (cx + w * .72, y + 44), (cx - w * .72, y + 44)], fill=(150, 112, 78))
+            dashed(d, [(cx - w / 2, y), (cx - w / 2, y - h), (cx, y - h - 90 * roof), (cx + w / 2, y - h), (cx + w / 2, y), (cx - w / 2, y)])
+            dashed(d, [(cx - 26, y), (cx - 26, y - 92), (cx + 26, y - 92), (cx + 26, y)], width=6, dash=16)
+            if roof == 2:
+                dashed(d, [(cx + 50 * math.cos(a * math.pi / 8), y - h + 70 + 50 * math.sin(a * math.pi / 8)) for a in range(17)], width=6, dash=14)
+    elif k == "dizzy":  # stars that circle around a head, y = centre, r
+        r = p.get("r", 90)
+        for i in range(5):
+            a = t * 4 + i * math.pi * 2 / 5
+            sprite(d, x + r * math.cos(a), y + r * .3 * math.sin(a), ["..Y..", ".YYY.", "YYYYY", ".YYY.", ".Y.Y."], 7)
     else:
         raise SystemExit(f"unknown prop {k}")
 
@@ -3609,6 +3701,11 @@ def build_audio(case, voices, sr, starts, vdurs, total):
             tt = np.arange(m) / sr
             noise = np.random.RandomState(j).randn(m) * np.exp(-tt * 70) * .1
             add((np.sin(2 * np.pi * (82 + 5 * (j % 3)) * tt) * np.exp(-tt * 18) * .32 + noise).astype(np.float32), st + at)
+        for j, at in enumerate(s.get("rattle", [])):  # something is shaken for half a second
+            m = int(.55 * sr)
+            tt = np.arange(m) / sr
+            noise = np.diff(np.random.RandomState(j).randn(m + 1)) * np.exp(-((tt * 12) % 1) * 5) * np.minimum(1, (m - np.arange(m)) / (.05 * sr))
+            add((noise * .06).astype(np.float32), st + at)
         if s.get("ring") is not None:  # old telephone, rings twice from this second on
             m = int(.42 * sr)
             tt = np.arange(m) / sr
