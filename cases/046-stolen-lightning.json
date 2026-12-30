@@ -1,0 +1,626 @@
+{
+ "case": 46,
+ "slug": "stolen-lightning",
+ "title": "The whole town is dark. Only three lights still burn, and one is stolen",
+ "description": "Windmill, hamster or river? Whose light did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The town ran on lightning, and since it was stolen everything is dark. Dot says there are no batteries, so every honest light needs something that spins. The pet sitter's hamster wheel turns and the miller's water wheel turns, so both make their own power. The influencer's windmill stands perfectly still in both scenes, but her light burns just as brightly, so it can only run on the stolen lightning. The windmill being out of wind or broken changes nothing: it does not spin. The hamster is the funny suspect (one hamster for one lamp), but his wheel really turns. Red telephone: on the ground between the miller and his water wheel (scene seven), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the lightning.",
+   "bg": "blackout",
+   "shake": true,
+   "thud": [
+    0.1
+   ],
+   "props": [
+    {
+     "t": "stormcloud",
+     "x": 0.5,
+     "y": 625,
+     "s": 1.35,
+     "bolt": "dash"
+    }
+   ],
+   "chars": [],
+   "hold": 0.35
+  },
+  {
+   "text": "I still do the thunder. It feels silly.",
+   "voice": "bm_daniel",
+   "speaker": "STORM CLOUD",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "stormcloud",
+     "x": 0.5,
+     "y": 760,
+     "s": 1.6,
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "thud": [
+    0.05
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "The town is dark. Three lights still burn.",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "bulb",
+     "x": 0.2,
+     "y": 800,
+     "s": 0.8
+    },
+    {
+     "t": "bulb",
+     "x": 0.5,
+     "y": 640,
+     "s": 0.8
+    },
+    {
+     "t": "bulb",
+     "x": 0.8,
+     "y": 760,
+     "s": 0.8
+    }
+   ],
+   "chars": [],
+   "speed": 1.18
+  },
+  {
+   "text": "No batteries here. Every light needs something that spins.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "magnifier",
+     "x": 0.78,
+     "y": 1000,
+     "px": 22,
+     "pal": {
+      "K": [
+       214,
+       218,
+       236
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "I own a windmill. Very green.",
+   "voice": "af_aoede",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "power",
+     "kind": "wind",
+     "x": 0.7,
+     "y": 830,
+     "r": 235,
+     "bulb": [
+      0.7,
+      470,
+      0.9
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      96,
+      150
+     ],
+     "pants": [
+      60,
+      56,
+      90
+     ],
+     "hat": "long",
+     "hair": [
+      250,
+      214,
+      110
+     ],
+     "shades": true,
+     "tag": "INFLUENCER",
+     "x": 0.25,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 34
+    }
+   ]
+  },
+  {
+   "text": "My hamster works nights. For seeds.",
+   "voice": "af_jessica",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "power",
+     "kind": "hamster",
+     "x": 0.7,
+     "y": 960,
+     "r": 215,
+     "bulb": [
+      0.7,
+      560,
+      0.9
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      104,
+      176,
+      110
+     ],
+     "pants": [
+      120,
+      90,
+      60
+     ],
+     "hat": "bun",
+     "hair": [
+      170,
+      80,
+      50
+     ],
+     "glasses": true,
+     "tag": "PET SITTER",
+     "x": 0.25,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 34
+    }
+   ]
+  },
+  {
+   "text": "The river does the work. I watch.",
+   "voice": "bm_george",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.455,
+     "y": 1238,
+     "px": 6
+    },
+    {
+     "t": "power",
+     "kind": "water",
+     "x": 0.68,
+     "y": 960,
+     "r": 205,
+     "bulb": [
+      0.62,
+      520,
+      0.9
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      222,
+      206,
+      176
+     ],
+     "pants": [
+      92,
+      80,
+      120
+     ],
+     "hat": "alpine",
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "MILLER",
+     "x": 0.24,
+     "scale": 1.75,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Whose light is stolen?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "blackout",
+   "countdown": 4,
+   "cd_y": 440,
+   "props": [
+    {
+     "t": "power",
+     "kind": "wind",
+     "x": 0.18,
+     "y": 800,
+     "r": 135,
+     "bulb": [
+      0.18,
+      580,
+      0.6
+     ]
+    },
+    {
+     "t": "power",
+     "kind": "hamster",
+     "x": 0.5,
+     "y": 850,
+     "r": 115,
+     "ground": 1005,
+     "bulb": [
+      0.5,
+      662,
+      0.55
+     ]
+    },
+    {
+     "t": "power",
+     "kind": "water",
+     "x": 0.8,
+     "y": 825,
+     "r": 112,
+     "ground": 985,
+     "bulb": [
+      0.8,
+      580,
+      0.6
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      96,
+      150
+     ],
+     "pants": [
+      60,
+      56,
+      90
+     ],
+     "hat": "long",
+     "hair": [
+      250,
+      214,
+      110
+     ],
+     "shades": true,
+     "tag": "INFLUENCER",
+     "x": 0.18,
+     "scale": 0.75,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      104,
+      176,
+      110
+     ],
+     "pants": [
+      120,
+      90,
+      60
+     ],
+     "hat": "bun",
+     "hair": [
+      170,
+      80,
+      50
+     ],
+     "glasses": true,
+     "tag": "PET SITTER",
+     "x": 0.5,
+     "scale": 0.75,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      222,
+      206,
+      176
+     ],
+     "pants": [
+      92,
+      80,
+      120
+     ],
+     "hat": "alpine",
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "MILLER",
+     "x": 0.82,
+     "scale": 0.75,
+     "tag_size": 44
+    }
+   ]
+  },
+  {
+   "text": "The influencer. Her windmill never turned.",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "power",
+     "kind": "wind",
+     "x": 0.18,
+     "y": 800,
+     "r": 135,
+     "bulb": [
+      0.18,
+      580,
+      0.6
+     ]
+    },
+    {
+     "t": "power",
+     "kind": "hamster",
+     "x": 0.5,
+     "y": 850,
+     "r": 115,
+     "ground": 1005,
+     "bulb": [
+      0.5,
+      662,
+      0.55
+     ]
+    },
+    {
+     "t": "power",
+     "kind": "water",
+     "x": 0.8,
+     "y": 825,
+     "r": 112,
+     "ground": 985,
+     "bulb": [
+      0.8,
+      580,
+      0.6
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      96,
+      150
+     ],
+     "pants": [
+      60,
+      56,
+      90
+     ],
+     "hat": "long",
+     "hair": [
+      250,
+      214,
+      110
+     ],
+     "shades": true,
+     "tag": "INFLUENCER",
+     "x": 0.18,
+     "scale": 0.75,
+     "tag_size": 40,
+     "emote": "shock"
+    },
+    {
+     "color": [
+      104,
+      176,
+      110
+     ],
+     "pants": [
+      120,
+      90,
+      60
+     ],
+     "hat": "bun",
+     "hair": [
+      170,
+      80,
+      50
+     ],
+     "glasses": true,
+     "tag": "PET SITTER",
+     "x": 0.5,
+     "scale": 0.75,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      222,
+      206,
+      176
+     ],
+     "pants": [
+      92,
+      80,
+      120
+     ],
+     "hat": "alpine",
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "beard": [
+      190,
+      190,
+      200
+     ],
+     "tag": "MILLER",
+     "x": 0.82,
+     "scale": 0.75,
+     "tag_size": 44
+    }
+   ],
+   "zoom": {
+    "x": 0.3,
+    "y": 850,
+    "z": 1.16,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.18,
+    "y": 800,
+    "r": 150
+   },
+   "hold": 0.45
+  },
+  {
+   "text": "It struck me as a good idea.",
+   "voice": "af_aoede",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "bolt",
+     "x": 0.75,
+     "y": 1090,
+     "s": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      96,
+      150
+     ],
+     "pants": [
+      60,
+      56,
+      90
+     ],
+     "hat": "long",
+     "hair": [
+      250,
+      214,
+      110
+     ],
+     "shades": true,
+     "tag": "INFLUENCER",
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "arrest",
+     "tag_size": 34
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.3
+  },
+  {
+   "text": "The lightning is back. Deputy Goat kept the wheel.",
+   "bg": "blackout",
+   "props": [
+    {
+     "t": "stormcloud",
+     "x": 0.3,
+     "y": 505,
+     "s": 0.8,
+     "bolt": true
+    },
+    {
+     "t": "power",
+     "kind": "hamster",
+     "x": 0.6,
+     "y": 930,
+     "r": 300,
+     "goat": true
+    }
+   ],
+   "chars": [],
+   "thud": [
+    0.2
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "A red telephone hid in the dark. Where?",
+   "bg": "blackout",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.32,
+     "w": 440
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6,
+   "speed": 1.18
+  }
+ ]
+}

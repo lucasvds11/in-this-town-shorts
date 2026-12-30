@@ -595,6 +595,22 @@ def background(bg, seed=3):
                     for i in range(-1, 10):
                         if (i + j) % 2:
                             d.rectangle([i * 120, b, i * 120 + 119, b + q], fill=(230, 154, 116))
+        elif bg == "blackout":  # the town at night without power: storm clouds, dark houses, not one lit window, ground from y 1240
+            ys = np.linspace(0, 1, H)[:, None, None]
+            img = Image.fromarray(np.broadcast_to(np.array((34, 36, 66)) * (1 - ys) + np.array((74, 80, 122)) * ys, (H, W, 3)).astype(np.uint8))
+            d = ImageDraw.Draw(img)
+            for a, b, w in ((-60, 350, 380), (480, 420, 330), (820, 340, 340), (180, 560, 260), (700, 640, 300)):
+                d.rectangle([a, b, a + w, b + 44], fill=(52, 55, 90))
+                d.rectangle([a + w * .2, b - 34, a + w * .7, b], fill=(52, 55, 90))
+            for i, (w, h) in enumerate(((150, 250), (120, 340), (170, 210), (130, 300), (160, 230), (120, 370), (150, 260), (140, 310))):
+                a = -30 + i * 142
+                d.rectangle([a, 1240 - h, a + w, 1240], fill=(36, 38, 66) if i % 2 else (42, 44, 74))
+                d.polygon([(a - 10, 1240 - h), (a + w / 2, 1180 - h), (a + w + 10, 1240 - h)], fill=(28, 30, 54))
+                for wy in range(1240 - h + 30, 1190, 76):
+                    for wx in (a + 24, a + w - 54):
+                        d.rectangle([wx, wy, wx + 30, wy + 38], fill=(22, 23, 44))
+            d.rectangle([0, 1240, W, H], fill=(48, 54, 82))
+            d.rectangle([0, 1240, W, 1254], fill=(72, 80, 114))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -1556,6 +1572,121 @@ def cement(d, y, h, tracks):
 
 
 # ---------------------------------------------------------------- props
+BOLT = ((.16, -1), (-.46, .1), (-.04, .1), (-.26, 1), (.48, -.22), (.06, -.22), (.42, -1))
+
+
+def bolt(d, x, y, s, dash=False):
+    """lightning, x, y = centre, s = size (280 pixels high at 1)"""
+    pts = [(x + a * 140 * s, y + b * 140 * s) for a, b in BOLT]
+    if dash:
+        dashed(d, pts, width=max(6, int(10 * s)), dash=24)
+    else:
+        d.polygon(pts, fill=YELLOW, outline=INK, width=max(4, int(9 * s)))
+
+
+def stormcloud(d, x, y, s, t, talk=False, b=None):
+    """sad thundercloud, b = its lightning: "dash" = only the outline is left, True = it is back"""
+    y += math.sin(t * 2) * 8
+    if b:
+        bolt(d, x, y + 236 * s, s, b == "dash")
+    for col, e in ((INK, 9), ((112, 118, 156), 0)):
+        for a0, b0, a1, b1 in ((-290, -30, 290, 100), (-210, -110, 60, 0), (-60, -170, 190, 0), (170, -80, 250, 0)):
+            d.rectangle([x + a0 * s - e, y + b0 * s - e, x + a1 * s + e, y + b1 * s + e], fill=col)
+    d.rectangle([x - 290 * s, y + 70 * s, x + 290 * s, y + 100 * s], fill=(88, 92, 130))
+    for sx in (-1, 1):
+        ex = x + sx * 80 * s
+        d.rectangle([ex - 26 * s, y - 40 * s, ex + 26 * s, y + 14 * s], fill=(250, 250, 255))
+        d.rectangle([ex - 12 * s, y - 16 * s, ex + 12 * s, y + 14 * s], fill=INK)
+        v = 0 if b is True else 16 * s
+        d.line([ex - sx * 32 * s, y - 62 * s - v, ex + sx * 32 * s, y - 62 * s + v], fill=INK, width=int(12 * s))
+    o = 8 + (22 * abs(math.sin(t * 13)) if talk else 0)
+    d.rectangle([x - 34 * s, y + 42 * s, x + 34 * s, y + (42 + o) * s], fill=(70, 30, 50))
+
+
+def bulb(d, x, y, s, to=None):
+    """burning light bulb, y = centre of the glass, to = [x, y] in pixels where the cable ends"""
+    if to:
+        d.line([x, y + 80 * s, x, (y + to[1]) / 2 + 30 * s, to[0], (y + to[1]) / 2 + 30 * s, to[0], to[1]], fill=(20, 20, 34), width=max(6, int(10 * s)))
+    lay = Image.new("RGBA", (int(420 * s), int(420 * s)), (0, 0, 0, 0))
+    ld, c = ImageDraw.Draw(lay), 210 * s
+    for r, al in ((205, 34), (160, 52), (115, 84)):
+        ld.ellipse([c - r * s, c - r * s, c + r * s, c + r * s], fill=(255, 226, 120, al))
+    d._image.paste(lay, (int(x - c), int(y - c)), lay)
+    d.ellipse([x - 60 * s, y - 62 * s, x + 60 * s, y + 58 * s], fill=(255, 238, 150), outline=INK, width=max(4, int(7 * s)))
+    d.rectangle([x - 28 * s, y + 48 * s, x + 28 * s, y + 92 * s], fill=(160, 165, 185), outline=INK, width=max(3, int(5 * s)))
+    d.line([x - 24 * s, y + 20 * s, x - 12 * s, y - 12 * s, x, y + 14 * s, x + 12 * s, y - 12 * s, x + 24 * s, y + 20 * s], fill=(236, 130, 30), width=max(4, int(7 * s)))
+
+
+HAMSTER = ["..HH.....HH.", "..HHHHHHHHH.", ".HHHHHHHHKHH", "HHHWWHHHHHHP", "HHWWWWHHWWH.", ".HWWWWWWWW..", "..PP...PP..."]
+
+
+def hamster_wheel(d, x, y, r, t, ground, goat=False):
+    """running wheel on a stand, always turns, with a hamster or with Deputy Goat inside"""
+    for sx in (-1, 1):
+        d.line([x, y, x + sx * r * .8, ground], fill=(150, 60, 70), width=max(10, int(r * .11)))
+    d.rectangle([x - r, ground - 16, x + r, ground], fill=(110, 40, 54))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(206, 222, 236), outline=INK, width=max(5, int(r * .05)))
+    q = r * .9
+    d.ellipse([x - q, y - q, x + q, y + q], fill=(64, 70, 108), outline=(232, 96, 88), width=max(8, int(r * .07)))
+    a = t * 5
+    for i in range(6):
+        b = a + i * math.pi / 3
+        d.line([x, y, x + q * math.cos(b), y + q * math.sin(b)], fill=(232, 96, 88) if i else (255, 210, 40), width=max(6, int(r * .05)))
+    if goat:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        deputy_goat(ImageDraw.Draw(lay), 540, t * 2)
+        k = r * 1.12 / 250
+        lay = lay.crop((440, 1010, 660, 1272)).resize((int(220 * k), int(262 * k)), Image.NEAREST)
+        d._image.paste(lay, (int(x - lay.width / 2), int(y + q * .93 - lay.height)), lay)
+    else:
+        px = r * .072
+        sprite(d, x, y + q * .9 - px * 3.8 - abs(math.sin(t * 16)) * px, HAMSTER, px)
+
+
+def water_wheel(d, x, y, r, t, ground):
+    """wooden water wheel, a stream falls on it from a flume at the right, always turns"""
+    w = r * .42
+    a = x + r * .62
+    d.rectangle([a, y - r * 1.34, x + r * 1.5, y - r * 1.16], fill=(110, 74, 48))
+    d.rectangle([a, y - r * 1.44, x + r * 1.5, y - r * 1.3], fill=(110, 190, 232))
+    d.rectangle([a, y - r * 1.44, a + w, ground - 6], fill=(110, 190, 232))
+    for i in range(7):
+        yy = y - r * 1.3 + (i * 97 + t * 420) % (ground - y + r * 1.2)
+        d.rectangle([a + (i * 37) % int(w - 10), yy, a + (i * 37) % int(w - 10) + 8, min(ground - 6, yy + 40)], fill=(206, 236, 250))
+    d.rectangle([x - r * 1.15, ground - 30, x + r * 1.5, ground], fill=(80, 156, 210))
+    for i in range(4):
+        b = x - r * 1.1 + (i * r * .65 - t * 90) % (r * 2.4)
+        d.rectangle([b, ground - 22, b + 34, ground - 14], fill=(206, 236, 250))
+    for sx in (-1, 1):
+        d.line([x, y, x + sx * r * .5, ground - 8], fill=(84, 56, 38), width=max(10, int(r * .12)))
+    c, n = (170, 116, 70), 8
+    for i in range(n):
+        b = t * 1.9 + i * 2 * math.pi / n
+        u, v = math.cos(b), math.sin(b)
+        d.line([x, y, x + u * r * .9, y + v * r * .9], fill=c, width=max(8, int(r * .08)))
+        e, f = x + u * r * .98, y + v * r * .98
+        d.line([e + v * r * .16 - u * r * .1, f - u * r * .16 - v * r * .1, e - v * r * .16 + u * r * .06, f + u * r * .16 + v * r * .06], fill=(255, 210, 40) if i == 0 else (128, 82, 50), width=max(12, int(r * .13)))
+    for q in (r * .92, r * .62):
+        d.ellipse([x - q, y - q, x + q, y + q], outline=c, width=max(8, int(r * .08)))
+    d.ellipse([x - r * .13, y - r * .13, x + r * .13, y + r * .13], fill=INK)
+
+
+def windmill(d, x, y, r, t, ground, spin=0):
+    """windmill, x, y = hub, r = length of a sail, spin = speed, 0 = it stands still"""
+    d.polygon([(x - r * .3, y - r * .1), (x + r * .3, y - r * .1), (x + r * .52, ground), (x - r * .52, ground)], fill=(236, 226, 208), outline=INK, width=5)
+    d.polygon([(x - r * .38, y - r * .06), (x, y - r * .44), (x + r * .38, y - r * .06)], fill=(176, 66, 70), outline=INK, width=5)
+    d.rectangle([x - r * .15, ground - r * .5, x + r * .15, ground], fill=(110, 70, 50))
+    for i in range(4):
+        b = .42 + spin * t + i * math.pi / 2
+        u, v = math.cos(b), math.sin(b)
+        at = lambda l, q: (x + u * l * r - v * q * r, y + v * l * r + u * q * r)
+        d.polygon([at(.26, 0), at(1, 0), at(1, .26), at(.26, .26)], fill=(250, 246, 236), outline=INK, width=4)
+        for l in (.45, .64, .82):
+            d.line([at(l, 0), at(l, .26)], fill=(176, 150, 120), width=4)
+        d.line([(x, y), at(1.03, 0)], fill=(104, 68, 46), width=max(8, int(r * .07)))
+    d.ellipse([x - r * .11, y - r * .11, x + r * .11, y + r * .11], fill=(214, 54, 54), outline=INK, width=4)
+
+
 def dashed(d, pts, fill=(255, 255, 255), width=8, dash=22):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
         n = max(1, int(math.hypot(x1 - x0, y1 - y0) / dash))
@@ -2959,6 +3090,22 @@ def prop(d, p, t, local, dur):
         elif p.get("float"):
             y += math.sin(t * 2.5) * 14
         foldable(d, x, y, p["w"], p["h"], p.get("look", "carpet"), p.get("way", "quarter"), f, p.get("bites", False), p.get("patch", False), p.get("crease", False))
+    elif k == "bolt":  # lightning, y = centre, s, dash
+        bolt(d, x, y, p.get("s", 1), p.get("dash", False))
+    elif k == "bulb":  # burning light bulb, y = centre, s
+        bulb(d, x, y, p.get("s", 1))
+    elif k == "stormcloud":  # y = centre, s, talk, bolt = "dash" or true
+        stormcloud(d, x, y, p.get("s", 1), t, p.get("talk", False), p.get("bolt"))
+    elif k == "power":  # power plant with a burning bulb: kind = hamster, water or wind, x, y = hub, r, ground, bulb = [fx, y, s], spin (only wind, 0 = stands still), goat (runs in the hamster wheel)
+        r, g = p.get("r", 125), p.get("ground", 1270)
+        if p.get("bulb"):
+            bulb(d, p["bulb"][0] * W, p["bulb"][1], p["bulb"][2], (x, y))
+        if p["kind"] == "hamster":
+            hamster_wheel(d, x, y, r, t, g, p.get("goat", False))
+        elif p["kind"] == "water":
+            water_wheel(d, x, y, r, t, g)
+        else:
+            windmill(d, x, y, r, t, g, p.get("spin", 0))
     else:
         raise SystemExit(f"unknown prop {k}")
 
