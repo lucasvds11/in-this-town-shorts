@@ -1,0 +1,648 @@
+{
+ "case": 45,
+ "slug": "bitten-carpet",
+ "title": "This flying carpet has four bite marks. The thief only bit once",
+ "description": "Fan maker, pen pal or card player? How do you fold a flying carpet? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Dot says there was only one bite and the carpet was folded, and everybody folds only one way. The bites are at the left and at the right edge, two on each side, at two different heights, mirrored in both directions. In half and in half again (card player) puts these four places on top of each other, so one bite makes all four. The fan maker's zigzag also makes four layers, but all her marks would be in one row at the same height, never two on the left and two on the right (turned by ninety degrees all four would be on one side). The pen pal folds in three, so one bite leaves three marks at most. The fan maker is the trap for everybody who only counts layers. Red telephone: on the balustrade at the far right in the pen pal scene (scene six), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone bit the flying carpet.",
+   "bg": "clouds",
+   "shake": true,
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.5,
+     "y": 720,
+     "w": 840,
+     "h": 504,
+     "bites": true,
+     "float": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.35
+  },
+  {
+   "text": "Now it only flies in circles.",
+   "voice": "af_heart",
+   "bg": "terrace",
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.69,
+     "y": 500,
+     "w": 300,
+     "h": 180,
+     "bites": true,
+     "orbit": 150
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      96,
+      120
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "hat": "aviator",
+     "hair": [
+      150,
+      70,
+      40
+     ],
+     "scarf": [
+      250,
+      250,
+      250
+     ],
+     "tag": "CAPTAIN",
+     "x": 0.32,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Four bites? No. One bite. It was folded.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "terrace",
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.6,
+     "y": 575,
+     "w": 660,
+     "h": 396,
+     "bites": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.2,
+     "scale": 1.5,
+     "emote": "talk"
+    }
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Three passengers. Each folds only one way.",
+   "bg": "terrace",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      214,
+      84,
+      130
+     ],
+     "pants": [
+      110,
+      40,
+      80
+     ],
+     "hat": "bun",
+     "hair": [
+      214,
+      214,
+      224
+     ],
+     "tag": "FAN MAKER",
+     "tag_size": 36,
+     "x": 0.18,
+     "scale": 1.2
+    },
+    {
+     "color": [
+      92,
+      120,
+      70
+     ],
+     "pants": [
+      74,
+      62,
+      50
+     ],
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "beard": [
+      60,
+      40,
+      30
+     ],
+     "glasses": true,
+     "tag": "PEN PAL",
+     "x": 0.5,
+     "scale": 1.2
+    },
+    {
+     "color": [
+      44,
+      46,
+      66
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      34,
+      28,
+      40
+     ],
+     "mustache": true,
+     "shades": true,
+     "tie": [
+      60,
+      170,
+      150
+     ],
+     "tag": "CARD PLAYER",
+     "tag_size": 32,
+     "x": 0.82,
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "I make fans. Zig, zag.",
+   "voice": "af_kore",
+   "bg": "terrace",
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.72,
+     "y": 800,
+     "w": 480,
+     "h": 324,
+     "look": "fan",
+     "way": "fan",
+     "at": 0.2,
+     "time": 1.1
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      214,
+      84,
+      130
+     ],
+     "pants": [
+      110,
+      40,
+      80
+     ],
+     "hat": "bun",
+     "hair": [
+      214,
+      214,
+      224
+     ],
+     "tag": "FAN MAKER",
+     "tag_size": 36,
+     "x": 0.27,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I write long letters. Nobody answers.",
+   "voice": "am_echo",
+   "bg": "terrace",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.92,
+     "y": 990,
+     "px": 7
+    },
+    {
+     "t": "foldable",
+     "x": 0.7,
+     "y": 760,
+     "w": 336,
+     "h": 444,
+     "look": "letter",
+     "way": "thirds",
+     "at": 0.3,
+     "time": 1.7
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      92,
+      120,
+      70
+     ],
+     "pants": [
+      74,
+      62,
+      50
+     ],
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "beard": [
+      60,
+      40,
+      30
+     ],
+     "glasses": true,
+     "tag": "PEN PAL",
+     "x": 0.26,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I play cards. I always fold.",
+   "voice": "am_fenrir",
+   "bg": "terrace",
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.7,
+     "y": 780,
+     "w": 528,
+     "h": 348,
+     "look": "cloth",
+     "way": "quarter",
+     "at": 0.3,
+     "time": 1.6
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      44,
+      46,
+      66
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      34,
+      28,
+      40
+     ],
+     "mustache": true,
+     "shades": true,
+     "tie": [
+      60,
+      170,
+      150
+     ],
+     "tag": "CARD PLAYER",
+     "tag_size": 32,
+     "x": 0.25,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who folded the carpet?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "terrace",
+   "countdown": 4,
+   "cd_y": 560,
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.5,
+     "y": 560,
+     "w": 720,
+     "h": 408,
+     "bites": true
+    },
+    {
+     "t": "foldable",
+     "x": 0.18,
+     "y": 872,
+     "w": 216,
+     "h": 144,
+     "look": "fan",
+     "way": "fan",
+     "crease": true
+    },
+    {
+     "t": "foldable",
+     "x": 0.5,
+     "y": 872,
+     "w": 150,
+     "h": 180,
+     "look": "letter",
+     "way": "thirds",
+     "crease": true
+    },
+    {
+     "t": "foldable",
+     "x": 0.82,
+     "y": 872,
+     "w": 216,
+     "h": 144,
+     "look": "cloth",
+     "way": "quarter",
+     "crease": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      214,
+      84,
+      130
+     ],
+     "pants": [
+      110,
+      40,
+      80
+     ],
+     "hat": "bun",
+     "hair": [
+      214,
+      214,
+      224
+     ],
+     "tag": "FAN MAKER",
+     "tag_size": 44,
+     "x": 0.18,
+     "scale": 0.75
+    },
+    {
+     "color": [
+      92,
+      120,
+      70
+     ],
+     "pants": [
+      74,
+      62,
+      50
+     ],
+     "hair": [
+      60,
+      40,
+      30
+     ],
+     "beard": [
+      60,
+      40,
+      30
+     ],
+     "glasses": true,
+     "tag": "PEN PAL",
+     "x": 0.5,
+     "scale": 0.75,
+     "tag_size": 46
+    },
+    {
+     "color": [
+      44,
+      46,
+      66
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      34,
+      28,
+      40
+     ],
+     "mustache": true,
+     "shades": true,
+     "tie": [
+      60,
+      170,
+      150
+     ],
+     "tag": "CARD PLAYER",
+     "tag_size": 42,
+     "x": 0.82,
+     "scale": 0.75
+    }
+   ]
+  },
+  {
+   "text": "The card player. Two folds, then one bite.",
+   "bg": "terrace",
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.5,
+     "y": 640,
+     "w": 816,
+     "h": 492,
+     "bites": true,
+     "at": 0.7,
+     "time": 1.5
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      44,
+      46,
+      66
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      34,
+      28,
+      40
+     ],
+     "mustache": true,
+     "shades": true,
+     "tie": [
+      60,
+      170,
+      150
+     ],
+     "tag": "CARD PLAYER",
+     "tag_size": 32,
+     "x": 0.5,
+     "scale": 1.1,
+     "emote": "shock"
+    }
+   ],
+   "circle": {
+    "x": 0.3231111111111111,
+    "y": 630.16,
+    "r": 80,
+    "at": 2.3
+   },
+   "hold": 0.65
+  },
+  {
+   "text": "It was a long flight. No snacks.",
+   "voice": "am_fenrir",
+   "bg": "clouds",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      44,
+      46,
+      66
+     ],
+     "pants": [
+      36,
+      36,
+      52
+     ],
+     "hair": [
+      34,
+      28,
+      40
+     ],
+     "mustache": true,
+     "shades": true,
+     "tie": [
+      60,
+      170,
+      150
+     ],
+     "tag": "CARD PLAYER",
+     "tag_size": 32,
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.7,
+   "stamp_size": 130,
+   "hold": 0.3
+  },
+  {
+   "text": "All patched. Deputy Goat ate the landing gear.",
+   "bg": "clouds",
+   "props": [
+    {
+     "t": "foldable",
+     "x": 0.5,
+     "y": 640,
+     "w": 780,
+     "h": 468,
+     "bites": true,
+     "patch": true,
+     "float": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.7,
+     "chew": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      96,
+      120
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "hat": "aviator",
+     "hair": [
+      150,
+      70,
+      40
+     ],
+     "scarf": [
+      250,
+      250,
+      250
+     ],
+     "tag": "CAPTAIN",
+     "x": 0.3,
+     "scale": 1.2
+    }
+   ]
+  },
+  {
+   "text": "A red telephone flew along. With which passenger?",
+   "bg": "terrace",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.32,
+     "w": 440
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6
+  }
+ ]
+}

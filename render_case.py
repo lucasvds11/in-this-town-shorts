@@ -567,6 +567,34 @@ def background(bg, seed=3):
                     d.polygon([(a - 22, 646), (a + 286, 646), (a + 132, 510)], fill=c, outline=INK, width=5)
                     d.rectangle([a + 72, 800, a + 192, 1178], fill=tuple(int(v * .72) for v in c), outline=INK, width=5)
                     d.rectangle([a + 164, 990, a + 178, 1008], fill=(255, 210, 40))
+        elif bg in ("clouds", "terrace"):  # high above the clouds at sunset, or a tiled roof terrace over the town at the same hour
+            for i in range(20):
+                d.rectangle([0, 1000 * i // 20, W, H], fill=(96 + 8 * i, 92 + 5 * i, 176 - 1 * i))
+            if bg == "clouds":
+                rnd = random.Random(seed)
+                for row, (cy, col) in enumerate(((960, (250, 206, 196)), (1100, (252, 224, 214)), (1250, (255, 242, 236)))):
+                    d.rectangle([0, cy + 40, W, H], fill=col)
+                    for i in range(9):
+                        a, q = i * 135 - 40 + row * 50, rnd.randint(40, 100)
+                        d.rectangle([a, cy + 44 - q, a + 150, cy + 50], fill=col)
+                        d.rectangle([a + 30, cy + 20 - q, a + 110, cy + 50], fill=col)
+            else:
+                d.rectangle([690, 700, 860, 870], fill=(255, 226, 150))
+                rnd = random.Random(seed)
+                for i in range(8):
+                    a, q = i * 145 - 30, rnd.randint(0, 120)
+                    d.rectangle([a, 900 - q, a + 138, 1100], fill=((120, 84, 132), (138, 94, 136))[i % 2])
+                    for b in range(2):
+                        d.rectangle([a + 28 + b * 52, 936 - q, a + 54 + b * 52, 972 - q], fill=(255, 214, 120))
+                for i in range(19):
+                    d.rectangle([i * 60 + 6, 1040, i * 60 + 34, 1150], fill=(236, 214, 200))
+                d.rectangle([0, 1016, W, 1046], fill=(250, 234, 220))
+                d.rectangle([0, 1140, W, H], fill=(214, 132, 98))
+                d.rectangle([0, 1140, W, 1158], fill=(250, 234, 220))
+                for j, (b, q) in enumerate(((1158, 34), (1192, 46), (1238, 62), (1300, 80), (1380, 100), (1480, 130), (1610, 160), (1770, 150))):
+                    for i in range(-1, 10):
+                        if (i + j) % 2:
+                            d.rectangle([i * 120, b, i * 120 + 119, b + q], fill=(230, 154, 116))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -690,6 +718,13 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x - hw * .5, top - 58 * u, x + hw * .5, top + 6 * u], fill=(196, 44, 54))
         d.rectangle([x - hw * .5, top - 20 * u, x + hw * .5, top - 4 * u], fill=(250, 206, 80))
         d.rectangle([x - hw * .6, top + 2 * u, x + hw * .6, top + 15 * u], fill=(30, 30, 46))
+    elif kind == "aviator":  # leather flying cap with goggles pushed up
+        d.rectangle([x - hw * .54, top - 26 * u, x + hw * .54, top + 26 * u], fill=(124, 78, 48))
+        for sx in (-1, 1):
+            d.rectangle([min(x + sx * hw * .42, x + sx * hw * .58), top, max(x + sx * hw * .42, x + sx * hw * .58), top + hw * .86], fill=(124, 78, 48))
+            d.rectangle([x + sx * 25 * u - 21 * u, top - 16 * u, x + sx * 25 * u + 21 * u, top + 16 * u], fill=(170, 226, 240), outline=(60, 44, 40), width=max(3, int(5 * u)))
+        d.rectangle([x - hw * .54, top - 4 * u, x - 46 * u, top + 6 * u], fill=(60, 44, 40))
+        d.rectangle([x + 46 * u, top - 4 * u, x + hw * .54, top + 6 * u], fill=(60, 44, 40))
     elif kind == "nightcap":  # striped, the tip hangs down on the right with a pompom
         for i, w in enumerate((.54, .5, .42, .32)):
             d.rectangle([x - hw * w, top + 14 * u - (i + 1) * 20 * u, x + hw * w, top + 14 * u - i * 20 * u + 1], fill=((250, 250, 250), (110, 150, 226))[i % 2])
@@ -2915,6 +2950,15 @@ def prop(d, p, t, local, dur):
         for i, l in enumerate(p["lines"]):
             d.text((a, y - h / 2 + 104 + i * 72), l, font=f, fill=INK, anchor="lm")
         d.ellipse([x - 13, y - h / 2 - 14, x + 13, y - h / 2 + 12], fill=(214, 54, 54), outline=INK, width=3)
+    elif k == "foldable":  # carpet, letter, cloth or fan paper that is folded: x, y = centre, w, h, look, way = quarter, thirds or fan, f = how far, or at and time = it folds now, bites, patch, crease, orbit
+        f = p.get("f", 0)
+        if "at" in p:
+            f = min(1, max(0, (local - p["at"]) / p.get("time", 1.6)))
+        if p.get("orbit"):
+            x, y = x + p["orbit"] * math.cos(t * 2.4), y + p["orbit"] * .35 * math.sin(t * 2.4)
+        elif p.get("float"):
+            y += math.sin(t * 2.5) * 14
+        foldable(d, x, y, p["w"], p["h"], p.get("look", "carpet"), p.get("way", "quarter"), f, p.get("bites", False), p.get("patch", False), p.get("crease", False))
     else:
         raise SystemExit(f"unknown prop {k}")
 
@@ -2922,6 +2966,137 @@ def prop(d, p, t, local, dur):
 _snaps = {}
 _adrift = {}
 _holes = {}
+
+
+_cloth = {}
+
+
+def cloth(w, h, look, bites, patch, crease, way):
+    """flat sheet as an image, front and underside. bites = the four bites of one single bite through a carpet folded twice"""
+    key = (w, h, look, bites, patch, crease, way)
+    if key in _cloth:
+        return _cloth[key]
+    out = []
+    for back in (False, True):
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        q = ImageDraw.Draw(im)
+        m = min(w, h) / 100
+        if look == "carpet":
+            c = [(186, 44, 62), (244, 190, 80), (40, 70, 130), (250, 232, 200)]
+            if back:
+                c = [tuple(int(v * .55 + 78) for v in e) for e in c]
+            q.rectangle([0, 0, w, h], fill=c[3])
+            q.rectangle([3 * m, 3 * m, w - 3 * m, h - 3 * m], fill=c[2])
+            q.rectangle([10 * m, 10 * m, w - 10 * m, h - 10 * m], fill=c[1])
+            q.rectangle([13 * m, 13 * m, w - 13 * m, h - 13 * m], fill=c[0])
+            cx, cy = w / 2, h / 2
+            for r, e in ((30, 1), (26, 2), (16, 3), (11, 0)):
+                q.polygon([(cx - r * 1.5 * m, cy), (cx, cy - r * m), (cx + r * 1.5 * m, cy), (cx, cy + r * m)], fill=c[e])
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    a, b = cx + sx * (w / 2 - 34 * m), cy + sy * (h / 2 - 25 * m)
+                    q.polygon([(a - 9 * m, b), (a, b - 7 * m), (a + 9 * m, b), (a, b + 7 * m)], fill=c[1])
+        else:
+            c = {"letter": (252, 248, 236), "cloth": (250, 250, 250), "fan": (240, 130, 160)}[look]
+            q.rectangle([0, 0, w, h], fill=tuple(int(v * .84) for v in c) if back else c)
+            if look == "letter" and not back:
+                for i in range(9):
+                    q.rectangle([w * .12, h * (.1 + i * .09), w * (.88 if i % 3 else .7), h * (.1 + i * .09) + 2.6 * m], fill=(120, 130, 170))
+            elif look == "cloth":
+                n = 8
+                for i in range(n):
+                    for j in range(round(n * h / w)):
+                        if (i + j) % 2:
+                            g = h / round(n * h / w)
+                            q.rectangle([i * w / n, j * g, (i + 1) * w / n - 1, (j + 1) * g - 1], fill=(150, 190, 170) if back else (96, 170, 130))
+        if crease:
+            e = max(3, int(3 * m))
+            ln = {"quarter": [(w / 2, 0, w / 2, h), (0, h / 2, w, h / 2)], "fan": [(w * i / 4, 0, w * i / 4, h) for i in (1, 2, 3)],
+                  "thirds": [(0, h * i / 3, w, h * i / 3) for i in (1, 2)]}[way]
+            for a, b, a2, b2 in ln:
+                n = 8
+                for i in range(n):
+                    g0, g1 = (i + .15) / n, (i + .75) / n
+                    q.line([a + (a2 - a) * g0, b + (b2 - b) * g0, a + (a2 - a) * g1, b + (b2 - b) * g1], fill=INK, width=e)
+        if bites:
+            r = h * .115
+            for sx in (0, 1):
+                for sy in (-1, 1):
+                    a, b = sx * w, h / 2 + sy * h * .27
+                    for dx, dy, k in ((0, 0, 1), (0, -.62, .72), (0, .62, .72), (.62, -.3, .58), (.62, .34, .58)):
+                        g = a + (dx if sx == 0 else -dx) * r
+                        z = b + sy * dy * r
+                        col = tuple(int(v * .8) for v in (90, 170, 120)) + (255,) if patch else (0, 0, 0, 0)
+                        q.ellipse([g - k * r, z - k * r, g + k * r, z + k * r], fill=col)
+        out.append(im if not back else im.transpose(Image.FLIP_LEFT_RIGHT))
+    _cloth[key] = out
+    return out
+
+
+def foldable(d, x, y, w, h, look, way, f, bites=False, patch=False, crease=False):
+    """a sheet that is folded: quarter = in half and in half again, thirds = like a letter, fan = zigzag in four strips"""
+    w, h = int(w) // 12 * 12, int(h) // 12 * 12
+    front, back = cloth(w, h, look, bites, patch, crease, way)
+
+    def put(im, a, b, ww, hh):
+        ww, hh = int(ww), int(hh)
+        if ww > 1 and hh > 1:
+            im = im.resize((ww, hh), Image.BILINEAR)
+            rgb = Image.new("RGB", im.size, INK)
+            ed = im.getchannel("A").point(lambda v: 255 if v > 127 else 0)
+            inner = ed.filter(ImageFilter.MinFilter(7)) if min(ww, hh) > 14 else ed
+            e2 = Image.new("L", im.size, 0)
+            e2.paste(inner.crop((3, 3, ww - 3, hh - 3)), (3, 3)) if min(ww, hh) > 14 else None
+            rgb.paste(im.convert("RGB"), (0, 0), e2)
+            d._image.paste(rgb, (int(a), int(b)), ed)
+
+    back0 = back.transpose(Image.FLIP_LEFT_RIGHT)  # underside, seen through the sheet from above
+    if f <= 0:
+        return put(front, x - w / 2, y - h / 2, w, h)
+    if way == "quarter":
+        f1, f2 = min(1, f * 2), max(0, f * 2 - 1)
+        a, b = x - w / 2 + w / 4 * f1, y - h / 2 + h / 4 * f2
+        c1, c2 = math.cos(math.pi * f1), math.cos(math.pi * f2)
+        half = Image.new("RGBA", (w // 2, h), (0, 0, 0, 0))
+        if f1 < 1:
+            put(front.crop((0, 0, w // 2, h)), a, b, w / 2, h)
+            if c1 > 0:
+                put(front.crop((w // 2, 0, w, h)), a + w / 2, b, w / 2 * c1, h)
+            else:
+                put(back0.crop((w // 2, 0, w, h)).transpose(Image.FLIP_LEFT_RIGHT), a + w / 2 + w / 2 * c1, b, -w / 2 * c1, h)
+            return
+        half = back0.crop((w // 2, 0, w, h)).transpose(Image.FLIP_LEFT_RIGHT)
+        under = back0.crop((0, h // 2, w // 2, h)).transpose(Image.FLIP_TOP_BOTTOM)
+        put(half.crop((0, 0, w // 2, h // 2)), a, b, w / 2, h / 2)
+        if c2 > 0:
+            put(half.crop((0, h // 2, w // 2, h)), a, b + h / 2, w / 2, h / 2 * c2)
+        else:
+            put(under, a, b + h / 2 + h / 2 * c2, w / 2, -h / 2 * c2)
+    elif way == "thirds":
+        f1, f2 = min(1, f * 2), max(0, f * 2 - 1)
+        c1, c2 = math.cos(math.pi * f1), math.cos(math.pi * f2)
+        u = h // 3
+        b = y - h / 2
+        put(front.crop((0, u, w, 2 * u)), x - w / 2, b + u, w, u)
+        if c1 > 0:
+            put(front.crop((0, 2 * u, w, h)), x - w / 2, b + 2 * u, w, u * c1)
+        else:
+            put(back0.crop((0, 2 * u, w, h)).transpose(Image.FLIP_TOP_BOTTOM), x - w / 2, b + 2 * u + u * c1, w, -u * c1)
+        if c2 > 0:
+            put(front.crop((0, 0, w, u)), x - w / 2, b + u - u * c2, w, u * c2)
+        else:
+            put(back0.crop((0, 0, w, u)).transpose(Image.FLIP_TOP_BOTTOM), x - w / 2, b + u, w, -u * c2)
+    else:
+        g = f * 1.22
+        cw, dy = w / 4 * math.cos(g), h * .1 * math.sin(g)
+        base = front.getpixel((w // 2, h // 2))[:3]
+        for i in range(4):
+            a, b0, b1 = x + (i - 2) * cw, y - h / 2 + dy * (i % 2), y - h / 2 + dy * ((i + 1) % 2)
+            pts = [(a, b0), (a + cw, b1), (a + cw, b1 + h), (a, b0 + h)]
+            col = tuple(int(v * (1 if i % 2 else 1 - .3 * math.sin(g))) for v in base)
+            d.polygon(pts, fill=col, outline=INK, width=4)
+            for q in (.12, .84):
+                d.polygon([(a + 3, b0 + h * q), (a + cw - 3, b1 + h * q), (a + cw - 3, b1 + h * (q + .05)), (a + 3, b0 + h * (q + .05))], fill=(255, 232, 238))
 
 
 def wall_hole(d, x, y, char, s, rubble=True):
