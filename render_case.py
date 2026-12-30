@@ -66,6 +66,8 @@ SPRITES = {
     "dino_leg": ["BBBB.", "BBBB.", ".BB..", ".BB..", ".BBB.", "..BB.", "..BB.", ".BBB.", "BBBBB"],
     "bone": ["BB......BB", "BBB....BBB", ".BBBBBBBB.", ".BBBBBBBB.", "BBB....BBB", "BB......BB"],
     "fishbone": ["......B.B.B.B.....", "..BBB.B.B.B.B...BB", ".BBBB.B.B.B.B..BB.", "BBKBBBBBBBBBBBBB..", "BBBBBBBBBBBBBBBB..", ".BBBB.B.B.B.B..BB.", "..BBB.B.B.B.B...BB", "......B.B.B.B....."],
+    "exclamation": ["RRRR", "RRRR", "RRRR", "RRRR", "RRRR", ".RR.", ".RR.", "....", ".RR.", ".RR."],
+    "question": [".VVVVV.", "VVVVVVV", "VV...VV", ".....VV", "...VVVV", "..VVVV.", "..VV...", ".......", "..VV...", "..VV..."],
     "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
 }
 
@@ -538,6 +540,33 @@ def background(bg, seed=3):
             d.rectangle([0, 1240, W, H], fill=(128, 128, 142))
             d.rectangle([0, 1330, W, 1356], fill=(240, 196, 60))
             d.rectangle([0, 1356, W, H], fill=(100, 100, 116))
+        elif bg in ("beach", "beach_huts"):  # sea from y 700 and sand from y 1010, or a row of striped bathing huts on the sand
+            for i in range(14):
+                d.rectangle([0, 700 * i // 14, W, 700], fill=(104 + 9 * i, 196 + 3 * i, 236))
+            for cx, cy, cw in ((160, 470, 200), (900, 400, 240), (640, 560, 150)):
+                d.rectangle([cx - cw / 2, cy, cx + cw / 2, cy + 32], fill=(250, 252, 255))
+                d.rectangle([cx - cw * .3, cy - 26, cx + cw * .24, cy], fill=(250, 252, 255))
+            d.rectangle([0, 700, W, 1010], fill=(34, 140, 176))
+            d.rectangle([0, 860, W, 1010], fill=(52, 166, 190))
+            rnd = random.Random(seed)
+            for _ in range(46):
+                a, b = rnd.randint(-20, W), rnd.randint(720, 980)
+                d.rectangle([a, b, a + rnd.randint(30, 90), b + 7], fill=(112, 204, 216))
+            d.rectangle([0, 1010, W, H], fill=(240, 212, 156))
+            for i in range(18):
+                d.rectangle([i * 60, 1002 + (i * 7 % 3) * 9, i * 60 + 60, 1026 + (i * 7 % 3) * 9], fill=(250, 252, 255))
+            for _ in range(150):
+                a, b = rnd.randint(0, W), rnd.randint(1060, H)
+                d.rectangle([a, b, a + rnd.randint(8, 20), b + 8], fill=rnd.choice(((224, 192, 132), (250, 228, 182))))
+            if bg == "beach_huts":
+                for i, c in enumerate(((226, 96, 96), (70, 150, 200), (90, 176, 130), (238, 140, 90))):
+                    a = -30 + i * 292
+                    d.rectangle([a, 640, a + 264, 1180], fill=(250, 246, 236), outline=INK, width=5)
+                    for j in range(5):
+                        d.rectangle([a + 6 + j * 54, 640, a + 32 + j * 54, 1176], fill=c)
+                    d.polygon([(a - 22, 646), (a + 286, 646), (a + 132, 510)], fill=c, outline=INK, width=5)
+                    d.rectangle([a + 72, 800, a + 192, 1178], fill=tuple(int(v * .72) for v in c), outline=INK, width=5)
+                    d.rectangle([a + 164, 990, a + 178, 1008], fill=(255, 210, 40))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -2795,6 +2824,97 @@ def prop(d, p, t, local, dur):
         for a in range(int(p.get("x0", 0) * W), int(p.get("x1", 1) * W) + 1, 90):
             d.rectangle([a - 9, 640, a + 9, FOOT + 10], fill=(70, 74, 96))
         d.rectangle([p.get("x0", 0) * W - 9, 620, p.get("x1", 1) * W + 9, 646], fill=(70, 74, 96))
+    elif k == "warning_sign":  # big sign on two posts, y = ground, text, mark = "!" at the end: true, false or "dashed" (stolen)
+        f, m = font(p.get("size", 150)), p.get("mark", True)
+        tw = d.textlength(p["text"], font=f)
+        w = tw + 210
+        for sx in (-1, 1):
+            d.rectangle([x + sx * w * .32 - 16, y - 330, x + sx * w * .32 + 16, y], fill=(130, 86, 50), outline=INK, width=4)
+        d.rectangle([x - w / 2, y - 560, x + w / 2, y - 300], fill=(250, 250, 250), outline=(214, 54, 54), width=20)
+        d.text((x - w / 2 + 50, y - 430), p["text"], font=f, fill=INK, anchor="lm")
+        a, b = x + w / 2 - 88, y - 430
+        if m == "dashed":
+            dashed(d, [(a - 24, b - 82), (a + 24, b - 82), (a + 24, b + 26), (a - 24, b + 26)], (214, 54, 54), 7, 13)
+            dashed(d, [(a - 24, b + 44), (a + 24, b + 44), (a + 24, b + 84), (a - 24, b + 84)], (214, 54, 54), 7, 13)
+        elif m:
+            d.rectangle([a - 24, b - 82, a + 24, b + 26], fill=(214, 54, 54))
+            d.rectangle([a - 24, b + 44, a + 24, b + 84], fill=(214, 54, 54))
+    elif k == "shark":  # y = water level, s, fin = only the fin, else a friendly head that looks left, swim = pixels it moves left and right
+        s = p.get("s", 1)
+        x += p.get("swim", 0) * math.sin(t * 1.3)
+        c, c2 = (96, 112, 140), (74, 88, 116)
+        if p.get("fin", True):
+            for i in range(8):  # straight at the back, sloping at the front, it swims to the left
+                d.rectangle([x + (52 - 18 * i) * s, y - (160 - 20 * i) * s, x + (84 + (2 - i if i < 4 else i - 5) * 6) * s, y - (139 - 20 * i) * s], fill=c)
+                d.rectangle([x + (66 + (2 - i if i < 4 else i - 5) * 6) * s, y - (160 - 20 * i) * s, x + (84 + (2 - i if i < 4 else i - 5) * 6) * s, y - (139 - 20 * i) * s], fill=c2)
+        else:
+            d.rectangle([x - 150 * s, y - 210 * s, x + 170 * s, y], fill=c)
+            d.rectangle([x - 200 * s, y - 180 * s, x - 150 * s, y - 60 * s], fill=c)
+            d.rectangle([x + 170 * s, y - 150 * s, x + 230 * s, y], fill=c)
+            for i in range(6):
+                d.rectangle([x + (60 - 18 * i) * s, y - (330 - 20 * i) * s, x + 100 * s, y - (309 - 20 * i) * s], fill=c2)
+            d.rectangle([x - 186 * s, y - 84 * s, x + 60 * s, y], fill=(238, 242, 250))
+            d.rectangle([x - 170 * s, y - 92 * s, x + 20 * s, y - 56 * s], fill=(120, 30, 40))
+            for i in range(8):
+                d.rectangle([x - (166 - 24 * i) * s, y - 92 * s, x - (152 - 24 * i) * s, y - 76 * s], fill=(250, 250, 250))
+            d.rectangle([x - 108 * s, y - 158 * s, x - 78 * s, y - 126 * s], fill=INK)
+            d.rectangle([x - 100 * s, y - 152 * s, x - 90 * s, y - 142 * s], fill=(250, 250, 250))
+        for i in range(5):
+            a = x + (i - 2) * 58 * s
+            d.rectangle([a - 26 * s, y - 6 * s + 5 * math.sin(t * 5 + i), a + 26 * s, y + 9 * s], fill=(236, 250, 252))
+    elif k == "surf":  # sea in front of a swimmer, from y down to y2, use it with front
+        d.rectangle([0, y, W, p.get("y2", H)], fill=(52, 166, 190))
+        for r in range(int((p.get("y2", H) - y) // 70) + 1):
+            for i in range(-1, 9):
+                a = i * 150 + (75 if r % 2 else 0) + 18 * math.sin(t * 2 + r)
+                if y + r * 70 + 9 < p.get("y2", H):
+                    d.rectangle([a, y + r * 70, a + 84, y + r * 70 + 9], fill=(236, 250, 252) if r == 0 else (112, 204, 216))
+    elif k == "parasol":  # y = ground, s, color
+        s, c = p.get("s", 1), tuple(p.get("color", [214, 70, 80]))
+        d.rectangle([x - 9 * s, y - 620 * s, x + 9 * s, y], fill=(240, 240, 244), outline=INK, width=3)
+        for i, (a, b) in enumerate(((90, 660), (170, 620), (240, 580), (280, 540))):
+            for j in range(6):
+                q = -a + j * a / 3
+                d.rectangle([x + q * s, y - b * s, x + (q + a / 3) * s, y - (b - 41) * s], fill=c if j % 2 else (250, 250, 250))
+    elif k == "lifechair":  # high seat of the lifeguard, y = ground, h = height of the seat
+        h = p.get("h", 420)
+        for sx in (-1, 1):
+            d.line([x + sx * 110, y - h, x + sx * 170, y], fill=INK, width=34)
+            d.line([x + sx * 110, y - h, x + sx * 170, y], fill=(246, 246, 246), width=24)
+        for i in range(1, 4):
+            b = y - h * i / 4
+            d.rectangle([x - 158 + 12 * i, b - 12, x + 158 - 12 * i, b + 12], fill=(214, 54, 54), outline=INK, width=4)
+        d.rectangle([x - 180, y - h - 14, x + 180, y - h + 24], fill=(214, 54, 54), outline=INK, width=5)
+    elif k == "sandcastle":  # y = ground, s, phone = red telephone on the middle tower
+        s = p.get("s", 1)
+        c, c2 = (222, 180, 112), (190, 146, 84)
+        for a, b, w, q in ((-150, 0, 100, 210), (50, 0, 100, 210), (-60, 0, 120, 270)):
+            d.rectangle([x + a * s, y - q * s, x + (a + w) * s, y], fill=c, outline=c2, width=max(3, int(6 * s)))
+            for i in range(3):
+                e = a + i * w * .38
+                d.rectangle([x + e * s, y - (q + 26) * s, x + (e + w * .24) * s, y - q * s], fill=c2)
+        d.rectangle([x - 170 * s, y - 90 * s, x + 170 * s, y], fill=c, outline=c2, width=max(3, int(6 * s)))
+        d.rectangle([x - 28 * s, y - 70 * s, x + 28 * s, y], fill=(120, 86, 56))
+        for a in (-100, 100):
+            d.rectangle([x + (a - 10) * s, y - 160 * s, x + (a + 10) * s, y - 120 * s], fill=(120, 86, 56))
+        if p.get("phone"):
+            sprite(d, x, y - 300 * s, "telephone", 10 * s)
+    elif k == "statement":  # witness statement on paper: x, y = centre, w, h, char, name, lines
+        w, h = p.get("w", 960), p.get("h", 236)
+        d.rectangle([x - w / 2 + 8, y - h / 2 + 10, x + w / 2 + 10, y + h / 2 + 12], fill=(140, 98, 62))
+        d.rectangle([x - w / 2, y - h / 2, x + w / 2, y + h / 2], fill=(252, 248, 236))
+        key = json.dumps(p["char"], sort_keys=True) + str(h)
+        if key not in _snaps:
+            q = Image.new("RGB", (int(h) - 36, int(h) - 36), tuple(p.get("fill", [150, 206, 220])))
+            character_at(ImageDraw.Draw(q), p["char"], q.width / 2, h * 1.52, 1.12 * h / 236)
+            _snaps[key] = q
+        d._image.paste(_snaps[key], (int(x - w / 2 + 18), int(y - h / 2 + 18)))
+        a = x - w / 2 + h + 18
+        d.text((a, y - h / 2 + 40), p["name"], font=font(36), fill=(200, 50, 60), anchor="lm")
+        f = font(p.get("size", 58))
+        for i, l in enumerate(p["lines"]):
+            d.text((a, y - h / 2 + 104 + i * 72), l, font=f, fill=INK, anchor="lm")
+        d.ellipse([x - 13, y - h / 2 - 14, x + 13, y - h / 2 + 12], fill=(214, 54, 54), outline=INK, width=3)
     else:
         raise SystemExit(f"unknown prop {k}")
 

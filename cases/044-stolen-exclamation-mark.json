@@ -1,0 +1,771 @@
+{
+ "case": 44,
+ "slug": "stolen-exclamation-mark",
+ "title": "There is a shark in the water. Nobody on this beach can shout about it",
+ "description": "Did you catch it before the timer ran out? Try to sound excited in the comments without one #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The whole town had only one exclamation mark and the thief has it, so after the theft every sentence in the captions ends with a full stop, even a cry for help. Only the yoga teacher's sentence ends with an exclamation mark: I am very calm! It is visible in her caption and again on her written statement in the countdown scene. The cheerleader has the obvious motive (he shouts for a living) and the bingo winner a reason to be excited, but both speak only in full stops. Swimmer, lifeguard, narrator and Dot have none either until it is found. After the reveal the narrator can use it again, and because Deputy Goat ate the question mark, the last question has to end with a full stop on purpose. Red telephone: on top of the sandcastle in the cheerleader scene (scene five), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the exclamation mark.",
+   "bg": "beach",
+   "shake": true,
+   "hold": 0.35,
+   "props": [
+    {
+     "t": "shark",
+     "x": 0.82,
+     "y": 900,
+     "s": 1.15,
+     "swim": 24
+    },
+    {
+     "t": "warning_sign",
+     "x": 0.39,
+     "y": 1290,
+     "text": "SHARK",
+     "size": 124,
+     "mark": "dashed"
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "Help. A shark. Please hurry.",
+   "voice": "bm_daniel",
+   "speaker": "SWIMMER",
+   "bg": "beach",
+   "props": [
+    {
+     "t": "shark",
+     "x": 0.8,
+     "y": 900,
+     "s": 1.25,
+     "swim": 36
+    },
+    {
+     "t": "surf",
+     "y": 985,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "swim",
+     "color": [
+      255,
+      214,
+      170
+     ],
+     "hair": [
+      60,
+      60,
+      80
+     ],
+     "mustache": true,
+     "x": 0.34,
+     "scale": 1.9,
+     "y": 1290,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "He did not sound worried.",
+   "voice": "am_eric",
+   "bg": "beach",
+   "props": [
+    {
+     "t": "shark",
+     "x": 0.84,
+     "y": 900,
+     "s": 0.6,
+     "swim": 20
+    },
+    {
+     "t": "lifechair",
+     "x": 0.4,
+     "y": 1300,
+     "h": 330
+    },
+    {
+     "t": "lifebuoy",
+     "x": 0.84,
+     "y": 1180,
+     "s": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      214,
+      54,
+      54
+     ],
+     "pants": [
+      250,
+      250,
+      250
+     ],
+     "hair": [
+      240,
+      200,
+      90
+     ],
+     "scarf": [
+      250,
+      250,
+      250
+     ],
+     "tag": "LIFEGUARD",
+     "tag_size": 34,
+     "shoes": [
+      null,
+      null
+     ],
+     "x": 0.4,
+     "scale": 1.6,
+     "y": 962,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "The town only had one. Now the thief has it.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "beach_huts",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "magnifier",
+     "x": 0.76,
+     "y": 1010,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Go team. Win. Or do not.",
+   "voice": "am_onyx",
+   "bg": "beach",
+   "props": [
+    {
+     "t": "sandcastle",
+     "x": 0.8,
+     "y": 1270,
+     "s": 0.8,
+     "phone": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..P.P.P..",
+      ".PWPPPWP.",
+      "PPPPWPPPP",
+      ".PWPPPPP.",
+      "PPPPPPWPP",
+      ".PPWPPPP.",
+      "PPPPPPPWP",
+      ".P.PPP.P."
+     ],
+     "x": 0.155,
+     "y": 1130,
+     "px": 15,
+     "front": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..P.P.P..",
+      ".PWPPPWP.",
+      "PPPPWPPPP",
+      ".PWPPPPP.",
+      "PPPPPPWPP",
+      ".PPWPPPP.",
+      "PPPPPPPWP",
+      ".P.PPP.P."
+     ],
+     "x": 0.445,
+     "y": 1130,
+     "px": 15,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      232,
+      120,
+      170
+     ],
+     "pants": [
+      250,
+      250,
+      250
+     ],
+     "hair": [
+      60,
+      40,
+      36
+     ],
+     "beard": [
+      60,
+      40,
+      36
+     ],
+     "scarf": [
+      250,
+      250,
+      250
+     ],
+     "tag": "CHEERLEADER",
+     "tag_size": 31,
+     "x": 0.3,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Bingo. I won. I am thrilled.",
+   "voice": "bf_alice",
+   "bg": "beach",
+   "props": [
+    {
+     "t": "parasol",
+     "x": 0.72,
+     "y": 1262,
+     "s": 1.1,
+     "color": [
+      70,
+      130,
+      200
+     ]
+    },
+    {
+     "t": "table",
+     "x": 0.72,
+     "w": 380
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "BBBBBBBBB",
+      "BWWWWWWWB",
+      "BWRWKWKWB",
+      "BWWWWWWWB",
+      "BWKWRWKWB",
+      "BWWWWWWWB",
+      "BWKWKWRWB",
+      "BWWWWWWWB",
+      "BBBBBBBBB"
+     ],
+     "x": 0.72,
+     "y": 1050,
+     "px": 17
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      110,
+      190
+     ],
+     "pants": [
+      90,
+      80,
+      140
+     ],
+     "hat": "bun",
+     "hair": [
+      236,
+      236,
+      242
+     ],
+     "glasses": true,
+     "tag": "BINGO WINNER",
+     "tag_size": 30,
+     "x": 0.27,
+     "scale": 1.75,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "I teach yoga. I am very calm!",
+   "voice": "af_sky",
+   "speed": 1.15,
+   "bg": "beach_huts",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "QZZZZZZZZZZZZZZZZZZZZZZZZQ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       90,
+       190
+      ],
+      "Q": [
+       110,
+       60,
+       150
+      ]
+     },
+     "x": 0.5,
+     "y": 1282,
+     "px": 30
+    },
+    {
+     "t": "sprite",
+     "name": "cactus",
+     "x": 0.85,
+     "y": 1200,
+     "px": 11
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      176,
+      160
+     ],
+     "pants": [
+      52,
+      70,
+      96
+     ],
+     "hat": "long",
+     "hair": [
+      186,
+      84,
+      50
+     ],
+     "shoes": [
+      null,
+      null
+     ],
+     "tag": "YOGA TEACHER",
+     "tag_size": 30,
+     "x": 0.45,
+     "scale": 1.85,
+     "emote": "talk"
+    }
+   ]
+  },
+  {
+   "text": "Who has the exclamation mark?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "countdown": 4,
+   "cd_y": 430,
+   "props": [
+    {
+     "t": "statement",
+     "x": 0.5,
+     "y": 645,
+     "h": 226,
+     "char": {
+      "color": [
+       232,
+       120,
+       170
+      ],
+      "pants": [
+       250,
+       250,
+       250
+      ],
+      "hair": [
+       60,
+       40,
+       36
+      ],
+      "beard": [
+       60,
+       40,
+       36
+      ],
+      "scarf": [
+       250,
+       250,
+       250
+      ]
+     },
+     "name": "CHEERLEADER",
+     "lines": [
+      "Go team. Win.",
+      "Or do not."
+     ],
+     "fill": [
+      196,
+      226,
+      240
+     ]
+    },
+    {
+     "t": "statement",
+     "x": 0.5,
+     "y": 890,
+     "h": 226,
+     "char": {
+      "color": [
+       70,
+       176,
+       160
+      ],
+      "pants": [
+       52,
+       70,
+       96
+      ],
+      "hat": "long",
+      "hair": [
+       186,
+       84,
+       50
+      ],
+      "shoes": [
+       null,
+       null
+      ]
+     },
+     "name": "YOGA TEACHER",
+     "lines": [
+      "I teach yoga.",
+      "I am very calm!"
+     ],
+     "fill": [
+      244,
+      220,
+      190
+     ]
+    },
+    {
+     "t": "statement",
+     "x": 0.5,
+     "y": 1135,
+     "h": 226,
+     "char": {
+      "color": [
+       120,
+       110,
+       190
+      ],
+      "pants": [
+       90,
+       80,
+       140
+      ],
+      "hat": "bun",
+      "hair": [
+       236,
+       236,
+       242
+      ],
+      "glasses": true
+     },
+     "name": "BINGO WINNER",
+     "lines": [
+      "Bingo. I won.",
+      "I am thrilled."
+     ],
+     "fill": [
+      206,
+      232,
+      204
+     ]
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "The yoga teacher. Look how her sentence ends.",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "statement",
+     "x": 0.5,
+     "y": 645,
+     "h": 226,
+     "char": {
+      "color": [
+       232,
+       120,
+       170
+      ],
+      "pants": [
+       250,
+       250,
+       250
+      ],
+      "hair": [
+       60,
+       40,
+       36
+      ],
+      "beard": [
+       60,
+       40,
+       36
+      ],
+      "scarf": [
+       250,
+       250,
+       250
+      ]
+     },
+     "name": "CHEERLEADER",
+     "lines": [
+      "Go team. Win.",
+      "Or do not."
+     ],
+     "fill": [
+      196,
+      226,
+      240
+     ]
+    },
+    {
+     "t": "statement",
+     "x": 0.5,
+     "y": 890,
+     "h": 226,
+     "char": {
+      "color": [
+       70,
+       176,
+       160
+      ],
+      "pants": [
+       52,
+       70,
+       96
+      ],
+      "hat": "long",
+      "hair": [
+       186,
+       84,
+       50
+      ],
+      "shoes": [
+       null,
+       null
+      ]
+     },
+     "name": "YOGA TEACHER",
+     "lines": [
+      "I teach yoga.",
+      "I am very calm!"
+     ],
+     "fill": [
+      244,
+      220,
+      190
+     ]
+    },
+    {
+     "t": "statement",
+     "x": 0.5,
+     "y": 1135,
+     "h": 226,
+     "char": {
+      "color": [
+       120,
+       110,
+       190
+      ],
+      "pants": [
+       90,
+       80,
+       140
+      ],
+      "hat": "bun",
+      "hair": [
+       236,
+       236,
+       242
+      ],
+      "glasses": true
+     },
+     "name": "BINGO WINNER",
+     "lines": [
+      "Bingo. I won.",
+      "I am thrilled."
+     ],
+     "fill": [
+      206,
+      232,
+      204
+     ]
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.5,
+    "y": 890,
+    "z": 1.03,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.692,
+    "y": 950,
+    "r": 80
+   },
+   "hold": 0.4
+  },
+  {
+   "text": "My students kept falling asleep!",
+   "voice": "af_sky",
+   "speed": 1.15,
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "exclamation",
+     "x": 0.79,
+     "y": 1010,
+     "px": 44
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      176,
+      160
+     ],
+     "pants": [
+      52,
+      70,
+      96
+     ],
+     "hat": "long",
+     "hair": [
+      186,
+      84,
+      50
+     ],
+     "shoes": [
+      null,
+      null
+     ],
+     "tag": "YOGA TEACHER",
+     "tag_size": 30,
+     "x": 0.36,
+     "scale": 1.85,
+     "emote": "arrest"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.5
+  },
+  {
+   "text": "The mark is back! Deputy Goat ate the question mark.",
+   "bg": "beach",
+   "props": [
+    {
+     "t": "shark",
+     "x": 0.8,
+     "y": 930,
+     "s": 0.95,
+     "fin": false
+    },
+    {
+     "t": "warning_sign",
+     "x": 0.32,
+     "y": 1230,
+     "text": "SHARK",
+     "size": 84,
+     "mark": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.66,
+     "chew": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      ".VVVVV.",
+      "VVVVVVV",
+      "....VVV",
+      ".....VV",
+      "...VVVV",
+      "..V.VV.",
+      "..VV...",
+      ".......",
+      "..VV...",
+      "..V...."
+     ],
+     "x": 0.86,
+     "y": 1160,
+     "px": 16
+    }
+   ],
+   "chars": []
+  },
+  {
+   "text": "A red telephone hid on the beach. Where was it.",
+   "bg": "beach_huts",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sandcastle",
+     "x": 0.32,
+     "y": 1280,
+     "s": 1.25,
+     "phone": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7
+  }
+ ]
+}
