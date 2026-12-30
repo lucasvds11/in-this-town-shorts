@@ -611,6 +611,24 @@ def background(bg, seed=3):
                         d.rectangle([wx, wy, wx + 30, wy + 38], fill=(22, 23, 44))
             d.rectangle([0, 1240, W, H], fill=(48, 54, 82))
             d.rectangle([0, 1240, W, 1254], fill=(72, 80, 114))
+        elif bg == "park":  # town park in the morning: pale sky, round trees, a clipped hedge, light paving from y 1150
+            for i in range(16):
+                d.rectangle([0, 1000 * i // 16, W, H], fill=(178 + 5 * i, 226 + i, 226 - 3 * i))
+            for i, (cx, cy, r) in enumerate(((60, 800, 150), (330, 860, 110), (770, 850, 120), (1020, 780, 160))):
+                d.rectangle([cx - 16, cy, cx + 16, 1040], fill=(128, 92, 70))
+                c = ((104, 172, 130), (122, 186, 138))[i % 2]
+                for a, b in ((1, .55), (.8, .8), (.5, 1)):
+                    d.rectangle([cx - r * a, cy - r * b, cx + r * a, cy + r * b], fill=c)
+            d.rectangle([0, 1000, W, 1150], fill=(62, 130, 96))
+            for i in range(9):
+                d.rectangle([i * 120 + 8, 984, i * 120 + 112, 1010], fill=(78, 150, 108))
+            d.rectangle([0, 1138, W, H], fill=(222, 206, 184))
+            d.rectangle([0, 1138, W, 1152], fill=(244, 234, 216))
+            for j, b in enumerate((1200, 1270, 1360, 1470, 1600, 1750)):
+                d.rectangle([0, b, W, b + 5], fill=(200, 182, 160))
+                for i in range(7):
+                    a = i * 180 + (j % 2) * 90
+                    d.rectangle([a, b, a + 5, (1270, 1360, 1470, 1600, 1750, H)[j]], fill=(200, 182, 160))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -747,6 +765,15 @@ def hat(d, kind, x, ht, hw, u):
         d.rectangle([x + hw * .2, top - 66 * u, x + hw * .72, top - 46 * u], fill=(110, 150, 226))
         d.rectangle([x + hw * .56, top - 50 * u, x + hw * .78, top + 16 * u], fill=(110, 150, 226))
         d.rectangle([x + hw * .5, top + 12 * u, x + hw * .84, top + 40 * u], fill=(250, 250, 250))
+    elif kind == "lemon":  # very wide yellow hat with a flat white crown
+        d.rectangle([x - hw * .4, top - 34 * u, x + hw * .4, top + 4 * u], fill=(250, 250, 250))
+        d.rectangle([x - hw * .4, top - 10 * u, x + hw * .4, top], fill=(214, 218, 230))
+        d.rectangle([x - hw * 1.0, top - 2 * u, x + hw * 1.0, top + 14 * u], fill=(255, 206, 40))
+    elif kind == "updo":  # tall blond hair
+        for w, a, b in ((.58, -10, 30), (.56, -44, -8), (.42, -70, -42)):
+            d.rectangle([x - hw * w, top + a * u, x + hw * w, top + b * u], fill=(255, 206, 40))
+        d.rectangle([x - hw * .4, top - 14 * u, x + hw * .4, top - 7 * u], fill=(236, 172, 24))
+        d.rectangle([x - hw * .3, top - 48 * u, x + hw * .3, top - 41 * u], fill=(236, 172, 24))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -937,6 +964,15 @@ def character(d, c, t, wall=False):
     if c.get("tie"):  # shirt and tie
         d.polygon([(x - 34 * u, top), (x + 34 * u, top), (x, top + 66 * u)], fill=(250, 250, 250))
         d.rectangle([x - 9 * u, top, x + 9 * u, top + 72 * u], fill=tuple(c["tie"]))
+    if c.get("ruff"):  # huge pleated collar, wider than the shoulders, colour
+        for i in range(13):
+            a = x - hw * 1.18 + i * hw * 2.36 / 13
+            o = (6 if i % 2 else 0) * u
+            d.rectangle([a, top - 20 * u + o, a + hw * 2.36 / 13, top + 30 * u + o], fill=tuple(c["ruff"]) if i % 2 else tuple(max(0, v - 28) for v in c["ruff"]))
+    if c.get("egg"):  # fried egg printed on the apron
+        ex, ey2 = x, top + 166 * u
+        d.ellipse([ex - 42 * u, ey2 - 24 * u, ex + 42 * u, ey2 + 26 * u], fill=(222, 228, 240))
+        d.ellipse([ex - 17 * u, ey2 - 15 * u, ex + 17 * u, ey2 + 17 * u], fill=(255, 206, 40))
     look = c.get("look", 0) * 7 * u
     if c.get("follow"):  # the eyes follow a swinging sprite
         look = c["follow"] * 7 * u * math.sin(t * SWING)
@@ -1778,6 +1814,95 @@ def _round_hole(d, x, y, r, col):
         d.rectangle([x - r * a, y - r * b, x + r * a, y + r * b], fill=col)
 
 
+PIGEON = ["...SSSS......", "..SSSSSS.....", "..SSOKSS.....", "LLSSOOSS.....", "KKSSSSSS.....", "..GGGGGG.....", "..VGVGVGV....", "..SVVVVVSSS..", ".SSSSSSDDDDS.",
+          ".SSSSSDDDDDDSS", ".SSSSSSKKKKKDDS", "..SSSSSSDDDDDDK", "...SSSSSSSSS.KK", "....SSSSSS....", ".....R..R.....", ".....R..R.....", "....RR.RR....."]
+
+
+def pigeon(d, x, y, px, t, talk=False, flip=False):
+    g = [r.ljust(15, ".") for r in PIGEON]
+    if talk and math.sin(t * 14) > 0:  # open beak
+        g[2], g[4] = "LL" + g[2][2:], "KK" + g[4][2:]
+        g[3] = ".." + g[3][2:]
+    if flip:
+        g = [r[::-1] for r in g]
+    sprite(d, x, y + (math.sin(t * 6) * 3 if talk else 0), g, px, {"S": (142, 150, 176), "D": (110, 118, 148), "G": (70, 160, 130), "V": (142, 104, 176), "O": (250, 150, 50),
+                                                                   "R": (230, 110, 90), "L": (90, 92, 112), "K": (60, 62, 84)})
+
+
+def stone_mayor(img, x, foot, s, dash=False):
+    """stone statue of the mayor (his own figure in grey), dash = only the outline is left"""
+    key = (round(s, 3), dash)
+    if key not in _stone:
+        w, h = int(300 * s), int(460 * s)
+        lay = Image.new("RGB", (w, h), (255, 0, 255))
+        character(ImageDraw.Draw(lay), {"x": w / 2 / W, "y": h - 10, "scale": s, "still": True, "hat": "top", "color": [60, 56, 96], "monocle": "left", "mustache": True, "medal": True, "emote": "point"}, 1.0)
+        a = np.array(lay).astype(np.int16)
+        m = ~((a[..., 0] == 255) & (a[..., 1] == 0) & (a[..., 2] == 255))
+        if dash:
+            mi = Image.fromarray((m * 255).astype(np.uint8))
+            edge = (np.array(mi.filter(ImageFilter.MaxFilter(17))) > 0) & ~m
+            yy, xx = np.mgrid[0:h, 0:w]
+            edge &= ((xx + yy) // 26) % 3 < 2
+            _stone[key] = Image.new("RGB", (w, h), (255, 255, 255)), Image.fromarray((edge * 255).astype(np.uint8))
+        else:
+            g = a.mean(axis=2) * .5 + 92
+            _stone[key] = Image.fromarray(np.clip(np.stack([g, g + 5, g + 18], 2), 0, 255).astype(np.uint8)), Image.fromarray((m * 255).astype(np.uint8))
+    im, ma = _stone[key]
+    img.paste(im, (int(x - im.width / 2), int(foot + 10 - im.height)), ma)
+
+
+def from_above(d, x, y, s, who):
+    """things seen straight from above: cook, lemon, singer, statue, phone, bush"""
+    def e(cx, cy, rx, ry, col):
+        d.ellipse([x + (cx - rx) * s, y + (cy - ry) * s, x + (cx + rx) * s, y + (cy + ry) * s], fill=col)
+    if who == "phone":
+        d.rectangle([x - 34 * s, y - 26 * s, x + 34 * s, y + 34 * s], fill=(214, 44, 54))
+        d.rectangle([x - 46 * s, y - 42 * s, x + 46 * s, y - 22 * s], fill=(160, 26, 40))
+        for sx in (-1, 1):
+            d.rectangle([x + sx * 40 * s - 14 * s, y - 46 * s, x + sx * 40 * s + 14 * s, y - 14 * s], fill=(160, 26, 40))
+        e(0, 8, 19, 19, (250, 250, 250))
+        e(0, 8, 8, 8, (214, 44, 54))
+        return
+    if who == "bush":
+        for i in range(7):
+            e(44 * math.cos(i * .9), 44 * math.sin(i * .9), 42, 42, (74, 146, 104))
+        e(-8, -10, 50, 50, (98, 172, 122))
+        return
+    e(16, 18, 84, 74, (178, 160, 140))  # soft shadow on the paving
+    if who == "statue":
+        e(0, 0, 84, 46, (150, 155, 176))
+        d.rectangle([x + 40 * s, y - 100 * s, x + 66 * s, y], fill=(150, 155, 176))
+        e(0, 0, 54, 54, (186, 191, 210))
+        e(0, 0, 33, 33, (164, 169, 190))
+    elif who == "cook":
+        e(0, 0, 96, 48, (226, 112, 104))
+        for i in range(8):
+            e(30 * math.cos(i * math.pi / 4), 30 * math.sin(i * math.pi / 4), 25, 25, (250, 250, 250))
+        e(0, 0, 36, 36, (250, 250, 250))
+        for i in range(8):
+            a = i * math.pi / 4 + .39
+            d.line([x + 14 * s * math.cos(a), y + 14 * s * math.sin(a), x + 42 * s * math.cos(a), y + 42 * s * math.sin(a)], fill=(206, 211, 226), width=max(2, int(4 * s)))
+    elif who == "lemon":
+        e(0, 0, 92, 92, (255, 206, 40))
+        e(0, 0, 80, 80, (246, 190, 30))
+        e(0, 0, 76, 76, (255, 206, 40))
+        e(0, 0, 40, 40, (214, 218, 230))
+        e(0, 0, 36, 36, (250, 250, 250))
+    elif who == "singer":
+        for i in range(16):
+            e(82 * math.cos(i * math.pi / 8), 82 * math.sin(i * math.pi / 8), 20, 20, (250, 250, 250))
+        e(0, 0, 86, 86, (250, 250, 250))
+        for i in range(16):
+            a = i * math.pi / 8 + .196
+            d.line([x + 62 * s * math.cos(a), y + 62 * s * math.sin(a), x + 92 * s * math.cos(a), y + 92 * s * math.sin(a)], fill=(222, 226, 238), width=max(2, int(4 * s)))
+        e(0, 0, 45, 45, (236, 172, 24))
+        e(0, 0, 41, 41, (255, 206, 40))
+        e(-12, -13, 11, 9, (255, 234, 140))
+
+
+_stone = {}
+
+
 def prop(d, p, t, local, dur):
     k = p["t"]
     x = p.get("x", .5) * W
@@ -1788,6 +1913,34 @@ def prop(d, p, t, local, dur):
             x += p["swing"] * W * math.sin(t * SWING)
             d.rectangle([x - 3, 0, x + 3, y - 3 * p.get("px", 10)], fill=(235, 235, 240))
         sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
+    elif k == "pigeon":  # x, y = centre, px, talk, flip = looks right
+        pigeon(d, x, y, p.get("px", 14), t, p.get("talk", False), p.get("flip", False))
+    elif k == "stone_mayor":  # statue of the mayor, y = foot, s, dash = only the outline
+        stone_mayor(d._image, x, y, p.get("s", 1.5), p.get("dash", False))
+    elif k == "plate":  # brass plate with text, y = centre, size
+        f = font(p.get("size", 48))
+        tw = d.textlength(p["text"], font=f) / 2 + 22
+        d.rectangle([x - tw, y - 38, x + tw, y + 38], fill=(226, 190, 90), outline=INK, width=5)
+        d.text((x, y), p["text"], font=f, fill=INK, anchor="mm")
+    elif k == "aerial":  # photo taken straight from above, x, y = centre, w, h, items = [[who, dx, dy, s], ...], see from_above, claws = the feet of the photographer
+        w, h = p.get("w", 700), p.get("h", 480)
+        lay = Image.new("RGB", (int(w), int(h)), (222, 206, 184))
+        q = ImageDraw.Draw(lay)
+        for j in range(int(h // 90) + 1):
+            q.rectangle([0, j * 90, w, j * 90 + 4], fill=(204, 187, 165))
+            for i in range(int(w // 150) + 2):
+                q.rectangle([i * 150 - (j % 2) * 75, j * 90, i * 150 - (j % 2) * 75 + 4, j * 90 + 90], fill=(204, 187, 165))
+        for who, dx, dy, s in p.get("items", []):
+            from_above(q, w / 2 + dx, h / 2 + dy, s, who)
+        if p.get("claws"):
+            for sx in (-1, 1):
+                a = w / 2 + sx * 50
+                q.line([(a, h), (a, h - 34)], fill=(230, 110, 90), width=12)
+                for b in (-24, 0, 24):
+                    q.line([(a, h - 32), (a + b, h - 62)], fill=(230, 110, 90), width=10)
+        d.rectangle([x - w / 2 - 6, y - h / 2 - 2, x + w / 2 + 22, y + h / 2 + 24], fill=(120, 120, 116))
+        d.rectangle([x - w / 2 - 16, y - h / 2 - 16, x + w / 2 + 16, y + h / 2 + 16], fill=(250, 250, 250), outline=INK, width=4)
+        d._image.paste(lay, (int(x - w / 2), int(y - h / 2)))
     elif k == "leaning_tower":  # x = middle of the foot, y = ground, h, lean 1 or -1, dash = only the outline is left
         leaning_tower(d, x, y, p.get("h", 760), p.get("lean", 1), p.get("dash", False))
     elif k == "field_fence":  # wooden fence across the whole picture, y = ground, s

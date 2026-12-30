@@ -1,0 +1,875 @@
+{
+ "case": 47,
+ "slug": "stolen-statue",
+ "title": "The only witness is a pigeon, and it blames a fried egg",
+ "description": "Cook, lemon farmer or opera singer? What do you look like from above? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The pigeon saw the thief only from above, and its photo shows something like a huge fried egg next to the statue: a yellow circle in the middle, white all around. So we need the person who is yellow on top and has something white that sticks out all around below it. The opera singer has yellow hair and a white collar that is wider than her shoulders. The egg cook has the obvious connection and even an egg on his apron, but an apron cannot be seen from above: he is a white hat with red shoulders, no yellow at all. The lemon farmer has the same two colours the wrong way round: a wide yellow hat with a white crown, so white in the middle and yellow outside. The reveal shows all three from above. Red telephone: at the lower left in the pigeon's photo, seen from above (scene four), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the mayor's statue.",
+   "bg": "park",
+   "shake": true,
+   "thud": [
+    0.05
+   ],
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1090,
+     "w": 420,
+     "base": 1290
+    },
+    {
+     "t": "plate",
+     "x": 0.5,
+     "y": 1205,
+     "text": "OUR MAYOR"
+    },
+    {
+     "t": "stone_mayor",
+     "x": 0.5,
+     "y": 1090,
+     "s": 1.55,
+     "dash": true
+    },
+    {
+     "t": "pigeon",
+     "x": 0.85,
+     "y": 1190,
+     "px": 11
+    }
+   ],
+   "chars": [],
+   "hold": 0.25,
+   "speed": 1.19
+  },
+  {
+   "text": "That was my bathroom.",
+   "voice": "bm_lewis",
+   "speaker": "PIGEON",
+   "bg": "park",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1130,
+     "w": 560,
+     "base": 1290
+    },
+    {
+     "t": "plate",
+     "x": 0.5,
+     "y": 1220,
+     "text": "OUR MAYOR"
+    },
+    {
+     "t": "pigeon",
+     "x": 0.5,
+     "y": 870,
+     "px": 31,
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.25,
+   "speed": 1.19
+  },
+  {
+   "text": "The pigeon saw the thief. Only from above.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "park",
+   "props": [
+    {
+     "t": "pigeon",
+     "x": 0.76,
+     "y": 560,
+     "px": 17
+    },
+    {
+     "t": "plinth",
+     "x": 0.76,
+     "y": 705,
+     "w": 250,
+     "base": 1290
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.34,
+     "scale": 1.85,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.19
+  },
+  {
+   "text": "It was a fried egg. A huge one.",
+   "voice": "bm_lewis",
+   "speaker": "PIGEON",
+   "bg": "park",
+   "props": [
+    {
+     "t": "aerial",
+     "x": 0.5,
+     "y": 652,
+     "w": 860,
+     "h": 580,
+     "items": [
+      [
+       "bush",
+       -300,
+       -190,
+       1
+      ],
+      [
+       "bush",
+       330,
+       200,
+       0.9
+      ],
+      [
+       "singer",
+       -80,
+       -10,
+       1.0
+      ],
+      [
+       "statue",
+       105,
+       -20,
+       1.0
+      ],
+      [
+       "phone",
+       -290,
+       175,
+       0.62
+      ]
+     ],
+     "claws": true
+    },
+    {
+     "t": "pigeon",
+     "x": 0.5,
+     "y": 1125,
+     "px": 16,
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.5,
+   "speed": 1.19
+  },
+  {
+   "text": "I fry eggs. I am not one.",
+   "voice": "am_michael",
+   "bg": "park",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.76,
+     "w": 400
+    },
+    {
+     "t": "sprite",
+     "x": 0.79,
+     "y": 1040,
+     "px": 17,
+     "pal": {
+      "A": [
+       60,
+       62,
+       80
+      ],
+      "Q": [
+       90,
+       94,
+       116
+      ]
+     },
+     "grid": [
+      "...WWWYYYWWW......",
+      "..WWWYYYYYWWW.....",
+      "AAAAAAAAAAAAAAHHHH",
+      ".QAAAAAAAAAAQ.....",
+      "..AAAAAAAAAA......"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "pants": [
+      70,
+      66,
+      96
+     ],
+     "hat": "chef",
+     "apron": true,
+     "egg": true,
+     "mustache": true,
+     "tag": "EGG COOK",
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.19
+  },
+  {
+   "text": "I grow lemons. They made me bitter.",
+   "voice": "bm_fable",
+   "bg": "park",
+   "props": [
+    {
+     "t": "tree",
+     "x": 0.78,
+     "y": 1270,
+     "s": 1.0
+    },
+    {
+     "t": "sprite",
+     "x": 0.7,
+     "y": 800,
+     "px": 9,
+     "grid": [
+      "..YYY..",
+      ".YYYYY.",
+      "YYYYYYY",
+      ".YYYYO.",
+      "..YOO.."
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.84,
+     "y": 770,
+     "px": 9,
+     "grid": [
+      "..YYY..",
+      ".YYYYY.",
+      "YYYYYYY",
+      ".YYYYO.",
+      "..YOO.."
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.9,
+     "y": 880,
+     "px": 9,
+     "grid": [
+      "..YYY..",
+      ".YYYYY.",
+      "YYYYYYY",
+      ".YYYYO.",
+      "..YOO.."
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.77,
+     "y": 900,
+     "px": 9,
+     "grid": [
+      "..YYY..",
+      ".YYYYY.",
+      "YYYYYYY",
+      ".YYYYO.",
+      "..YOO.."
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.69,
+     "y": 950,
+     "px": 9,
+     "grid": [
+      "..YYY..",
+      ".YYYYY.",
+      "YYYYYYY",
+      ".YYYYO.",
+      "..YOO.."
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.88,
+     "y": 960,
+     "px": 9,
+     "grid": [
+      "..YYY..",
+      ".YYYYY.",
+      "YYYYYYY",
+      ".YYYYO.",
+      "..YOO.."
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      92,
+      150,
+      120
+     ],
+     "pants": [
+      120,
+      86,
+      60
+     ],
+     "hat": "lemon",
+     "hair": [
+      120,
+      120,
+      130
+     ],
+     "beard": [
+      150,
+      150,
+      160
+     ],
+     "tag": "LEMON FARMER",
+     "x": 0.34,
+     "scale": 1.8,
+     "emote": "talk",
+     "tag_size": 30
+    }
+   ],
+   "speed": 1.19
+  },
+  {
+   "text": "I sing opera. The audience keeps leaving.",
+   "voice": "bf_emma",
+   "bg": "park",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.7,
+     "y": 1120,
+     "px": 15,
+     "pal": {
+      "A": [
+       196,
+       70,
+       80
+      ],
+      "Q": [
+       150,
+       48,
+       62
+      ]
+     },
+     "grid": [
+      "AAAAA..",
+      "AQQQA..",
+      "AQQQA..",
+      "AAAAA..",
+      "Q...Q..",
+      "AAAAAAA",
+      "AAAAAAA",
+      "Q.Q...Q",
+      "Q.Q...Q",
+      "Q.....Q"
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.88,
+     "y": 1120,
+     "px": 15,
+     "pal": {
+      "A": [
+       196,
+       70,
+       80
+      ],
+      "Q": [
+       150,
+       48,
+       62
+      ]
+     },
+     "grid": [
+      "AAAAA..",
+      "AQQQA..",
+      "AQQQA..",
+      "AAAAA..",
+      "Q...Q..",
+      "AAAAAAA",
+      "AAAAAAA",
+      "Q.Q...Q",
+      "Q.Q...Q",
+      "Q.....Q"
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.75,
+     "y": 1215,
+     "px": 15,
+     "pal": {
+      "A": [
+       196,
+       70,
+       80
+      ],
+      "Q": [
+       150,
+       48,
+       62
+      ]
+     },
+     "grid": [
+      "AAAAA..",
+      "AQQQA..",
+      "AQQQA..",
+      "AAAAA..",
+      "Q...Q..",
+      "AAAAAAA",
+      "AAAAAAA",
+      "Q.Q...Q",
+      "Q.Q...Q",
+      "Q.....Q"
+     ]
+    },
+    {
+     "t": "sprite",
+     "x": 0.93,
+     "y": 1215,
+     "px": 15,
+     "pal": {
+      "A": [
+       196,
+       70,
+       80
+      ],
+      "Q": [
+       150,
+       48,
+       62
+      ]
+     },
+     "grid": [
+      "AAAAA..",
+      "AQQQA..",
+      "AQQQA..",
+      "AAAAA..",
+      "Q...Q..",
+      "AAAAAAA",
+      "AAAAAAA",
+      "Q.Q...Q",
+      "Q.Q...Q",
+      "Q.....Q"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      60,
+      130
+     ],
+     "pants": [
+      84,
+      40,
+      96
+     ],
+     "hat": "updo",
+     "hair": [
+      255,
+      206,
+      40
+     ],
+     "ruff": [
+      250,
+      250,
+      250
+     ],
+     "tag": "OPERA SINGER",
+     "x": 0.31,
+     "scale": 1.8,
+     "emote": "talk",
+     "tag_size": 30
+    }
+   ],
+   "speed": 1.19
+  },
+  {
+   "text": "Who is the fried egg?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "park",
+   "countdown": 4,
+   "cd_y": 430,
+   "props": [
+    {
+     "t": "aerial",
+     "x": 0.5,
+     "y": 722,
+     "w": 560,
+     "h": 340,
+     "items": [
+      [
+       "singer",
+       -82,
+       -18,
+       1.0
+      ],
+      [
+       "statue",
+       103,
+       -28,
+       1.0
+      ]
+     ],
+     "claws": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "pants": [
+      70,
+      66,
+      96
+     ],
+     "hat": "chef",
+     "apron": true,
+     "egg": true,
+     "mustache": true,
+     "tag": "EGG COOK",
+     "x": 0.19,
+     "scale": 1.0,
+     "tag_size": 42
+    },
+    {
+     "color": [
+      92,
+      150,
+      120
+     ],
+     "pants": [
+      120,
+      86,
+      60
+     ],
+     "hat": "lemon",
+     "hair": [
+      120,
+      120,
+      130
+     ],
+     "beard": [
+      150,
+      150,
+      160
+     ],
+     "tag": "LEMON FARMER",
+     "x": 0.5,
+     "scale": 1.0,
+     "tag_size": 38
+    },
+    {
+     "color": [
+      120,
+      60,
+      130
+     ],
+     "pants": [
+      84,
+      40,
+      96
+     ],
+     "hat": "updo",
+     "hair": [
+      255,
+      206,
+      40
+     ],
+     "ruff": [
+      250,
+      250,
+      250
+     ],
+     "tag": "OPERA SINGER",
+     "x": 0.81,
+     "scale": 1.0,
+     "tag_size": 38,
+     "emote": "idle"
+    }
+   ],
+   "speed": 1.19
+  },
+  {
+   "text": "The opera singer. Yellow hair, white collar.",
+   "bg": "park",
+   "props": [
+    {
+     "t": "aerial",
+     "x": 0.5,
+     "y": 660,
+     "w": 980,
+     "h": 290,
+     "items": [
+      [
+       "cook",
+       -335,
+       0,
+       1
+      ],
+      [
+       "lemon",
+       0,
+       0,
+       1
+      ],
+      [
+       "singer",
+       335,
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      226,
+      112,
+      104
+     ],
+     "pants": [
+      70,
+      66,
+      96
+     ],
+     "hat": "chef",
+     "apron": true,
+     "egg": true,
+     "mustache": true,
+     "tag": "EGG COOK",
+     "x": 0.19,
+     "scale": 1.0,
+     "tag_size": 42
+    },
+    {
+     "color": [
+      92,
+      150,
+      120
+     ],
+     "pants": [
+      120,
+      86,
+      60
+     ],
+     "hat": "lemon",
+     "hair": [
+      120,
+      120,
+      130
+     ],
+     "beard": [
+      150,
+      150,
+      160
+     ],
+     "tag": "LEMON FARMER",
+     "x": 0.5,
+     "scale": 1.0,
+     "tag_size": 38
+    },
+    {
+     "color": [
+      120,
+      60,
+      130
+     ],
+     "pants": [
+      84,
+      40,
+      96
+     ],
+     "hat": "updo",
+     "hair": [
+      255,
+      206,
+      40
+     ],
+     "ruff": [
+      250,
+      250,
+      250
+     ],
+     "tag": "OPERA SINGER",
+     "x": 0.81,
+     "scale": 1.0,
+     "tag_size": 38,
+     "emote": "shock"
+    }
+   ],
+   "zoom": {
+    "x": 0.5,
+    "y": 800,
+    "z": 1.01,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.81,
+    "y": 660,
+    "r": 128
+   },
+   "hold": 0.5,
+   "speed": 1.19
+  },
+  {
+   "text": "Finally, an audience that stays.",
+   "voice": "bf_emma",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "stone_mayor",
+     "x": 0.7,
+     "y": 1270,
+     "s": 1.4
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      60,
+      130
+     ],
+     "pants": [
+      84,
+      40,
+      96
+     ],
+     "hat": "updo",
+     "hair": [
+      255,
+      206,
+      40
+     ],
+     "ruff": [
+      250,
+      250,
+      250
+     ],
+     "tag": "OPERA SINGER",
+     "x": 0.32,
+     "scale": 1.7,
+     "emote": "arrest",
+     "tag_size": 32
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.45,
+   "speed": 1.19
+  },
+  {
+   "text": "The statue is back. The pigeon is relieved.",
+   "bg": "park",
+   "props": [
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 1090,
+     "w": 420,
+     "base": 1290
+    },
+    {
+     "t": "plate",
+     "x": 0.5,
+     "y": 1205,
+     "text": "OUR MAYOR"
+    },
+    {
+     "t": "stone_mayor",
+     "x": 0.5,
+     "y": 1090,
+     "s": 1.45
+    },
+    {
+     "t": "pigeon",
+     "x": 0.53,
+     "y": 490,
+     "px": 9
+    }
+   ],
+   "chars": [],
+   "hold": 0.25,
+   "speed": 1.19
+  },
+  {
+   "text": "The pigeon photographed a red telephone too. Where?",
+   "bg": "park",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.29,
+     "y": 1150,
+     "px": 25
+    },
+    {
+     "t": "pigeon",
+     "x": 0.27,
+     "y": 903,
+     "px": 14
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.74,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7,
+   "speed": 1.19
+  }
+ ]
+}
