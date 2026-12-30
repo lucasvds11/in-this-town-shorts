@@ -1911,6 +1911,85 @@ def giraffe_view(d, x, y, w, h, floor):
     d.rectangle([x - w / 2 - 2 * k, y + h / 2 + k, x + w / 2 + 2 * k, y + h / 2 + 2 * k], fill=(250, 250, 250), outline=INK, width=4)
 
 
+WOOL = {"purple": (150, 84, 200), "yellow": (250, 200, 50), "green": (60, 160, 90)}
+SCARF = ("purple", "yellow", "green")  # from the top to the bottom, case 050
+
+
+def yarn(d, x, y, r, color, cut=False, turn=0.0):
+    """ball of wool, x, y = centre. cut = sliced open: the layers in the order in which they were wound, first one in the middle"""
+    q = 3
+    n = int(r * 2 + 24) * q
+    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    b = ImageDraw.Draw(im)
+    m, k = n / 2, r * q
+
+    def disc(rad, fill, w=0):
+        b.ellipse([m - rad, m - rad, m + rad, m + rad], fill=fill, outline=INK if w else None, width=w)
+
+    def shade(c, f):
+        return tuple(min(255, int(v * f)) for v in WOOL[c])
+    disc(k + 6 * q, None, 6 * q)
+    if cut:
+        layers = SCARF if cut is True else cut
+        for c, f in zip(layers, (1, .76, .46)):
+            disc(k * f, WOOL[c])
+            for g in range(1, 4):  # fine rings, so that it looks wound
+                rad = k * (f - g * .065)
+                b.ellipse([m - rad, m - rad, m + rad, m + rad], outline=shade(c, .8), width=max(2, int(k * .014)))
+    else:
+        disc(k, WOOL[color])
+        lay = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        for a0, sh in ((0, .78), (62, .9), (121, .7)):  # three bundles of threads that cross each other
+            one = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+            od = ImageDraw.Draw(one)
+            for i in range(5):
+                e = k * (.12 + i * .15)
+                od.arc([m - e, m - k * 1.02, m + e, m + k * 1.02], -90, 90, fill=shade(color, sh) + (255,), width=max(3, int(k * .035)))
+            lay.alpha_composite(one.rotate(a0 + turn * 57.3, resample=Image.BICUBIC))
+        mask = Image.new("L", (n, n), 0)
+        ImageDraw.Draw(mask).ellipse([m - k, m - k, m + k, m + k], fill=255)
+        im.paste(lay, (0, 0), Image.composite(lay.getchannel("A"), Image.new("L", (n, n), 0), mask))
+    im = im.resize((n // q, n // q), Image.LANCZOS)
+    d._image.paste(im, (int(x - im.width / 2), int(y - im.height / 2)), im)
+
+
+def scarf(d, x, y, w, h, left=1.0, to=None, t=0.0, dash=False):
+    """knitted scarf that hangs down from y, three colours. left = part that is not unravelled yet (from the bottom),
+    to = [x, y] in pixels where the thread runs. Returns the colour that is being pulled right now."""
+    rows = 24
+    rh = h / rows
+    keep = left * rows
+    full = int(keep)
+    if dash:
+        dashed(d, [(x - w / 2, y), (x + w / 2, y), (x + w / 2, y + h), (x - w / 2, y + h)], fill=(90, 96, 130), width=7, dash=20)
+    for i in range(min(rows, full + 1)):
+        c = WOOL[SCARF[i * 3 // rows]]
+        ww = w if i < full else w * (keep - full)
+        if ww < 2:
+            continue
+        a, b = y + i * rh, y + (i + 1) * rh
+        d.rectangle([x - w / 2, a, x - w / 2 + ww, b], fill=c)
+        dk = tuple(int(v * .8) for v in c)
+        n = max(4, int(w / 22))
+        for j in range(n):  # stitches
+            e = x - w / 2 + (j + .5) * w / n
+            if e + w / n * .4 < x - w / 2 + ww:
+                d.line([e - w / n * .36, a + rh * .15, e, b - rh * .15, e + w / n * .36, a + rh * .15], fill=dk, width=max(2, int(w / 70)))
+    if full:
+        d.rectangle([x - w / 2, y, x + w / 2, y + full * rh], outline=INK, width=5)
+    now = SCARF[min(2, max(0, int(max(0, keep - .001) * 3 / rows)))]
+    if to and keep > 0:
+        sx, sy = x - w / 2 + w * (keep - full), y + min(rows, full + .5) * rh
+        pts = []
+        for i in range(25):
+            f = i / 24
+            pts.append((sx + (to[0] - sx) * f, sy + (to[1] - sy) * f + math.sin(f * math.pi) * 46 + math.sin(f * 9 + t * 16) * 7 * math.sin(f * math.pi)))
+        d.line(pts, fill=INK, width=15, joint="curve")
+        d.line(pts, fill=WOOL[now], width=8, joint="curve")
+    return now
+
+
 def _round_hole(d, x, y, r, col):
     """blocky circle"""
     for a, b in ((1, .45), (.82, .75), (.45, 1)):
@@ -2050,6 +2129,18 @@ def prop(d, p, t, local, dur):
             x += p["swing"] * W * math.sin(t * SWING)
             d.rectangle([x - 3, 0, x + 3, y - 3 * p.get("px", 10)], fill=(235, 235, 240))
         sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
+    elif k == "yarn":  # ball of wool, y = centre, r, color = purple, yellow or green, cut = sliced open and all layers visible
+        yarn(d, x, y, p.get("r", 120), p.get("color", "purple"), p.get("cut", False))
+    elif k == "scarf":  # striped scarf that hangs from y, w, h, left = [from, to] unravels between at and at + time, ball = [fx, y, r] or to = [fx, y], dash
+        a, b = p.get("left", [1, 1])
+        f = min(1, max(0, (local - p.get("at", .3)) / p.get("time", 1.5)))
+        left = a + (b - a) * f
+        ball, to = p.get("ball"), p.get("to")
+        if ball:
+            to = [ball[0], ball[1]]
+        now = scarf(d, x, y, p.get("w", 260), p.get("h", 600), left, [to[0] * W, to[1]] if to else None, t if 0 < f < 1 else 0, p.get("dash", False))
+        if ball:
+            yarn(d, ball[0] * W, ball[1], ball[2] * (.35 + .65 * (1 - left) ** (1 / 3)), now, turn=-local * 5 * (0 < f < 1))
     elif k == "easel":  # painting of the sea with a palm tree, y = ground, s, use it with keep in scenes with no_yellow
         easel(d, x, y, p.get("s", 1))
     elif k == "fruit_stand":  # boards full of oranges, y = ground, s, phone = [row 0 to 2, place 0 to 3]

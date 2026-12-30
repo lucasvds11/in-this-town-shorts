@@ -1,0 +1,805 @@
+{
+ "case": 50,
+ "slug": "stolen-scarf",
+ "title": "A giraffe lost nine meters of scarf. One ball of wool knows why",
+ "description": "Green, yellow or purple? Which ball did you pick first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The scarf was purple at the top, yellow in the middle and green at the bottom. The thief pulled the green end and wound the thread up at once, so the green went into the middle of the ball, the yellow around it and the purple came last. Winding turns the order around: the last colour lies outside. So the scarf is the purple ball. The green ball of the sock knitter is the trap, because green was pulled first, but then green can only be in the middle. The yellow ball would need the scarf to end with yellow, and the purple part was gone from the neck as well, as scene one shows. The reveal cuts all three balls open: two have one colour only, the purple one has all three. The sock knitter has the obvious motive (he needs wool). Red telephone: at the far right in the snow in the kite flyer scene (scene five), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the giraffe's scarf.",
+   "bg": "snowfield",
+   "snowfall": true,
+   "shake": true,
+   "props": [
+    {
+     "t": "giraffe",
+     "x": 0.33,
+     "y": 1290,
+     "u": 240
+    },
+    {
+     "t": "scarf",
+     "x": 0.39222222222222225,
+     "y": 550.8,
+     "w": 104,
+     "h": 254.4,
+     "left": [
+      1,
+      0
+     ],
+     "at": 0.55,
+     "time": 1.35,
+     "to": [
+      1.05,
+      760
+     ],
+     "dash": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.45,
+   "speed": 1.15
+  },
+  {
+   "text": "I am mostly neck. This is serious.",
+   "voice": "bm_george",
+   "speaker": "GIRAFFE",
+   "bg": "snowfield",
+   "snowfall": true,
+   "props": [
+    {
+     "t": "giraffe",
+     "x": 0.32,
+     "y": 2330,
+     "u": 520
+    }
+   ],
+   "chars": [],
+   "speed": 1.15
+  },
+  {
+   "text": "The thief pulled the green end and wound it up.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "scarf",
+     "x": 0.28,
+     "y": 400,
+     "w": 300,
+     "h": 800,
+     "left": [
+      1,
+      0.75
+     ],
+     "at": 0.7,
+     "time": 1.9,
+     "ball": [
+      0.76,
+      1010,
+      150
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.3,
+   "speed": 1.15
+  },
+  {
+   "text": "I knit socks. Always three.",
+   "voice": "am_echo",
+   "bg": "room",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.72,
+     "y": 574,
+     "px": 12,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       236,
+       240,
+       246
+      ]
+     }
+    },
+    {
+     "t": "table",
+     "x": 0.72,
+     "w": 460
+    },
+    {
+     "t": "yarn",
+     "x": 0.72,
+     "y": 993,
+     "r": 132,
+     "color": "green"
+    },
+    {
+     "t": "sprite",
+     "x": 0.56,
+     "y": 640,
+     "px": 15,
+     "grid": [
+      "ZZZZ...",
+      "WWWW...",
+      "ZZZZ...",
+      "ZZZZ...",
+      "WWWW...",
+      "ZZZZZ..",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ."
+     ],
+     "pal": {
+      "Z": [
+       214,
+       96,
+       60
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.72,
+     "y": 640,
+     "px": 15,
+     "grid": [
+      "ZZZZ...",
+      "WWWW...",
+      "ZZZZ...",
+      "ZZZZ...",
+      "WWWW...",
+      "ZZZZZ..",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ."
+     ],
+     "pal": {
+      "Z": [
+       214,
+       96,
+       60
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.88,
+     "y": 640,
+     "px": 15,
+     "grid": [
+      "ZZZZ...",
+      "WWWW...",
+      "ZZZZ...",
+      "ZZZZ...",
+      "WWWW...",
+      "ZZZZZ..",
+      "ZZZZZZZ",
+      "ZZZZZZZ",
+      ".ZZZZZ."
+     ],
+     "pal": {
+      "Z": [
+       214,
+       96,
+       60
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      196,
+      82,
+      76
+     ],
+     "pants": [
+      60,
+      64,
+      96
+     ],
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "beard": [
+      120,
+      70,
+      40
+     ],
+     "tag": "SOCK KNITTER",
+     "x": 0.26,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 33
+    }
+   ],
+   "speed": 1.15
+  },
+  {
+   "text": "My kite left in May. I kept the string.",
+   "voice": "af_sarah",
+   "bg": "snowfield",
+   "props": [
+    {
+     "t": "sprite",
+     "x": 0.76,
+     "y": 560,
+     "px": 17,
+     "grid": [
+      "....R....",
+      "...RRB...",
+      "..RRRBB..",
+      ".RRRRBBB.",
+      "RRRRRBBBB",
+      ".BBBBRRR.",
+      "..BBBRR..",
+      "..BBBRR..",
+      "...BBR...",
+      "...BBR...",
+      "....B....",
+      "....K....",
+      "...WKW...",
+      "....K....",
+      ".....K...",
+      "....WKW..",
+      ".....K..."
+     ],
+     "float": true
+    },
+    {
+     "t": "yarn",
+     "x": 0.72,
+     "y": 1150,
+     "r": 132,
+     "color": "yellow"
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.91,
+     "y": 1185,
+     "px": 7
+    },
+    {
+     "t": "sprite",
+     "x": 0.91,
+     "y": 1222,
+     "px": 9,
+     "grid": [
+      "....WWWWWW......",
+      "..WWWWWWWWWW....",
+      ".WWWWWWWWWWWWW..",
+      "LWWWWWWWWWWWWWWW"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      84,
+      140,
+      214
+     ],
+     "pants": [
+      70,
+      66,
+      92
+     ],
+     "hat": "aviator",
+     "hair": [
+      70,
+      46,
+      40
+     ],
+     "tag": "KITE FLYER",
+     "x": 0.3,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.15
+  },
+  {
+   "text": "It is for my cat. He hates it.",
+   "voice": "bf_lily",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "yarn",
+     "x": 0.77,
+     "y": 1135,
+     "r": 132,
+     "color": "purple"
+    },
+    {
+     "t": "sprite",
+     "name": "cat",
+     "x": 0.76,
+     "y": 935,
+     "px": 17
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      150,
+      120
+     ],
+     "pants": [
+      90,
+      70,
+      84
+     ],
+     "hat": "bun",
+     "hair": [
+      150,
+      150,
+      164
+     ],
+     "glasses": true,
+     "tag": "CAT OWNER",
+     "x": 0.28,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.15
+  },
+  {
+   "text": "Which ball was the scarf?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "hall",
+   "countdown": 4,
+   "cd_y": 520,
+   "props": [
+    {
+     "t": "yarn",
+     "x": 0.19,
+     "y": 790,
+     "r": 128,
+     "color": "green"
+    },
+    {
+     "t": "yarn",
+     "x": 0.5,
+     "y": 790,
+     "r": 128,
+     "color": "yellow"
+    },
+    {
+     "t": "yarn",
+     "x": 0.81,
+     "y": 790,
+     "r": 128,
+     "color": "purple"
+    },
+    {
+     "t": "sprite",
+     "x": 0.19,
+     "y": 929,
+     "px": 14,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       100,
+       64
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 929,
+     "px": 14,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       100,
+       64
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.81,
+     "y": 929,
+     "px": 14,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       100,
+       64
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      196,
+      82,
+      76
+     ],
+     "pants": [
+      60,
+      64,
+      96
+     ],
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "beard": [
+      120,
+      70,
+      40
+     ],
+     "tag": "SOCK KNITTER",
+     "x": 0.19,
+     "scale": 0.95,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      84,
+      140,
+      214
+     ],
+     "pants": [
+      70,
+      66,
+      92
+     ],
+     "hat": "aviator",
+     "hair": [
+      70,
+      46,
+      40
+     ],
+     "tag": "KITE FLYER",
+     "x": 0.5,
+     "scale": 0.95,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      236,
+      150,
+      120
+     ],
+     "pants": [
+      90,
+      70,
+      84
+     ],
+     "hat": "bun",
+     "hair": [
+      150,
+      150,
+      164
+     ],
+     "glasses": true,
+     "tag": "CAT OWNER",
+     "x": 0.81,
+     "scale": 0.95,
+     "tag_size": 40
+    }
+   ],
+   "speed": 1.15
+  },
+  {
+   "text": "The purple one. What goes in first ends up inside.",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "yarn",
+     "x": 0.19,
+     "y": 790,
+     "r": 128,
+     "color": "green",
+     "cut": [
+      "green",
+      "green",
+      "green"
+     ]
+    },
+    {
+     "t": "yarn",
+     "x": 0.5,
+     "y": 790,
+     "r": 128,
+     "color": "yellow",
+     "cut": [
+      "yellow",
+      "yellow",
+      "yellow"
+     ]
+    },
+    {
+     "t": "yarn",
+     "x": 0.81,
+     "y": 790,
+     "r": 128,
+     "color": "purple",
+     "cut": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.19,
+     "y": 929,
+     "px": 14,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       100,
+       64
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.5,
+     "y": 929,
+     "px": 14,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       100,
+       64
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "x": 0.81,
+     "y": 929,
+     "px": 14,
+     "grid": [
+      "ZZZZZZZZZZZZZZZZZZZ"
+     ],
+     "pal": {
+      "Z": [
+       150,
+       100,
+       64
+      ]
+     }
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      196,
+      82,
+      76
+     ],
+     "pants": [
+      60,
+      64,
+      96
+     ],
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "beard": [
+      120,
+      70,
+      40
+     ],
+     "x": 0.19,
+     "scale": 0.95,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      84,
+      140,
+      214
+     ],
+     "pants": [
+      70,
+      66,
+      92
+     ],
+     "hat": "aviator",
+     "hair": [
+      70,
+      46,
+      40
+     ],
+     "x": 0.5,
+     "scale": 0.95,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      236,
+      150,
+      120
+     ],
+     "pants": [
+      90,
+      70,
+      84
+     ],
+     "hat": "bun",
+     "hair": [
+      150,
+      150,
+      164
+     ],
+     "glasses": true,
+     "x": 0.81,
+     "scale": 0.95,
+     "tag_size": 40,
+     "emote": "shock"
+    }
+   ],
+   "zoom": {
+    "x": 0.76,
+    "y": 830,
+    "z": 1.7,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.81,
+    "y": 790,
+    "r": 150,
+    "at": 0.5
+   },
+   "hold": 0.5,
+   "speed": 1.15
+  },
+  {
+   "text": "My cat started it. I only finished.",
+   "voice": "bf_lily",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "cat",
+     "x": 0.74,
+     "y": 1190,
+     "px": 20
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      236,
+      150,
+      120
+     ],
+     "pants": [
+      90,
+      70,
+      84
+     ],
+     "hat": "bun",
+     "hair": [
+      150,
+      150,
+      164
+     ],
+     "glasses": true,
+     "tag": "CAT OWNER",
+     "x": 0.3,
+     "scale": 1.8,
+     "emote": "arrest",
+     "tag_size": 36
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.4,
+   "speed": 1.15
+  },
+  {
+   "text": "The scarf is back. Deputy Goat ate the fringe.",
+   "bg": "snowfield",
+   "snowfall": true,
+   "props": [
+    {
+     "t": "giraffe",
+     "x": 0.3,
+     "y": 1290,
+     "u": 240
+    },
+    {
+     "t": "scarf",
+     "x": 0.3622222222222222,
+     "y": 550.8,
+     "w": 104,
+     "h": 254.4
+    },
+    {
+     "t": "deputy",
+     "x": 0.74,
+     "chew": true
+    }
+   ],
+   "chars": [],
+   "speed": 1.15
+  },
+  {
+   "text": "A red telephone was freezing too. Where?",
+   "bg": "snowfield",
+   "snowfall": true,
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.3,
+     "y": 1130,
+     "px": 25
+    },
+    {
+     "t": "sprite",
+     "x": 0.3,
+     "y": 1265,
+     "px": 24,
+     "grid": [
+      "....WWWWWW......",
+      "..WWWWWWWWWW....",
+      ".WWWWWWWWWWWWW..",
+      "LWWWWWWWWWWWWWWW"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7,
+   "speed": 1.15
+  }
+ ]
+}
