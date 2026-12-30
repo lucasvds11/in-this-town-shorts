@@ -1,0 +1,628 @@
+{
+ "case": 49,
+ "slug": "stolen-yellow",
+ "title": "The grass is blue today. Somebody stole a whole color",
+ "description": "Fruit seller, frog lady or painter? What did you check first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "All the yellow in town was stolen, also the yellow inside other colours. Dot explains it: green needs yellow, so the grass is blue. The same way oranges turned red. Whoever still has something green still has yellow. The fruit seller's oranges are red and their leaves are blue, so there is no yellow in them. The frog is blue all over. The painter says he only paints the sea and never needed yellow, but the small palm tree in his painting is still green, in his own scene and in the countdown. An old painting is no excuse: every other green thing in town, old or new, turned blue. The fruit seller profits (he sells the oranges as apples), but profit is not yellow. While the yellow is gone, the captions and labels are not yellow either. Red telephone: between the red oranges on the middle board of the fruit stand (scene four and countdown), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the color yellow.",
+   "bg": "day",
+   "shake": true,
+   "no_yellow": {
+    "at": 0.75,
+    "time": 0.7
+   },
+   "props": [
+    {
+     "t": "car",
+     "x": 0.68,
+     "y": 1290,
+     "s": 1.25,
+     "color": [
+      255,
+      206,
+      40
+     ]
+    },
+    {
+     "t": "sprite",
+     "name": "sunflower",
+     "x": 0.12,
+     "y": 1070,
+     "px": 20
+    },
+    {
+     "t": "sprite",
+     "name": "sunflower",
+     "x": 0.34,
+     "y": 1130,
+     "px": 16
+    }
+   ],
+   "chars": [],
+   "hold": 0.55,
+   "speed": 1.14
+  },
+  {
+   "text": "I was a duck. Now I am a swan.",
+   "voice": "am_puck",
+   "speaker": "RUBBER DUCK",
+   "bg": "room",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "duck",
+     "x": 0.5,
+     "y": 850,
+     "px": 44,
+     "float": true
+    },
+    {
+     "t": "bath",
+     "x": 0.5,
+     "y": 1250
+    }
+   ],
+   "chars": [],
+   "speed": 1.14
+  },
+  {
+   "text": "Green needs yellow too. So the grass turned blue.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "meadow_close",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "mixer",
+     "x": 0.5,
+     "y": 505,
+     "keep": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "scale": 1.5,
+     "emote": "talk",
+     "y": 1225
+    }
+   ],
+   "speed": 1.14
+  },
+  {
+   "text": "My oranges turned red. I sell them as apples.",
+   "voice": "bm_lewis",
+   "bg": "day",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "fruit_stand",
+     "x": 0.7,
+     "y": 1270,
+     "s": 1.65,
+     "phone": [
+      1,
+      2
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      90,
+      96,
+      190
+     ],
+     "pants": [
+      70,
+      60,
+      90
+     ],
+     "hair": [
+      60,
+      44,
+      40
+     ],
+     "mustache": true,
+     "apron": true,
+     "tag": "FRUIT SELLER",
+     "x": 0.25,
+     "scale": 1.7,
+     "emote": "talk",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.14
+  },
+  {
+   "text": "My frog went blue. We are both worried.",
+   "voice": "af_kore",
+   "bg": "greenhouse",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "frog",
+     "x": 0.7,
+     "y": 968,
+     "px": 28
+    },
+    {
+     "t": "table",
+     "x": 0.7,
+     "w": 460
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      206,
+      120,
+      190
+     ],
+     "pants": [
+      60,
+      70,
+      120
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "tag": "FROG LADY",
+     "x": 0.25,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.14
+  },
+  {
+   "text": "I only paint the sea. I never needed yellow.",
+   "voice": "am_liam",
+   "bg": "beach",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "easel",
+     "x": 0.69,
+     "y": 1290,
+     "s": 1.6,
+     "keep": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      64,
+      92
+     ],
+     "pants": [
+      110,
+      60,
+      70
+     ],
+     "hair": [
+      120,
+      40,
+      50
+     ],
+     "hat": "beret",
+     "scarf": [
+      214,
+      54,
+      70
+     ],
+     "tag": "PAINTER",
+     "x": 0.22,
+     "scale": 1.7,
+     "emote": "talk",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.14
+  },
+  {
+   "text": "Who still has yellow?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "park",
+   "no_yellow": true,
+   "countdown": 4,
+   "cd_y": 500,
+   "props": [
+    {
+     "t": "fruit_stand",
+     "x": 0.18,
+     "y": 1150,
+     "s": 1.0,
+     "phone": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 960,
+     "w": 230,
+     "base": 1150
+    },
+    {
+     "t": "sprite",
+     "name": "frog",
+     "x": 0.5,
+     "y": 858,
+     "px": 17
+    },
+    {
+     "t": "easel",
+     "x": 0.82,
+     "y": 1150,
+     "s": 1.0,
+     "keep": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      90,
+      96,
+      190
+     ],
+     "pants": [
+      70,
+      60,
+      90
+     ],
+     "hair": [
+      60,
+      44,
+      40
+     ],
+     "mustache": true,
+     "apron": true,
+     "tag": "FRUIT SELLER",
+     "x": 0.18,
+     "scale": 0.85,
+     "tag_size": 48,
+     "y": 1300
+    },
+    {
+     "color": [
+      206,
+      120,
+      190
+     ],
+     "pants": [
+      60,
+      70,
+      120
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "tag": "FROG LADY",
+     "x": 0.5,
+     "scale": 0.85,
+     "tag_size": 48,
+     "y": 1300
+    },
+    {
+     "color": [
+      60,
+      64,
+      92
+     ],
+     "pants": [
+      110,
+      60,
+      70
+     ],
+     "hair": [
+      120,
+      40,
+      50
+     ],
+     "hat": "beret",
+     "scarf": [
+      214,
+      54,
+      70
+     ],
+     "tag": "PAINTER",
+     "x": 0.82,
+     "scale": 0.85,
+     "tag_size": 48,
+     "y": 1300
+    }
+   ],
+   "speed": 1.14
+  },
+  {
+   "text": "The painter. His palm tree is still green.",
+   "bg": "park",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "fruit_stand",
+     "x": 0.18,
+     "y": 1150,
+     "s": 1.0,
+     "phone": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "plinth",
+     "x": 0.5,
+     "y": 960,
+     "w": 230,
+     "base": 1150
+    },
+    {
+     "t": "sprite",
+     "name": "frog",
+     "x": 0.5,
+     "y": 858,
+     "px": 17
+    },
+    {
+     "t": "easel",
+     "x": 0.82,
+     "y": 1150,
+     "s": 1.0,
+     "keep": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      90,
+      96,
+      190
+     ],
+     "pants": [
+      70,
+      60,
+      90
+     ],
+     "hair": [
+      60,
+      44,
+      40
+     ],
+     "mustache": true,
+     "apron": true,
+     "x": 0.18,
+     "scale": 0.85,
+     "tag_size": 48,
+     "y": 1300
+    },
+    {
+     "color": [
+      206,
+      120,
+      190
+     ],
+     "pants": [
+      60,
+      70,
+      120
+     ],
+     "hat": "bun",
+     "glasses": true,
+     "x": 0.5,
+     "scale": 0.85,
+     "tag_size": 48,
+     "y": 1300
+    },
+    {
+     "color": [
+      60,
+      64,
+      92
+     ],
+     "pants": [
+      110,
+      60,
+      70
+     ],
+     "hair": [
+      120,
+      40,
+      50
+     ],
+     "hat": "beret",
+     "scarf": [
+      214,
+      54,
+      70
+     ],
+     "x": 0.82,
+     "scale": 0.85,
+     "tag_size": 48,
+     "y": 1300,
+     "emote": "shock"
+    }
+   ],
+   "zoom": {
+    "x": 0.84,
+    "y": 850,
+    "z": 1.9,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.921,
+    "y": 838,
+    "r": 62
+   },
+   "hold": 0.45,
+   "speed": 1.14
+  },
+  {
+   "text": "Every artist has a yellow period.",
+   "voice": "am_liam",
+   "bg": "lineup",
+   "no_yellow": true,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "paint",
+     "x": 0.72,
+     "y": 1120,
+     "px": 42,
+     "pal": {
+      "B": [
+       255,
+       210,
+       40
+      ],
+      "S": [
+       124,
+       130,
+       164
+      ]
+     },
+     "keep": true
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      64,
+      92
+     ],
+     "pants": [
+      110,
+      60,
+      70
+     ],
+     "hair": [
+      120,
+      40,
+      50
+     ],
+     "hat": "beret",
+     "scarf": [
+      214,
+      54,
+      70
+     ],
+     "tag": "PAINTER",
+     "x": 0.29,
+     "scale": 1.8,
+     "emote": "arrest",
+     "tag_size": 36
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.35,
+   "speed": 1.14
+  },
+  {
+   "text": "Yellow is back. Deputy Goat still prefers blue grass.",
+   "bg": "meadow",
+   "no_yellow": {
+    "at": 0.35,
+    "time": 0.6,
+    "back": true
+   },
+   "props": [
+    {
+     "t": "sprite",
+     "name": "sunflower",
+     "x": 0.2,
+     "y": 1080,
+     "px": 18
+    },
+    {
+     "t": "sprite",
+     "name": "sunflower",
+     "x": 0.82,
+     "y": 1110,
+     "px": 16
+    },
+    {
+     "t": "deputy",
+     "x": 0.48,
+     "chew": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.607,
+     "y": 1158,
+     "px": 14,
+     "front": true,
+     "grid": [
+      "B..B.",
+      ".B.BB",
+      ".BBB.",
+      "..BB."
+     ]
+    }
+   ],
+   "chars": [],
+   "speed": 1.14
+  },
+  {
+   "text": "A red telephone looked like fruit. Where was it?",
+   "bg": "day",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.32,
+     "w": 440
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7,
+   "speed": 1.14
+  }
+ ]
+}

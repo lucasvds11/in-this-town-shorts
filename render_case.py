@@ -68,6 +68,12 @@ SPRITES = {
     "fishbone": ["......B.B.B.B.....", "..BBB.B.B.B.B...BB", ".BBBB.B.B.B.B..BB.", "BBKBBBBBBBBBBBBB..", "BBBBBBBBBBBBBBBB..", ".BBBB.B.B.B.B..BB.", "..BBB.B.B.B.B...BB", "......B.B.B.B....."],
     "exclamation": ["RRRR", "RRRR", "RRRR", "RRRR", "RRRR", ".RR.", ".RR.", "....", ".RR.", ".RR."],
     "question": [".VVVVV.", "VVVVVVV", "VV...VV", ".....VV", "...VVVV", "..VVVV.", "..VV...", ".......", "..VV...", "..VV..."],
+    # white duck in the bath of case 049 is this one without yellow
+    "duck": ["....YYYY......", "...YYYYYY.....", "...YYKYYY.....", "RRRYYYYYY.....", "RRRYYYYYY...Y.", "...YYYYY...YY.", "..YYYYYYYYYYYY", ".YYYYYYOOOOYYY", ".YYYYYYYOOYYYY", "..YYYYYYYYYYY.", "...YYYYYYYYY.."],
+    "frog": ["..GGG....GGG..", "..GWK....GWK..", "..GKK....GKK..", ".GGGGGGGGGGGG.", "GGGGGGGGGGGGGG", "GGKGGGGGGGGKGG", "GGGKKKKKKKKGGG", ".GGGGGGGGGGGG.", "..DGGWWWWGGD..", ".DDGGWWWWGGDD.", "DDD.GGGGGG.DDD", "GGG.GG..GG.GGG"],
+    "orange": ["....D..", "..OOO..", ".OWOOO.", "OWOOOOO", "OOOOOOO", ".OOOOO.", "..OOO.."],
+    "sunflower": ["....YY.YY....", "..YYYYYYYYY..", ".YYYNNNNNYYY.", ".YYNNNNNNNYY.", "YYNNKNNNKNNYY", ".YNNNNNNNNNY.", "YYNNKNNNKNNYY", ".YYNNKKKNNYY.", ".YYYNNNNNYYY.", "..YYYYYYYYY..", "....YYGYY....",
+                  "......G......", ".GG...G......", ".GGGG.G..GG..", "...GGGGGGGG..", "......GGG....", "......G......", "......G......", "......G......", "......G......"],
     "paint": ["SSSSSSS", "BBBBBBB", "SBSSSBS", "SBSSSSS", "SSSSSSS", "SSSSSSS"],
 }
 
@@ -774,6 +780,11 @@ def hat(d, kind, x, ht, hw, u):
             d.rectangle([x - hw * w, top + a * u, x + hw * w, top + b * u], fill=(255, 206, 40))
         d.rectangle([x - hw * .4, top - 14 * u, x + hw * .4, top - 7 * u], fill=(236, 172, 24))
         d.rectangle([x - hw * .3, top - 48 * u, x + hw * .3, top - 41 * u], fill=(236, 172, 24))
+    elif kind == "beret":  # flat dark blue beret that hangs over to the left
+        d.rectangle([x - hw * .68, top - 34 * u, x + hw * .46, top + 2 * u], fill=(44, 52, 120))
+        d.rectangle([x - hw * .5, top - 46 * u, x + hw * .3, top - 30 * u], fill=(44, 52, 120))
+        d.rectangle([x - 9 * u, top - 60 * u, x + 5 * u, top - 42 * u], fill=(44, 52, 120))
+        d.rectangle([x - hw * .5, top - 2 * u, x + hw * .5, top + 14 * u], fill=(30, 36, 90))
     elif kind == "long":
         d.rectangle([x - hw * .62, top - 8 * u, x + hw * .62, top + 24 * u], fill=(150, 70, 40))
         d.rectangle([x - hw * .62, top, x - hw * .46, top + hw * 1.05], fill=(150, 70, 40))
@@ -1092,6 +1103,81 @@ def lifted_goat(d, p, x, t):
 
 FRIDGE = [(232, 96, 88), (250, 206, 90), (120, 196, 150), (244, 244, 246), (112, 176, 232), (244, 156, 80), (164, 128, 212), (244, 160, 190)]
 _falls = {}
+
+
+def without_yellow(c):
+    """the same colour after all yellow is gone: green turns blue, orange turns red, yellow turns white"""
+    w, v = min(c), max(c)
+    r, g, b = (q - w for q in c)
+    y = min(r, g)
+    r, g = r - y, g - y
+    if b and g:
+        b, g = b / 2, g / 2
+    y, b, m = y + g, b + g, v - w
+    k = max(r, y, b)
+    if not k:
+        return tuple(int(q) for q in c)
+    if y < 1:  # red, violet and blue have no yellow inside
+        return tuple(int(q) for q in c)
+    r, b = max(0, (r / k - .3) / .7), b / k
+    return tuple(int(q) for q in (v - m * b * (1 - r), v - m * max(r, .62 * b), v - m * r * (1 - b)))
+
+
+_lut = []
+
+
+def drain(img, spec, local):
+    """scene key no_yellow: true, or {at, time, back} = the yellow leaves (or comes back) from the left to the right"""
+    q = spec["no_yellow"]
+    if not _lut:
+        n = 33
+        _lut.append(ImageFilter.Color3DLUT.generate(n, lambda r, g, b: tuple(u / 255 for u in without_yellow((r * 255, g * 255, b * 255)))))
+    new = img.filter(_lut[0])
+    if q is True:
+        img.paste(new)
+        return
+    a = int(W * min(1, max(0, (local - q.get("at", .5)) / q.get("time", .6))))
+    if q.get("back"):
+        img.paste(new.crop((a, 0, W, H)), (a, 0))
+    else:
+        img.paste(new.crop((0, 0, a, H)), (0, 0))
+    if 0 < a < W:
+        ImageDraw.Draw(img).rectangle([a - 8, 0, a + 8, H], fill=(255, 255, 255))
+
+
+def highlight(spec, local):
+    """colour of the spoken word and the labels: never yellow while the yellow is stolen"""
+    q = spec.get("no_yellow")
+    if q is True or (q and (local > q.get("at", .5)) != bool(q.get("back"))):
+        return (130, 206, 255)
+    return YELLOW
+
+
+def easel(d, x, y, s, green=True):
+    """painting of the sea on an easel, y = ground. Drawn in colours without yellow, only the palm tree is green"""
+    def r(a, b, c, e, col, o=0):
+        d.rectangle([x + a * s, y + b * s, x + c * s, y + e * s], fill=col, outline=INK if o else None, width=max(2, int(o * s)))
+    wood = (170, 104, 108)
+    for sx in (-1, 1):
+        d.line([(x + sx * 60 * s, y - 470 * s), (x + sx * 128 * s, y)], fill=wood, width=int(16 * s))
+    r(-150, -196, 150, -178, wood)
+    r(-172, -446, 172, -192, (250, 250, 252), 5)
+    r(-160, -434, 160, -204, (176, 214, 250))
+    r(-160, -330, 160, -204, (74, 130, 214))
+    for a, b, w in ((-150, -300, 44), (-60, -318, 30), (10, -286, 50), (-120, -250, 60), (-20, -232, 44), (96, -240, 50), (60, -312, 26)):
+        r(a, b, a + w, b + 6, (134, 180, 240))
+    r(-146, -410, -84, -392, (250, 250, 255))  # cloud
+    r(-130, -422, -100, -400, (250, 250, 255))
+    r(-20, -424, 14, -390, (250, 250, 252))  # white sun
+    r(-104, -300, -40, -284, (190, 60, 76))  # sailing boat
+    r(-76, -364, -72, -300, (90, 60, 74))
+    d.polygon([(x - 68 * s, y - 360 * s), (x - 68 * s, y - 306 * s), (x - 32 * s, y - 306 * s)], fill=(250, 250, 252))
+    r(72, -276, 142, -262, (164, 166, 184))  # rock with a palm tree
+    r(84, -286, 130, -274, (164, 166, 184))
+    r(104, -334, 111, -284, (100, 70, 84))
+    leaf = (70, 170, 84) if green else without_yellow((70, 170, 84))
+    for q in ((92, -346, 124, -334), (78, -340, 94, -326), (122, -340, 138, -326), (74, -328, 82, -314), (134, -328, 142, -314), (100, -352, 116, -344)):
+        r(*q, leaf)
 
 
 def _fridge_poly(px, w, h, side, a):
@@ -1964,6 +2050,39 @@ def prop(d, p, t, local, dur):
             x += p["swing"] * W * math.sin(t * SWING)
             d.rectangle([x - 3, 0, x + 3, y - 3 * p.get("px", 10)], fill=(235, 235, 240))
         sprite(d, x, y + by, p.get("grid") or p["name"], p.get("px", 10), p.get("pal"), p.get("ghost", False))
+    elif k == "easel":  # painting of the sea with a palm tree, y = ground, s, use it with keep in scenes with no_yellow
+        easel(d, x, y, p.get("s", 1))
+    elif k == "fruit_stand":  # boards full of oranges, y = ground, s, phone = [row 0 to 2, place 0 to 3]
+        s = p.get("s", 1)
+        d.rectangle([x - 160 * s, y - 470 * s, x + 160 * s, y], fill=(150, 100, 64), outline=INK, width=max(3, int(5 * s)))
+        for r in range(3):
+            b = y - (470 - (r + 1) * 104) * s
+            d.rectangle([x - 148 * s, b - 88 * s, x + 148 * s, b], fill=(96, 62, 50))
+            for i in range(4):
+                name = "telephone" if p.get("phone") == [r, i] else "orange"
+                q = (6.2 if name == "telephone" else 9.6) * s
+                sprite(d, x + (i - 1.5) * 73 * s, b - len(SPRITES[name]) * q / 2, name, q, {"O": (244, 128, 20)})
+    elif k == "mixer":  # blue + yellow = green while the yellow is missing, y = centre
+        for i, (n, c) in enumerate((("BLUE", (70, 130, 220)), ("YELLOW", None), ("GREEN", (70, 130, 220)))):
+            a = x + (i - 1) * 330
+            if c:
+                d.ellipse([a - 105, y - 105, a + 105, y + 105], fill=c, outline=INK, width=6)
+            else:
+                d.ellipse([a - 105, y - 105, a + 105, y + 105], fill=(236, 238, 246))
+                dashed(d, [(a + 105 * math.cos(v * math.pi / 8), y + 105 * math.sin(v * math.pi / 8)) for v in range(16)], fill=(90, 96, 130), dash=18)
+            d.text((a, y + 150), n, font=font(50), fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=INK)
+        for a, n in ((-165, "+"), (165, "=")):
+            d.text((x + a, y), n, font=font(96), fill=(255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=INK)
+    elif k == "bath":  # front of a big white bathtub with foam, y = ground, w
+        w = p.get("w", 860)
+        for i in range(9):
+            q = x - w / 2 + 60 + i * (w - 120) / 8
+            r = 46 + 14 * (i % 3) + 4 * math.sin(t * 3 + i)
+            d.ellipse([q - r, y - 262 - r * .7, q + r, y - 262 + r], fill=(240, 246, 255), outline=(196, 212, 240), width=5)
+        for sx in (-1, 1):
+            d.rectangle([x + sx * w * .36 - 34, y - 30, x + sx * w * .36 + 34, y + 24], fill=(150, 156, 186))
+        d.rectangle([x - w / 2 + 24, y - 240, x + w / 2 - 24, y - 10], fill=(250, 250, 253), outline=(170, 178, 206), width=9)
+        d.rectangle([x - w / 2, y - 272, x + w / 2, y - 228], fill=(250, 250, 253), outline=(170, 178, 206), width=9)
     elif k == "pigeon":  # x, y = centre, px, talk, flip = looks right
         pigeon(d, x, y, p.get("px", 14), t, p.get("talk", False), p.get("flip", False))
     elif k == "stone_mayor":  # statue of the mayor, y = foot, s, dash = only the outline
@@ -3541,6 +3660,11 @@ def world(spec, t, local, dur):
     for p in spec.get("props", []):
         if p.get("front"):
             prop(d, p, t, local, dur)
+    if spec.get("no_yellow"):
+        drain(img, spec, local)
+        for p in spec.get("props", []):
+            if p.get("keep"):  # not touched, keeps its real colours
+                prop(d, p, t, local, dur)
     if spec.get("snowfall"):
         rnd = random.Random(9)
         for i in range(46):
@@ -3573,8 +3697,9 @@ def world(spec, t, local, dur):
 def overlay(img, spec, t, local, dur, vdur, case_no, last=False):
     d = ImageDraw.Draw(img)
     f1, f2 = font(44), font(38)
+    hi = highlight(spec, local)
     head = "WEIRD TOWN CRIMES"
-    d.text((W / 2, 222), head, font=f1, fill=(255, 236, 160), anchor="mm", stroke_width=6, stroke_fill=(20, 12, 40))
+    d.text((W / 2, 222), head, font=f1, fill=(255, 236, 160) if hi == YELLOW else (255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(20, 12, 40))
     lab = f"CASE #{case_no}"
     tw = d.textlength(lab, font=f2)
     d.rectangle([W / 2 - tw / 2 - 22, 258, W / 2 + tw / 2 + 22, 314], fill=(214, 54, 54))
@@ -3588,7 +3713,7 @@ def overlay(img, spec, t, local, dur, vdur, case_no, last=False):
             cy = spec.get("cd_y", 450)
             r = 96
             d.ellipse([W / 2 - r, cy - r, W / 2 + r, cy + r], fill=(20, 12, 40))
-            d.arc([W / 2 - r, cy - r, W / 2 + r, cy + r], -90, -90 + 360 * (1 - frac), fill=YELLOW, width=16)
+            d.arc([W / 2 - r, cy - r, W / 2 + r, cy + r], -90, -90 + 360 * (1 - frac), fill=hi, width=16)
             d.text((W / 2, cy), str(left), font=font(int(120 + 30 * max(0, 1 - frac * 6))), fill=(255, 255, 255), anchor="mm")
     if spec.get("stamp") and local > spec.get("stamp_at", .3):
         a = ease((local - spec.get("stamp_at", .3)) / .16)
@@ -3615,7 +3740,7 @@ def overlay(img, spec, t, local, dur, vdur, case_no, last=False):
             d.text((W / 2, 470 + i * 118), l, font=f, fill=(255, 236, 160) if i == 0 else (255, 255, 255), anchor="mm", stroke_width=10, stroke_fill=(20, 12, 40))
 
 
-def caption(img, text, local, vdur, speaker=None):
+def caption(img, text, local, vdur, speaker=None, hi=YELLOW):
     d = ImageDraw.Draw(img)
     f = font(74)
     words = text.split()
@@ -3632,13 +3757,13 @@ def caption(img, text, local, vdur, speaker=None):
     if speaker:
         sf = font(38)
         tw = d.textlength(speaker, font=sf)
-        d.rectangle([W / 2 - tw / 2 - 18, y - 62, W / 2 + tw / 2 + 18, y - 8], fill=YELLOW)
+        d.rectangle([W / 2 - tw / 2 - 18, y - 62, W / 2 + tw / 2 + 18, y - 8], fill=hi)
         d.text((W / 2, y - 35), speaker, font=sf, fill=INK, anchor="mm")
     i = 0
     for ln in lines:
         x = (W - d.textlength(" ".join(ln), font=f)) / 2
         for w in ln:
-            d.text((x, y), w, font=f, fill=YELLOW if i == active else (255, 255, 255), stroke_width=9, stroke_fill=(20, 12, 40))
+            d.text((x, y), w, font=f, fill=hi if i == active else (255, 255, 255), stroke_width=9, stroke_fill=(20, 12, 40))
             x += d.textlength(w + " ", font=f)
             i += 1
         y += 94
@@ -3649,7 +3774,7 @@ def frame(case, i, t, local, dur, vdur):
     img = world(s, t, local, dur)
     overlay(img, s, t, local, dur, vdur, case["case"], i == len(case["scenes"]) - 1)
     if s.get("text") and not s.get("no_caption"):
-        caption(img, s["text"], local, vdur, s.get("speaker"))
+        caption(img, s["text"], local, vdur, s.get("speaker"), highlight(s, local))
     return img
 
 
