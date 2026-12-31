@@ -3,7 +3,9 @@
 
 Reads upload_request.json:
   {"mode": "check", "at": "..."}                            only tests the login and the channel, uploads nothing
-  {"mode": "upload", "key": "NNN-slug", "at": "..."}        uploads videos/crime-NNN-slug.mp4 as a public Short
+  {"mode": "upload", "key": "NNN-slug", "at": "..."}        uploads videos/crime-NNN-slug.mp4 (old crime series, cases/NNN-slug.json)
+  {"mode": "upload", "key": "hNNN-slug", "at": "..."}       uploads videos/hNNN-slug.mp4 (3D history series, history/hNNN-slug.json)
+  With "publish_at": "2027-01-02T12:00:00Z" the video is uploaded now and YouTube makes it public at that time.
 Writes upload_result.json (outcome of the newest request) and uploads.json (every uploaded case with its video id).
 One attempt per request. A case that is in uploads.json or already on the channel is never uploaded again.
 Login: the repository secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. They are never printed or stored.
@@ -122,7 +124,7 @@ def run(req):
     mode, key = req.get("mode"), req.get("key", "")
     done = json.load(open("uploads.json")) if os.path.exists("uploads.json") else {}
     if mode == "upload":
-        if not re.fullmatch(r"\d{3}-[a-z0-9-]+", key):
+        if not re.fullmatch(r"h?\d{3}-[a-z0-9-]+", key):
             raise Stop("bad case key")
         if key in done:
             return {"status": "skipped", "detail": "already uploaded", "video_id": done[key]["video_id"]}
@@ -134,19 +136,28 @@ def run(req):
         raise Stop("logged in to the wrong channel, please choose Weird Town Tales when allowing access")
     if mode == "check":
         return {"status": "ok", "detail": "login works, channel is Weird Town Tales"}
-    case, path = json.load(open(f"cases/{key}.json")), f"videos/crime-{key}.mp4"
+    history, publish_at = key.startswith("h"), req.get("publish_at")
+    case = json.load(open(f"history/{key}.json" if history else f"cases/{key}.json"))
+    path = f"videos/{key}.mp4" if history else f"videos/crime-{key}.mp4"
+    if publish_at and datetime.datetime.fromisoformat(publish_at) < datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=3):
+        raise Stop("publish_at is in the past, nothing was uploaded")
     title = case["title"] + " #shorts"
     online = recent_titles(auth)
     if title in online:
         vid, status = online[title], "skipped"
     else:
-        meta = {"snippet": {"title": title[:100], "description": case["description"], "tags": TAGS, "categoryId": "22",
-                            "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+        meta = {"snippet": {"title": title[:100], "description": case["description"], "tags": case.get("tags", TAGS),
+                            "categoryId": "27" if history else "22", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
                 "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+        if publish_at:
+            meta["status"].update(privacyStatus="private", publishAt=publish_at)
         answer = upload(auth, meta, path)
         vid, status = answer["id"], "uploaded"
         privacy = answer.get("status", {}).get("privacyStatus")
-    done[key] = {"video_id": vid, "at": now()}
+        planned = answer.get("status", {}).get("publishAt")
+        if planned:
+            privacy += f", goes public at {planned}"
+    done[key] = {"video_id": vid, "at": now(), **({"public_at": publish_at} if publish_at else {})}
     json.dump(done, open("uploads.json", "w"), indent=1)
     if status == "skipped":
         return {"status": status, "detail": "already on the channel", "video_id": vid}

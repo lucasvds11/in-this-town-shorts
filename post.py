@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Upload finished videos and let YouTube publish them at a planned time. Works through upload.py in GitHub Actions.
+
+usage: python3 post.py                      uploads every finished 3D history video that is not on YouTube yet, one per free slot
+       python3 post.py --dry-run            only shows the plan
+       python3 post.py --key KEY --at 2027-01-01T18:00+01:00     one video at one time
+Slots: 4 a day (SLOTS, Berlin time). A slot is taken when a video in uploads.json has it as public_at.
+No duplicates: upload.py skips everything that is in uploads.json or already on the channel.
+"""
+import argparse, datetime, glob, json, os, subprocess, sys, time
+from zoneinfo import ZoneInfo
+
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+BERLIN, UTC = ZoneInfo("Europe/Berlin"), datetime.timezone.utc
+SLOTS = ["15:00", "18:00", "21:00", "00:00"]
+START = datetime.date(2027, 1, 2)   # first day of the 3D history series
+WAIT_S = 540
+
+
+def git(*a):
+    return subprocess.run(["git", *a], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def load(name):
+    return json.load(open(name)) if os.path.exists(name) else {}
+
+
+def push():
+    for _ in range(6):
+        try:
+            return git("push", "origin", "HEAD:main")
+        except subprocess.CalledProcessError:
+            time.sleep(4)
+            git("pull", "--rebase", "origin", "main")
+    sys.exit("STOP: could not push, nothing was uploaded")
+
+
+def free_slots(uploads):
+    """Endless list of free slot times from now on. The 00:00 slot belongs to the evening before."""
+    taken = {datetime.datetime.fromisoformat(u["public_at"]) for u in uploads.values() if u.get("public_at")}
+    day = max(START, datetime.datetime.now(BERLIN).date() - datetime.timedelta(days=1))
+    while True:
+        for s in SLOTS:
+            h, m = map(int, s.split(":"))
+            d = day + datetime.timedelta(days=1) if h < 6 else day
+            t = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=BERLIN).astimezone(UTC)
+            if t > datetime.datetime.now(UTC) + datetime.timedelta(minutes=12) and t not in taken:
+                yield t
+        day += datetime.timedelta(days=1)
+
+
+def send(key, when):
+    """Returns the line to report. One attempt, the answer of YouTube comes back through upload_result.json."""
+    at = datetime.datetime.now(UTC).isoformat(timespec="seconds")
+    req = {"mode": "upload", "key": key, "at": at, "publish_at": when.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    git("pull", "--rebase", "origin", "main")
+    json.dump(req, open("upload_request.json", "w"))
+    git("add", "upload_request.json")
+    git("commit", "-m", f"Upload {key}")
+    push()
+    end = time.time() + WAIT_S
+    while time.time() < end:
+        time.sleep(8)
+        try:
+            git("pull", "--rebase", "origin", "main")
+        except subprocess.CalledProcessError:
+            continue
+        r = load("upload_result.json")
+        if r.get("request", {}).get("at") == at:
+            ok = r["status"] in ("uploaded", "skipped")
+            local = when.astimezone(BERLIN).strftime("%d.%m. %H:%M")
+            text = f"{'PLANNED' if ok else 'FAILED'}: {key} for {local} Berlin time | {r['detail']}"
+            if ok:
+                text += f" | https://www.youtube.com/shorts/{r['video_id']}"
+            if r.get("login_expires_in_days") is not None:
+                text += f" | WARNING: the YouTube login expires in {r['login_expires_in_days']} days"
+            return ok, text
+    return False, f"UNCLEAR: no answer from GitHub for {key} yet, run post.py again later, it cannot upload twice"
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--key"), p.add_argument("--at"), p.add_argument("--dry-run", action="store_true")
+    a = p.parse_args()
+    git("pull", "--rebase", "origin", "main")
+    uploads = load("uploads.json")
+    if a.key:
+        plan = [(a.key, datetime.datetime.fromisoformat(a.at))]
+    else:
+        ready = [k for k in (os.path.basename(f)[:-5] for f in sorted(glob.glob("history/h*.json")))
+                 if k not in uploads and os.path.exists(f"videos/{k}.mp4")]
+        plan = list(zip(ready, free_slots(uploads)))
+        ahead = sum(1 for k, u in uploads.items() if k[0] == "h" and u.get("public_at", "") > datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        print(f"already planned on YouTube: {ahead} | new to upload: {len(ready)}")
+    for key, when in plan:
+        if a.dry_run:
+            print("would plan", key, "for", when.astimezone(BERLIN).strftime("%d.%m. %H:%M"))
+            continue
+        ok, text = send(key, when)
+        print(text, flush=True)
+        if not ok:
+            sys.exit(1)
