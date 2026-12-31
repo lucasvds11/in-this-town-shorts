@@ -142,5 +142,10 @@
  "042-stolen-hour": {
   "video_id": "XyXVhbxyWVw",
   "at": "2026-12-31T21:39:31+00:00"
+ },
+ "043-stolen-dining-car": {
+  "video_id": "bls-A39_OpA",
+  "at": "2026-12-31T23:03:31+00:00",
+  "public_at": "2027-01-01T00:30:00Z"
  }
 }
