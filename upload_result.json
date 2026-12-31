@@ -1,14 +1,14 @@
 {
  "request": {
   "mode": "upload",
-  "key": "044-stolen-exclamation-mark",
-  "at": "2026-12-31T23:06:57+00:00",
-  "publish_at": "2027-01-01T02:00:00Z"
+  "key": "045-bitten-carpet",
+  "at": "2026-12-31T23:07:41+00:00",
+  "publish_at": "2027-01-01T03:30:00Z"
  },
  "status": "uploaded",
- "detail": "privacy: private, goes public at 2027-01-01T02:00:00Z",
- "video_id": "2FYV8wlVEMQ",
- "url": "https://www.youtube.com/shorts/2FYV8wlVEMQ",
+ "detail": "privacy: private, goes public at 2027-01-01T03:30:00Z",
+ "video_id": "ubsEoNXsQDQ",
+ "url": "https://www.youtube.com/shorts/ubsEoNXsQDQ",
  "login_expires_in_days": null,
- "at": "2026-12-31T23:07:34+00:00"
+ "at": "2026-12-31T23:08:13+00:00"
 }
