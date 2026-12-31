@@ -1,0 +1,640 @@
+{
+ "case": 57,
+ "slug": "stolen-iceberg-tip",
+ "title": "Somebody robbed an iceberg, and a heat camera knows who is lying",
+ "description": "Who did you suspect first, the frozen swimmer or somebody else? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "Dot looks at the three suspects with a heat camera: red is hot, blue is cold. Exactly one statement does not fit the picture. The swimmer says he just swam in a freezing pool, and he is light blue all over: true. The stoker says he shovels coal and is never cold, and he and his shovel are red: true. The waitress says her coffee is very hot, but the pot in her hand is the coldest thing in the picture, dark blue. So she lies, and the stolen tip of the iceberg is inside the pot. The swimmer is the trap because he is blue himself, but he said so and he carries nothing. A coffee that simply got cold would have the temperature of the room, not of ice, and she says it is fresh and very hot. Extra hint: in her own scene the pot does not steam. Red telephone: seen by the heat camera in Dot's scene, dark blue at the left behind Deputy Goat, ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the tip of the iceberg.",
+   "bg": "harbor",
+   "shake": true,
+   "hold": 0.35,
+   "props": [
+    {
+     "t": "iceberg",
+     "x": 0.5,
+     "y": 1060,
+     "s": 1.0,
+     "missing": true
+    }
+   ],
+   "chars": [],
+   "speed": 1.18
+  },
+  {
+   "text": "I was standing on that.",
+   "voice": "bm_lewis",
+   "speaker": "PENGUIN",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "sprite",
+     "grid": [
+      ".WWWWWWWWWWWWWWW.",
+      "WWWWWWWWWWWWWWWWW",
+      "CCCCCCCCCCCCCCCCC",
+      ".CCCCCCCCCCCCCCC."
+     ],
+     "x": 0.5,
+     "y": 1300,
+     "px": 46,
+     "pal": {
+      "C": [
+       150,
+       208,
+       236
+      ]
+     }
+    },
+    {
+     "t": "penguin",
+     "x": 0.5,
+     "y": 1256,
+     "s": 2.1,
+     "talk": true
+    }
+   ],
+   "chars": [],
+   "speed": 1.18
+  },
+  {
+   "text": "Only one ship passed. The thief is aboard.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "harbor",
+   "props": [
+    {
+     "t": "liner",
+     "x": 0.44,
+     "y": 1090,
+     "s": 0.98,
+     "go": 26
+    }
+   ],
+   "chars": [],
+   "speed": 1.18
+  },
+  {
+   "text": "Heat camera. Red is hot. Blue is cold.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dark",
+   "props": [
+    {
+     "t": "heatcam",
+     "bar": 560,
+     "items": [
+      {
+       "heat": 0.7,
+       "prop": {
+        "t": "deputy",
+        "x": 0.42
+       }
+      },
+      {
+       "heat": 0.97,
+       "prop": {
+        "t": "sprite",
+        "name": "soup",
+        "x": 0.77,
+        "y": 1190,
+        "px": 18
+       }
+      },
+      {
+       "heat": 0.05,
+       "prop": {
+        "t": "sprite",
+        "name": "telephone",
+        "x": 0.13,
+        "y": 920,
+        "px": 9
+       }
+      }
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.4,
+   "speed": 1.18
+  },
+  {
+   "text": "I just swam. The pool is freezing.",
+   "voice": "am_puck",
+   "bg": "deck",
+   "props": [
+    {
+     "t": "lifebuoy",
+     "x": 0.84,
+     "y": 1000,
+     "s": 1
+    }
+   ],
+   "chars": [
+    {
+     "hat": "swim",
+     "color": [
+      240,
+      120,
+      90
+     ],
+     "stripes": [
+      250,
+      240,
+      230
+     ],
+     "mustache": true,
+     "boxers": true,
+     "pants": [
+      255,
+      214,
+      170
+     ],
+     "shoes": [
+      null,
+      null
+     ],
+     "x": 0.45,
+     "scale": 1.9,
+     "emote": "talk",
+     "tag": "SWIMMER",
+     "tag_size": 34
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "I shovel coal. I am never cold.",
+   "voice": "am_fenrir",
+   "bg": "boiler",
+   "props": [
+    {
+     "t": "coal_shovel",
+     "x": 0.5,
+     "y": 1275,
+     "s": 1.25
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      96,
+      92,
+      110
+     ],
+     "beard": [
+      60,
+      44,
+      40
+     ],
+     "hair": [
+      60,
+      44,
+      40
+     ],
+     "pants": [
+      60,
+      62,
+      84
+     ],
+     "x": 0.27,
+     "scale": 1.9,
+     "emote": "talk",
+     "tag": "STOKER",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "Fresh coffee. Careful, it is very hot.",
+   "voice": "af_nova",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "coffee_pot",
+     "x": 0.71,
+     "y": 908,
+     "s": 1.1
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      40,
+      120,
+      128
+     ],
+     "apron": true,
+     "hair": [
+      176,
+      84,
+      44
+     ],
+     "scarf": [
+      250,
+      206,
+      80
+     ],
+     "pants": [
+      50,
+      60,
+      90
+     ],
+     "x": 0.36,
+     "scale": 1.9,
+     "emote": "hold",
+     "speak": true,
+     "tag": "WAITRESS",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "Who is lying?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "dark",
+   "countdown": 4,
+   "cd_y": 466,
+   "props": [
+    {
+     "t": "heatcam",
+     "bar": 660,
+     "items": [
+      {
+       "heat": 0.93,
+       "char": {
+        "hat": "beanie",
+        "color": [
+         96,
+         92,
+         110
+        ],
+        "beard": [
+         60,
+         44,
+         40
+        ],
+        "hair": [
+         60,
+         44,
+         40
+        ],
+        "pants": [
+         60,
+         62,
+         84
+        ],
+        "x": 0.2,
+        "y": 1250,
+        "scale": 1.25
+       },
+       "name": "STOKER"
+      },
+      {
+       "heat": 1,
+       "prop": {
+        "t": "coal_shovel",
+        "x": 0.085,
+        "y": 1250,
+        "s": 0.8
+       }
+      },
+      {
+       "heat": 0.66,
+       "char": {
+        "hat": "bun",
+        "color": [
+         40,
+         120,
+         128
+        ],
+        "apron": true,
+        "hair": [
+         176,
+         84,
+         44
+        ],
+        "scarf": [
+         250,
+         206,
+         80
+        ],
+        "pants": [
+         50,
+         60,
+         90
+        ],
+        "x": 0.48,
+        "y": 1250,
+        "scale": 1.25,
+        "emote": "hold"
+       },
+       "name": "WAITRESS"
+      },
+      {
+       "heat": 0.03,
+       "prop": {
+        "t": "coffee_pot",
+        "x": 0.652,
+        "y": 1002,
+        "s": 0.66
+       }
+      },
+      {
+       "heat": 0.33,
+       "char": {
+        "hat": "swim",
+        "color": [
+         240,
+         120,
+         90
+        ],
+        "stripes": [
+         250,
+         240,
+         230
+        ],
+        "mustache": true,
+        "boxers": true,
+        "pants": [
+         255,
+         214,
+         170
+        ],
+        "shoes": [
+         null,
+         null
+        ],
+        "x": 0.87,
+        "y": 1250,
+        "scale": 1.25
+       },
+       "name": "SWIMMER"
+      }
+     ]
+    }
+   ],
+   "chars": [],
+   "speed": 1.18
+  },
+  {
+   "text": "The waitress. Her hot coffee is ice cold.",
+   "bg": "dark",
+   "props": [
+    {
+     "t": "heatcam",
+     "bar": 0,
+     "items": [
+      {
+       "heat": 0.93,
+       "char": {
+        "hat": "beanie",
+        "color": [
+         96,
+         92,
+         110
+        ],
+        "beard": [
+         60,
+         44,
+         40
+        ],
+        "hair": [
+         60,
+         44,
+         40
+        ],
+        "pants": [
+         60,
+         62,
+         84
+        ],
+        "x": 0.2,
+        "y": 1250,
+        "scale": 1.25
+       }
+      },
+      {
+       "heat": 1,
+       "prop": {
+        "t": "coal_shovel",
+        "x": 0.085,
+        "y": 1250,
+        "s": 0.8
+       }
+      },
+      {
+       "heat": 0.66,
+       "char": {
+        "hat": "bun",
+        "color": [
+         40,
+         120,
+         128
+        ],
+        "apron": true,
+        "hair": [
+         176,
+         84,
+         44
+        ],
+        "scarf": [
+         250,
+         206,
+         80
+        ],
+        "pants": [
+         50,
+         60,
+         90
+        ],
+        "x": 0.48,
+        "y": 1250,
+        "scale": 1.25,
+        "emote": "hold"
+       }
+      },
+      {
+       "heat": 0.03,
+       "prop": {
+        "t": "coffee_pot",
+        "x": 0.652,
+        "y": 1002,
+        "s": 0.66
+       }
+      },
+      {
+       "heat": 0.33,
+       "char": {
+        "hat": "swim",
+        "color": [
+         240,
+         120,
+         90
+        ],
+        "stripes": [
+         250,
+         240,
+         230
+        ],
+        "mustache": true,
+        "boxers": true,
+        "pants": [
+         255,
+         214,
+         170
+        ],
+        "shoes": [
+         null,
+         null
+        ],
+        "x": 0.87,
+        "y": 1250,
+        "scale": 1.25
+       }
+      }
+     ]
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.53,
+    "y": 950,
+    "z": 1.8,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.655,
+    "y": 922,
+    "r": 122,
+    "at": 0.5
+   },
+   "hold": 0.5,
+   "speed": 1.18
+  },
+  {
+   "text": "I thought it was my tip.",
+   "voice": "af_nova",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "coffee_pot",
+     "x": 0.74,
+     "y": 1285,
+     "s": 1.7,
+     "tip": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bun",
+     "color": [
+      40,
+      120,
+      128
+     ],
+     "apron": true,
+     "hair": [
+      176,
+      84,
+      44
+     ],
+     "scarf": [
+      250,
+      206,
+      80
+     ],
+     "pants": [
+      50,
+      60,
+      90
+     ],
+     "x": 0.3,
+     "scale": 1.9,
+     "emote": "arrest",
+     "tag": "WAITRESS",
+     "tag_size": 32
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.3,
+   "stamp_size": 130,
+   "hold": 0.6,
+   "speed": 1.18
+  },
+  {
+   "text": "The tip is back. Deputy Goat drank the coffee.",
+   "bg": "deck",
+   "props": [
+    {
+     "t": "iceberg",
+     "x": 0.34,
+     "y": 836,
+     "s": 0.62,
+     "far": true
+    },
+    {
+     "t": "penguin",
+     "x": 0.345,
+     "y": 466,
+     "s": 0.42
+    },
+    {
+     "t": "deputy",
+     "x": 0.42
+    },
+    {
+     "t": "coffee_pot",
+     "x": 0.72,
+     "y": 1290,
+     "s": 1.1
+    }
+   ],
+   "chars": [],
+   "hold": 0.3,
+   "speed": 1.18
+  },
+  {
+   "text": "The camera also saw a red telephone. Where?",
+   "bg": "deck",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1130,
+     "px": 25
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6,
+   "speed": 1.18
+  }
+ ]
+}

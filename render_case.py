@@ -288,6 +288,48 @@ def background(bg, seed=3):
                 d.rectangle([a, b, a + q, b + 6], fill=rnd.choice(((180, 132, 84), (210, 164, 114), (170, 122, 78))))
             d.rectangle([0, 1330, W, H], fill=(92, 60, 44))
             d.rectangle([0, 1330, W, 1354], fill=(130, 86, 60))
+        elif bg == "deck":  # deck of a cruise ship by day: open sea, white railing, wooden planks from y 1130
+            for i in range(12):
+                d.rectangle([0, 760 * i // 12, W, 760], fill=(112 + 9 * i, 186 + 4 * i, 236 + i))
+            for cx, cy, cw in ((230, 400, 200), (820, 520, 240)):
+                d.rectangle([cx - cw / 2, cy, cx + cw / 2, cy + 40], fill=(250, 252, 255))
+                d.rectangle([cx - cw / 3, cy - 30, cx + cw / 4, cy], fill=(250, 252, 255))
+            d.rectangle([0, 760, W, 1130], fill=(52, 122, 176))
+            rnd = random.Random(5)
+            for _ in range(46):
+                a, b = rnd.randint(0, W), rnd.randint(772, 1110)
+                d.rectangle([a, b, a + rnd.randint(30, 90), b + 6], fill=rnd.choice(((82, 150, 200), (42, 106, 160))))
+            for b in (880, 960, 1040):
+                d.rectangle([0, b, W, b + 12], fill=(236, 240, 248))
+            for a in range(30, W, 170):
+                d.rectangle([a, 850, a + 18, 1130], fill=(236, 240, 248))
+            d.rectangle([0, 836, W, 866], fill=(176, 112, 66))
+            d.rectangle([0, 1130, W, H], fill=(196, 146, 96))
+            d.rectangle([0, 1130, W, 1146], fill=(236, 240, 248))
+            for b in range(1200, H, 64):
+                d.rectangle([0, b, W, b + 6], fill=(168, 120, 76))
+        elif bg == "boiler":  # engine room of a ship: steel plates, pipes, a big furnace at the right, floor from y 1230
+            d.rectangle([0, 0, W, H], fill=(70, 66, 84))
+            for a in range(0, W, 216):
+                for b in range(0, 1230, 246):
+                    d.rectangle([a, b, a + 210, b + 240], fill=(82, 78, 98))
+                    for q, r in ((14, 14), (184, 14), (14, 214), (184, 214)):
+                        d.rectangle([a + q, b + r, a + q + 12, b + r + 12], fill=(112, 108, 130))
+            for a, col in ((60, (150, 92, 62)), (130, (120, 124, 146))):
+                d.rectangle([a, 0, a + 44, 1230], fill=col)
+                for b in range(200, 1230, 320):
+                    d.rectangle([a - 8, b, a + 52, b + 30], fill=tuple(v - 26 for v in col))
+            d.rectangle([560, 520, 1080, 1230], fill=(46, 42, 56))
+            d.rectangle([760, 0, 940, 520], fill=(46, 42, 56))
+            d.rectangle([540, 500, 1080, 540], fill=(98, 92, 112))
+            d.rectangle([640, 760, 1010, 1130], fill=(98, 92, 112))
+            d.rectangle([670, 790, 980, 1100], fill=(226, 84, 40))
+            for i, h in enumerate((150, 230, 180, 260, 170, 210)):
+                a = 676 + i * 50
+                d.rectangle([a, 1100 - h, a + 48, 1100], fill=(250, 160, 50))
+                d.rectangle([a + 10, 1100 - h * .55, a + 38, 1100], fill=(255, 226, 110))
+            d.rectangle([0, 1230, W, H], fill=(56, 52, 66))
+            d.rectangle([0, 1230, W, 1242], fill=(112, 108, 130))
         elif bg in ("harbor", "harbor_night"):  # open sea up to the horizon, by day or by night
             nt = bg == "harbor_night"
             ca, cb = ((18, 22, 58), (62, 70, 124)) if nt else ((104, 184, 232), (236, 244, 240))
@@ -2728,6 +2770,157 @@ def cheese_slice(d, x, y, u, holes, n=4):
     d._image.paste(lay, (int(x - lay.width / 2), int(y - lay.height / 2)), lay)
 
 
+TIP = ((-.62, 0), (-.5, -.42), (-.26, -.6), (-.12, -1.02), (.1, -1.12), (.24, -.7), (.46, -.5), (.62, 0))
+
+
+def ice_tip(d, x, y, s, dash=False):
+    """tip of the iceberg, y = bottom edge, s = 1 is 250 pixels wide, dash = only the outline"""
+    pts = [(x + a * 200 * s, y + b * 200 * s) for a, b in TIP]
+    if dash:
+        dashed(d, pts, fill=(34, 62, 120), width=10, dash=24)
+        return
+    d.polygon(pts, fill=(226, 246, 255))
+    d.polygon([pts[3], pts[4], pts[5], pts[6], pts[7], (x + 20 * s, y)], fill=(170, 216, 242))
+    d.line(pts + [pts[0], pts[1]], fill=INK, width=max(3, int(7 * s)), joint="curve")
+
+
+def iceberg(d, x, y, s, missing=False, far=False):
+    """iceberg in the sea, y = water level, the bigger part shines through the water, missing = the tip is only an outline, far = nothing below the water"""
+    def q(l):
+        return [(x + a * s, y + b * s) for a, b in l]
+    if not far:
+        d.polygon(q([(-400, 0), (-450, 120), (-330, 290), (-120, 400), (130, 370), (340, 250), (440, 110), (390, 0)]), fill=(112, 186, 222))
+    if not far:
+        d.polygon(q([(-300, 40), (-330, 130), (-200, 260), (-60, 180), (-120, 40)]), fill=(140, 206, 234))
+    body = q([(-400, 0), (-350, -150), (-250, -190), (-190, -300), (190, -300), (250, -210), (340, -140), (390, 0)])
+    d.polygon(body, fill=(226, 246, 255))
+    d.polygon(q([(60, -300), (190, -300), (250, -210), (340, -140), (390, 0), (130, 0), (170, -140)]), fill=(170, 216, 242))
+    d.line(body, fill=INK, width=max(3, int(7 * s)), joint="curve")
+    d.rectangle([x - 440 * s, y - 5, x + 430 * s, y + 7], fill=(244, 250, 255))
+    ice_tip(d, x, y - 300 * s - (14 if missing else 0), 1.53 * s, dash=missing)
+
+
+def penguin(d, x, y, s, t, talk=False):
+    """y = feet"""
+    b = abs(math.sin(t * 5)) * 6 * s
+    def r(a, c, e, f, col, o=False):
+        d.rectangle([x + a * s, y + c * s - b, x + e * s, y + f * s - b], fill=col, outline=INK if o else None)
+    k, w = (44, 48, 72), (250, 250, 250)
+    for a in (-52, 10):
+        d.rectangle([x + a * s, y - 18 * s, x + (a + 42) * s, y], fill=(244, 160, 50))
+    r(-78, -210, 78, -14, k)
+    r(-62, -300, 62, -200, k)
+    r(-52, -186, 52, -14, w)
+    r(-46, -266, 46, -200, w)
+    fl = 26 * math.sin(t * 12) if talk else 0
+    for sx in (-1, 1):
+        a, c = sx * 78, sx * 108
+        r(min(a, c), -196 - max(0, fl), max(a, c), -84 - max(0, fl), k)
+    for a in (-34, 18):
+        r(a, -256, a + 16, -234, (30, 30, 50))
+    o = 12 * abs(math.sin(t * 12)) if talk else 0
+    r(-18, -232, 18, -214, (244, 160, 50))
+    r(-14, -214, 14, -208 + o, (206, 120, 40))
+
+
+def coffee_pot(d, x, y, s, tip=False):
+    """steel coffee pot, y = bottom, tip = the lid is open and the tip of the iceberg looks out"""
+    def r(a, c, e, f, col):
+        d.rectangle([x + a * s, y + c * s, x + e * s, y + f * s], fill=col, outline=INK, width=max(2, int(5 * s)))
+    if tip:
+        ice_tip(d, x, y - 190 * s, .82 * s)
+    r(60, -170, 112, -150, (60, 58, 80))
+    r(94, -170, 114, -60, (60, 58, 80))
+    r(60, -80, 112, -60, (60, 58, 80))
+    d.polygon([(x - 60 * s, y - 90 * s), (x - 116 * s, y - 180 * s), (x - 92 * s, y - 190 * s), (x - 56 * s, y - 140 * s)], fill=(190, 196, 214), outline=INK)
+    r(-70, -200, 70, 0, (206, 212, 228))
+    r(-70, -34, 70, 0, (150, 156, 180))
+    d.rectangle([x - 52 * s, y - 180 * s, x - 34 * s, y - 50 * s], fill=(244, 247, 252))
+    if not tip:
+        r(-60, -226, 60, -198, (150, 156, 180))
+        r(-14, -250, 14, -224, (60, 58, 80))
+
+
+def coal_shovel(d, x, y, s):
+    """shovel that stands on its handle with glowing coal on top, y = ground"""
+    d.rectangle([x - 9 * s, y - 330 * s, x + 9 * s, y], fill=(150, 98, 58), outline=INK, width=max(2, int(4 * s)))
+    for a, b, c in ((-40, -410, 22), (6, -416, 26), (-14, -436, 24)):
+        d.rectangle([x + (a - c) * s, y + (b - c) * s, x + (a + 2 * c) * s, y + (b + c) * s], fill=(236, 96, 40), outline=INK, width=max(2, int(4 * s)))
+    d.rectangle([x - 70 * s, y - 400 * s, x + 70 * s, y - 318 * s], fill=(120, 124, 146), outline=INK, width=max(2, int(5 * s)))
+
+
+def liner(d, x, y, s, t):
+    """cruise ship from the side, sails to the right, y = water level"""
+    def r(a, c, e, f, col):
+        d.rectangle([x + a * s, y + c * s, x + e * s, y + f * s], fill=col, outline=INK, width=max(2, int(5 * s)))
+    for i in range(5):
+        q = (t * .5 + i / 5) % 1
+        for a in (-150, 60):
+            z = (24 + 40 * q) * s
+            cx, cy = x + (a - 190 * q) * s, y - (440 + 150 * q) * s
+            d.ellipse([cx - z, cy - z, cx + z, cy + z], fill=(226, 230, 240))
+    for a in (-190, 20):
+        r(a, -420, a + 90, -270, (214, 54, 54))
+        r(a, -430, a + 90, -396, (44, 46, 74))
+    r(-300, -290, 250, -200, (250, 250, 250))
+    r(-370, -210, 320, -120, (250, 250, 250))
+    for j, (a, n) in enumerate(((-270, 9), (-340, 11))):
+        for i in range(n):
+            r(a + i * 58, -262 + 82 * j, a + i * 58 + 30, -232 + 82 * j, (112, 190, 226))
+    d.polygon([(x + a * s, y + b * s) for a, b in ((-440, -130), (470, -130), (380, 0), (-400, 0))], fill=(44, 58, 104), outline=INK)
+    d.rectangle([x - 426 * s, y - 108 * s, x + 446 * s, y - 92 * s], fill=(250, 210, 80))
+    d.rectangle([x - 470 * s, y - 4, x + 450 * s, y + 10], fill=(244, 250, 255))
+
+
+HEAT = ((0, (20, 40, 150)), (.18, (36, 104, 236)), (.38, (74, 200, 226)), (.55, (250, 226, 84)), (.75, (246, 140, 40)), (.92, (226, 44, 40)), (1, (255, 120, 96)))
+
+
+def heat_colour(v):
+    xs = [a for a, _ in HEAT]
+    return np.stack([np.interp(v, xs, [c[i] for _, c in HEAT]) for i in range(3)], -1)
+
+
+def heatcam(d, p, t, local):
+    """picture of a heat camera that fills the screen. items = [{"heat": 0 cold to 1 hot, "char": person or "prop": prop, "name": label under it}]"""
+    img = d._image
+    v = np.full((H, W, 3), (40, 32, 62), np.float32)
+    v[1235:] = (52, 42, 76)
+    for it in p["items"]:
+        lay = Image.new("RGB", (W, H), (255, 0, 255))
+        ld = ImageDraw.Draw(lay)
+        ld._image = lay
+        if it.get("char"):
+            character(ld, it["char"], t)
+        else:
+            prop(ld, it["prop"], t, local, 1)
+        a = np.asarray(lay).astype(np.float32)
+        m = np.any(a != (255, 0, 255), axis=2)
+        lum = a[m] @ np.array([.3, .59, .11], np.float32) / 255
+        v[m] = heat_colour(np.clip(it["heat"] + (lum - .6) * .1, 0, 1)) * (.66 + .4 * lum[:, None])
+    v[::6] *= .88
+    v[1::6] *= .88
+    img.paste(Image.fromarray(np.clip(v, 0, 255).astype(np.uint8)))
+    for a0, b0, sx, sy in ((40, 336, 1, 1), (W - 40, 336, -1, 1)):
+        d.line([a0, b0 + 70 * sy, a0, b0, a0 + 70 * sx, b0], fill=(240, 250, 244), width=9)
+    if p.get("bar") == 0:
+        return
+    x0, x1, yy = .2 * W, .8 * W, p.get("bar", 660)
+    n = 60
+    for i in range(n):
+        c = tuple(int(q) for q in heat_colour(np.array(i / n)))
+        d.rectangle([x0 + (x1 - x0) * i / n, yy, x0 + (x1 - x0) * (i + 1) / n, yy + 34], fill=c)
+    d.rectangle([x0, yy, x1, yy + 34], outline=(240, 250, 244), width=5)
+    d.text((x0, yy - 34), "COLD", font=font(46), fill=(150, 200, 255), anchor="lm", stroke_width=6, stroke_fill=(20, 16, 34))
+    d.text((x1, yy - 34), "HOT", font=font(46), fill=(255, 130, 110), anchor="rm", stroke_width=6, stroke_fill=(20, 16, 34))
+    f = font(34)
+    for it in p["items"]:
+        if it.get("name"):
+            cx = (it.get("char") or it["prop"])["x"] * W
+            tw = d.textlength(it["name"], font=f)
+            d.rectangle([cx - tw / 2 - 14, 1268, cx + tw / 2 + 14, 1316], fill=(250, 250, 250), outline=INK, width=4)
+            d.text((cx, 1292), it["name"], font=f, fill=INK, anchor="mm")
+
+
 def prop(d, p, t, local, dur):
     k = p["t"]
     x = p.get("x", .5) * W
@@ -2750,6 +2943,27 @@ def prop(d, p, t, local, dur):
             tw, b = d.textlength(p["label"], font=f), y + 2.22 * u + 56
             d.rectangle([x - tw / 2 - 16, b - 28, x + tw / 2 + 16, b + 28], fill=(255, 255, 255), outline=INK, width=4)
             d.text((x, b), p["label"], font=f, fill=INK, anchor="mm")
+        return
+    if k == "heatcam":
+        heatcam(d, p, t, local)
+        return
+    if k == "iceberg":
+        iceberg(d, x, y, p.get("s", 1), p.get("missing", False), p.get("far", False))
+        return
+    if k == "ice_tip":
+        ice_tip(d, x, y, p.get("s", 1), p.get("dash", False))
+        return
+    if k == "penguin":
+        penguin(d, x, y, p.get("s", 1), t, p.get("talk", False))
+        return
+    if k == "coffee_pot":
+        coffee_pot(d, x, y, p.get("s", 1), p.get("tip", False))
+        return
+    if k == "coal_shovel":
+        coal_shovel(d, x, y, p.get("s", 1))
+        return
+    if k == "liner":
+        liner(d, x + p.get("go", 0) * local, y, p.get("s", 1), t)
         return
     if k == "eye_chart":  # board of an optician, y = ground, s
         s = p.get("s", 1)
