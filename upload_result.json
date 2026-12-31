@@ -1,14 +1,12 @@
 {
  "request": {
   "mode": "upload",
-  "key": "046-stolen-lightning",
-  "at": "2026-12-31T23:08:16+00:00",
-  "publish_at": "2027-01-01T05:00:00Z"
+  "key": "047-stolen-statue",
+  "at": "2026-12-31T23:08:52+00:00",
+  "publish_at": "2027-01-01T06:30:00Z"
  },
- "status": "uploaded",
- "detail": "privacy: private, goes public at 2027-01-01T05:00:00Z",
- "video_id": "wpF-jxOLD-k",
- "url": "https://www.youtube.com/shorts/wpF-jxOLD-k",
+ "status": "failed",
+ "detail": "upload refused: HTTP 400 uploadLimitExceeded: The user has exceeded the number of videos they may upload.",
  "login_expires_in_days": null,
- "at": "2026-12-31T23:08:47+00:00"
+ "at": "2026-12-31T23:09:38+00:00"
 }
