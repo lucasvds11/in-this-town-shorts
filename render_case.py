@@ -648,6 +648,30 @@ def background(bg, seed=3):
                 for i in range(7):
                     a = i * 180 + (j % 2) * 90
                     d.rectangle([a, b, a + 5, (1270, 1360, 1470, 1600, 1750, H)[j]], fill=(200, 182, 160))
+        elif bg == "starry":  # clear night far from town: many tiny stars, dark hills, a pink glow at the horizon, ground from y 1180
+            for i in range(30):
+                k = (i / 29) ** 1.6
+                d.rectangle([0, 1100 * i // 30, W, H], fill=(int(20 + 120 * k), int(22 + 52 * k), int(66 + 62 * k)))
+            rnd = random.Random(seed)
+            for _ in range(110):
+                a, b, q = rnd.randint(0, W), rnd.randint(320, 960), rnd.choice((3, 3, 4, 5))
+                d.rectangle([a, b, a + q, b + q], fill=rnd.choice(((104, 112, 168), (132, 136, 188), (90, 96, 150))))
+            for i, v in enumerate((90, 120, 150, 170, 160, 130, 100, 80, 70, 90, 130, 180, 210, 190, 150, 110)):
+                d.rectangle([i * W / 16, 1180 - v, (i + 1) * W / 16, 1180], fill=(48, 40, 84))
+            d.rectangle([0, 1180, W, H], fill=(38, 62, 84))
+            d.rectangle([0, 1180, W, 1192], fill=(62, 92, 112))
+        elif bg == "stage":  # theatre stage: red curtain, wooden boards
+            d.rectangle([0, 0, W, 1210], fill=(150, 28, 48))
+            for i in range(18):
+                d.rectangle([i * 60, 0, i * 60 + 22, 1210], fill=(120, 20, 40))
+                d.rectangle([i * 60 + 38, 0, i * 60 + 48, 1210], fill=(176, 42, 60))
+            for i in range(6):
+                d.pieslice([i * 180, 230, i * 180 + 180, 470], 0, 180, fill=(96, 18, 40), outline=(236, 184, 70), width=9)
+            d.rectangle([0, 0, W, 350], fill=(96, 18, 40))
+            d.rectangle([0, 1180, W, 1210], fill=(236, 184, 70))
+            d.rectangle([0, 1210, W, H], fill=(150, 98, 62))
+            for j, b in enumerate((1210, 1270, 1350, 1450, 1570, 1710)):
+                d.rectangle([0, b, W, b + 6], fill=(120, 74, 46))
         elif bg == "dark":
             img = Image.new("RGB", (W, H), (8, 8, 18))
         else:
@@ -2331,6 +2355,91 @@ def silhouette(paint):
     lay = Image.new("RGB", (W, H), key_col)
     paint(ImageDraw.Draw(lay))
     return np.any(np.array(lay) != key_col, axis=2)
+
+
+# seven stars each, in steps to the right and down; big_chair is the real constellation, the others only look a bit like it
+STARS = {
+    "big_chair": [(0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (0, 3), (2, 3)],
+    "one_leg": [(0, -1), (0, 0), (0, 1), (0, 2), (1, 2), (2, 2), (2, 3)],
+    "stool": [(1, 0), (1, 1), (0, 2), (1, 2), (2, 2), (0, 3), (2, 3)],
+}
+
+
+def star_points(kind, x, y, u, rot=0):
+    """places of the stars around the centre x, y, u = one step, rot = degrees against the clock"""
+    pts = STARS[kind]
+    cx, cy = (min(v[i] for v in pts) / 2 + max(v[i] for v in pts) / 2 for i in (0, 1))
+    c, s = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    return [(x + u * ((a - cx) * c + (b - cy) * s), y + u * ((b - cy) * c - (a - cx) * s)) for a, b in pts]
+
+
+def star(d, x, y, r, col=(255, 240, 170)):
+    """a glowing star with four points"""
+    light(d, x, y, r * 2, (255, 226, 130), .6)
+    d.polygon([(x + (r if i % 2 == 0 else r * .34) * math.cos(i * math.pi / 4), y + (r if i % 2 == 0 else r * .34) * math.sin(i * math.pi / 4)) for i in range(8)], fill=col)
+
+
+def constellation(d, kind, x, y, u, rot, t, lines=False, dash=False, r=.4):
+    pts = star_points(kind, x, y, u, rot)
+    if lines or dash:
+        for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (2, 5), (4, 6)):
+            if dash:
+                dashed(d, [pts[a], pts[b]], fill=(150, 160, 214), width=5, dash=16)
+            else:
+                d.line([pts[a], pts[b]], fill=(150, 220, 255), width=max(4, int(u * .1)))
+    for i, (a, b) in enumerate(pts):
+        if dash:
+            q = u * r * .8
+            dashed(d, [(a + q * math.cos(k * math.pi / 8), b + q * math.sin(k * math.pi / 8)) for k in range(17)], width=6, dash=12)
+        else:
+            star(d, a, b, u * r * (1 + .1 * math.sin(t * 5 + i * 2)))
+
+
+def star_hotel(d, x, y, s, t):
+    """dark hotel, y = ground, seven lit windows: the big chair, lying on its back"""
+    u = 62 * s
+    w, top = 6.5 * u, y - 7.2 * u
+    d.rectangle([x - w / 2, top, x + w / 2, y], fill=(92, 84, 132), outline=INK, width=max(3, int(5 * s)))
+    d.rectangle([x - w / 2 - 12 * s, top - 14 * s, x + w / 2 + 12 * s, top + 14 * s], fill=(134, 122, 176))
+    for sx in (-1, 1):
+        d.rectangle([x + sx * u * 1.5 - 5 * s, top - 40 * s, x + sx * u * 1.5 + 5 * s, top - 10 * s], fill=INK)
+    d.rectangle([x - u * 2.1, top - 106 * s, x + u * 2.1, top - 32 * s], fill=(196, 52, 74), outline=INK, width=max(3, int(5 * s)))
+    d.text((x, top - 69 * s), "HOTEL", font=font(int(58 * s)), fill=(255, 255, 255), anchor="mm")
+    cx, cy = x, y - 4.4 * u  # centre of the chair
+    lit = star_points("big_chair", cx, cy, u, 90)
+    for j in range(-2, 2):
+        for i in range(6):
+            a, b = x + (i - 2.5) * u, cy + (j + 1) * u - u
+            on = any(abs(a - p) < 2 and abs(b - q) < 2 for p, q in lit)
+            d.rectangle([a - u * .36, b - u * .38, a + u * .36, b + u * .38], fill=(255, 206, 96) if on else (46, 42, 78), outline=(60, 54, 96), width=max(2, int(4 * s)))
+    for i, (a, b) in enumerate(lit):
+        star(d, a, b, u * .4 * (1 + .1 * math.sin(t * 5 + i * 2)))
+    d.rectangle([x - u * .6, y - u * 1.7, x + u * .6, y], fill=(134, 74, 60), outline=INK, width=max(3, int(5 * s)))
+    d.rectangle([x + u * .3, y - u * .85, x + u * .42, y - u * .7], fill=YELLOW)
+
+
+def gown(d, x, y, s, t, c):
+    """film star on a hidden step in a huge evening gown, y = ground"""
+    character(d, dict(c, x=x / W, y=y - 150 * s, scale=s, still=True), t)
+    top = y - 150 * s - 150 * s
+    col, dk = (64, 40, 110), (50, 30, 90)
+    d.polygon([(x - 47 * s, top - 40 * s), (x + 47 * s, top - 40 * s), (x + 60 * s, top + 40 * s), (x + 150 * s, y), (x - 150 * s, y), (x - 60 * s, top + 40 * s)], fill=col)
+    for i in (-2, -1, 1, 2):
+        d.line([x + i * 24 * s, top + 60 * s, x + i * 56 * s, y], fill=dk, width=max(3, int(6 * s)))
+    constellation(d, "one_leg", x, y - 150 * s, 52 * s, 0, t)
+
+
+def star_pizza(d, x, y, r, t):
+    """pizza with seven glowing olives, y = centre"""
+    d.ellipse([x - r, y - r, x + r, y + r], fill=(206, 140, 70), outline=INK, width=max(3, int(r * .035)))
+    d.ellipse([x - r * .87, y - r * .87, x + r * .87, y + r * .87], fill=(206, 66, 48))
+    d.ellipse([x - r * .81, y - r * .81, x + r * .81, y + r * .81], fill=(240, 186, 92))
+    for a, b, q in ((-.55, -.3, .11), (.5, -.5, .1), (.1, .62, .1), (-.2, -.66, .08), (.68, .12, .08), (-.62, .34, .08)):
+        d.ellipse([x + (a - q) * r, y + (b - q) * r, x + (a + q) * r, y + (b + q) * r], fill=(222, 120, 66))
+    u = r * .38
+    for a, b in star_points("stool", x, y, u, -35):
+        d.ellipse([a - u * .46, b - u * .46, a + u * .46, b + u * .46], fill=(56, 60, 44))
+    constellation(d, "stool", x, y, u, -35, t)
 
 
 def horse_outline(d, x, y, s):
@@ -4061,6 +4170,32 @@ def prop(d, p, t, local, dur):
         for i in range(5):
             a = t * 4 + i * math.pi * 2 / 5
             sprite(d, x + r * math.cos(a), y + r * .3 * math.sin(a), ["..Y..", ".YYY.", "YYYYY", ".YYY.", ".Y.Y."], 7)
+    elif k == "constellation":  # seven stars, kind big_chair, y = centre, u = step, rot = degrees against the clock, spin = degrees a second, lines, dash, map = radius of a round star map behind it, to = {x, y, u, rot, at, time} flies there
+        u, rot, q = p.get("u", 100), p.get("rot", 0) + p.get("spin", 0) * local, p.get("to")
+        if q:
+            f = min(1, max(0, (local - q.get("at", .4)) / q.get("time", 1)))
+            f = f * f * (3 - 2 * f)
+            x, y, u, rot = (a + (b - a) * f for a, b in ((x, q["x"] * W), (y, q["y"]), (u, q["u"]), (rot, q["rot"])))
+        if p.get("map"):
+            r = p["map"]
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(26, 34, 84), outline=(236, 184, 70), width=max(6, int(r * .06)))
+            for i in range(24):
+                a = math.radians(i * 15 - rot)
+                d.line([x + r * .84 * math.cos(a), y + r * .84 * math.sin(a), x + r * .91 * math.cos(a), y + r * .91 * math.sin(a)], fill=(120, 134, 200), width=4)
+        constellation(d, p.get("kind", "big_chair"), x, y, u, rot, t, p.get("lines", False), p.get("dash", False))
+    elif k == "star_hotel":  # dark hotel with seven lit windows, y = ground, s
+        star_hotel(d, x, y, p.get("s", 1), t)
+    elif k == "gown":  # person in a huge gown with seven glowing diamonds, y = ground, s, char
+        gown(d, x, y, p.get("s", 1), t, p["char"])
+    elif k == "star_pizza":  # pizza with seven glowing olives, y = centre, r
+        star_pizza(d, x, y, p.get("r", 150), t)
+    elif k == "telescope":  # on three legs, looks up to the right, y = ground, s
+        s = p.get("s", 1)
+        for a in (-70, 0, 70):
+            d.line([x, y - 190 * s, x + a * s, y], fill=(120, 78, 48), width=int(14 * s))
+        for a, b, w, col in ((-90, 170, 46, (206, 150, 60)), (60, 180, 62, (236, 184, 70)), (-120, -84, 30, (60, 56, 80))):
+            c, e = math.cos(.7), math.sin(.7)
+            d.line([x + a * c * s, y - (200 + a * e) * s, x + b * c * s, y - (200 + b * e) * s], fill=col, width=int(w * s))
     else:
         raise SystemExit(f"unknown prop {k}")
 

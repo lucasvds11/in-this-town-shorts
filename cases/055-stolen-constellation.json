@@ -1,0 +1,499 @@
+{
+ "case": 55,
+ "slug": "stolen-constellation",
+ "title": "Seven stars vanished from the sky. Three people suddenly own seven lights",
+ "description": "Diamonds, olives or windows? Which one did you suspect first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The Big Chair has seven stars: a backrest of two, a seat of three and one leg at each end of the seat. Dot says the picture turns, but never changes, and the star map turns in her scene and again in the countdown, so the loot must show the same picture, only turned. The seven lit hotel windows are exactly the chair a quarter turn against the clock, lying on its back: backrest, corner and rear leg are the four windows in the lowest lit row, the seat goes up from the third one and the front leg points to the right. The gown is the trap: it stands upright and looks like a chair, but its backrest has three stars and the rear leg is missing, so it is another picture however you turn it. On the pizza the backrest grows out of the middle of the seat, which no turn can make. The movie star has the obvious motive and calls herself a star, but her diamonds do not match. Nothing is mirrored in any of the pictures. The reveal lets the constellation turn and land on the windows. Red telephone: on the stage at the far right behind the gown in scene four, ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole a constellation.",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "constellation",
+     "x": 0.5,
+     "y": 640,
+     "u": 150,
+     "dash": true
+    },
+    {
+     "t": "telescope",
+     "x": 0.66,
+     "y": 1290,
+     "s": 1.0
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      84,
+      150
+     ],
+     "pants": [
+      44,
+      46,
+      80
+     ],
+     "hair": [
+      236,
+      236,
+      240
+     ],
+     "beard": [
+      236,
+      236,
+      240
+     ],
+     "glasses": true,
+     "scarf": [
+      236,
+      184,
+      70
+     ],
+     "x": 0.4,
+     "scale": 1.0,
+     "y": 1290,
+     "emote": "shock"
+    }
+   ],
+   "speed": 1.27,
+   "shake": true,
+   "hold": 0.35
+  },
+  {
+   "text": "The Big Chair. I watched it for forty years. Standing.",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "telescope",
+     "x": 0.7,
+     "y": 1290,
+     "s": 1.55
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      60,
+      84,
+      150
+     ],
+     "pants": [
+      44,
+      46,
+      80
+     ],
+     "hair": [
+      236,
+      236,
+      240
+     ],
+     "beard": [
+      236,
+      236,
+      240
+     ],
+     "glasses": true,
+     "scarf": [
+      236,
+      184,
+      70
+     ],
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.27,
+   "voice": "bm_lewis",
+   "speaker": "ASTRONOMER"
+  },
+  {
+   "text": "Seven stars. The picture turns, but never changes.",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "constellation",
+     "x": 0.665,
+     "y": 790,
+     "u": 106,
+     "map": 292,
+     "lines": true,
+     "spin": 24
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.2,
+     "scale": 1.6,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.27,
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "hold": 0.4
+  },
+  {
+   "text": "Seven diamonds. I am the only star here.",
+   "bg": "stage",
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.875,
+     "y": 1177,
+     "px": 6
+    },
+    {
+     "t": "gown",
+     "x": 0.45,
+     "y": 1300,
+     "s": 1.75,
+     "char": {
+      "color": [
+       64,
+       40,
+       110
+      ],
+      "pants": [
+       64,
+       40,
+       110
+      ],
+      "hat": "updo",
+      "hair": [
+       250,
+       220,
+       120
+      ],
+      "shades": true,
+      "emote": "talk"
+     }
+    }
+   ],
+   "chars": [],
+   "speed": 1.27,
+   "voice": "af_bella",
+   "speaker": "MOVIE STAR"
+  },
+  {
+   "text": "Seven olives. They glow. Nobody asks twice.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "star_pizza",
+     "x": 0.68,
+     "y": 930,
+     "r": 270
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      140,
+      96
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "hat": "chef",
+     "mustache": true,
+     "apron": true,
+     "x": 0.22,
+     "scale": 1.7,
+     "emote": "talk",
+     "tag": "PIZZA COOK",
+     "tag_size": 34
+    }
+   ],
+   "speed": 1.27,
+   "voice": "am_michael"
+  },
+  {
+   "text": "Seven guests. None of them can sleep.",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "star_hotel",
+     "x": 0.67,
+     "y": 1290,
+     "s": 1.45
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      196,
+      52,
+      74
+     ],
+     "pants": [
+      60,
+      44,
+      70
+     ],
+     "hat": "bun",
+     "hair": [
+      110,
+      60,
+      50
+     ],
+     "glasses": true,
+     "scarf": [
+      70,
+      170,
+      160
+     ],
+     "x": 0.2,
+     "scale": 1.55,
+     "y": 1310,
+     "emote": "talk",
+     "tag": "HOTEL OWNER",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.27,
+   "voice": "af_kore"
+  },
+  {
+   "text": "Who has the stolen stars?",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "constellation",
+     "x": 0.19,
+     "y": 470,
+     "u": 48,
+     "map": 128,
+     "lines": true,
+     "spin": -16
+    },
+    {
+     "t": "gown",
+     "x": 0.155,
+     "y": 1290,
+     "s": 0.94,
+     "char": {
+      "color": [
+       64,
+       40,
+       110
+      ],
+      "pants": [
+       64,
+       40,
+       110
+      ],
+      "hat": "updo",
+      "hair": [
+       250,
+       220,
+       120
+      ],
+      "shades": true
+     }
+    },
+    {
+     "t": "star_hotel",
+     "x": 0.5,
+     "y": 1290,
+     "s": 0.94
+    },
+    {
+     "t": "star_pizza",
+     "x": 0.845,
+     "y": 878,
+     "r": 142
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      140,
+      96
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "hat": "chef",
+     "mustache": true,
+     "apron": true,
+     "x": 0.845,
+     "scale": 0.85,
+     "y": 1300
+    }
+   ],
+   "speed": 1.27,
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "countdown": 4,
+   "cd_y": 470
+  },
+  {
+   "text": "The hotel. The Big Chair, lying on its back.",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "star_hotel",
+     "x": 0.5,
+     "y": 1330,
+     "s": 1.5
+    },
+    {
+     "t": "constellation",
+     "x": 0.17,
+     "y": 470,
+     "u": 66,
+     "lines": true,
+     "to": {
+      "x": 0.5,
+      "y": 920.8,
+      "u": 93.0,
+      "rot": 90,
+      "at": 0.5,
+      "time": 1.1
+     }
+    }
+   ],
+   "chars": [],
+   "speed": 1.27,
+   "zoom": {
+    "x": 0.5,
+    "y": 900,
+    "z": 1.06,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.5,
+    "y": 920.8,
+    "r": 232,
+    "at": 1.7
+   },
+   "hold": 0.8
+  },
+  {
+   "text": "My hotel had no stars. Now it has seven.",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      196,
+      52,
+      74
+     ],
+     "pants": [
+      60,
+      44,
+      70
+     ],
+     "hat": "bun",
+     "hair": [
+      110,
+      60,
+      50
+     ],
+     "glasses": true,
+     "scarf": [
+      70,
+      170,
+      160
+     ],
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest",
+     "tag": "HOTEL OWNER",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.27,
+   "voice": "af_kore",
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.6,
+   "stamp_size": 130,
+   "hold": 0.45
+  },
+  {
+   "text": "The stars are back. Deputy Goat took a seat.",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "constellation",
+     "x": 0.5,
+     "y": 760,
+     "u": 170,
+     "lines": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.5,
+     "lift": 430
+    }
+   ],
+   "chars": [],
+   "speed": 1.27,
+   "hold": 0.3
+  },
+  {
+   "text": "A red telephone wanted fame too. Where?",
+   "bg": "starry",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.32,
+     "w": 440
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "speed": 1.27,
+   "ring": 0.1,
+   "hold": 0.7
+  }
+ ]
+}
