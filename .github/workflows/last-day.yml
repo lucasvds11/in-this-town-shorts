@@ -1,0 +1,47 @@
+name: Last crime cases (1 January 2027 only)
+
+# Posts the remaining crime cases one by one, whenever YouTube accepts another upload. Can be deleted from 2 January 2027 on.
+on:
+  schedule:
+    - cron: "13,43 * 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-upload
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the repo
+        run: |
+          gh auth setup-git
+          git clone --depth 1 --branch main "https://github.com/${GITHUB_REPOSITORY}" repo
+      - name: Post the next case
+        working-directory: repo
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 last_day.py || true
+      - name: Save the result
+        working-directory: repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add upload_result.json uploads.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Upload result"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            sleep 3
+            git pull --rebase origin main
+          done
+          exit 1
