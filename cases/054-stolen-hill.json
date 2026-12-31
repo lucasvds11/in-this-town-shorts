@@ -1,0 +1,734 @@
+{
+ "case": 54,
+ "slug": "stolen-hill",
+ "title": "The race was downhill. Then somebody took the hill",
+ "description": "Which photo did you trust the least? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The hill vanished at noon and all three suspects show a photo from somewhere steep, taken at noon. Dot says that one camera was only tilted. On real steep ground a table leans, but a liquid stays level, so its surface is horizontal in the picture. The captain's fish bowl stands on a leaning table and the water is horizontal: the ship really was going down. The farmer's milk jug leans, the milk is horizontal: her meadow really is steep. Only in the hiker's jar the lemonade is exactly parallel to the leaning table, so table, ground and lemonade were level and only the camera was tilted. If the camera of the captain or the farmer had been tilted, their liquids would lean as well. The people and things in all three photos lean with the ground, so they prove nothing, and there is no horizon or hanging thing in the pictures that could give another hint. The farmer's cow leans too, but it leans with the meadow. All three tilts are nearly the same (15, 16 and 17 degrees), and the captain and the hiker lean the same way. The reveal turns the photo back: it is his flat garden. Red telephone: on the small shelf at the left in the captain's photo (scene four, countdown), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the town's only hill.",
+   "bg": "meadow",
+   "shake": true,
+   "props": [
+    {
+     "t": "hill",
+     "x": 0.5,
+     "y": 1180,
+     "w": 1000,
+     "h": 425,
+     "missing": true
+    },
+    {
+     "t": "soapbox",
+     "x": 0.5,
+     "y": 742,
+     "s": 0.85,
+     "hang": true,
+     "char": {
+      "color": [
+       70,
+       150,
+       190
+      ],
+      "pants": [
+       50,
+       60,
+       90
+      ],
+      "hat": "aviator",
+      "hair": [
+       120,
+       70,
+       40
+      ],
+      "scarf": [
+       214,
+       54,
+       54
+      ],
+      "emote": "shock"
+     }
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 1010,
+     "text": "SOAPBOX RACE TODAY",
+     "size": 50
+    }
+   ],
+   "chars": [],
+   "hold": 0.35,
+   "speed": 1.23
+  },
+  {
+   "text": "At noon I was on top. Then I was not.",
+   "voice": "af_sky",
+   "speaker": "RACER",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "soapbox",
+     "x": 0.5,
+     "y": 1290,
+     "s": 2.0,
+     "char": {
+      "color": [
+       70,
+       150,
+       190
+      ],
+      "pants": [
+       50,
+       60,
+       90
+      ],
+      "hat": "aviator",
+      "hair": [
+       120,
+       70,
+       40
+      ],
+      "scarf": [
+       214,
+       54,
+       54
+      ],
+      "emote": "talk"
+     }
+    },
+    {
+     "t": "dizzy",
+     "x": 0.48,
+     "y": 500,
+     "r": 170
+    }
+   ],
+   "chars": [],
+   "speed": 1.23
+  },
+  {
+   "text": "Three steep noon photos. One camera was tilted.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.755,
+     "w": 400
+    },
+    {
+     "t": "sprite",
+     "x": 0.755,
+     "y": 1045,
+     "px": 25,
+     "pal": {
+      "A": [
+       70,
+       72,
+       92
+      ],
+      "Q": [
+       110,
+       114,
+       140
+      ]
+     },
+     "grid": [
+      "..AAA......",
+      "AAAAAAAAWWA",
+      "QQQQKKKQQQQ",
+      "QQQKCCCKQQQ",
+      "QQQKCWCKQQQ",
+      "QQQKCCCKQQQ",
+      "AAAAKKKAAAA"
+     ]
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.3,
+     "scale": 1.85,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.23
+  },
+  {
+   "text": "My ship was sinking. The fish stayed calm.",
+   "voice": "am_onyx",
+   "speaker": "CAPTAIN",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "steep",
+     "kind": "captain",
+     "char": {
+      "color": [
+       44,
+       60,
+       110
+      ],
+      "pants": [
+       36,
+       40,
+       70
+      ],
+      "hat": "guard",
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "medal": true
+     },
+     "tilt": -15,
+     "label": "CAPTAIN, NOON",
+     "phone": true,
+     "x": 0.5,
+     "y": 775,
+     "w": 900,
+     "h": 770
+    }
+   ],
+   "chars": [],
+   "speed": 1.23
+  },
+  {
+   "text": "Steep meadow. Even my cows lean.",
+   "voice": "af_heart",
+   "speaker": "FARMER",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "steep",
+     "kind": "farmer",
+     "char": {
+      "color": [
+       200,
+       80,
+       70
+      ],
+      "pants": [
+       70,
+       90,
+       140
+      ],
+      "hat": "straw",
+      "hair": [
+       220,
+       150,
+       70
+      ],
+      "braids": [
+       220,
+       150,
+       70
+      ],
+      "apron": true
+     },
+     "tilt": 16,
+     "label": "FARMER, NOON",
+     "x": 0.5,
+     "y": 775,
+     "w": 900,
+     "h": 770
+    }
+   ],
+   "chars": [],
+   "speed": 1.23
+  },
+  {
+   "text": "Lunch on a steep mountain. Nice view.",
+   "voice": "bm_fable",
+   "speaker": "HIKER",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "steep",
+     "kind": "hiker",
+     "char": {
+      "color": [
+       110,
+       80,
+       150
+      ],
+      "pants": [
+       150,
+       116,
+       76
+      ],
+      "hat": "alpine",
+      "hair": [
+       90,
+       60,
+       40
+      ],
+      "mustache": true,
+      "scarf": [
+       250,
+       206,
+       80
+      ]
+     },
+     "tilt": -17,
+     "label": "HIKER, NOON",
+     "fake": true,
+     "x": 0.5,
+     "y": 775,
+     "w": 900,
+     "h": 770
+    }
+   ],
+   "chars": [],
+   "speed": 1.23
+  },
+  {
+   "text": "Whose photo is fake?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "countdown": 4,
+   "cd_y": 424,
+   "props": [
+    {
+     "t": "steep",
+     "kind": "captain",
+     "char": {
+      "color": [
+       44,
+       60,
+       110
+      ],
+      "pants": [
+       36,
+       40,
+       70
+      ],
+      "hat": "guard",
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "medal": true
+     },
+     "tilt": -15,
+     "label": "CAPTAIN",
+     "x": 0.262,
+     "y": 705,
+     "w": 486,
+     "h": 322,
+     "phone": true,
+     "down": 26
+    },
+    {
+     "t": "steep",
+     "kind": "farmer",
+     "char": {
+      "color": [
+       200,
+       80,
+       70
+      ],
+      "pants": [
+       70,
+       90,
+       140
+      ],
+      "hat": "straw",
+      "hair": [
+       220,
+       150,
+       70
+      ],
+      "braids": [
+       220,
+       150,
+       70
+      ],
+      "apron": true
+     },
+     "tilt": 16,
+     "label": "FARMER",
+     "x": 0.738,
+     "y": 705,
+     "w": 486,
+     "h": 322,
+     "down": 26
+    },
+    {
+     "t": "steep",
+     "kind": "hiker",
+     "char": {
+      "color": [
+       110,
+       80,
+       150
+      ],
+      "pants": [
+       150,
+       116,
+       76
+      ],
+      "hat": "alpine",
+      "hair": [
+       90,
+       60,
+       40
+      ],
+      "mustache": true,
+      "scarf": [
+       250,
+       206,
+       80
+      ]
+     },
+     "tilt": -17,
+     "label": "HIKER",
+     "x": 0.5,
+     "y": 1115,
+     "w": 486,
+     "h": 322,
+     "fake": true,
+     "down": 26
+    }
+   ],
+   "chars": [],
+   "speed": 1.23
+  },
+  {
+   "text": "The hiker. Lemonade stays level.",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "steep",
+     "kind": "captain",
+     "char": {
+      "color": [
+       44,
+       60,
+       110
+      ],
+      "pants": [
+       36,
+       40,
+       70
+      ],
+      "hat": "guard",
+      "beard": [
+       236,
+       236,
+       240
+      ],
+      "hair": [
+       236,
+       236,
+       240
+      ],
+      "medal": true
+     },
+     "tilt": -15,
+     "label": "CAPTAIN",
+     "x": 0.262,
+     "y": 705,
+     "w": 486,
+     "h": 322,
+     "phone": true,
+     "down": 26
+    },
+    {
+     "t": "steep",
+     "kind": "farmer",
+     "char": {
+      "color": [
+       200,
+       80,
+       70
+      ],
+      "pants": [
+       70,
+       90,
+       140
+      ],
+      "hat": "straw",
+      "hair": [
+       220,
+       150,
+       70
+      ],
+      "braids": [
+       220,
+       150,
+       70
+      ],
+      "apron": true
+     },
+     "tilt": 16,
+     "label": "FARMER",
+     "x": 0.738,
+     "y": 705,
+     "w": 486,
+     "h": 322,
+     "down": 26
+    },
+    {
+     "t": "steep",
+     "kind": "hiker",
+     "char": {
+      "color": [
+       110,
+       80,
+       150
+      ],
+      "pants": [
+       150,
+       116,
+       76
+      ],
+      "hat": "alpine",
+      "hair": [
+       90,
+       60,
+       40
+      ],
+      "mustache": true,
+      "scarf": [
+       250,
+       206,
+       80
+      ]
+     },
+     "tilt": -17,
+     "label": "HIKER",
+     "x": 0.5,
+     "y": 1115,
+     "w": 486,
+     "h": 322,
+     "fake": true,
+     "down": 26
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.55,
+    "y": 1115,
+    "z": 1.75,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.592,
+    "y": 1158,
+    "r": 112,
+    "at": 0.5
+   },
+   "hold": 0.5,
+   "speed": 1.23
+  },
+  {
+   "text": "Turn it back. That is his garden.",
+   "bg": "dark",
+   "props": [
+    {
+     "t": "untilt",
+     "kind": "hiker",
+     "char": {
+      "color": [
+       110,
+       80,
+       150
+      ],
+      "pants": [
+       150,
+       116,
+       76
+      ],
+      "hat": "alpine",
+      "hair": [
+       90,
+       60,
+       40
+      ],
+      "mustache": true,
+      "scarf": [
+       250,
+       206,
+       80
+      ]
+     },
+     "tilt": -17,
+     "x": 0.5,
+     "y": 850,
+     "w": 560,
+     "h": 498
+    }
+   ],
+   "chars": [],
+   "hold": 0.6,
+   "speed": 1.23
+  },
+  {
+   "text": "I love hiking. Just not uphill.",
+   "voice": "bm_fable",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "hill",
+     "x": 0.76,
+     "y": 1262,
+     "w": 560,
+     "h": 330
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      110,
+      80,
+      150
+     ],
+     "pants": [
+      150,
+      116,
+      76
+     ],
+     "hat": "alpine",
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "mustache": true,
+     "scarf": [
+      250,
+      206,
+      80
+     ],
+     "x": 0.32,
+     "scale": 1.8,
+     "emote": "arrest",
+     "tag": "HIKER"
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.4,
+   "stamp_size": 130,
+   "hold": 0.45,
+   "speed": 1.23
+  },
+  {
+   "text": "The hill is back. Deputy Goat won.",
+   "bg": "meadow",
+   "props": [
+    {
+     "t": "hill",
+     "x": 0.42,
+     "y": 1180,
+     "w": 1250,
+     "h": 520
+    },
+    {
+     "t": "deputy",
+     "x": 0.42,
+     "lift": 650
+    },
+    {
+     "t": "soapbox",
+     "x": 0.42,
+     "y": 668,
+     "s": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      150,
+      190
+     ],
+     "pants": [
+      50,
+      60,
+      90
+     ],
+     "hat": "aviator",
+     "hair": [
+      120,
+      70,
+      40
+     ],
+     "scarf": [
+      214,
+      54,
+      54
+     ],
+     "x": 0.82,
+     "scale": 1.1,
+     "y": 1290,
+     "look": -1
+    }
+   ],
+   "hold": 0.3,
+   "speed": 1.23
+  },
+  {
+   "text": "A red telephone was in one photo. Whose?",
+   "bg": "meadow_close",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1130,
+     "px": 25
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6,
+   "speed": 1.23
+  }
+ ]
+}

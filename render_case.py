@@ -2390,6 +2390,200 @@ def rain(d, spec, t):
                 d.rectangle([x + sx * w - 3, end - h - 6, x + sx * w + 3, end - h], fill=(255, 255, 255))
 
 
+# ---------------------------------------------------------------- case 054: a stolen hill and three photos from somewhere steep
+STEEP_C = (1500, 1500)  # middle of a photo on the big flat canvas, the ground is 270 below
+STEEP_W = 905  # so many canvas pixels fit into the width of a photo
+
+
+def _below(poly, cx, cy, slope):
+    """the part of a polygon below the line through cx, cy (surface of a liquid)"""
+    f = lambda q: q[1] - (cy + (q[0] - cx) * slope)
+    out = []
+    for a, b in zip(poly, poly[1:] + poly[:1]):
+        fa, fb = f(a), f(b)
+        if fa >= 0:
+            out.append(a)
+        if (fa >= 0) != (fb >= 0):
+            k = fa / (fa - fb)
+            out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+    return out
+
+
+def _vessel(d, x, y, kind, slope):
+    """glass with something to drink (or a fish) in it, y = bottom, slope = how the surface lies compared with the table"""
+    if kind == "bowl":
+        pts = [(x + 142 * math.cos(math.radians(a)), y - 112 + 118 * math.sin(math.radians(a))) for a in range(-48, 229, 6)]
+        col, top = (92, 176, 232), (176, 224, 250)
+    elif kind == "jug":
+        pts = [(x - 92, y - 250), (x + 92, y - 250), (x + 116, y), (x - 116, y)]
+        col, top = (252, 252, 250), (206, 210, 224)
+        d.line([(x - 98, y - 206), (x - 158, y - 206), (x - 168, y - 70), (x - 108, y - 60)], fill=INK, width=30, joint="curve")
+        d.line([(x - 98, y - 206), (x - 158, y - 206), (x - 168, y - 70), (x - 108, y - 60)], fill=(206, 226, 236), width=16, joint="curve")
+    else:
+        pts = [(x - 112, y - 250), (x + 112, y - 250), (x + 112, y), (x - 112, y)]
+        col, top = (250, 214, 70), (255, 240, 170)
+    d.polygon(pts, fill=(214, 232, 240))
+    cy = y - 128
+    liq = _below(pts, x, cy, slope)
+    d.polygon(liq, fill=col)
+    e = [q for q in liq if abs(q[1] - (cy + (q[0] - x) * slope)) < .5]
+    if len(e) >= 2:
+        d.line([min(e), max(e)], fill=top, width=12)
+    if kind == "bowl":
+        sprite(d, x + 8, y - 60, "fish", 8, {"B": (244, 130, 50), "C": (244, 130, 50)})
+    if kind == "jar":
+        d.ellipse([x - 88, y - 92, x - 18, y - 22], fill=(255, 236, 130), outline=(236, 180, 40), width=8)
+        d.ellipse([x + 14, y - 74, x + 74, y - 14], fill=(255, 236, 130), outline=(236, 180, 40), width=8)
+    d.line(pts + [pts[0]] if kind != "bowl" else pts, fill=INK, width=8, joint="curve")
+    d.line([(x + 62, y - 220), (x + 62, y - 180)] if kind != "bowl" else [(x + 78, y - 176), (x + 92, y - 156)], fill=(255, 255, 255), width=10)
+
+
+COW = ["..T......T....................", "..WWWWWWWW....................", "SSWKWWKWWSSWWWWKKKWWWWWWWWWWW.", "..WWWWWWWWWWWWKKKKKWWWWKKWWWWW", "..PPPPPPWWWWWWKKKKWWWWKKKKWWWW", "..PKPPKPWWWWWWWKKWWWWWWKKKWWWK",
+       "..PPPPPPWWWWWWWWWWWWWWWWKWWW.K", ".........WWWWWWWWWWWWWWWWWWW.K", ".........WWW.WWW...PP.WWW.WWW.", ".........WWW.WWW......WWW.WWW.", ".........KKK.KKK......KKK.KKK."]
+GNOME = ["....R....", "...RRR...", "..RRRRR..", "..TTTTT..", "..TKTKT..", "..WTTTW..", "..WWWWW..", ".BBWWWBB.", ".BBBWBBB.", ".BBBBBBB.", "..KKKKK..", "..NN.NN.."]
+_steep = {}
+
+
+def steep_canvas(kind, slope, char, phone=False):
+    """the place of a photo, painted flat; slope of the drink compared with the table. captain, farmer or hiker (his garden)"""
+    key = json.dumps([kind, slope, char, phone], sort_keys=True)
+    if key in _steep:
+        return _steep[key]
+    cx, cy = STEEP_C
+    gy = cy + 270
+    img = Image.new("RGB", (3000, 3500), (150, 214, 246))
+    d = ImageDraw.Draw(img)
+    d._image = img
+    rnd = random.Random(5)
+    if kind == "captain":
+        d.rectangle([0, 0, 3000, gy - 60], fill=(156, 108, 70))
+        for a in range(0, 3000, 130):
+            d.rectangle([a, 0, a + 8, gy - 60], fill=(130, 86, 56))
+        d.rectangle([0, gy - 60, 3000, 3000], fill=(104, 70, 50))
+        for b in range(gy - 60, 3000, 60):
+            d.rectangle([0, b, 3000, b + 7], fill=(80, 52, 40))
+        px, py = cx + 170, cy - 190
+        d.ellipse([px - 128, py - 128, px + 128, py + 128], fill=(222, 178, 84), outline=INK, width=8)
+        d.ellipse([px - 94, py - 94, px + 94, py + 94], fill=(38, 104, 160), outline=INK, width=8)
+        sprite(d, px - 4, py + 16, "fish", 8)
+        for a, b, r in ((46, -44, 11), (26, -62, 7), (58, -14, 7)):
+            d.ellipse([px + a - r, py + b - r, px + a + r, py + b + r], outline=(190, 226, 246), width=5)
+        d.rectangle([cx - 445, cy - 40, cx - 300, cy - 16], fill=(196, 140, 90), outline=INK, width=5)
+        if phone:
+            sprite(d, cx - 372, cy - 78, "telephone", 7)
+        man, pot, vessel, top, leg = cx - 150, cx + 185, "bowl", (196, 140, 90), (150, 100, 64)
+    else:
+        green, dark, light_ = ((96, 164, 84), (74, 138, 70), (240, 240, 250)) if kind == "farmer" else ((124, 190, 100), (98, 164, 84), (250, 220, 110))
+        for i in range(12):
+            d.rectangle([0, 700 + 90 * i, 3000, 790 + 90 * i], fill=(150 + 6 * i, 214 + 2 * i, 246))
+        d.rectangle([0, gy - 150, 3000, 3500], fill=green)
+        d.rectangle([0, gy - 150, 3000, gy - 138], fill=tuple(min(255, v + 26) for v in green))
+        for _ in range(520):
+            a, b = rnd.randint(0, 2990), rnd.randint(gy - 120, 3480)
+            d.rectangle([a, b, a + 9, b + 17], fill=rnd.choice((dark, dark, dark, light_)))
+        if kind == "farmer":
+            sprite(d, cx + 338, gy - 196, [q[::-1] for q in COW], 7)
+            man, pot, vessel, top, leg = cx + 110, cx - 160, "jug", (178, 120, 76), (140, 90, 58)
+        else:
+            for a in range(cx - 1300, cx - 600, 74):  # his garden, all of it lies outside of the photo
+                d.polygon([(a, gy - 90), (a, gy - 262), (a + 25, gy - 296), (a + 50, gy - 262), (a + 50, gy - 90)], fill=(250, 250, 252), outline=INK)
+            d.rectangle([cx - 1300, gy - 220, cx - 602, gy - 192], fill=(250, 250, 252), outline=INK, width=4)
+            sprite(d, cx - 760, gy + 20, GNOME, 21)
+            hx = cx + 610
+            d.rectangle([hx, gy - 700, hx + 900, gy - 40], fill=(244, 206, 150), outline=INK, width=8)
+            d.polygon([(hx - 60, gy - 700), (hx + 200, gy - 1000), (hx + 960, gy - 1000), (hx + 960, gy - 700)], fill=(196, 84, 70), outline=INK)
+            d.rectangle([hx + 70, gy - 390, hx + 260, gy - 40], fill=(80, 130, 170), outline=INK, width=8)
+            d.ellipse([hx + 214, gy - 220, hx + 238, gy - 196], fill=YELLOW)
+            d.rectangle([hx + 80, gy - 630, hx + 250, gy - 470], fill=(180, 224, 244), outline=INK, width=8)
+            d.line([(hx + 165, gy - 630), (hx + 165, gy - 470)], fill=INK, width=8)
+            man, pot, vessel, top, leg = cx - 150, cx + 185, "jar", (214, 84, 74), (240, 240, 244)
+    character_at(d, char, man, gy + 10, 1.75)
+    ty = gy - 145
+    for a in (-190, 160):
+        d.rectangle([pot + a, ty + 20, pot + a + 30, gy + 60], fill=leg, outline=INK, width=6)
+    d.rectangle([pot - 225, ty, pot + 225, ty + 34], fill=top, outline=INK, width=7)
+    _vessel(d, pot, ty, vessel, slope)
+    _steep[key] = img
+    return img
+
+
+def steep_view(canvas, w, h, tilt, k, cy=0):
+    """cut a w x h picture out of the canvas, turned by tilt degrees (positive = the ground rises to the right), k = pixels per canvas pixel"""
+    a = math.radians(tilt)
+    c, s = math.cos(a) / k, math.sin(a) / k
+    X, Y = STEEP_C
+    oy = h / 2 + cy
+    return canvas.transform((w, h), Image.AFFINE, (c, -s, X - c * w / 2 + s * oy, s, c, Y - s * w / 2 - c * oy), Image.BICUBIC)
+
+
+_steep_photos = {}
+
+
+def steep_photo(d, p, x, y):
+    w, h, tilt = p.get("w", 480), p.get("h", 330), p["tilt"]
+    key = json.dumps(p, sort_keys=True)
+    if key not in _steep_photos:
+        slope = 0 if p.get("fake") else math.tan(math.radians(tilt))
+        big = steep_view(steep_canvas(p["kind"], slope, p["char"], p.get("phone", False)), w * 2, h * 2, tilt, 2 * w / STEEP_W, 2 * p.get("down", 0))
+        _steep_photos[key] = big.resize((w, h), Image.LANCZOS)
+    x0, y0 = int(x - w / 2), int(y - h / 2)
+    b = max(44, int(w * .1))
+    d.rectangle([x0 - 4, y0 + 2, x0 + w + 14, y0 + h + b + 4], fill=(140, 98, 62))
+    d.rectangle([x0 - 12, y0 - 12, x0 + w + 12, y0 + h + b], fill=(250, 250, 250))
+    d._image.paste(_steep_photos[key], (x0, y0))
+    d.text((x, y0 + h + b * .48), p.get("label", ""), font=font(int(b * .72)), fill=INK, anchor="mm")
+    d.ellipse([x - 13, y0 - 24, x + 13, y0 + 2], fill=(214, 54, 54), outline=INK, width=3)
+
+
+def untilt(d, p, x, y, local):
+    """fills the picture: the tilted photo is turned back until its ground is flat, then everything around it appears"""
+    w, h, tilt = p.get("w", 560), p.get("h", 487), p["tilt"]
+    a = min(1, max(0, (local - p.get("at", .35)) / p.get("time", .9)))
+    a = a * a * (3 - 2 * a)
+    img = d._image
+    view = steep_view(steep_canvas(p["kind"], 0, p["char"]), W, H, tilt * (1 - a), w / STEEP_W, cy=y - H / 2)
+    r = math.radians(tilt * a)
+    fr = [(x + u * math.cos(r) - v * math.sin(r), y + u * math.sin(r) + v * math.cos(r)) for u, v in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+    m = Image.new("L", (W, H), int(255 * min(1, max(0, a * 1.6 - .6))))
+    ImageDraw.Draw(m).polygon(fr, fill=255)
+    img.paste(view, (0, 0), m)
+    d.line(fr + fr[:2], fill=(250, 250, 250), width=16, joint="curve")
+
+
+def hill(d, x, y, w, h, missing=False, road=True):
+    """round hill with a soapbox track, y = foot"""
+    f = lambda q: (x + q * w / 2, y - h * (.5 + .5 * math.cos(math.pi * q)))
+    pts = [f(i / 30) for i in range(-30, 31)]
+    if missing:
+        d.rectangle([x - w / 2, y - 6, x + w / 2, y + 26], fill=(150, 112, 78))
+        for i in range(0, 60, 2):
+            d.line([pts[i], pts[i + 1]], fill=(255, 255, 255), width=12)
+        return
+    d.polygon(pts, fill=(96, 168, 86))
+    d.line(pts, fill=(140, 206, 118), width=12, joint="curve")
+    rnd = random.Random(3)
+    for _ in range(int(w / 14)):
+        q = rnd.uniform(-.8, .8)
+        a, b = f(q)
+        b = rnd.uniform(b + 20, y - 16) if y - b > 50 else b + 14
+        d.rectangle([a, b, a + 8, b + 15], fill=rnd.choice(((74, 140, 70), (74, 140, 70), (240, 226, 120))))
+
+
+def soapbox(d, p, x, y):
+    """soapbox racer that drives to the right, y = ground, s, char = driver, goat = Deputy Goat drives, num"""
+    s = p.get("s", 1)
+    if p.get("char"):
+        character_at(d, p["char"], x - 20 * s, y - 52 * s, 1.15 * s)
+    d.polygon([(x - 190 * s, y - 170 * s), (x + 70 * s, y - 150 * s), (x + 230 * s, y - 90 * s), (x + 230 * s, y - 40 * s), (x - 190 * s, y - 40 * s)], fill=(236, 120, 60), outline=INK, width=max(3, int(7 * s)))
+    d.rectangle([x - 190 * s, y - 100 * s, x + 200 * s, y - 84 * s], fill=(250, 240, 220))
+    d.ellipse([x - 118 * s, y - 154 * s, x - 22 * s, y - 58 * s], fill=(255, 255, 255), outline=INK, width=max(2, int(5 * s)))
+    d.text((x - 70 * s, y - 106 * s), p.get("num", "7"), font=font(int(62 * s)), fill=INK, anchor="mm")
+    for a in (-130, 150):
+        r = 50 * s
+        d.ellipse([x + a * s - r, y - 2 * r, x + a * s + r, y], fill=(60, 60, 74), outline=INK, width=max(2, int(5 * s)))
+        d.ellipse([x + a * s - r * .45, y - 1.45 * r, x + a * s + r * .45, y - .55 * r], fill=(220, 220, 228))
+
+
 def prop(d, p, t, local, dur):
     k = p["t"]
     x = p.get("x", .5) * W
@@ -2486,6 +2680,14 @@ def prop(d, p, t, local, dur):
         d._image.paste(lay, (int(x - w / 2), int(y - h / 2)))
     elif k == "leaning_tower":  # x = middle of the foot, y = ground, h, lean 1 or -1, dash = only the outline is left
         leaning_tower(d, x, y, p.get("h", 760), p.get("lean", 1), p.get("dash", False))
+    elif k == "steep":  # tilted photo with a drink in it, x, y = centre, w, h, kind = captain, farmer or hiker, char, tilt = degrees, fake = only the camera was tilted, phone, label, down = shift of the view
+        steep_photo(d, p, x, y)
+    elif k == "untilt":  # the fake photo is turned back until the ground is flat, at, time
+        untilt(d, p, x, y, local)
+    elif k == "hill":  # x, y = foot, w, h, missing = dashed outline
+        hill(d, x, y, p.get("w", 900), p.get("h", 420), p.get("missing", False))
+    elif k == "soapbox":  # soapbox racer, x, y = ground, s, char = driver, num, hang = floats and trembles in the air
+        soapbox(d, p, x, y + (math.sin(t * 9) * 7 if p.get("hang") else 0))
     elif k == "field_fence":  # wooden fence across the whole picture, y = ground, s
         s = p.get("s", 1)
         for i in range(-1, 9):
