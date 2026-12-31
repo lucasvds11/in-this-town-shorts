@@ -1,0 +1,609 @@
+{
+ "case": 52,
+ "slug": "oldest-sandwich",
+ "title": "The security tape shows who took it. Everybody blames the wrong one",
+ "description": "Heir, critic or cleaner? Who did you blame first? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The sandwich came to the museum in the morning and was gone in the evening, so somebody brought it in and somebody else carried it out. The heir and the critic both say they brought it in. On the tape the critic seems to bring the sandwich and the heir seems to take it away. But the clock in the corner runs from 17:36 down to 09:12, so the tape is played backwards (the plant next to Deputy Goat also gets bigger while he eats it). In the right direction the heir brings the sandwich at about half past ten and the critic takes it away after four o'clock. The heir is the trap for everybody who does not look at the clock. The cleaner comes in between, and the sandwich is there before and after his visit. Only the critic is left. Red telephone: on the small shelf at the far left on the tape (scenes two, six, seven and eight), grey like everything on the tape, ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the world's oldest sandwich.",
+   "bg": "museum",
+   "shake": true,
+   "props": [
+    {
+     "t": "exhibit",
+     "x": 0.5,
+     "y": 1290,
+     "w": 470,
+     "h": 400,
+     "text": "SANDWICH\n1826\nDO NOT EAT"
+    },
+    {
+     "t": "sandwich",
+     "x": 0.5,
+     "y": 884,
+     "s": 1.7,
+     "dash": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.25,
+   "speed": 1.2
+  },
+  {
+   "text": "It arrived this morning. By evening it was gone.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "tape",
+     "span": [
+      17.6,
+      9.2
+     ],
+     "time": 5.2,
+     "at": 0.1,
+     "visits": [
+      [
+       16.2,
+       "out",
+       {
+        "hat": "long",
+        "hair": [
+         44,
+         34,
+         48
+        ],
+        "color": [
+         150,
+         44,
+         72
+        ],
+        "monocle": "right",
+        "tie": [
+         30,
+         30,
+         40
+        ],
+        "pants": [
+         50,
+         44,
+         60
+        ],
+        "tag": "CRITIC",
+        "tag_size": 34
+       }
+      ],
+      [
+       13.35,
+       "none",
+       {
+        "hat": "beanie",
+        "color": [
+         92,
+         170,
+         196
+        ],
+        "apron": true,
+        "glasses": true,
+        "hair": [
+         190,
+         190,
+         200
+        ],
+        "tag": "CLEANER",
+        "tag_size": 32
+       }
+      ],
+      [
+       10.5,
+       "in",
+       {
+        "hat": "straw",
+        "color": [
+         92,
+         140,
+         96
+        ],
+        "mustache": true,
+        "hair": [
+         120,
+         80,
+         50
+        ],
+        "pants": [
+         96,
+         76,
+         60
+        ],
+        "tag": "HEIR",
+        "tag_size": 34
+       }
+      ]
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 2.75,
+   "speed": 1.2
+  },
+  {
+   "text": "I brought it in. Grandma never finished it.",
+   "voice": "bm_fable",
+   "bg": "day",
+   "props": [],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      92,
+      140,
+      96
+     ],
+     "mustache": true,
+     "hair": [
+      120,
+      80,
+      50
+     ],
+     "pants": [
+      96,
+      76,
+      60
+     ],
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk",
+     "tag": "HEIR",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "No. I brought it in. The tape proves it.",
+   "voice": "bf_alice",
+   "bg": "hotel",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "hair": [
+      44,
+      34,
+      48
+     ],
+     "color": [
+      150,
+      44,
+      72
+     ],
+     "monocle": "right",
+     "tie": [
+      30,
+      30,
+      40
+     ],
+     "pants": [
+      50,
+      44,
+      60
+     ],
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "point",
+     "tag": "FOOD CRITIC",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "I only dusted it. It had fur.",
+   "voice": "am_eric",
+   "bg": "hall",
+   "props": [],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      170,
+      196
+     ],
+     "apron": true,
+     "glasses": true,
+     "hair": [
+      190,
+      190,
+      200
+     ],
+     "x": 0.58,
+     "scale": 1.9,
+     "emote": "talk",
+     "tag": "CLEANER",
+     "tag_size": 36
+    }
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "Who stole it? Watch the tape again.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "museum",
+   "countdown": 4,
+   "cd_y": 540,
+   "props": [
+    {
+     "t": "tape",
+     "span": [
+      17.6,
+      9.2
+     ],
+     "time": 5.6,
+     "at": 0.1,
+     "visits": [
+      [
+       16.2,
+       "out",
+       {
+        "hat": "long",
+        "hair": [
+         44,
+         34,
+         48
+        ],
+        "color": [
+         150,
+         44,
+         72
+        ],
+        "monocle": "right",
+        "tie": [
+         30,
+         30,
+         40
+        ],
+        "pants": [
+         50,
+         44,
+         60
+        ],
+        "tag": "CRITIC",
+        "tag_size": 34
+       }
+      ],
+      [
+       13.35,
+       "none",
+       {
+        "hat": "beanie",
+        "color": [
+         92,
+         170,
+         196
+        ],
+        "apron": true,
+        "glasses": true,
+        "hair": [
+         190,
+         190,
+         200
+        ],
+        "tag": "CLEANER",
+        "tag_size": 32
+       }
+      ],
+      [
+       10.5,
+       "in",
+       {
+        "hat": "straw",
+        "color": [
+         92,
+         140,
+         96
+        ],
+        "mustache": true,
+        "hair": [
+         120,
+         80,
+         50
+        ],
+        "pants": [
+         96,
+         76,
+         60
+        ],
+        "tag": "HEIR",
+        "tag_size": 34
+       }
+      ]
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.1,
+   "speed": 1.2
+  },
+  {
+   "text": "The tape runs backwards. Look at the clock.",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "tape",
+     "span": [
+      17.4,
+      14.9
+     ],
+     "time": 2.6,
+     "at": 0,
+     "visits": [
+      [
+       16.2,
+       "out",
+       {
+        "hat": "long",
+        "hair": [
+         44,
+         34,
+         48
+        ],
+        "color": [
+         150,
+         44,
+         72
+        ],
+        "monocle": "right",
+        "tie": [
+         30,
+         30,
+         40
+        ],
+        "pants": [
+         50,
+         44,
+         60
+        ],
+        "tag": "CRITIC",
+        "tag_size": 34
+       }
+      ],
+      [
+       13.35,
+       "none",
+       {
+        "hat": "beanie",
+        "color": [
+         92,
+         170,
+         196
+        ],
+        "apron": true,
+        "glasses": true,
+        "hair": [
+         190,
+         190,
+         200
+        ],
+        "tag": "CLEANER",
+        "tag_size": 32
+       }
+      ],
+      [
+       10.5,
+       "in",
+       {
+        "hat": "straw",
+        "color": [
+         92,
+         140,
+         96
+        ],
+        "mustache": true,
+        "hair": [
+         120,
+         80,
+         50
+        ],
+        "pants": [
+         96,
+         76,
+         60
+        ],
+        "tag": "HEIR",
+        "tag_size": 34
+       }
+      ]
+     ]
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.2,
+    "y": 420,
+    "z": 1.7,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.136,
+    "y": 392,
+    "r": 116,
+    "at": 0.4
+   },
+   "hold": 0.35,
+   "speed": 1.2
+  },
+  {
+   "text": "Deputy Goat had pressed rewind. She carried it out.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "museum",
+   "props": [
+    {
+     "t": "tape",
+     "span": [
+      15.1,
+      17.4
+     ],
+     "time": 2.5,
+     "at": 0.2,
+     "visits": [
+      [
+       16.2,
+       "out",
+       {
+        "hat": "long",
+        "hair": [
+         44,
+         34,
+         48
+        ],
+        "color": [
+         150,
+         44,
+         72
+        ],
+        "monocle": "right",
+        "tie": [
+         30,
+         30,
+         40
+        ],
+        "pants": [
+         50,
+         44,
+         60
+        ],
+        "tag": "CRITIC",
+        "tag_size": 34
+       }
+      ],
+      [
+       13.35,
+       "none",
+       {
+        "hat": "beanie",
+        "color": [
+         92,
+         170,
+         196
+        ],
+        "apron": true,
+        "glasses": true,
+        "hair": [
+         190,
+         190,
+         200
+        ],
+        "tag": "CLEANER",
+        "tag_size": 32
+       }
+      ],
+      [
+       10.5,
+       "in",
+       {
+        "hat": "straw",
+        "color": [
+         92,
+         140,
+         96
+        ],
+        "mustache": true,
+        "hair": [
+         120,
+         80,
+         50
+        ],
+        "pants": [
+         96,
+         76,
+         60
+        ],
+        "tag": "HEIR",
+        "tag_size": 34
+       }
+      ]
+     ]
+    }
+   ],
+   "chars": [],
+   "hold": 0.35,
+   "speed": 1.2
+  },
+  {
+   "text": "Two hundred years old. It needed mustard.",
+   "voice": "bf_alice",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "hat": "long",
+     "hair": [
+      44,
+      34,
+      48
+     ],
+     "color": [
+      150,
+      44,
+      72
+     ],
+     "monocle": "right",
+     "tie": [
+      30,
+      30,
+      40
+     ],
+     "pants": [
+      50,
+      44,
+      60
+     ],
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest",
+     "tag": "FOOD CRITIC",
+     "tag_size": 32
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 440,
+   "stamp_at": 1.5,
+   "stamp_size": 130,
+   "hold": 0.35,
+   "speed": 1.2
+  },
+  {
+   "text": "A red telephone is on the tape too. Where?",
+   "bg": "museum",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "exhibit",
+     "x": 0.36,
+     "y": 1290,
+     "w": 400,
+     "h": 330,
+     "text": "CRUMBS\n2026"
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.36,
+     "y": 866,
+     "px": 22
+    },
+    {
+     "t": "deputy",
+     "x": 0.76,
+     "chew": true
+    }
+   ],
+   "chars": [],
+   "hold": 0.6,
+   "speed": 1.2
+  }
+ ]
+}

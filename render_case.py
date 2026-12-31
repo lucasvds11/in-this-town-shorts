@@ -2174,6 +2174,104 @@ def shuffle(d, p, t, local):
         hat(d, "bowler", x, ht - h, 92 * s, u)
 
 
+def sandwich(d, x, y, s, dash=False):
+    """very old club sandwich, y = bottom, 340 x 190 at s = 1"""
+    def r(a, b, c, e, col):
+        d.rectangle([x + a * s, y + b * s, x + c * s, y + e * s], fill=col)
+    if dash:
+        dashed(d, [(x + a * s, y + b * s) for a, b in ((-170, 0), (-170, -128), (-138, -176), (138, -176), (170, -128), (170, 0))], width=8, dash=20)
+        return
+    r(-176, -146, 176, 6, INK)
+    r(-146, -186, 146, -140, INK)
+    r(-168, -44, 168, -2, (206, 150, 92))
+    r(-168, -44, 168, -34, (238, 200, 142))
+    r(-174, -64, 174, -44, (126, 160, 84))
+    for i in range(7):
+        r(-168 + i * 50, -48, -142 + i * 50, -36, (126, 160, 84))
+    r(-160, -82, 160, -64, (196, 86, 78))
+    r(-172, -98, 172, -82, (240, 196, 70))
+    r(60, -84, 104, -62, (240, 196, 70))
+    r(-168, -138, 168, -98, (206, 150, 92))
+    r(-138, -178, 138, -138, (206, 150, 92))
+    r(-124, -178, 124, -168, (232, 184, 124))
+    for a, b, w in ((-104, -150, 44), (-30, -128, 30), (62, -156, 52), (112, -120, 34), (-140, -28, 40)):  # mould
+        r(a, b, a + w, b + 18, (120, 176, 150))
+        r(a + 8, b - 8, a + w - 10, b + 26, (120, 176, 150))
+    r(-4, -236, 4, -178, (240, 224, 190))
+    r(-15, -252, 15, -224, (110, 150, 70))
+
+
+def exhibit(d, x, y, w, h, text=None):
+    """stone block for an exhibit, y = ground"""
+    d.rectangle([x - w / 2 - 18, y - h, x + w / 2 + 18, y - h + 34], fill=(236, 238, 246), outline=INK, width=5)
+    d.rectangle([x - w / 2, y - h + 34, x + w / 2, y], fill=(206, 210, 226), outline=INK, width=5)
+    if text:
+        f = font(int(w * .15))
+        for i, l in enumerate(text.split("\n")):
+            d.text((x, y - h * .56 + i * w * .17), l, font=f, fill=INK, anchor="mm")
+
+
+def tape(d, p, t, local):
+    """security tape of a whole day in the museum, see CASES.md. span = [from, to] in hours, at, time, visits = [[hour, "in", "out" or "none", char], ...]"""
+    a, b = p["span"]
+    now = a + (b - a) * min(1, max(0, (local - p.get("at", 0)) / p.get("time", 5)))
+    px, g, half = .47 * W, 1275, p.get("half", 1.2)  # half = hours a visitor needs for one way
+    ds = 1.15
+    exhibit(d, px, g, 250, 230, "SANDWICH\n1826")
+    # plant that is eaten during the day, from the top to the bottom
+    f = min(1, max(0, (now - 9) / 9))
+    q = .925 * W
+    d.rectangle([q - 44, g - 78, q + 44, g], fill=(150, 90, 70), outline=INK, width=5)
+    top = g - 78 - 330 * (1 - .8 * f)
+    d.rectangle([q - 6, top, q + 6, g - 78], fill=(90, 130, 80))
+    for i in range(6):
+        yy = g - 110 - i * 48
+        if yy - 10 > top:
+            sx = 1 if i % 2 else -1
+            d.rectangle([min(q, q + sx * 56), yy - 14, max(q, q + sx * 56), yy + 14], fill=(120, 190, 110), outline=INK, width=4)
+    deputy_goat(d, .715 * W, t, chew=True)
+    where = [px, g - 230, 1.0]
+    come = min(v[0] for v in p["visits"] if v[1] == "in")
+    gone = min(v[0] for v in p["visits"] if v[1] == "out")
+    show = come <= now <= gone
+    for h, what, c in p["visits"]:
+        k = (now - h) / half
+        if abs(k) >= 1:
+            continue
+        near = min(1, (1 - abs(k)) / .72)  # stands still in the middle of the visit
+        cx = -260 + (.17 * W + 260) * near
+        c = dict(c, x=cx / W, y=g + 12 - abs(math.sin(near * 14)) * 12, scale=ds, still=True, emote="idle")
+        character(d, c, t)
+        carry = (what == "in" and k < 0) or (what == "out" and k > 0)
+        if carry:
+            s = min(1, max(0, (.28 - abs(k)) / .2)) if abs(k) < .28 else 0
+            where = [cx + (px - cx) * s, g - 100 * ds + 44 + (100 * ds - 274) * s - 130 * math.sin(math.pi * s), .86 + .14 * s]
+            show = True
+        if what == "none":  # feather duster
+            zz = math.sin(t * 16) * 14 if near >= 1 else 0
+            hx, hy = cx + 82 * ds, g - 100 * ds
+            d.line([hx, hy, hx + 70, hy - 90 + zz], fill=(130, 86, 50), width=12)
+            d.ellipse([hx + 34, hy - 180 + zz, hx + 128, hy - 78 + zz], fill=(240, 200, 220), outline=INK, width=5)
+    if show:
+        sandwich(d, where[0], where[1], where[2] * .78)
+    d.rectangle([0, 742, 178, 762], fill=(120, 84, 60), outline=INK, width=4)
+    sprite(d, 92, 700, "telephone", 7)
+    # grey picture of an old camera with lines, date and time are not touched
+    img = d._image
+    v = np.asarray(img.convert("L")).astype(np.float32)
+    v[::6] *= .86
+    v[1::6] *= .86
+    band = int((t * 260) % (H + 300)) - 150
+    v[max(0, band):max(0, band + 90)] *= 1.12
+    v = np.clip(v * 1.25 + 8, 0, 255)
+    img.paste(Image.fromarray(np.stack([v * .84, v * .98, v * .90], -1).astype(np.uint8)))
+    m = int(round(now * 60))
+    for a0, b0, sx, sy in ((40, 336, 1, 1), (W - 40, 336, -1, 1)):
+        d.line([a0, b0 + 70 * sy, a0, b0, a0 + 70 * sx, b0], fill=(240, 250, 244), width=9)
+    d.text((66, 392), f"{m // 60:02d}:{m % 60:02d}", font=font(66), fill=(250, 255, 252), anchor="lm", stroke_width=6, stroke_fill=(20, 26, 24))
+    d.text((W - 66, 392), "CAM 1", font=font(50), fill=(250, 255, 252), anchor="rm", stroke_width=6, stroke_fill=(20, 26, 24))
+
+
 def shaking(p, local):
     """offset -1 to 1 while something is shaken, 0 in between. p["at"] = start times in the scene, p["len"] = seconds of one shake"""
     for a in p.get("at", []):
@@ -3655,6 +3753,12 @@ def prop(d, p, t, local, dur):
         hat(d, "bowler", x, y, 92 * p.get("s", 1.5), p.get("s", 1.5) / 1.5)
     elif k == "shuffle":  # identical people with bowler hats who swap places, char, slots, y = foot, scale, sun = person with the sunrise under the hat, lift, swaps, at, step
         shuffle(d, p, t, local)
+    elif k == "sandwich":  # very old sandwich, y = bottom, s, dash = only the outline
+        sandwich(d, x, y, p.get("s", 1), p.get("dash", False))
+    elif k == "exhibit":  # stone block for an exhibit, y = ground, w, h, text
+        exhibit(d, x, y, p.get("w", 420), p.get("h", 330), p.get("text"))
+    elif k == "tape":  # security tape of a whole day, fills the picture
+        tape(d, p, t, local)
     elif k == "dizzy":  # stars that circle around a head, y = centre, r
         r = p.get("r", 90)
         for i in range(5):
