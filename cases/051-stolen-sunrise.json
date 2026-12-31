@@ -1,0 +1,574 @@
+{
+ "case": 51,
+ "slug": "stolen-sunrise",
+ "title": "Do not blink: one of these three brothers is hiding the sunrise",
+ "description": "Left, middle or right? Did you keep your eyes on him the whole time? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The sunrise is hidden under the hat of one of three identical brothers. In scene seven the hat of the brother in the middle goes up and the glowing sun is visible, then the hat closes and the brothers swap places seven times in full view: middle and right, left and middle, left and right, right and middle, middle and left, left and right, left and middle. The brother with the sun goes to the right, stays there, goes to the left, stays there, goes to the middle, stays there and ends on the left. Nobody leaves the picture, nobody is ever hidden, the one who walks in front is drawn bigger. The brothers look exactly the same, so only following helps, and the other two were never seen with the sun. Red telephone: on the fence at the far right in the rooster scene (scene two), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the sunrise.",
+   "bg": "harbor_night",
+   "shake": true,
+   "props": [
+    {
+     "t": "half_sun",
+     "x": 0.5,
+     "y": 820,
+     "s": 250,
+     "dash": true
+    },
+    {
+     "t": "sailboat",
+     "x": 0.76,
+     "y": 1230,
+     "s": 0.9
+    }
+   ],
+   "chars": [],
+   "hold": 0.35,
+   "speed": 1.2
+  },
+  {
+   "text": "I have been screaming since Tuesday.",
+   "voice": "am_puck",
+   "speaker": "ROOSTER",
+   "bg": "night",
+   "props": [
+    {
+     "t": "field_fence",
+     "y": 1290,
+     "s": 1.3
+    },
+    {
+     "t": "rooster",
+     "x": 0.44,
+     "y": 860,
+     "px": 34,
+     "talk": true
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.9,
+     "y": 1000,
+     "px": 7
+    }
+   ],
+   "chars": [],
+   "speed": 1.2
+  },
+  {
+   "text": "A morning sun is still small. It fits under a hat.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "table",
+     "x": 0.68,
+     "w": 480
+    },
+    {
+     "t": "half_sun",
+     "x": 0.68,
+     "y": 1134,
+     "s": 78,
+     "dash": true
+    },
+    {
+     "t": "bowler",
+     "x": 0.68,
+     "y": 860,
+     "s": 2.7
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.24,
+     "scale": 1.6,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.2
+  },
+  {
+   "text": "Three brothers guard the night. All three wear hats.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "shuffle",
+     "char": {
+      "color": [
+       188,
+       84,
+       96
+      ],
+      "pants": [
+       66,
+       50,
+       74
+      ],
+      "mustache": true,
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "tie": [
+       60,
+       150,
+       160
+      ]
+     },
+     "y": 1290,
+     "scale": 1.15
+    }
+   ],
+   "chars": [],
+   "speed": 1.2
+  },
+  {
+   "text": "It was my brother.",
+   "voice": "bm_lewis",
+   "bg": "brick",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      188,
+      84,
+      96
+     ],
+     "pants": [
+      66,
+      50,
+      74
+     ],
+     "mustache": true,
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "tie": [
+      60,
+      150,
+      160
+     ],
+     "hat": "bowler",
+     "x": 0.42,
+     "scale": 1.9,
+     "emote": "point",
+     "tag": "NIGHT WATCHMAN",
+     "tag_size": 28
+    }
+   ],
+   "hold": 0.12,
+   "speed": 1.2
+  },
+  {
+   "text": "I have brothers?",
+   "voice": "bm_daniel",
+   "bg": "park",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      188,
+      84,
+      96
+     ],
+     "pants": [
+      66,
+      50,
+      74
+     ],
+     "mustache": true,
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "tie": [
+      60,
+      150,
+      160
+     ],
+     "hat": "bowler",
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk",
+     "tag": "NIGHT WATCHMAN",
+     "tag_size": 28
+    }
+   ],
+   "hold": 0.2,
+   "speed": 1.2
+  },
+  {
+   "text": "There! Under his hat. Now do not lose him.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "night",
+   "props": [
+    {
+     "t": "shuffle",
+     "char": {
+      "color": [
+       188,
+       84,
+       96
+      ],
+      "pants": [
+       66,
+       50,
+       74
+      ],
+      "mustache": true,
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "tie": [
+       60,
+       150,
+       160
+      ]
+     },
+     "y": 1290,
+     "scale": 1.15,
+     "sun": 1,
+     "lift": [
+      0.1,
+      1.4
+     ],
+     "swaps": [
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "at": 1.75,
+     "step": 0.5
+    }
+   ],
+   "chars": [],
+   "whoosh": [
+    1.83,
+    2.33,
+    2.83,
+    3.33,
+    3.83,
+    4.33,
+    4.83
+   ],
+   "hold": 3.65,
+   "speed": 1.2
+  },
+  {
+   "text": "Which brother has the sunrise?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "night",
+   "countdown": 3,
+   "cd_y": 520,
+   "props": [
+    {
+     "t": "shuffle",
+     "char": {
+      "color": [
+       188,
+       84,
+       96
+      ],
+      "pants": [
+       66,
+       50,
+       74
+      ],
+      "mustache": true,
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "tie": [
+       60,
+       150,
+       160
+      ]
+     },
+     "y": 1290,
+     "scale": 1.15
+    },
+    {
+     "t": "board",
+     "x": 0.2,
+     "y": 690,
+     "text": "LEFT",
+     "size": 46
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 690,
+     "text": "MIDDLE",
+     "size": 46
+    },
+    {
+     "t": "board",
+     "x": 0.8,
+     "y": 690,
+     "text": "RIGHT",
+     "size": 46
+    }
+   ],
+   "chars": [],
+   "hold": 0.1,
+   "speed": 1.2
+  },
+  {
+   "text": "The left one. Good morning, everybody.",
+   "bg": "night",
+   "props": [
+    {
+     "t": "shuffle",
+     "char": {
+      "color": [
+       188,
+       84,
+       96
+      ],
+      "pants": [
+       66,
+       50,
+       74
+      ],
+      "mustache": true,
+      "hair": [
+       70,
+       50,
+       40
+      ],
+      "tie": [
+       60,
+       150,
+       160
+      ]
+     },
+     "y": 1290,
+     "scale": 1.15,
+     "sun": 0,
+     "lift": [
+      0.15,
+      99
+     ],
+     "light": 900
+    }
+   ],
+   "chars": [],
+   "circle": {
+    "x": 0.2,
+    "y": 905,
+    "r": 112,
+    "at": 0.5
+   },
+   "zoom": {
+    "x": 0.3,
+    "y": 930,
+    "z": 1.35,
+    "at": 0.1
+   },
+   "hold": 0.45,
+   "speed": 1.2
+  },
+  {
+   "text": "I am not a morning person.",
+   "voice": "bm_lewis",
+   "bg": "lineup",
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      188,
+      84,
+      96
+     ],
+     "pants": [
+      66,
+      50,
+      74
+     ],
+     "mustache": true,
+     "hair": [
+      70,
+      50,
+      40
+     ],
+     "tie": [
+      60,
+      150,
+      160
+     ],
+     "hat": "bowler",
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "arrest",
+     "tag": "NIGHT WATCHMAN",
+     "tag_size": 28
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 440,
+   "stamp_at": 1.3,
+   "stamp_size": 130,
+   "hold": 0.4,
+   "speed": 1.2
+  },
+  {
+   "text": "The sun is back. Deputy Goat slept through it.",
+   "bg": "meadow",
+   "props": [
+    {
+     "t": "half_sun",
+     "x": 0.36,
+     "y": 1000,
+     "s": 210,
+     "light": 800
+    },
+    {
+     "t": "rooster",
+     "x": 0.2,
+     "y": 1165,
+     "px": 13
+    },
+    {
+     "t": "deputy",
+     "x": 0.7,
+     "still": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.8,
+     "y": 985,
+     "px": 9,
+     "grid": [
+      "WWWWW",
+      "...W.",
+      "..W..",
+      ".W...",
+      "WWWWW"
+     ],
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.8500000000000001,
+     "y": 900,
+     "px": 12,
+     "grid": [
+      "WWWWW",
+      "...W.",
+      "..W..",
+      ".W...",
+      "WWWWW"
+     ],
+     "float": true
+    },
+    {
+     "t": "sprite",
+     "x": 0.9,
+     "y": 815,
+     "px": 15,
+     "grid": [
+      "WWWWW",
+      "...W.",
+      "..W..",
+      ".W...",
+      "WWWWW"
+     ],
+     "float": true
+    }
+   ],
+   "chars": [],
+   "speed": 1.2
+  },
+  {
+   "text": "A red telephone was up all night too. Where?",
+   "bg": "terrace",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "table",
+     "x": 0.32,
+     "w": 440
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1000,
+     "px": 22
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6,
+   "speed": 1.2
+  }
+ ]
+}

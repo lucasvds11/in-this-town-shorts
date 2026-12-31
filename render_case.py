@@ -646,6 +646,13 @@ def background(bg, seed=3):
 # ---------------------------------------------------------------- characters
 def hat(d, kind, x, ht, hw, u):
     top = ht
+    if kind == "bowler":  # high round hat with a yellow band
+        for a, b, c in ((.34, 92, 78), (.46, 80, 60), (.52, 62, -4)):
+            d.rectangle([x - hw * a, top - b * u, x + hw * a, top - c * u], fill=(44, 46, 74))
+        d.rectangle([x - hw * .52, top - 18 * u, x + hw * .52, top - 2 * u], fill=(236, 180, 60))
+        d.rectangle([x - hw * .74, top - 2 * u, x + hw * .74, top + 14 * u], fill=(44, 46, 74))
+        d.rectangle([x - hw * .36, top - 66 * u, x - hw * .24, top - 34 * u], fill=(82, 86, 124))
+        return
     if kind == "chef":
         d.rectangle([x - hw * .5, top - 30 * u, x + hw * .5, top + 14 * u], fill=(250, 250, 250))
         d.rectangle([x - hw * .62, top - 78 * u, x + hw * .62, top - 28 * u], fill=(250, 250, 250))
@@ -2083,6 +2090,88 @@ def from_above(d, x, y, s, who):
 
 
 _stone = {}
+
+
+ROOSTER = ["...RR.RR....", "...RRRRRR...", "....WWWWW...", "....WWWKWW..", "....WWWWWOOO", "....WWWWWRR.", "D...WWWWWRR.", "DD..WWWWWW..", "GDD.WWWWWWW.", "GGDWWWWWWWW.",
+           "GGWWLLLWWWW.", ".GWWWLLLWWW.", "..WWWWWWWW..", "...WWWWWW...", "....O..O....", "....O..O....", "....OO.OO..."]
+
+
+def rooster(d, x, y, px, t, talk=False, flip=False):
+    """white rooster, looks right"""
+    g = [r[::-1] for r in ROOSTER] if flip else list(ROOSTER)
+    y += abs(math.sin(t * 9)) * -10 if talk else 0
+    sprite(d, x, y, g, px)
+    if talk and t * 5 % 1 < .55:  # open beak
+        a = x + (-1 if flip else 1) * 4.5 * px
+        d.rectangle([a - 1.5 * px, y - 3.5 * px, a + 1.5 * px, y - 2.5 * px], fill=(120, 30, 40))
+
+
+def half_sun(d, x, y, s, t, dash=False):
+    """rising sun behind the horizon y, only the upper half, s = radius"""
+    if dash:
+        n = 20
+        dashed(d, [(x + s * math.cos(math.pi * i / n), y - s * math.sin(math.pi * i / n)) for i in range(n + 1)], width=max(4, int(s * .06)), dash=s * .1)
+        for i in range(1, 8):
+            a = math.pi * i / 8
+            d.line([x + s * 1.18 * math.cos(a), y - s * 1.18 * math.sin(a), x + s * 1.42 * math.cos(a), y - s * 1.42 * math.sin(a)], fill=(255, 255, 255), width=max(4, int(s * .06)))
+        return
+    for i in range(9):
+        a = math.pi * i / 8
+        r = s * (1.4 + .06 * math.sin(t * 5 + i))
+        d.line([x + s * 1.14 * math.cos(a), y - s * 1.14 * math.sin(a), x + r * math.cos(a), y - r * math.sin(a)], fill=(255, 190, 50), width=max(3, int(s * .1)))
+    d.pieslice([x - s, y - s, x + s, y + s], 180, 360, fill=(255, 206, 50))
+    for sx in (-1, 1):
+        d.rectangle([x + sx * s * .3 - s * .07, y - s * .5, x + sx * s * .3 + s * .07, y - s * .3], fill=INK)
+    d.rectangle([x - s * .18, y - s * .2, x + s * .18, y - s * .11], fill=(170, 80, 20))
+
+
+def light(d, x, y, r, col=(255, 200, 90), k=.75):
+    """soft round light on everything drawn so far"""
+    b = [int(max(0, x - r)), int(max(0, y - r)), int(min(W, x + r)), int(min(H, y + r))]
+    yy, xx = np.mgrid[b[1]:b[3], b[0]:b[2]]
+    a = np.clip(1 - np.hypot(xx - x, yy - y) / r, 0, 1)[:, :, None] ** 1.5 * k
+    pic = np.asarray(d._image.crop(b)).astype(float)
+    d._image.paste(Image.fromarray((pic * (1 - a) + np.array(col) * a).astype(np.uint8)), b[:2])
+
+
+def shuffle(d, p, t, local):
+    """identical people in a row who swap places, see the prop shuffle"""
+    slots, foot, sc = p.get("slots", [.2, .5, .8]), p.get("y", FOOT), p.get("scale", 1.05)
+    order, at, step = list(range(len(slots))), p.get("at", 0), p.get("step", .5)  # order[slot] = person
+    pos = {who: (slots[i] * W, 0.0) for i, who in enumerate(order)}
+    for a, b in p.get("swaps", []):
+        q = (local - at) / step
+        if q <= 0:
+            break
+        if q < 1:  # a walks in front (bigger, lower), b behind
+            e = .5 - .5 * math.cos(math.pi * q)
+            for i, j, way in ((a, b, 1), (b, a, -1)):
+                pos[order[i]] = ((slots[i] + (slots[j] - slots[i]) * e) * W, way * math.sin(math.pi * q))
+            break
+        order[a], order[b] = order[b], order[a]
+        at += step
+        pos = {who: (slots[i] * W, 0.0) for i, who in enumerate(order)}
+    sun_at = p.get("sun")
+    l = p.get("lift")  # [from, to] in seconds: the hat of the person with the sun is up
+    up = 0
+    if l and sun_at is not None:
+        up = ease((local - l[0]) / .22) * (1 - ease((local - l[1]) / .16))
+    for who, (x, z) in sorted(pos.items(), key=lambda q: q[1][1]):
+        s = sc * (1 + .13 * z)
+        f, u = foot + 58 * z * sc, s / 1.5
+        c = dict(p["char"], x=x / W, y=f, scale=s, still=True)
+        c.pop("hat", None)
+        if who == sun_at and up > 0:
+            c["emote"] = p.get("caught", "shock")
+        ht = f - 302 * s
+        if who == sun_at and up > .05:
+            light(d, x, ht - 40 * u, p.get("light", 420) * up)
+        character(d, c, t)
+        h = 0
+        if who == sun_at and up > .05:
+            h = 150 * u * up
+            half_sun(d, x, ht + 2 * u, 46 * u, t)
+        hat(d, "bowler", x, ht - h, 92 * s, u)
 
 
 def shaking(p, local):
@@ -3556,6 +3645,16 @@ def prop(d, p, t, local, dur):
             dashed(d, [(cx - 26, y), (cx - 26, y - 92), (cx + 26, y - 92), (cx + 26, y)], width=6, dash=16)
             if roof == 2:
                 dashed(d, [(cx + 50 * math.cos(a * math.pi / 8), y - h + 70 + 50 * math.sin(a * math.pi / 8)) for a in range(17)], width=6, dash=14)
+    elif k == "rooster":  # y = centre, px, talk, flip = looks left
+        rooster(d, x, y, p.get("px", 16), t, p.get("talk", False), p.get("flip", False))
+    elif k == "half_sun":  # rising sun, y = horizon, s = radius, dash = only the outline, light = radius of its light
+        if p.get("light"):
+            light(d, x, y, p["light"], k=.6)
+        half_sun(d, x, y, p.get("s", 200), t, p.get("dash", False))
+    elif k == "bowler":  # hat, y = brim, s
+        hat(d, "bowler", x, y, 92 * p.get("s", 1.5), p.get("s", 1.5) / 1.5)
+    elif k == "shuffle":  # identical people with bowler hats who swap places, char, slots, y = foot, scale, sun = person with the sunrise under the hat, lift, swaps, at, step
+        shuffle(d, p, t, local)
     elif k == "dizzy":  # stars that circle around a head, y = centre, r
         r = p.get("r", 90)
         for i in range(5):
@@ -3922,6 +4021,11 @@ def build_audio(case, voices, sr, starts, vdurs, total):
             tt = np.arange(m) / sr
             noise = np.diff(np.random.RandomState(j).randn(m + 1)) * np.exp(-((tt * 12) % 1) * 5) * np.minimum(1, (m - np.arange(m)) / (.05 * sr))
             add((noise * .06).astype(np.float32), st + at)
+        for j, at in enumerate(s.get("whoosh", [])):  # somebody rushes past
+            m = int(.3 * sr)
+            tt = np.arange(m) / sr
+            noise = np.convolve(np.random.RandomState(j).randn(m), np.ones(9) / 9, "same") * np.sin(np.pi * tt / .3) ** 2
+            add((noise * .2).astype(np.float32), st + at)
         if s.get("ring") is not None:  # old telephone, rings twice from this second on
             m = int(.42 * sr)
             tt = np.arange(m) / sr
