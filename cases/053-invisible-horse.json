@@ -1,0 +1,696 @@
+{
+ "case": 53,
+ "slug": "invisible-horse",
+ "title": "This horse is invisible. Now it is also stolen",
+ "description": "When did you see it? Or not see it? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The horse is invisible, but Dot says that invisible things still get wet, so the rain cannot fall through it. Whoever has the horse has a place where the drops burst in mid-air and the ground below stays dry. That place is right of the optician, in his own scene and again in the countdown, where he stands at the edge and nobody else is next to that place, in the exact shape of the horse from scene one (back low, head high at the right). He claims that nothing is there, which is a lie. The mime holds a pretend rope and is the obvious trap, but the rain falls right through the place at the end of it, down to the grass. The carrot fan has the obvious motive (forty carrots), but around her the rain only stops on her and on the visible pile of carrots, and the pile is flat on the ground and not in the countdown. Everybody stops the rain with the own head, so splashes on people prove nothing. The owner keeps his other horses at home and is no suspect. Red telephone: half behind the tree trunk at the far right in the mime scene (scene four), ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the invisible horse.",
+   "bg": "meadow_close",
+   "shake": true,
+   "props": [
+    {
+     "t": "field_fence",
+     "y": 930,
+     "s": 1
+    },
+    {
+     "t": "horse_outline",
+     "x": 0.45,
+     "y": 1270,
+     "s": 1.55
+    },
+    {
+     "t": "board",
+     "x": 0.5,
+     "y": 440,
+     "text": "INVISIBLE HORSE",
+     "size": 76
+    }
+   ],
+   "chars": [],
+   "hold": 0.35,
+   "speed": 1.18
+  },
+  {
+   "text": "I still have two more. I think.",
+   "voice": "am_onyx",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "field_fence",
+     "y": 1010,
+     "s": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      140,
+      70
+     ],
+     "pants": [
+      80,
+      70,
+      60
+     ],
+     "hat": "cowboy",
+     "beard": [
+      200,
+      200,
+      206
+     ],
+     "hair": [
+      200,
+      200,
+      206
+     ],
+     "x": 0.4,
+     "scale": 1.85,
+     "emote": "point",
+     "tag": "HORSE OWNER",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "Rain. Good. Invisible things still get wet.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "rainy",
+   "rain": true,
+   "props": [],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.5,
+     "scale": 1.9,
+     "emote": "talk"
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "My rope is pretend. So is my horse.",
+   "voice": "am_liam",
+   "bg": "rainy",
+   "rain": true,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.888,
+     "y": 1122,
+     "px": 5
+    },
+    {
+     "t": "tree",
+     "x": 0.93,
+     "y": 1150,
+     "s": 0.8
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      250,
+      250
+     ],
+     "stripes": [
+      40,
+      40,
+      60
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "beret",
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "skin": [
+      250,
+      246,
+      240
+     ],
+     "scarf": [
+      214,
+      54,
+      54
+     ],
+     "tag": "MIME",
+     "x": 0.3,
+     "scale": 1.75,
+     "emote": "hold",
+     "speak": true,
+     "tag_size": 40
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "I am an optician. Trust me, nothing is here.",
+   "voice": "bm_daniel",
+   "bg": "rainy",
+   "rain": {
+    "horses": [
+     {
+      "x": 0.72,
+      "y": 1270,
+      "s": 1.12
+     }
+    ]
+   },
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "glasses": true,
+     "mustache": true,
+     "hair": [
+      150,
+      96,
+      60
+     ],
+     "tie": [
+      190,
+      60,
+      70
+     ],
+     "tag": "OPTICIAN",
+     "x": 0.24,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 38
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "Forty carrots a week. For my eyes.",
+   "voice": "af_aoede",
+   "bg": "rainy",
+   "rain": {
+    "boxes": [
+     [
+      0.5499999999999999,
+      0.89,
+      1160
+     ],
+     [
+      0.6499999999999999,
+      0.79,
+      1060
+     ]
+    ]
+   },
+   "props": [
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.58,
+     "y": 1240.0,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.6733333333333333,
+     "y": 1240.0,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.7666666666666666,
+     "y": 1240.0,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.86,
+     "y": 1240.0,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.6266666666666666,
+     "y": 1187.2,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.72,
+     "y": 1187.2,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.8133333333333334,
+     "y": 1187.2,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.6733333333333333,
+     "y": 1134.4,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.7666666666666666,
+     "y": 1134.4,
+     "px": 12
+    },
+    {
+     "t": "sprite",
+     "name": "carrot",
+     "x": 0.72,
+     "y": 1081.6,
+     "px": 12
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      196,
+      110,
+      150
+     ],
+     "pants": [
+      90,
+      60,
+      100
+     ],
+     "hat": "bun",
+     "hair": [
+      214,
+      150,
+      70
+     ],
+     "tag": "CARROT FAN",
+     "x": 0.28,
+     "scale": 1.75,
+     "emote": "talk",
+     "tag_size": 32
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "Where is the horse?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "rainy",
+   "countdown": 4,
+   "cd_y": 490,
+   "rain": {
+    "horses": [
+     {
+      "x": 0.805,
+      "y": 1270,
+      "s": 0.62
+     }
+    ]
+   },
+   "props": [],
+   "chars": [
+    {
+     "color": [
+      250,
+      250,
+      250
+     ],
+     "stripes": [
+      40,
+      40,
+      60
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "beret",
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "skin": [
+      250,
+      246,
+      240
+     ],
+     "scarf": [
+      214,
+      54,
+      54
+     ],
+     "tag": "MIME",
+     "x": 0.12,
+     "scale": 0.88,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "glasses": true,
+     "mustache": true,
+     "hair": [
+      150,
+      96,
+      60
+     ],
+     "tie": [
+      190,
+      60,
+      70
+     ],
+     "tag": "OPTICIAN",
+     "x": 0.635,
+     "scale": 0.88,
+     "tag_size": 40
+    },
+    {
+     "color": [
+      196,
+      110,
+      150
+     ],
+     "pants": [
+      90,
+      60,
+      100
+     ],
+     "hat": "bun",
+     "hair": [
+      214,
+      150,
+      70
+     ],
+     "tag": "CARROT FAN",
+     "x": 0.375,
+     "scale": 0.88,
+     "tag_size": 38
+    }
+   ],
+   "speed": 1.18
+  },
+  {
+   "text": "Next to the optician, the rain stops halfway down.",
+   "bg": "rainy",
+   "rain": {
+    "horses": [
+     {
+      "x": 0.805,
+      "y": 1270,
+      "s": 0.62
+     }
+    ]
+   },
+   "props": [
+    {
+     "t": "horse_outline",
+     "x": 0.805,
+     "y": 1270,
+     "s": 0.62,
+     "at": 0.9
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      250,
+      250,
+      250
+     ],
+     "stripes": [
+      40,
+      40,
+      60
+     ],
+     "pants": [
+      40,
+      40,
+      60
+     ],
+     "hat": "beret",
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "skin": [
+      250,
+      246,
+      240
+     ],
+     "scarf": [
+      214,
+      54,
+      54
+     ],
+     "x": 0.12,
+     "scale": 0.88
+    },
+    {
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "glasses": true,
+     "mustache": true,
+     "hair": [
+      150,
+      96,
+      60
+     ],
+     "tie": [
+      190,
+      60,
+      70
+     ],
+     "x": 0.635,
+     "scale": 0.88,
+     "emote": "shock"
+    },
+    {
+     "color": [
+      196,
+      110,
+      150
+     ],
+     "pants": [
+      90,
+      60,
+      100
+     ],
+     "hat": "bun",
+     "hair": [
+      214,
+      150,
+      70
+     ],
+     "x": 0.375,
+     "scale": 0.88
+    }
+   ],
+   "zoom": {
+    "x": 0.74,
+    "y": 1080,
+    "z": 1.75,
+    "at": 0.1
+   },
+   "circle": {
+    "x": 0.82,
+    "y": 1115,
+    "r": 180,
+    "at": 0.5
+   },
+   "hold": 0.6,
+   "speed": 1.18
+  },
+  {
+   "text": "I saw nothing. So I took it.",
+   "voice": "bm_daniel",
+   "bg": "lineup",
+   "props": [
+    {
+     "t": "eye_chart",
+     "x": 0.8,
+     "y": 1270,
+     "s": 1.1
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      70,
+      130,
+      150
+     ],
+     "pants": [
+      60,
+      60,
+      84
+     ],
+     "glasses": true,
+     "mustache": true,
+     "hair": [
+      150,
+      96,
+      60
+     ],
+     "tie": [
+      190,
+      60,
+      70
+     ],
+     "tag": "OPTICIAN",
+     "x": 0.38,
+     "scale": 1.8,
+     "emote": "arrest",
+     "tag_size": 38
+    }
+   ],
+   "stamp": "GUILTY",
+   "stamp_y": 470,
+   "stamp_at": 1.5,
+   "stamp_size": 130,
+   "hold": 0.45,
+   "speed": 1.18
+  },
+  {
+   "text": "The horse is back. Deputy Goat rides it now.",
+   "bg": "meadow_close",
+   "props": [
+    {
+     "t": "field_fence",
+     "y": 930,
+     "s": 1
+    },
+    {
+     "t": "deputy",
+     "x": 0.6,
+     "lift": 330
+    }
+   ],
+   "chars": [
+    {
+     "color": [
+      120,
+      140,
+      70
+     ],
+     "pants": [
+      80,
+      70,
+      60
+     ],
+     "hat": "cowboy",
+     "beard": [
+      200,
+      200,
+      206
+     ],
+     "hair": [
+      200,
+      200,
+      206
+     ],
+     "x": 0.2,
+     "scale": 1.5,
+     "look": 1,
+     "emote": "smile"
+    }
+   ],
+   "hold": 0.35,
+   "speed": 1.18
+  },
+  {
+   "text": "A red telephone got wet too. Where?",
+   "bg": "rainy",
+   "rain": true,
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.32,
+     "y": 1130,
+     "px": 25
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.7,
+   "speed": 1.18
+  }
+ ]
+}

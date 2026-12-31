@@ -115,7 +115,20 @@ def background(bg, seed=3):
     else:
         img = Image.new("RGB", (W, H), (40, 40, 60))
         d = ImageDraw.Draw(img)
-        if bg in ("meadow", "meadow_close"):  # open field with low hills, close = the same field for people at scale 1.5 instead of 0.95
+        if bg == "rainy":  # wet pasture under low grey clouds, ground from y 1090, use it with rain
+            for i in range(12):
+                d.rectangle([0, 1090 * i // 12, W, 1090], fill=(84 + 5 * i, 100 + 5 * i, 132 + 4 * i))
+            for a, b, e, g, v in ((0, 0, W, 150, 66), (0, 150, 420, 210, 66), (560, 150, W, 236, 66), (90, 210, 330, 250, 74), (650, 236, 960, 276, 74)):
+                d.rectangle([a, b, e, g], fill=(v, v + 12, v + 36))
+            for i, v in enumerate((60, 84, 110, 96, 70, 52, 66, 90, 120, 134, 112, 84, 60, 48, 70, 88)):
+                d.rectangle([i * W / 16, 1090 - v, (i + 1) * W / 16, 1090], fill=(84, 116, 116))
+            d.rectangle([0, 1090, W, H], fill=(74, 124, 84))
+            d.rectangle([0, 1090, W, 1100], fill=(98, 150, 104))
+            rnd = random.Random(12)
+            for _ in range(80):
+                a, b = rnd.randint(0, W), rnd.randint(1110, 1900)
+                d.rectangle([a, b, a + 8, b + 14], fill=rnd.choice(((60, 104, 72), (92, 142, 98))))
+        elif bg in ("meadow", "meadow_close"):  # open field with low hills, close = the same field for people at scale 1.5 instead of 0.95
             h0, k = (1000, 1) if bg == "meadow" else (843, 1.58)
             for i in range(12):
                 d.rectangle([0, h0 * i // 12, W, h0], fill=(126 + 7 * i, 200 + 3 * i, 246))
@@ -921,6 +934,9 @@ def character(d, c, t, wall=False):
         for a, b in ((-.6, .86), (-.15, .68), (.3, .86), (.72, .66)):
             d.rectangle([x + a * lw - 6 * u, foot - lh * b - 6 * u, x + a * lw + 6 * u, foot - lh * b + 6 * u], fill=(226, 60, 70))
     d.rectangle([x - bw / 2, top, x + bw / 2, top + bh], fill=color)
+    if c.get("stripes"):  # striped shirt, colour
+        for i in range(1, 6, 2):
+            d.rectangle([x - bw / 2, top + bh * i / 6, x + bw / 2, top + bh * (i + 1) / 6], fill=tuple(c["stripes"]))
     if c.get("coat"):  # trench coat
         d.rectangle([x - bw / 2, top + bh, x + bw / 2, top + bh + 34 * u], fill=color)
         dk = tuple(max(0, v - 40) for v in color)
@@ -2306,10 +2322,89 @@ def held(d, x, y, s, kind):
         r(4, -146, 34, -120, (250, 214, 90))
 
 
+_skyline = {}
+
+
+def silhouette(paint):
+    """mask of everything that paint(draw) draws"""
+    key_col = (255, 0, 255)
+    lay = Image.new("RGB", (W, H), key_col)
+    paint(ImageDraw.Draw(lay))
+    return np.any(np.array(lay) != key_col, axis=2)
+
+
+def horse_outline(d, x, y, s):
+    """white dashed outline of the invisible horse, x = middle of the body, y = hoofs, looks to the right"""
+    key = ("horse", x, y, s)
+    if key not in _skyline:
+        m = Image.fromarray((silhouette(lambda q: zebra(q, x, y, s, 1, True)) * 255).astype(np.uint8))
+        w = 2 * int(3 + 3 * s) + 1
+        edge = np.array(m.filter(ImageFilter.MaxFilter(w))) > np.array(m.filter(ImageFilter.MinFilter(3)))
+        yy, xx = np.mgrid[0:H, 0:W]
+        _skyline[key] = Image.fromarray((edge & ((xx + yy) % 44 < 28) * True).astype(np.uint8) * 255)
+    d._image.paste((255, 255, 255), (0, 0), _skyline[key])
+
+
+def rain_tops(spec):
+    """for every pixel column: where the rain is stopped by a person, by an invisible horse or by a box, else H"""
+    r = spec["rain"] if isinstance(spec["rain"], dict) else {}
+    key = json.dumps([r, spec.get("chars", [])], sort_keys=True)
+    if key not in _skyline:
+        def paint(q):
+            for c in spec.get("chars", []):
+                character(q, {**{k: v for k, v in c.items() if k not in ("tag", "bubble")}, "still": True}, 1)
+            for h in r.get("horses", []):
+                zebra(q, h["x"] * W, h["y"], h["s"], 1, True)
+            for a, b, c in r.get("boxes", []):
+                q.rectangle([a * W, c, b * W, FOOT], fill=INK)
+        m = silhouette(paint)
+        _skyline[key] = np.where(m.any(axis=0), m.argmax(axis=0), H)
+    return _skyline[key]
+
+
+def wet_ground(d, spec):
+    """the ground is wet and darker, only below people, boxes and invisible horses it stays dry"""
+    r = spec["rain"] if isinstance(spec["rain"], dict) else {}
+    for h in r.get("horses", []):
+        x, y, s = h["x"] * W, h["y"], h["s"]
+        d.rectangle([x - 160 * s, y - 14 * s, x + 190 * s, y + 20 * s], fill=(88, 138, 94))
+        d.rectangle([x - 130 * s, y - 24 * s, x + 160 * s, y + 30 * s], fill=(88, 138, 94))
+
+
+def rain(d, spec, t):
+    """drops fall straight down and burst on whatever they hit first"""
+    r = spec["rain"] if isinstance(spec["rain"], dict) else {}
+    tops, rnd = rain_tops(spec), random.Random(21)
+    n, v, col = r.get("n", 270), 1500, (222, 238, 252)
+    for i in range(n):
+        x = int((i + rnd.random()) * W / n)
+        end = min(tops[x], rnd.randint(r.get("ground", 1130), 1400))
+        cycle = (end + 260) / v
+        q = (t + rnd.random() * 9) % cycle * v
+        if q < end:
+            d.rectangle([x - 2, max(0, q - 54), x + 2, q], fill=col)
+        else:  # splash
+            a = (q - end) / 260
+            w, h = 6 + 20 * a, 22 * math.sin(math.pi * min(1, a * 1.1))
+            for sx in (-1, 1):
+                d.rectangle([x + sx * w - 3, end - h - 6, x + sx * w + 3, end - h], fill=(255, 255, 255))
+
+
 def prop(d, p, t, local, dur):
     k = p["t"]
     x = p.get("x", .5) * W
     y = p.get("y", 1190)
+    if k == "horse_outline":  # the invisible horse as a dashed line, y = hoofs, s, at = second at which it appears
+        if local >= p.get("at", 0):
+            horse_outline(d, x, y, p.get("s", 1))
+        return
+    if k == "eye_chart":  # board of an optician, y = ground, s
+        s = p.get("s", 1)
+        d.rectangle([x - 10 * s, y - 300 * s, x + 10 * s, y], fill=(120, 78, 48))
+        d.rectangle([x - 100 * s, y - 640 * s, x + 100 * s, y - 250 * s], fill=(250, 250, 250), outline=INK, width=max(3, int(6 * s)))
+        for l, a, z in (("E", 565, 120), ("F P", 465, 74), ("T O Z", 392, 50), ("L P E D", 334, 36), ("H O R S E", 288, 26)):
+            d.text((x, y - a * s), l, font=font(int(z * s)), fill=INK, anchor="mm")
+        return
     if k == "sprite":
         by = math.sin(t * 5 + x) * 5 if p.get("float") else 0
         if p.get("swing"):  # hangs on a string from above and moves left and right, swing = fraction of the width
@@ -3946,11 +4041,15 @@ def world(spec, t, local, dur):
     img = background(spec.get("bg", "night"), spec.get("seed", 3)).copy()
     d = ImageDraw.Draw(img)
     d._image = img
+    if spec.get("rain"):
+        wet_ground(d, spec)
     for p in spec.get("props", []):
         if not p.get("front"):
             prop(d, p, t, local, dur)
     for c in spec.get("chars", []):
         character(d, c, t)
+    if spec.get("rain"):
+        rain(d, spec, t)
     for p in spec.get("props", []):
         if p.get("front"):
             prop(d, p, t, local, dur)
