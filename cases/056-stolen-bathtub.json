@@ -1,0 +1,811 @@
+{
+ "case": 56,
+ "slug": "stolen-bathtub",
+ "title": "The mayor was still in the bathtub when somebody stole it",
+ "description": "Which slice of cheese did you try first? And did you read the note before the timer ended? #shorts #riddle #detective #mystery #weirdtown",
+ "solution": "The thief left a note with four rows of four letters: LREK, GAPO, OHUN, SIFD. Dot says it can only be read through the thief's cheese. Every slice has four holes, drawn on the same grid as the letters, so each slice shows exactly four letters, read row by row. The plumber's holes show R, K, U, S, the mouse trainer's holes E, A, O, F, Dot's own lunch K, A, U, S: all nonsense. Only the birdwatcher's holes show R, O, O, F, a real word and the place where the bathtub is. The plumber has the obvious motive (bathtubs) and his first hole is right too, the mouse trainer shares two holes with the birdwatcher, but their other letters make no word. Turning helps nobody: the birdwatcher's pattern looks the same after every quarter turn and still says ROOF, and the other two make no word in any position, turned or flipped. Red telephone: in the foam at the right end of the bathtub in scene two, ringing in the last scene.",
+ "scenes": [
+  {
+   "text": "Someone stole the mayor's bathtub.",
+   "bg": "room",
+   "shake": true,
+   "hold": 0.35,
+   "props": [
+    {
+     "t": "bath",
+     "x": 0.5,
+     "y": 1265,
+     "w": 800,
+     "dash": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "WWWWWW",
+      "BBBBBB",
+      "WWWWWW",
+      "WWWWWW",
+      "WWWWWW",
+      "BBBBBB",
+      "WWWWWW"
+     ],
+     "x": 0.2,
+     "y": 650,
+     "px": 24,
+     "pal": {
+      "B": [
+       232,
+       120,
+       130
+      ]
+     }
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "SSSSSSSSSS"
+     ],
+     "x": 0.2,
+     "y": 560,
+     "px": 22,
+     "pal": {}
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "SSSSSSS",
+      "S......",
+      "S......",
+      "S......",
+      "SS.....",
+      "SSS...."
+     ],
+     "x": 0.76,
+     "y": 560,
+     "px": 34,
+     "pal": {}
+    },
+    {
+     "t": "sprite",
+     "name": "duck",
+     "x": 0.5,
+     "y": 1180,
+     "px": 14
+    }
+   ],
+   "chars": [],
+   "speed": 1.27
+  },
+  {
+   "text": "I was still in it. Shampoo in my eyes.",
+   "voice": "bm_george",
+   "bg": "dusk",
+   "speaker": "MAYOR",
+   "props": [
+    {
+     "t": "bath",
+     "x": 0.5,
+     "y": 1290,
+     "w": 820,
+     "front": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "..WWW..WW..",
+      ".WWWWWWWWW.",
+      "WWWWLWWWWWW",
+      ".WWWWWWLWW.",
+      "..WW..WWW.."
+     ],
+     "x": 0.5,
+     "y": 768,
+     "px": 15,
+     "pal": {},
+     "front": true
+    },
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.875,
+     "y": 975,
+     "px": 8,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "hair": [
+      90,
+      90,
+      100
+     ],
+     "x": 0.5,
+     "y": 1270,
+     "scale": 1.9,
+     "emote": "shock"
+    }
+   ],
+   "speed": 1.27
+  },
+  {
+   "text": "The thief left a note. Pure nonsense.",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "letter_note",
+     "rows": [
+      "LREK",
+      "GAPO",
+      "OHUN",
+      "SIFD"
+     ],
+     "x": 0.5,
+     "y": 790,
+     "u": 190
+    }
+   ],
+   "chars": [],
+   "speed": 1.27
+  },
+  {
+   "text": "Read it through the thief's cheese. Not mine.",
+   "voice": "bf_isabella",
+   "bg": "cork",
+   "props": [
+    {
+     "t": "letter_note",
+     "rows": [
+      "LREK",
+      "GAPO",
+      "OHUN",
+      "SIFD"
+     ],
+     "x": 0.7,
+     "y": 760,
+     "u": 112
+    },
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "x": 1.35,
+     "y": 760,
+     "u": 112,
+     "to": [
+      0.7,
+      760
+     ],
+     "at": 0.5,
+     "time": 0.9
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.24,
+     "scale": 1.6,
+     "emote": "talk",
+     "tag": "DETECTIVE DOT",
+     "tag_size": 26
+    }
+   ],
+   "hold": 0.4,
+   "speed": 1.27
+  },
+  {
+   "text": "My lunch. It leaks.",
+   "voice": "am_michael",
+   "bg": "hotel",
+   "props": [
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "x": 0.71,
+     "y": 850,
+     "u": 108
+    }
+   ],
+   "chars": [
+    {
+     "hat": "beanie",
+     "color": [
+      92,
+      150,
+      214
+     ],
+     "mustache": true,
+     "hair": [
+      90,
+      60,
+      40
+     ],
+     "pants": [
+      60,
+      70,
+      110
+     ],
+     "x": 0.24,
+     "scale": 1.6,
+     "emote": "talk",
+     "tag": "PLUMBER"
+    }
+   ],
+   "speed": 1.27
+  },
+  {
+   "text": "My mouse makes the holes. True artist.",
+   "voice": "bf_lily",
+   "bg": "stage",
+   "props": [
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "x": 0.29,
+     "y": 900,
+     "u": 108
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "PP...PP..",
+      "PSP.PSP..",
+      ".SSSSS...",
+      ".SKSKS...",
+      ".SSPSS..S",
+      ".SSSSSS.S",
+      ".SSSSSSS."
+     ],
+     "x": 0.29,
+     "y": 606,
+     "px": 17,
+     "pal": {}
+    }
+   ],
+   "chars": [
+    {
+     "hat": "bowler",
+     "color": [
+      190,
+      70,
+      120
+     ],
+     "stripes": [
+      250,
+      226,
+      236
+     ],
+     "hair": [
+      150,
+      60,
+      40
+     ],
+     "braids": [
+      150,
+      60,
+      40
+     ],
+     "pants": [
+      60,
+      50,
+      80
+     ],
+     "x": 0.76,
+     "scale": 1.6,
+     "emote": "talk",
+     "tag": "MOUSE TRAINER",
+     "tag_size": 27
+    }
+   ],
+   "speed": 1.27
+  },
+  {
+   "text": "I watch birds. They watch my cheese.",
+   "voice": "bm_fable",
+   "bg": "park",
+   "props": [
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "x": 0.71,
+     "y": 880,
+     "u": 108
+    },
+    {
+     "t": "pigeon",
+     "x": 0.71,
+     "y": 570,
+     "px": 11
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "KK.KK",
+      "KKKKK",
+      "CCKCC",
+      "CCKCC"
+     ],
+     "x": 0.24,
+     "y": 966,
+     "px": 14,
+     "pal": {},
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "straw",
+     "color": [
+      112,
+      130,
+      72
+     ],
+     "hair": [
+      196,
+      190,
+      186
+     ],
+     "beard": [
+      196,
+      190,
+      186
+     ],
+     "pants": [
+      110,
+      92,
+      66
+     ],
+     "x": 0.24,
+     "scale": 1.6,
+     "emote": "talk",
+     "tag": "BIRDWATCHER",
+     "tag_size": 29
+    }
+   ],
+   "speed": 1.27
+  },
+  {
+   "text": "Which cheese reads the note?",
+   "voice": "bf_isabella",
+   "speaker": "DETECTIVE DOT",
+   "bg": "hall",
+   "countdown": 4,
+   "cd_x": 0.76,
+   "cd_y": 560,
+   "props": [
+    {
+     "t": "letter_note",
+     "rows": [
+      "LREK",
+      "GAPO",
+      "OHUN",
+      "SIFD"
+     ],
+     "x": 0.36,
+     "y": 570,
+     "u": 96
+    },
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "x": 0.18,
+     "y": 985,
+     "u": 64,
+     "label": "PLUMBER",
+     "label_size": 31
+    },
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "x": 0.5,
+     "y": 985,
+     "u": 64,
+     "label": "MOUSE TRAINER",
+     "label_size": 31
+    },
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "x": 0.82,
+     "y": 985,
+     "u": 64,
+     "label": "BIRDWATCHER",
+     "label_size": 31
+    }
+   ],
+   "chars": [],
+   "speed": 1.27
+  },
+  {
+   "text": "The birdwatcher. His cheese says: roof.",
+   "bg": "hall",
+   "props": [
+    {
+     "t": "letter_note",
+     "rows": [
+      "LREK",
+      "GAPO",
+      "OHUN",
+      "SIFD"
+     ],
+     "x": 0.36,
+     "y": 570,
+     "u": 96
+    },
+    {
+     "t": "cheese_slice",
+     "holes": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "x": 0.82,
+     "y": 985,
+     "u": 96,
+     "to": [
+      0.36,
+      570
+     ],
+     "at": 0.1,
+     "time": 0.6
+    }
+   ],
+   "chars": [],
+   "zoom": {
+    "x": 0.36,
+    "y": 570,
+    "z": 1.75,
+    "at": 0.5
+   },
+   "circle": {
+    "x": 0.36,
+    "y": 570,
+    "r": 265,
+    "at": 1.1
+   },
+   "hold": 0.9,
+   "speed": 1.27
+  },
+  {
+   "text": "I needed a birdbath. He came with it.",
+   "voice": "bm_fable",
+   "bg": "terrace",
+   "stamp": "GUILTY",
+   "stamp_y": 480,
+   "stamp_at": 1.5,
+   "stamp_size": 120,
+   "hold": 0.45,
+   "props": [
+    {
+     "t": "bath",
+     "x": 0.68,
+     "y": 1290,
+     "w": 600,
+     "front": true
+    },
+    {
+     "t": "pigeon",
+     "x": 0.47,
+     "y": 935,
+     "px": 9,
+     "front": true
+    },
+    {
+     "t": "pigeon",
+     "x": 0.9,
+     "y": 935,
+     "px": 9,
+     "flip": true,
+     "front": true
+    },
+    {
+     "t": "sprite",
+     "grid": [
+      "KK.KK",
+      "KKKKK",
+      "CCKCC",
+      "CCKCC"
+     ],
+     "x": 0.2,
+     "y": 992,
+     "px": 13,
+     "pal": {},
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "hair": [
+      90,
+      90,
+      100
+     ],
+     "x": 0.68,
+     "y": 1270,
+     "scale": 1.45,
+     "emote": "shock"
+    },
+    {
+     "hat": "straw",
+     "color": [
+      112,
+      130,
+      72
+     ],
+     "hair": [
+      196,
+      190,
+      186
+     ],
+     "beard": [
+      196,
+      190,
+      186
+     ],
+     "pants": [
+      110,
+      92,
+      66
+     ],
+     "x": 0.2,
+     "scale": 1.5,
+     "emote": "idle",
+     "tag": "BIRDWATCHER",
+     "tag_size": 27
+    }
+   ],
+   "speed": 1.27
+  },
+  {
+   "text": "The bathtub is back. Deputy Goat ate the evidence.",
+   "bg": "room",
+   "props": [
+    {
+     "t": "bath",
+     "x": 0.36,
+     "y": 1265,
+     "w": 600,
+     "front": true
+    },
+    {
+     "t": "deputy",
+     "x": 0.82,
+     "chew": true
+    },
+    {
+     "t": "sprite",
+     "name": "cheese",
+     "x": 0.68,
+     "y": 1235,
+     "px": 11
+    }
+   ],
+   "chars": [
+    {
+     "hat": "top",
+     "color": [
+      60,
+      56,
+      96
+     ],
+     "monocle": "left",
+     "mustache": true,
+     "medal": true,
+     "hair": [
+      90,
+      90,
+      100
+     ],
+     "x": 0.36,
+     "y": 1250,
+     "scale": 1.45
+    }
+   ],
+   "speed": 1.27
+  },
+  {
+   "text": "A red telephone wanted a bath too. Where?",
+   "bg": "room",
+   "ring": 0.1,
+   "props": [
+    {
+     "t": "sprite",
+     "name": "telephone",
+     "x": 0.3,
+     "y": 905,
+     "px": 25
+    },
+    {
+     "t": "bath",
+     "x": 0.3,
+     "y": 1290,
+     "w": 520,
+     "front": true
+    }
+   ],
+   "chars": [
+    {
+     "hat": "fedora",
+     "color": [
+      206,
+      166,
+      104
+     ],
+     "coat": true,
+     "hair": [
+      40,
+      34,
+      50
+     ],
+     "x": 0.78,
+     "scale": 1.6,
+     "look": -1
+    }
+   ],
+   "hold": 0.6,
+   "speed": 1.27
+  }
+ ]
+}

@@ -2693,6 +2693,41 @@ def soapbox(d, p, x, y):
         d.ellipse([x + a * s - r * .45, y - 1.45 * r, x + a * s + r * .45, y - .55 * r], fill=(220, 220, 228))
 
 
+def letter_note(d, x, y, u, rows):
+    """sheet of paper with a square of letters, x, y = centre, u = size of one letter field"""
+    n = len(rows)
+    a = n * u / 2 + u * .22
+    d.rectangle([x - a + u * .08, y - a + u * .1, x + a + u * .08, y + a + u * .1], fill=(40, 28, 40))
+    d.rectangle([x - a, y - a, x + a, y + a], fill=(252, 248, 232), outline=INK, width=max(3, int(u * .05)))
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            d.text((x + (i - (n - 1) / 2) * u, y + (j - (n - 1) / 2) * u), ch, font=font(int(u * .66)), fill=INK, anchor="mm")
+
+
+_slices = {}
+
+
+def cheese_slice(d, x, y, u, holes, n=4):
+    """square slice of cheese with real holes, u = size of one field, holes = list of [row, column]"""
+    key = (round(u, 2), json.dumps(holes))
+    if key not in _slices:
+        k, q = 3, u * 3
+        c = int(n * q / 2 + q * .42)
+        lay = Image.new("RGBA", (2 * c, 2 * c), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        a = n * q / 2 + q * .22
+        o = max(6, int(q * .05))
+        ld.rounded_rectangle([c - a, c - a + q * .12, c + a, c + a + q * .16], radius=q * .2, fill=(214, 150, 36, 255), outline=INK + (255,), width=o)
+        ld.rounded_rectangle([c - a, c - a, c + a, c + a], radius=q * .2, fill=(252, 208, 74, 255), outline=INK + (255,), width=o)
+        for r, i in holes:
+            hx, hy, w = c + (i - (n - 1) / 2) * q, c + (r - (n - 1) / 2) * q, q * .43
+            ld.ellipse([hx - w - o, hy - w - o, hx + w + o, hy + w + o], fill=(200, 134, 30, 255))
+            ld.ellipse([hx - w, hy - w, hx + w, hy + w], fill=(0, 0, 0, 0))
+        _slices[key] = lay.resize((2 * c // k, 2 * c // k), Image.LANCZOS)
+    lay = _slices[key]
+    d._image.paste(lay, (int(x - lay.width / 2), int(y - lay.height / 2)), lay)
+
+
 def prop(d, p, t, local, dur):
     k = p["t"]
     x = p.get("x", .5) * W
@@ -2700,6 +2735,21 @@ def prop(d, p, t, local, dur):
     if k == "horse_outline":  # the invisible horse as a dashed line, y = hoofs, s, at = second at which it appears
         if local >= p.get("at", 0):
             horse_outline(d, x, y, p.get("s", 1))
+        return
+    if k == "letter_note":  # secret note, x, y = centre, u = size of a field, rows = four words of four letters
+        letter_note(d, x, y, p.get("u", 100), p["rows"])
+        return
+    if k == "cheese_slice":  # slice with holes to look through, y = centre, u, holes = list of [row, column], label, to = [fx, y] it slides there, at, time
+        if p.get("to"):
+            a = ease((local - p.get("at", .3)) / p.get("time", .8))
+            x, y = x + (p["to"][0] * W - x) * a, y + (p["to"][1] - y) * a
+        u = p.get("u", 100)
+        cheese_slice(d, x, y, u, p["holes"])
+        if p.get("label"):
+            f = font(p.get("label_size", 36))
+            tw, b = d.textlength(p["label"], font=f), y + 2.22 * u + 56
+            d.rectangle([x - tw / 2 - 16, b - 28, x + tw / 2 + 16, b + 28], fill=(255, 255, 255), outline=INK, width=4)
+            d.text((x, b), p["label"], font=f, fill=INK, anchor="mm")
         return
     if k == "eye_chart":  # board of an optician, y = ground, s
         s = p.get("s", 1)
@@ -2749,6 +2799,9 @@ def prop(d, p, t, local, dur):
             d.text((a, y + 150), n, font=font(50), fill=(255, 255, 255), anchor="mm", stroke_width=7, stroke_fill=INK)
         for a, n in ((-165, "+"), (165, "=")):
             d.text((x + a, y), n, font=font(96), fill=(255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=INK)
+    elif k == "bath" and p.get("dash"):  # only the outline of the bathtub
+        w = p.get("w", 860)
+        dashed(d, [(x - w / 2, y - 262), (x + w / 2, y - 262), (x + w / 2 - 40, y - 10), (x - w / 2 + 40, y - 10), (x - w / 2, y - 262)])
     elif k == "bath":  # front of a big white bathtub with foam, y = ground, w
         w = p.get("w", 860)
         for i in range(9):
@@ -4442,9 +4495,10 @@ def overlay(img, spec, t, local, dur, vdur, case_no, last=False):
             frac = k - int(k)
             cy = spec.get("cd_y", 450)
             r = 96
-            d.ellipse([W / 2 - r, cy - r, W / 2 + r, cy + r], fill=(20, 12, 40))
-            d.arc([W / 2 - r, cy - r, W / 2 + r, cy + r], -90, -90 + 360 * (1 - frac), fill=hi, width=16)
-            d.text((W / 2, cy), str(left), font=font(int(120 + 30 * max(0, 1 - frac * 6))), fill=(255, 255, 255), anchor="mm")
+            cx = spec.get("cd_x", .5) * W
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(20, 12, 40))
+            d.arc([cx - r, cy - r, cx + r, cy + r], -90, -90 + 360 * (1 - frac), fill=hi, width=16)
+            d.text((cx, cy), str(left), font=font(int(120 + 30 * max(0, 1 - frac * 6))), fill=(255, 255, 255), anchor="mm")
     if spec.get("stamp") and local > spec.get("stamp_at", .3):
         a = ease((local - spec.get("stamp_at", .3)) / .16)
         f = font(int(spec.get("stamp_size", 150) * (1.7 - .7 * a)))
