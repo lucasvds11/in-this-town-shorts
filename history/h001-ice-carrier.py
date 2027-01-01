@@ -75,14 +75,15 @@ def s5():
     m = Fig(coat="#1f2a44", hat="officer", hatc="#f1f0ea", buttons=True, epaulettes=True, loc=(.92, -.5, 0), rot=-1.25); g = empty(m.hand[0], (0, -.04, -.05)); box((.045, .055, .22), IRON(), (0, 0, -.09), parent=g); box((.045, .15, .06), WOOD("#4a2e1a"), (0, .06, .02), parent=g)
     k = Fig(coat="#20242e", hat="officer", hatc="#1c202a", buttons=True, epaulettes=True, hair="#9a9a96", fat=1.12, loc=(.2, 1.35, 0), rot=.1); a2 = Fig(coat="#6a6242", hat="officer", stache="#77756f", belt=True, buttons=True, loc=(1.2, 1.6, 0), rot=-.2); tr = [ball(.028, mat("#ffd45e", 1, emit=14), seg=10) for _ in range(9)]; fl = lamp((.35, -.4, 1.35), 0, "#ffcf80", .1)
     path = [(.3, -.35, 1.15), (-.55, -.05, 1.05), (.1, 1.0, .5), (1.5, 2.6, 1.7), (2.8, 1.0, 2.5)]; cam = Cam(36)
+    T = (1.25, 3.95)                      # two shots, the second one nearly hits the admiral
     def pos(s): s = clamp(s, 0, .999) * (len(path) - 1); i = int(s); return lerp(path[i], path[i + 1], s - i)
     def f(t, d):
-        m.pose("stand"); m.mood("angry" if t < .75 else "shock"); re = bounce(t - .6, 2, 6) * .5 if t > .6 else 0; m.arm(0, 1.5 + re, .02, .02); m.look(0); m.idle(t); fl.data.energy = 260 if .6 <= t < .7 else 0; b = t - .62
-        for i, o in enumerate(tr): s = b / .75 - i * .025; o.hide_render = not (0 < s < 1); o.location = pos(s)
-        for q_, h, x0 in ((k, .5, .35), (a2, .3, 1.5)):
-            j = clamp((t - .95) / .55); q_.pose("stand"); q_.root.location.z = h * 4 * j * (1 - j); q_.mood("scared" if t > .9 else "neutral"); q_.idle(t, h * 9)
-            if t > .9: q_.arm(0, .4, 1.9, .2, -.5); q_.arm(1, .4, 1.9, .2, -.5); [q_.leg(i, .5 * (1 if 0 < j < 1 else 0), .9 * (1 if 0 < j < 1 else 0), .2) for i in (0, 1)]
-        ic.rotation_euler.z = .03 * (bounce(t - .65, 6, 6) if t > .65 else 0); hole.tick(t); s = shake(t, .02) * math.exp(-3 * max(0, t - .6)) if t > .6 else 0; cam.at((-.05 + s, -4.9 + .5 * t / d, 1.65 + s), (.16, .4, 1.2), 36)
+        n = 1 if t >= T[1] - .3 else 0; b = t - T[n]; m.pose("stand"); m.mood("shock" if t > T[1] + .3 else "angry"); m.arm(0, 1.5 * ramp(t, .1, .6) + (bounce(b, 2, 6) * .5 if b > 0 else 0), .02, .02); m.look(0); m.idle(t); fl.data.energy = 260 if 0 <= b < .1 else 0
+        for i, o in enumerate(tr): s = (b - .02) / .75 - i * .025; o.hide_render = not (0 < s < 1); o.location = pos(s)
+        for q_, h_ in ((k, .5), (a2, .3)):
+            j = clamp((t - T[1] - .33) / .55); q_.pose("stand"); q_.root.location.z = h_ * 4 * j * (1 - j); q_.mood("scared" if t > T[1] + .3 else "shock" if t > T[0] else "neutral"); q_.idle(t, h_ * 9); q_.look(-.5 * (1 - j) if q_ is k else -.7 * (1 - j))
+            if t > T[1] + .3: w = ramp(t, T[1] + .3, T[1] + .42); q_.arm(0, .4 * w, 1.9 * w, .2, -.5 * w); q_.arm(1, .4 * w, 1.9 * w, .2, -.5 * w); [q_.leg(i, .5 * (1 if 0 < j < 1 else 0), .9 * (1 if 0 < j < 1 else 0), .2) for i in (0, 1)]
+        hole.t0 = T[n]; hole.tick(t); ic.rotation_euler.z = .03 * (bounce(b - .05, 6, 6) if b > .05 else 0); s = shake(t, .02) * math.exp(-4 * b) if b > 0 else 0; cam.at((-.05 + s, -5.0 + .7 * ease(t / d), 1.65 + s), (.16, .4, 1.2), 36)
     return f
 
 
@@ -151,7 +152,7 @@ SHOTS = [
     ("German submarines were sinking ship after ship, far out where no plane could reach.", s2, {"sfx": [("sea", 0, .8), ("splash", .2, .6), ("boom", 1.6, .7), ("rain", 0, .4)]}),
     ("So an inventor named Geoffrey Pyke said: build an airfield that can't sink.", s3, {"sfx": [("pop", .1, .4)]}),
     ("The recipe? Ice, mixed with fourteen percent wood pulp. They called it pykrete.", s4, {"sfx": [("whoosh", 0, .5), ("ding", 2.4, .5)]}),
-    ("It was so tough that bullets bounced off. The story goes, one shot nearly hit an admiral.", s5, {"sfx": [("shot", .6, .9), ("ricochet", .72, .9)]}),
+    ("It was so tough that bullets bounced off. The story goes, one shot nearly hit an admiral.", s5, {"sfx": [("shot", 1.25, .9), ("ricochet", 1.37, .9), ("shot", 3.95, .9), ("ricochet", 4.07, .9), ("pop", 4.3, .5)]}),
     ("The real ship would be two thousand feet long, with walls forty feet thick.", s6, {"big": "2,000 FEET", "big_at": .9, "sfx": [("sea", 0, .5), ("engine", .2, .4)]}),
     ("On a lake in Canada, they secretly built a model. One thousand tons, kept frozen by a tiny motor.", s7, {"sfx": [("wind", 0, .5), ("engine", 0, .25), ("click", .3, .6), ("click", .85, .6), ("click", 1.4, .6)]}),
     ("The workers were never told what they were building.", s8, {"sfx": [("wind", 0, .5), ("pop", 1.1, .4)]}),

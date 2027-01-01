@@ -5,9 +5,9 @@ World War 2 is the core, but every second video comes from another time or place
 
     python3 make3d.py history/hNNN-slug.py --stills /tmp/st             two pictures per shot plus /tmp/st/sheet.png, look at every one
     python3 make3d.py history/hNNN-slug.py --stills /tmp/st --shot 4    only one shot (counting starts at 0)
-    python3 make3d.py history/hNNN-slug.py videos/hNNN-slug.mp4         the finished video, 25 to 45 minutes, start it in the background, it continues where it stopped
+    python3 make3d.py history/hNNN-slug.py videos/hNNN-slug.mp4         the finished video, 25 to 45 minutes, start it in the background, it continues where it stopped. If you change a scene, delete its pictures in work/hNNN-slug/ (s04_*.png for shot 4)
 
-Files of a story: `history/hNNN-slug.json` (title, texts, sources), `history/hNNN-slug.py` (the scenes), `videos/hNNN-slug.mp4`.
+Files of a story: `history/hNNN-slug.json` (title, texts, sources), `history/hNNN-slug.py` (the scenes). The video itself goes into the branch media with `python3 post.py --add videos/hNNN-slug.mp4`, never into main.
 Read h001 and h002 completely before you write. They are the approved reference for quality, framing and pace.
 
 ## What works (numbers from YouTube, 31 December 2026)
@@ -55,6 +55,7 @@ Framing, learned from the first videos:
 - Faces: 1.2 to 1.7 m camera height, figures turned at most .5 away. Hands must not cover faces or go through bodies. A figure looks at what matters: `look`.
 - Every shot moves: camera travels with `ease(t / d)`, and something in the scene moves too. Change distance, height and place between shots: wide, close, top view, inside, outside. Never two similar shots after each other.
 - Backgrounds are filled: hills, trees, houses, clouds, a map or a window on the wall. No empty grey floors.
+- Action fits the words: what the voice says happens in the picture at that moment, not seconds before. The start of every sentence is in work/hNNN-slug/plan.json.
 - Light: `sky("golden")` and `sky("morning")` look best, `night` needs lamps. Inside use one large warm `area` and one weak cold one.
 - `mat(..., grain=, scale=)` on very large objects looks blotchy, use a small scale (.3 to 1.5) there.
 - Rendering costs time: at most about 60 trees or houses as `copy()`, at most 100 particles. A picture should take 2 to 4 seconds. If one takes more than 6, simplify the scene.
@@ -62,4 +63,4 @@ Framing, learned from the first videos:
 ## Check before it goes out
 
 Look at the sheet and then at the single pictures: nothing cut off, nothing floating, nothing inside each other, no black faces, the right number of things, clothes and machines fit the time, the picture shows what the sentence says. Fix and render the shot again until it is good.
-After the final render: ffprobe (1080x1920, 24 pictures per second, sound, 38 to 58 seconds, under 40 MB), then take one picture per second out of the finished video and look at all of them.
+After the final render: ffprobe (1080x1920, 24 pictures per second, sound, 38 to 58 seconds, under 30 MB), then take one picture per second out of the finished video and look at all of them.

@@ -13,7 +13,7 @@ Login: the repository secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. 
 import datetime, json, os, re, time, urllib.error, urllib.parse, urllib.request
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-CHANNEL = "UCuJW4Y2mciA9VjXlu3hYFJg"  # Weird Town Tales, uploads to any other channel are refused
+CHANNEL = "UCuJW4Y2mciA9VjXlu3hYFJg"  # General Disbelief (before: Weird Town Tales), uploads to any other channel are refused
 TOKEN_URL = os.environ.get("TOKEN_URL", "https://oauth2.googleapis.com/token")
 API = os.environ.get("API_BASE", "https://www.googleapis.com")
 TAGS = ["shorts", "riddle", "detective", "mystery", "who is lying", "brain teaser", "weird town crimes"]
@@ -142,16 +142,22 @@ def run(req):
     auth = login()
     ids = [c["id"] for c in get(auth, "channels", part="id", mine="true")]
     if CHANNEL not in ids:
-        raise Stop("logged in to the wrong channel, please choose Weird Town Tales when allowing access")
+        raise Stop("logged in to the wrong channel, please choose the brand channel when allowing access")
     try:
         stats(auth)
     except Exception as e:  # never stops an upload
         print("no stats:", type(e).__name__)
     if mode == "check":
-        return {"status": "ok", "detail": "login works, channel is Weird Town Tales"}
+        return {"status": "ok", "detail": "login works, the channel is right"}
     history, publish_at = key.startswith("h"), req.get("publish_at")
     case = json.load(open(f"history/{key}.json" if history else f"cases/{key}.json"))
     path = f"videos/{key}.mp4" if history else f"videos/crime-{key}.mp4"
+    if history and not os.path.exists(path):  # the 3D videos wait in the branch media, so that the history of main stays small
+        status, _, body = call(f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/media/{key}.mp4", timeout=180)
+        if status != 200 or len(body) < 500000:
+            raise Stop(f"video not found in the branch media (HTTP {status}), nothing was uploaded")
+        os.makedirs("videos", exist_ok=True)
+        open(path, "wb").write(body)
     if publish_at and datetime.datetime.fromisoformat(publish_at) < datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=3):
         raise Stop("publish_at is in the past, nothing was uploaded")
     title = case["title"] + " #shorts"

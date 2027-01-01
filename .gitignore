@@ -3,3 +3,4 @@ work/
 *.wav
 __pycache__/
 *.part.mp4
+videos/h*.mp4

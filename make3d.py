@@ -3,7 +3,7 @@
 
 usage: python3 make3d.py history/hNNN-slug.py --stills DIR        two pictures per shot, look at every one
        python3 make3d.py history/hNNN-slug.py videos/hNNN-slug.mp4 the finished video (30 to 70 minutes, continues where it stopped)
-       options: --shot N (only this shot, with --stills)  --work DIR (default work/hNNN-slug)  --jobs 2
+       options: --shot N (only this shot, with --stills)  --work DIR (default work/hNNN-slug)  --jobs 1
 Needs: pip install --break-system-packages bpy==5.1.2 kokoro-onnx scipy numpy pillow ; ffmpeg ; the voice files in models/
 """
 import argparse, glob, hashlib, importlib.util, json, math, os, subprocess, sys, time
@@ -143,7 +143,7 @@ def between(work, i, n):
     """Yields all pictures of one shot at 24 per second. The rendered ones stay as they are, those between come from the motion."""
     import numpy as np
     vf = f"scale={W}:{H}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:me=epzs:vsbmc=1:scd=none" if n > 3 * STEP and STEP > 1 else f"scale={W}:{H}:flags=lanczos,fps={FPS}"
-    vf += ",eq=saturation=1.13:contrast=1.03,unsharp=5:5:.55,vignette=PI/6.5"
+    vf += ",eq=saturation=1.1:gamma=1.16,unsharp=5:5:.5,vignette=PI/10"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-framerate", str(FPS / STEP), "-pattern_type", "glob", "-i", f"{work}/s{i:02d}_????.png", "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); last = None; k = 0
     while k < n:
         b = p.stdout.read(W * H * 3)
@@ -154,9 +154,9 @@ def between(work, i, n):
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("story"); p.add_argument("out", nargs="?"); p.add_argument("--stills"); p.add_argument("--shot", type=int); p.add_argument("--work"); p.add_argument("--jobs", type=int, default=2); p.add_argument("--worker"); a = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument("story"); p.add_argument("out", nargs="?"); p.add_argument("--stills"); p.add_argument("--shot", type=int); p.add_argument("--work"); p.add_argument("--jobs", type=int, default=1); p.add_argument("--worker"); a = p.parse_args()
     key = os.path.basename(a.story)[:-3]; work = a.stills or a.work or f"{HERE}/work/{key}"; os.makedirs(work, exist_ok=True)
-    if a.worker: return worker(a.story, json.loads(a.worker), work, not a.stills, 1 if a.jobs > 1 else 2)
+    if a.worker: return worker(a.story, json.loads(a.worker), work, not a.stills, max(1, (os.cpu_count() or 2) // a.jobs))
     meta = json.load(open(a.story[:-3] + ".json")); shots = norm(load(a.story).SHOTS); voices = speak(shots, work, meta); times = plan(shots, voices); json.dump(times, open(f"{work}/plan.json", "w")); total = times[-1][0] + times[-1][1]; words = sum(len(s[0].split()) for s in shots); print(f"{key}: {len(shots)} shots, {words} words, {total:.1f} seconds", flush=True)
     todo = []
     for i, (t0, d, vl) in enumerate(times):
@@ -184,7 +184,7 @@ def main():
         for k, f in enumerate(fs): sheet.paste(Image.open(f).resize((326, 580)), (k % c * 330, k // c * 587))
         sheet.save(f"{work}/sheet.png"); print("sheet:", f"{work}/sheet.png"); return
     mix(shots, times, voices, meta, f"{work}/sound.wav"); tmp = a.out + ".part.mp4"
-    e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{work}/sound.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
+    e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{work}/sound.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
     for i, (t0, d, vl) in enumerate(times):
         for k, fr in enumerate(between(work, i, round(d * FPS))): im = Image.fromarray(fr); tx.draw(im, t0 + k / FPS); e.stdin.write(im.tobytes())
     e.stdin.close(); e.wait(); os.replace(tmp, a.out); print(f"done: {a.out}, {total:.1f} seconds, {os.path.getsize(a.out) / 1e6:.1f} MB, {(time.time() - t) / 60:.0f} min")

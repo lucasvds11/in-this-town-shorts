@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Upload finished videos and let YouTube publish them at a planned time. Works through upload.py in GitHub Actions.
 
-usage: python3 post.py                      uploads every finished 3D history video that is not on YouTube yet, one per free slot
+usage: python3 post.py --add videos/hNNN-slug.mp4    puts a finished video into the branch media, where it waits for its upload
+       python3 post.py                      uploads every waiting 3D history video that is not on YouTube yet, one per free slot
        python3 post.py --dry-run            only shows the plan
        python3 post.py --key KEY --at 2027-01-01T18:00+01:00     one video at one time
 Slots: 4 a day (SLOTS, Berlin time). A slot is taken when a video in uploads.json has it as public_at.
@@ -33,6 +34,38 @@ def push():
             time.sleep(4)
             git("pull", "--rebase", "origin", "main")
     sys.exit("STOP: could not push, nothing was uploaded")
+
+
+def media():
+    """{key: blob id} of the videos that wait in the branch media, and its newest commit ('' when there is none yet)."""
+    if not git("ls-remote", "origin", "refs/heads/media"):
+        return {}, ""
+    git("fetch", "--depth", "1", "origin", "+refs/heads/media:refs/remotes/origin/media")
+    rows = [l.split() for l in git("ls-tree", "origin/media").splitlines()]
+    return {r[3][:-4]: r[2] for r in rows if r[3].endswith(".mp4")}, git("rev-parse", "origin/media")
+
+
+def add(path):
+    """The branch media always has exactly one commit with only the waiting videos, old ones disappear with the next push."""
+    key = os.path.basename(path)[:-4]
+    if not os.path.exists(f"history/{key}.json"):
+        sys.exit(f"STOP: history/{key}.json is missing")
+    for _ in range(5):
+        git("pull", "--rebase", "origin", "main")
+        files, old = media()
+        uploads = load("uploads.json")
+        files = {k: b for k, b in files.items() if k not in uploads}
+        files[key] = git("hash-object", "-w", path)
+        tree = subprocess.run(["git", "mktree"], input="".join(f"100644 blob {b}\t{k}.mp4\n" for k, b in sorted(files.items())), check=True, capture_output=True, text=True).stdout.strip()
+        commit = git("commit-tree", tree, "-m", "Videos waiting for their upload")
+        try:
+            git("push", f"--force-with-lease=refs/heads/media:{old}", "origin", f"{commit}:refs/heads/media")
+            print("waiting for upload:", ", ".join(sorted(files)))
+            return
+        except subprocess.CalledProcessError as e:
+            print("push refused, trying again:", e.stderr.strip()[-200:])
+            time.sleep(5)
+    sys.exit("STOP: could not push the video")
 
 
 def free_slots(uploads):
@@ -79,15 +112,17 @@ def send(key, when):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--key"), p.add_argument("--at"), p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--add"), p.add_argument("--key"), p.add_argument("--at"), p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
+    if a.add:
+        sys.exit(add(a.add))
     git("pull", "--rebase", "origin", "main")
     uploads = load("uploads.json")
     if a.key:
         plan = [(a.key, datetime.datetime.fromisoformat(a.at))]
     else:
-        ready = [k for k in (os.path.basename(f)[:-5] for f in sorted(glob.glob("history/h*.json")))
-                 if k not in uploads and os.path.exists(f"videos/{k}.mp4")]
+        waiting = media()[0]
+        ready = [k for k in (os.path.basename(f)[:-5] for f in sorted(glob.glob("history/h*.json"))) if k not in uploads and k in waiting]
         plan = list(zip(ready, free_slots(uploads)))
         ahead = sum(1 for k, u in uploads.items() if k[0] == "h" and u.get("public_at", "") > datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
         print(f"already planned on YouTube: {ahead} | new to upload: {len(ready)}")
