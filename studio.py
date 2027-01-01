@@ -214,10 +214,10 @@ def aim(o, target, up="Y", track="-Z"):
 class Fig:
     """Toy figure with joints, 1.75 m tall. Options:
     coat, pants, skin, boots, hair (colours) | hat: None, officer, sailor, helmet, tommy (flat British helmet), us (US helmet), flight (leather cap with goggles),
-    fur, top, flatcap, tricorn, straw, crown, beanie | stache, beard (colour) | belt, buttons, tie, scarf, apron, longcoat, epaulettes (True or colour) | glasses | fat (1.0 normal)."""
+    fur, top, flatcap, tricorn, straw, crown, beanie | stache, beard (colour) | belt, buttons, tie, scarf, apron, longcoat, epaulettes (True or colour) | glasses | bald (hair colour only for the brows) | fat (1.0 normal)."""
 
     def __init__(s, coat="#4e5b3c", pants=None, skin=SKIN, boots="#2c221b", hair="#3a2618", hat=None, hatc=None, stache=None, beard=None, belt=None, buttons=None,
-                 tie=None, scarf=None, apron=None, longcoat=False, epaulettes=None, glasses=False, fat=1.0, loc=(0, 0, 0), rot=0.0, scale=1.0, parent=None):
+                 tie=None, scarf=None, apron=None, longcoat=False, epaulettes=None, glasses=False, bald=False, fat=1.0, loc=(0, 0, 0), rot=0.0, scale=1.0, parent=None):
         C = mat(coat, .8, grain=.25, scale=14, bump=.12); P = mat(pants or coat, .8, grain=.25, scale=14, bump=.12)
         S = mat(skin, .5, sss=.08); B = mat(boots, .35, coat=.3); H = mat(hair, .6, bump=.5, scale=30)
         s.root = empty(parent, loc, (0, 0, rot), scale); s.hip = empty(s.root, (0, 0, .62)); s.spine = empty(s.hip)
@@ -251,7 +251,7 @@ class Fig:
         if glasses:
             for x in (-1, 1): tube([(.082 * x + .055 * cos(a * pi / 8), -.235, .045 + .055 * sin(a * pi / 8)) for a in range(17)], .006, IRON(), h)
             tube([(-.03, -.237, .05), (.03, -.237, .05)], .006, IRON(), h)
-        if hair and hat not in ("flight", "fur", "helmet"):
+        if hair and not bald and hat not in ("flight", "fur", "helmet"):
             lathe([(0, .275), (.1, .262), (.18, .205), (.232, .12), (.246, .05), (.243, .02), (.21, .01)], H, (0, .012, .006), (-.5, 0, 0), h)
         s._hat(hat, hatc, coat, h)
         # limbs: shoulder -> elbow -> hand, hip -> knee -> foot
@@ -857,6 +857,120 @@ class Rain:
     def tick(s, t):
         for o, (x, y), p, k in s.p:
             z = (p - t * s.v * k / s.b[2]) % 1.0; d = .35 * sin(t * 1.4 + p * 20) if s.k == "snow" else 0; o.location = (s.c[0] + x * s.b[0] + d, s.c[1] + y * s.b[1], s.c[2] + z * s.b[2])
+
+
+# ---------------------------------------------------------------- bomber, wind, burning fabric (used first in h004)
+def drape(target, centre, r, material, normal=(0, 0, 1), lift=.012, seed=None, n=26, scale=(1, 1)):
+    """Patch that lies on the curved surface of target (holes, scorch marks, roundels, oil). centre, normal: in the space of target, normal points away from the surface. seed: uneven edge, None = round."""
+    bpy.context.view_layer.update(); N = Vector(normal).normalized(); A = N.orthogonal().normalized() if abs(N.z) < .9 else Vector((1, 0, 0)); A = (Vector((0, 1, 0)) if abs(N.x) > .9 else A); A = (A - N * A.dot(N)).normalized(); B = N.cross(A); q = random.Random(seed); ks = [1.0 if seed is None else q.uniform(.72, 1.22) for _ in range(n)]; c = Vector(centre); bm = bmesh.new()
+    def at(p): ok, h, nn, _ = target.ray_cast(p + N * 3, -N, distance=6); return (h + N * lift) if ok else p + N * lift
+    mid = bm.verts.new(at(c)); rings = [[bm.verts.new(at(c + A * (r * k * u * cos(i * 2 * pi / n) * scale[0]) + B * (r * k * u * sin(i * 2 * pi / n) * scale[1]))) for i, k in enumerate(ks)] for u in (.33, .66, 1)]
+    for i in range(n):
+        j = (i + 1) % n; bm.faces.new((mid, rings[0][i], rings[0][j])); [bm.faces.new((a[i], b[i], b[j], a[j])) for a, b in zip(rings, rings[1:])]
+    return _obj(bm, material, True, target.parent, (0, 0, 0), (0, 0, 0), None)
+
+
+def torn(target, centre, r, normal=(0, 0, 1), seed=1, burnt=False, lift=.012):
+    """Hole in the fabric of an aircraft: dark inside, metal lattice, ragged edge. Returns all parts as a list (show them with show())."""
+    N = Vector(normal).normalized(); o = [drape(target, centre, r * 1.16, mat("#1a1512" if burnt else "#b9ad8c", .95), normal, lift, seed), drape(target, centre, r, mat("#060505", 1), normal, lift + .006, seed)]; A = Vector((0, 1, 0)) if abs(N.x) > .7 else Vector((1, 0, 0)); B = N.cross(A).normalized(); c = Vector(centre)
+    for s in (-1, 1):
+        for k in range(-2, 3):
+            d = (A + B * s).normalized(); m = (A - B * s).normalized(); h = math.sqrt(max(0, .8 - (k * .36) ** 2)) * r; p = []
+            for u in (-1, -.5, 0, .5, 1): w = c + m * (k * .36 * r) + d * (u * h * .95); ok, hit, _, _ = target.ray_cast(w + N * 3, -N, distance=6); p.append((hit if ok else w) + N * (lift + .012))
+            o.append(tube(p, max(.008, r * .035), mat("#8f9578" if not burnt else "#5b554c", .5, .4), target.parent))
+    return o
+
+
+def NIGHTCAMO(z=.35):
+    """Paint of a British night bomber: green and brown above, black sides and belly. z: how far up the black goes (1 = top)."""
+    key = ("nightcamo", z)
+    if key in MATS: return MATS[key]
+    m = bpy.data.materials.new("nc"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .7; tc = N.new("ShaderNodeTexCoord"); sx = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Normal"], sx.inputs[0])
+    n = N.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = .42; n.inputs["Detail"].default_value = 1; L.new(tc.outputs["Object"], n.inputs["Vector"]); a = N.new("ShaderNodeMapRange"); a.inputs[1].default_value = .49; a.inputs[2].default_value = .51; L.new(n.outputs[0], a.inputs[0])
+    c = N.new("ShaderNodeMix"); c.data_type = "RGBA"; c.inputs[6].default_value = srgb("#56643a"); c.inputs[7].default_value = srgb("#84643f"); L.new(a.outputs[0], c.inputs[0]); g = N.new("ShaderNodeMapRange"); g.inputs[1].default_value = z - .02; g.inputs[2].default_value = z + .02; L.new(sx.outputs[2], g.inputs[0])
+    d = N.new("ShaderNodeMix"); d.data_type = "RGBA"; d.inputs[6].default_value = srgb("#25272c"); L.new(g.outputs[0], d.inputs[0]); L.new(c.outputs[2], d.inputs[7]); L.new(d.outputs[2], b.inputs["Base Color"]); MATS[key] = m; return m
+
+
+class Wellington:
+    """British Wellington bomber in real size (19.7 m long), nose towards -y, its right wing is at -x. o moves it, tick(t) spins the propellers. body and wing are the surfaces for drape() and torn(), top(x, y) = height of the wing, side(y, z) = x of the right side (negative).
+    The roof hatch is at HATCH, the right engine at x -3.7. code: letters on the side. gear: wheels for the ground. hatch: open roof hatch instead of the glass dome."""
+    HATCH = (0, .9, 1.24)
+
+    def __init__(s, loc=(0, 0, 0), code="AA", letter="R", gear=False, hatch=True):
+        e = s.o = empty(None, loc); C = NIGHTCAMO(.5); W = NIGHTCAMO(0); K = mat("#1d1f23", .6); F = mat("#3b4034", .5)
+        s.body = body([(-7.9, .5, .55, -.1), (-7.5, .68, .8, -.06), (-6.6, .84, 1.05, -.02), (-5.0, .91, 1.2, 0), (-2, .92, 1.24, 0), (2, .92, 1.22, .02), (5, .78, 1.0, .14), (8.4, .5, .68, .34), (10.3, .36, .48, .44)], C, e, seg=40)
+        sec = ((-1, 0), (-.94, .5), (-.78, .85), (-.45, 1), (0, .9), (.5, .5), (1, .05), (1, -.05), (.3, -.5), (-.4, -.75), (-.85, -.55))
+        s.wing = loft([[(x, -.3 + sw + c * cx, zz + th * cz) for cx, cz in sec] for x, c, th, sw, zz in ((-13, .35, .04, .55, .52), (-12.6, .8, .1, .45, .5), (-9, 1.35, .22, .22, .34), (-3.7, 2.1, .36, 0, .06), (0, 2.35, .42, 0, -.06), (3.7, 2.1, .36, 0, .06), (9, 1.35, .22, .22, .34), (12.6, .8, .1, .45, .5), (13, .35, .04, .55, .52))], W, parent=e)
+        G = mat("#9cc4d6", .08, .1, coat=1, emit=.06)
+        for y, r in ((-8.05, .62), (10.55, .5)):
+            z = -.1 if y < 0 else .44; ball(r, G, (0, y, z), parent=e, scale=(.95, .85, 1.05)); [tube([(r * .97 * cos(a) * .95, y + (r * .85 * .97 * sin(a) if y > 0 else -r * .85 * .97 * sin(a)), z + k * r * .5) for a in [pi * i / 12 for i in range(13)]], .025, F, e) for k in (-.6, .6)]; [cyl(.03, .9, IRON(), (x, y + (.75 if y > 0 else -.75), z), (pi / 2, 0, 0), e, seg=8) for x in (-.16, .16)]
+        ball(1, G, (0, -5.2, 1.0), parent=e, scale=(.6, 1.25, .62)); [tube([(.615 * cos(a), -5.2 + k, 1.0 + .635 * math.sqrt(1 - (k / 1.25) ** 2) * sin(a)) for a in [pi * i / 12 for i in range(13)]], .025, F, e) for k in (-.7, -.2, .35)]; tube([(0, -5.2 + 1.27 * cos(a), 1.0 + .64 * sin(a)) for a in [pi * i / 14 for i in range(15)]], .025, F, e)
+        if hatch: x, y, z = s.HATCH; lathe([(.4, -.1), (.47, -.06), (.49, .04), (.45, .08), (.41, .04)], F, (x, y, z), parent=e); cyl(.41, .02, mat("#0b0a09", 1), (x, y, z + .01), parent=e, bevel=0)
+        else: x, y, z = s.HATCH; lathe([(.43, -.06), (.42, .1), (.3, .32), (0, .42)], G, (x, y, z), parent=e)
+        slab([(-1.5, 0), (1.35, 0), (1.5, 1.0), (1.25, 2.7), (.9, 3.15), (.45, 3.2), (.1, 2.9)], .16, K, (0, 9.0, .72), (0, 0, pi / 2), e, .05)
+        loft([[(x, 9.1 + sw + c * cx, .62 + th * cz) for cx, cz in ((-1, 0), (-.5, 1), (1, 0), (-.5, -1))] for x, c, th, sw in ((-4.2, .3, .03, .35), (-3.8, .7, .07, .2), (0, 1.25, .14, 0), (3.8, .7, .07, .2), (4.2, .3, .03, .35))], W, parent=e); s.props = []
+        for x in (-3.7, 3.7):
+            body([(-4.55, .62, .62, 0), (-4.45, .72, .72, 0), (-3.5, .74, .74, 0), (-1.5, .66, .66, -.02), (1.2, .5, .5, -.08), (2.9, .08, .1, -.1)], W, e, (x, 0, 0)); lathe([(.5, -.02), (.62, -.05), (.74, .05), (.755, .28), (.72, .3)], mat("#7a5a3a", .35, .6), (x, -4.62, 0), (-pi / 2, 0, 0), e); cyl(.6, .04, mat("#0e0d0c", 1), (x, -4.58, 0), (pi / 2, 0, 0), e, bevel=0); cyl(.22, .4, IRON(), (x, -4.7, 0), (pi / 2, 0, 0), e)
+            for i in range(9): a = i * 2 * pi / 9; cyl(.1, .32, STEEL("#6b7178"), (x + .4 * cos(a), -4.66, .4 * sin(a)), (0, pi / 2 - a, 0), e, seg=12)
+            p = empty(e, (x, -4.98, 0)); ball(.18, K, parent=p, scale=(1, 1.4, 1), seg=16); s.props.append(p); gear or cyl(1.9, .01, mat("#c9ced4", .6, alpha=.1), (x, -4.97, 0), (pi / 2, 0, 0), e, bevel=0, seg=48)
+            for i in range(3): q = empty(p, rot=(0, i * 2.094, 0)); box((.2, .04, 1.8), K, (0, 0, .95), (0, 0, .4), q, .015); box((.2, .045, .16), mat("#d8b02e"), (0, 0, 1.79), (0, 0, .4), q, .01)
+            if gear: cyl(.07, 1.5, IRON(), (x - .3, -1.9, -1.2), parent=e); cyl(.07, 1.5, IRON(), (x + .3, -1.9, -1.2), parent=e); lathe([(.25, -.17), (.58, -.17), (.66, -.08), (.66, .08), (.58, .17), (.25, .17)], mat("#1c1a19", .9), (x, -1.9, -1.95), (0, pi / 2, 0), e); cyl(.27, .3, STEEL(), (x, -1.9, -1.95), (0, pi / 2, 0), e)
+        for x in (-1, 1):
+            for k, (r, c) in enumerate(((.72, "#d9ae35"), (.6, "#1f3a78"), (.42, "#ebe9e0"), (.24, "#b7262b"))): drape(s.body, (x * .7, 5.5, .12), r, mat(c, .6), (x, 0, 0), .008 + k * .004, n=36)
+            for t, y in ((code, 3.75), (letter, 7.15)): a = -.05 - .03 * (y > 5); text3d(t, .95, mat("#aab0b4", .7), (x * (.87 if y < 5 else .6), y, .1), (pi / 2, 0, x * (pi / 2 + .055 + (.03 if y > 5 else 0))), e, .03)
+            for k, (r, c) in enumerate(((1.05, "#1f3a78"), (.42, "#b7262b"))): drape(s.wing, (x * 9.6, -.1, .4), r, mat(c, .6), (0, 0, 1), .01 + k * .006, n=36)
+
+    def top(s, x, y): bpy.context.view_layer.update(); ok, h, _, _ = s.wing.ray_cast(Vector((x, y, 4)), Vector((0, 0, -1))); return h.z if ok else 0.0
+    def side(s, y, z): bpy.context.view_layer.update(); ok, h, _, _ = s.body.ray_cast(Vector((-4, y, z)), Vector((1, 0, 0))); return h.x if ok else 0.0
+    def tick(s, t, rps=7.3):
+        for i, p in enumerate(s.props): p.rotation_euler.y = (t * rps + i * .13) * 2 * pi
+
+
+def GLOW(color, strength=1.5):
+    """Pure light of one colour, other lamps do not wash it out. For flames and tracers."""
+    key = ("glow", color, strength)
+    if key not in MATS: m = MATS[key] = bpy.data.materials.new("glow"); m.use_nodes = True; nt = m.node_tree; e = nt.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = srgb(color); e.inputs[1].default_value = strength; nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs[0])
+    return MATS[key]
+
+
+class Blaze:
+    """Fire that is blown by strong wind: long flickering tongues and a light (smoke=True: grey wisps of smoke, power 0). tick(t, size) with size 0 (out) to 1 or more. wind: direction and length of the tongues."""
+
+    def __init__(s, loc, wind=(0, 1.5, .25), r=.28, n=18, power=90, parent=None, seed=1, smoke=False):
+        q = random.Random(seed); s.e = empty(parent, loc); s.p = []; w = Vector(wind); s.L = w.length; rot = w.to_track_quat("Y", "Z").to_euler(); prof = [(0, .03, .03, 0), (.06, .11, .11, 0), (.2, .15, .15, 0), (.45, .11, .11, .015), (.72, .055, .055, .03), (1, .004, .004, .02)]
+        for i in range(n): c, em = ((("#ff4600", .7), ("#ff7800", 1.0), ("#ffc400", 1.5)) if not smoke else (("#59616e", 0), ("#7b8492", 0), ("#9aa3b0", 0)))[i % 3]; o = body(prof, GLOW(c, em) if em else mat(c, 1), s.e, seg=10); o.rotation_euler = rot; a = q.uniform(0, 2 * pi); k = r * math.sqrt(q.uniform(0, 1)); o.location = (k * cos(a), k * sin(a), (.0, .03, .06)[i % 3]); s.p.append((o, q.uniform(5, 11), q.uniform(0, 6), (1.15, .85, .55)[i % 3], rot.copy()))
+        s.sp = [(ball(.016, GLOW("#ffb03a", 3), parent=s.e, seg=6), q.uniform(0, 1), Vector((q.uniform(-.3, .3), q.uniform(-.3, .3), q.uniform(-.1, .6))), q.uniform(.9, 1.7)) for _ in range(0 if smoke else 12)]; s.w = w; s.power = power; s.th = .3 if smoke else 1; s.l = lamp(tuple(w * .3 + Vector((0, 0, .5))), power, "#ff9440", .25, s.e)
+
+    def tick(s, t, size=1.0):
+        for o, f, ph, k, rot in s.p: u = .62 + .25 * sin(t * f * 2 + ph) + .18 * sin(t * f * 3.3 + ph * 2); g = max(size, 1e-3); o.scale = (s.th * g ** .5 * (1.1 - .2 * u), s.L * k * u * g, s.th * g ** .5 * (1.1 - .2 * u)); o.rotation_euler = (rot.x + .1 * sin(t * f * 1.7 + ph), rot.y, rot.z + .16 * sin(t * f * 1.3 + ph)); o.hide_render = size < .02
+        for o, ph, v, k in s.sp: a = (t * k + ph) % 1; o.location = s.w * (a * 2.2) + v * a; o.hide_render = size < .15 or a < .1
+        s.l.data.energy = s.power * size * (.85 + .15 * sin(t * 31) + .12 * sin(t * 17 + 1))
+
+
+class Streamer:
+    """Scarf or ribbon in the wind. tick(t, point) with its start as a world point."""
+
+    def __init__(s, color="#efe6cf", n=16, w=.13, length=.62, wind=(0, 1, .08), speed=17):
+        s.n, s.L, s.wd, s.w, s.v = n, length, w, Vector(wind).normalized(), speed; me = bpy.data.meshes.new("s"); me.from_pydata([(0, i, j) for i in range(n) for j in (0, 1)], [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n - 1)]); me.materials.append(mat(color, .9)); [setattr(f, "use_smooth", True) for f in me.polygons]; s.o = link(bpy.data.objects.new("s", me)); m = s.o.modifiers.new("t", "SOLIDIFY"); m.thickness = .014
+    def tick(s, t, p):
+        side = s.w.cross(Vector((0, 0, 1))).normalized(); up = side.cross(s.w); p = Vector(p)
+        for i in range(s.n):
+            u = i / (s.n - 1); ph = t * s.v - u * 7; a = .1 * u ** .7; c = p + s.w * (s.L * u) + side * (a * sin(ph)) + up * (a * .6 * sin(ph * .7 + 1)); tw = .5 * u * sin(ph * .8)
+            for j in (0, 1): s.o.data.vertices[2 * i + j].co = c + (up * cos(tw) + side * sin(tw)) * (s.wd * (j - .5) * (1 - .15 * u))
+        s.o.data.update()
+
+
+def canvas(size=.7, color="#b3a874", crumple=.5, seed=1, parent=None, n=18):
+    """Loose piece of cloth, crumpled from 0 (flat) to 1 (bundle), lies in x and y."""
+    q = random.Random(seed); ws = [(q.uniform(4, 11), q.uniform(4, 11), q.uniform(0, 6), q.uniform(-1, 1)) for _ in range(7)]; bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=n, y_segments=n, size=size / 2)
+    for v in bm.verts:
+        x, y = v.co.x, v.co.y; f = lambda d: sum(sin(a * x / size + b * y / size + c + d) * k for a, b, c, k in ws) / 3; rr = math.hypot(x, y) / size; k = 1 - .45 * crumple; v.co = Vector((x * k + .09 * size * crumple * f(1), y * k + .09 * size * crumple * f(3), size * crumple * (.16 * f(0) + .22 * (.5 - rr)) ))
+    o = _obj(bm, mat(color, .95, bump=.4, scale=14, grain=.35), True, parent, (0, 0, 0), (0, 0, 0), None); m = o.modifiers.new("t", "SOLIDIFY"); m.thickness = .018; return o
+
+
+def retube(o, points):
+    """New points for a tube() (same number), for ropes that move."""
+    for p, q in zip(o.data.splines[0].points, points): p.co = (*q, 1)
 
 
 # ---------------------------------------------------------------- camera

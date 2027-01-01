@@ -47,6 +47,7 @@ Sounds: whoosh, boom, hit, shot, ricochet, splash, crack, pop, click, type, bell
 
 `studio.py` has figures (`Fig`, 14 hats, moods, poses, walk, run, talk), birds and bats (`Bird`), planes, ships, sailing ships, tanks, trucks, houses, huts, trees, crates, barrels, tables, flags, rooms, windows, maps, the sea, skies, smoke, fire, splash, rain, snow and the camera. Read its docstrings.
 For the 1800s and for crowds (since h003): `masonry` (brick town house), `BRICKS`, `boxes` (many boxes as one fast object), `freeze` (bakes a posed figure or house, `copy()` of it is cheap: 60 people cost almost nothing), `lady`, `Horse`, `jackscrew`. `Fig.reach(side, point)` puts a hand exactly on a bar, rope or cup, call it last. Sound: whistle.
+For the air war (since h004): `Wellington` (real size bomber you can stand on), `torn` and `drape` (holes and marks on curved surfaces), `Blaze` (fire in the wind), `GLOW` (flames and tracers, `mat(emit=)` next to a lamp turns pink and white), `Streamer` (scarf), `canvas`, `retube` (moving rope).
 Build what is missing from box, cyl, ball, lathe, slab, body, loft, tube and rock. The object the story is about must be built with care, it is the reason people stop scrolling. If something is useful for later stories, add it to studio.py with a docstring and do not change how existing things look.
 
 Framing, learned from the first videos:
@@ -64,5 +65,6 @@ Framing, learned from the first videos:
 
 ## Check before it goes out
 
+The two stills per shot miss the action between them: render five small pictures per shot before the long render (falling things, hands, people who sink into something). Every `full` second costs about 100 seconds of rendering, 40 of them take 90 minutes.
 Look at the sheet and then at the single pictures: nothing cut off, nothing floating, nothing inside each other, no black faces, the right number of things, clothes and machines fit the time, the picture shows what the sentence says. Fix and render the shot again until it is good.
 After the final render: ffprobe (1080x1920, 24 pictures per second, sound, 38 to 58 seconds, under 30 MB), then take one picture per second out of the finished video and look at all of them.
