@@ -3,7 +3,10 @@ name: Last crime cases (1 January 2027 only)
 # Posts the remaining crime cases one by one, whenever YouTube accepts another upload. Can be deleted from 2 January 2027 on.
 on:
   schedule:
-    - cron: "13,43 * 1 1 *"
+    - cron: "7,22,37,52 * 1 1 *"
+  push:            # second way to start, in case GitHub skips the times above: every new story also starts it, on other days it does nothing
+    branches: [main]
+    paths: ["history/**"]
   workflow_dispatch:
 
 permissions:
