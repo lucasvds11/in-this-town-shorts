@@ -45,6 +45,7 @@ def sfx(name, d=None):
     if name == "flap": x = np.zeros(int((d or 1.0) * SR)); [add(x, bp(noise(.09), 180, 1500) * np.hanning(int(.09 * SR)), a, .9) for a in np.arange(0, (d or 1.0) - .1, .13)]; return x
     if name == "steps": x = np.zeros(int((d or 1.0) * SR)); [add(x, lp(noise(.08), 900) * np.exp(-t_(.08) * 45), a, 1.1) for a in np.arange(0, (d or 1.0) - .1, .3)]; return x
     if name == "horn": t = t_(d or 1.8); return lp(sum(np.sign(np.sin(2 * np.pi * f * t)) for f in (87.3, 110.4)), 620) * env(len(t), .12, .3) * .45
+    if name == "whistle": t = t_(d or .8); return (np.sin(2 * np.pi * 2350 * t + 9 * np.sin(2 * np.pi * 27 * t)) * .5 + bp(noise(d or .8), 2000, 3200)[:len(t)] * .5) * env(len(t), .03, .12) * .5
     if name == "alarm": t = t_(d or 1.6); return lp(np.sign(np.sin(2 * np.pi * np.cumsum(520 + 260 * np.sin(2 * np.pi * .8 * t)) / SR)), 1800) * env(len(t), .1, .2) * .35
     D = d or 3.0; t = t_(D); n = len(t)
     if name == "engine": return (lp(np.sign(np.sin(2 * np.pi * 92 * t + .4 * np.sin(2 * np.pi * 6 * t))), 420) * .5 + lp(noise(D), 260) * 1.1) * (1 + .3 * np.sin(2 * np.pi * 23 * t)) * env(n, .2, .3) * .6

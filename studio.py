@@ -298,6 +298,11 @@ class Fig:
         x = -1 if side == 0 else 1
         s.sh[side].rotation_euler = (-fwd, -out * x, turn * x); s.el[side].rotation_euler = (-bend, inward * x, 0)
 
+    def reach(s, side, p, pole=None):
+        """Puts a hand on the world point p (bar, rope, glass, own mouth). Call it last, after pose, idle and everything that moves the body. Arm length is .45 m times the scale."""
+        bpy.context.view_layer.update(); x = -1 if side == 0 else 1; a, b = .22, .235; S = Vector((.2 * x, 0, .47)); d = s.spine.matrix_world.inverted() @ Vector(p) - S; L = clamp(d.length, .06, a + b - .004); d = d.normalized()
+        o = Vector(pole or (.7 * x, .25, -1)); o = (o - d * o.dot(d)).normalized(); c = (a * a + L * L - b * b) / (2 * a * L); E = d * a * c + o * a * math.sqrt(max(0, 1 - c * c)); q = E.to_track_quat("-Z", "Y"); s.sh[side].rotation_euler = q.to_euler(); s.el[side].rotation_euler = (q.inverted() @ (d * L - E)).to_track_quat("-Z", "Y").to_euler()
+
     def leg(s, side, fwd=0.0, bend=0.0, out=.02):
         x = -1 if side == 0 else 1
         s.th[side].rotation_euler = (-fwd, -out * x, 0); s.kn[side].rotation_euler = (bend, 0, 0); s.ft[side].rotation_euler = (clamp(fwd - bend, -.6, .6), 0, 0)
@@ -717,6 +722,102 @@ class Bird:
 
     def sit(s, t, seed=0.0):
         s._wings(False); s.b.rotation_euler.x = -.45; s.legs.rotation_euler.x = .45; s.b.location.z = .115; q = (t * 1.3 + seed) % 2; s.head.rotation_euler = (.35, 0, .6 * (1 if q < 1 else -1) * ramp(q % 1, 0, .12)); s.head.location.y = -.13 - .012 * abs(sin(t * 4 + seed))
+
+
+# ---------------------------------------------------------------- towns, crowds, horses (used first in h003)
+def boxes(items, material, parent=None, loc=(0, 0, 0), rot=(0, 0, 0)):
+    """Many boxes as one fast object: items = [(size, centre), ...]. For windows, beams, planks, fences."""
+    bm = bmesh.new()
+    for s, c in items:
+        for v in bmesh.ops.create_cube(bm, size=1)["verts"]: v.co = Vector((v.co.x * s[0] + c[0], v.co.y * s[1] + c[1], v.co.z * s[2] + c[2]))
+    return _obj(bm, material, False, parent, loc, rot, None)
+
+
+def freeze(e, keep=False):
+    """Bakes an empty with everything on it into one object in its present pose, origin at the world centre. copy() of it is cheap: crowds, rows of machines. e disappears unless keep."""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bm = bmesh.new(); ms = []; todo = [e]; seen = []
+    while todo:
+        o = todo.pop(); todo += list(o.children); seen.append(o)
+        if o.type not in ("MESH", "CURVE", "FONT") or o.hide_render: continue
+        ev = o.evaluated_get(dg); me = bpy.data.meshes.new_from_object(ev); me.transform(o.matrix_world); m = o.data.materials[0]
+        if m not in ms: ms.append(m)
+        n = len(bm.faces); bm.from_mesh(me); bm.faces.ensure_lookup_table()
+        for f in bm.faces[n:]: f.material_index = ms.index(m)
+        if o.matrix_world.determinant() < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[n:])
+    me = bpy.data.meshes.new("frozen"); bm.to_mesh(me); bm.free()
+    for m in ms: me.materials.append(m)
+    if not keep:
+        for o in seen: bpy.data.objects.remove(o)
+    return link(bpy.data.objects.new("frozen", me))
+
+
+def BRICKS(color="#a5523c", mortar="#c9b8a0", size=3.2):
+    """Real brick pattern for walls that stand along x or y."""
+    key = ("bricks", color, mortar, size)
+    if key in MATS: return MATS[key]
+    m = bpy.data.materials.new("bricks"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .88
+    tc = N.new("ShaderNodeTexCoord"); sx = N.new("ShaderNodeSeparateXYZ"); ad = N.new("ShaderNodeMath"); cb = N.new("ShaderNodeCombineXYZ"); t = N.new("ShaderNodeTexBrick"); L.new(tc.outputs["Object"], sx.inputs[0]); L.new(sx.outputs[0], ad.inputs[0]); L.new(sx.outputs[1], ad.inputs[1]); L.new(ad.outputs[0], cb.inputs[0]); L.new(sx.outputs[2], cb.inputs[1]); L.new(cb.outputs[0], t.inputs["Vector"])
+    c = srgb(color); t.inputs["Color1"].default_value = c; t.inputs["Color2"].default_value = tuple(v * .68 for v in c[:3]) + (1,); t.inputs["Mortar"].default_value = srgb(mortar); t.inputs["Scale"].default_value = size; t.inputs["Mortar Size"].default_value = .012; L.new(t.outputs["Color"], b.inputs["Base Color"]); MATS[key] = m; return m
+
+
+def masonry(w=6, d=6, floors=4, wall="#a5523c", trim="#dccfb4", loc=(0, 0, 0), rot=0.0, cols=4, fh=1.9, shop=None, sign=None, lit=0.25, seed=1, door=True):
+    """Town house of the 1800s: brick, rows of windows on three sides, flat roof with cornice, front towards -y. shop: colour of an awning with shop windows below. sign: text above the ground floor. lit: share of warm windows.
+    Window (column i, floor k) of the front sits at x = (i + .5) * w / cols - w / 2, z = k * fh + 1.1."""
+    e = empty(None, loc, (0, 0, rot)); H = floors * fh + .3; q = random.Random(seed); T = mat(trim, .8, grain=.25, scale=2); box((w, d, H), BRICKS(wall), (0, 0, H / 2), parent=e, bevel=.01)
+    fr, gl, li = [], [], []
+    def win(x, y, z, side): (sz, g, l, s) = (((.86, .1, 1.2), (.66, .14, 1.0), (1.02, .2, .13), (.05, .17, 1.0)) if not side else ((.1, .86, 1.2), (.14, .66, 1.0), (.2, 1.02, .13), (.17, .05, 1.0))); fr.extend([(sz, (x, y, z)), (l, (x, y, z + .64)), (l, (x, y, z - .64)), (s, (x, y, z)), ((s[0], .66, .05) if side else (.66, s[1], .05), (x, y, z))]); (li if q.random() < lit else gl).append((g, (x, y, z)))
+    n = max(2, round(d / 1.9))
+    for k in range(floors):
+        for i in range(cols):
+            if k or not shop: (k or not door or i not in (cols // 2, (cols - 1) // 2)) and win((i + .5) * w / cols - w / 2, -d / 2, k * fh + 1.1, False)
+        for i in range(n): [win(x * w / 2, (i + .5) * d / n - d / 2, k * fh + 1.1, True) for x in (-1, 1)]
+    boxes(fr, T, e)
+    if gl: boxes(gl, GLASS(), e)
+    if li: boxes(li, mat("#ffcf7a", .4, emit=1.6), e)
+    boxes([((w + .5, d + .5, .22), (0, 0, H)), ((w + .3, d + .3, .2), (0, 0, H - .2)), ((w + .16, d + .16, .14), (0, 0, fh + .06))] + [((.14, .3, .26), (-w / 2 + .2 + i * (w - .4) / round(w * 2), -d / 2 - .14, H - .36)) for i in range(round(w * 2) + 1)], T, e)
+    for x in (-1, 1): box((.6, .5, 1.0), BRICKS(wall), (x * w * .3, d * .2, H + .5), parent=e)
+    if shop:
+        boxes([((w * .4, .1, 1.35), (x * w * .26, -d / 2 - .03, .95)) for x in (-1, 1)], GLASS(), e); boxes([((w * .43, .08, .14), (x * w * .26, -d / 2 - .05, z)) for x in (-1, 1) for z in (.25, 1.66)], T, e)
+        k = 9; [box((w * .94 / k, 1.0, .05), mat(shop if i % 2 else "#f1e9d6", .85), ((i - (k - 1) / 2) * w * .94 / k, -d / 2 - .48, 1.84), (.42, 0, 0), e, .005) for i in range(k)]
+    if door: box((1.15, .16, 1.72), T, (0, -d / 2 - .01, .86), parent=e); box((.9, .2, 1.58), WOOD("#4f2f1c"), (0, -d / 2 - .02, .8), parent=e); box((.6, .22, .5), GLASS(), (0, -d / 2 - .03, 1.2), parent=e)
+    if sign: box((min(w * .96, len(sign) * .48 + .5), .1, .62), mat("#23304a", .5), (0, -d / 2 - .2, fh + .06), parent=e); text3d(sign, .5, GOLD(), (0, -d / 2 - .27, fh + .06), parent=e, depth=.015)
+    return e
+
+
+def jackscrew(h=.15, loc=(0, 0, 0), rot=0.0):
+    """Big iron screw jack on a timber pile of height h. Returns (empty, screw). set screw.location.z = lift (0 to .5) and screw.rotation_euler.z. The plate is at h + .75 + lift, the bar at h + .56 + lift, .6 long towards +x."""
+    e = empty(None, loc, (0, 0, rot)); n = max(1, round(h / .15)); W = WOOD("#a87c4a")
+    for i in range(n): boxes([((.14, .62, h / n - .01) if i % 2 else (.62, .14, h / n - .01), ((x * .22, 0, h / n * (i + .5)) if i % 2 else (0, x * .22, h / n * (i + .5)))) for x in (-1, 0, 1)], W, e)
+    lathe([(0, 0), (.22, 0), (.22, .05), (.15, .1), (.105, .36), (.125, .38), (.125, .46), (0, .46)], mat("#3b4754", .4, .5, grain=.3, scale=9), (0, 0, h), parent=e, seg=20); s = empty(e, (0, 0, 0)); z0 = h + .02
+    S = mat("#b9bec2", .25, .8); lathe([(0, z0)] + [(.05 if i % 2 else .068, z0 + i * .0165) for i in range(36)] + [(0, h + .6)], S, parent=s, seg=14); lathe([(0, h + .47), (.1, h + .47), (.1, h + .69), (.05, h + .7), (.05, h + .72), (.15, h + .72), (.15, h + .75), (0, h + .75)], mat("#3b4754", .4, .5, grain=.3, scale=9), parent=s, seg=18); capsule(.022, (-.16, 0, h + .56), (.66, 0, h + .56), IRON(), s, seg=10); return e, s
+
+
+def lady(dress="#7a3f5c", bonnet="#e8dcc0", hair="#4a2c1a", skirt=True, **k):
+    """Figure in a wide dress of the 1800s with a bonnet. Same methods as Fig, the legs are hidden."""
+    f = Fig(coat=dress, pants=dress, hair=hair, **k); D = mat(dress, .8, grain=.25, scale=14, bump=.12)
+    if skirt: lathe([(.19, .12), (.25, .02), (.4, -.25), (.5, -.52), (.52, -.6), (.48, -.6), (.2, 0)], D, parent=f.spine); lathe([(.5, -.5), (.535, -.51), (.545, -.57), (.5, -.58)], mat(bonnet, .8), parent=f.spine)
+    lathe([(.255, -.05), (.3, -.1), (.31, -.08), (.262, .02), (.235, .15), (.13, .25), (0, .275)], mat(bonnet, .85, bump=.3, scale=20), (0, .03, .01), (-.75, 0, 0), f.head, scale=1.09); ball(.035, mat(dress), (0, -.16, .53), parent=f.spine); return f
+
+
+class Horse:
+    """Horse, 1.5 m high at the back, head towards -y. walk(t) moves the legs, o moves it. collar: working harness."""
+
+    def __init__(s, color="#6b4226", mane="#241811", loc=(0, 0, 0), rot=0.0, scale=1.0, collar=True):
+        s.o = empty(None, loc, (0, 0, rot), scale); s.b = empty(s.o, (0, 0, 1.12)); C = mat(color, .6, grain=.25, scale=3); M = mat(mane, .8, bump=.5, scale=20)
+        body([(-.78, .05, .1, .16), (-.7, .2, .27, .08), (-.45, .28, .34, .02), (0, .29, .33, -.02), (.45, .3, .35, .03), (.7, .2, .26, .05), (.8, .05, .08, .08)], C, s.b); s.neck = empty(s.b, (0, -.6, .15))
+        loft([[(w * cos(a * pi / 6), y + .0 + l * sin(a * pi / 6) * .5, z + l * sin(a * pi / 6) * .6) for a in range(12)] for y, z, w, l in ((.12, -.12, .18, .42), (-.1, .18, .14, .34), (-.28, .45, .11, .26), (-.36, .62, .1, .2))], C, parent=s.neck); s.head = h = empty(s.neck, (0, -.36, .62), (.75, 0, 0))
+        body([(-.5, .06, .06, -.01), (-.46, .085, .09, 0), (-.28, .085, .1, .01), (-.05, .12, .15, .02), (.1, .1, .12, .02), (.16, .03, .04, .02)], C, h); ball(.075, mat("#3a2a22", .6), (0, -.46, -.01), parent=h, scale=(1.1, .8, 1))
+        for x in (-1, 1): cyl(.045, .17, C, (.07 * x, .08, .2), (.3, .25 * x, 0), h, r2=.012, seg=10, bevel=0); ball(.032, mat("#120c08", .1, coat=1), (.103 * x, -.08, .07), parent=h, seg=12)
+        for i in range(7): ball(.085, M, (0, .06 - i * .07 + .17, .18 + i * .105), (.6, 0, 0), s.neck, (.35, .8, 1.1), 12)
+        ball(.06, M, (0, -.02, .17), parent=h, scale=(.7, 1.3, .7)); s.tail = empty(s.b, (0, .76, .16)); capsule(.05, (0, 0, 0), (0, .14, -.7), M, s.tail, .075); s.l = []
+        for x, y in ((-.16, -.48), (.16, -.48), (-.17, .5), (.17, .5)):
+            a = empty(s.b, (x, y, -.12)); capsule(.115, (0, 0, .05), (0, 0, -.42), C, a, .065); k = empty(a, (0, 0, -.46)); capsule(.055, (0, 0, 0), (0, 0, -.42), C, k, .05); cyl(.08, .1, mat("#1d1815", .5), (0, -.015, -.49), parent=k, r2=.065); s.l.append((a, k))
+        if collar: tube([(.24 * cos(a * pi / 8), -.6 - .16 * sin(a * pi / 8), .1 + .4 * sin(a * pi / 8)) for a in range(17)], .05, mat("#3a2316", .6), s.b); lathe([(.3, -.03), (.31, 0), (.3, .03)], mat("#3a2316", .6), (0, .1, 0), (pi / 2, 0, 0), s.b, scale=(1, 1.13, 1))
+
+    def walk(s, t, speed=1.0, stride=.42):
+        p = t * 2 * pi * speed * .8
+        for (a, k), ph, back_ in zip(s.l, (0, pi, pi * .55, pi * 1.55), (0, 0, 1, 1)): a.rotation_euler.x = -stride * sin(p + ph); k.rotation_euler.x = (.9 * max(0, cos(p + ph)) if not back_ else .7 * max(0, cos(p + ph)))
+        s.b.location.z = 1.12 + .02 * abs(cos(p)); s.neck.rotation_euler.x = .12 + .06 * sin(p * 2); s.tail.rotation_euler = (.1, 0, .2 * sin(t * 2.3))
 
 
 # ---------------------------------------------------------------- effects
