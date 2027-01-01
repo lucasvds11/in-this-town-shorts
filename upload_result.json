@@ -1,12 +1,10 @@
 {
  "request": {
-  "mode": "upload",
-  "key": "047-stolen-statue",
-  "at": "2026-12-31T23:08:52+00:00",
-  "publish_at": "2027-01-01T06:30:00Z"
+  "mode": "check",
+  "at": "2027-01-01T00:18:46+00:00"
  },
- "status": "failed",
- "detail": "upload refused: HTTP 400 uploadLimitExceeded: The user has exceeded the number of videos they may upload.",
+ "status": "ok",
+ "detail": "login works, channel is Weird Town Tales",
  "login_expires_in_days": null,
- "at": "2026-12-31T23:09:38+00:00"
+ "at": "2027-01-01T00:19:21+00:00"
 }
