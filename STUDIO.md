@@ -48,6 +48,7 @@ Sounds: whoosh, boom, hit, shot, ricochet, splash, crack, pop, click, type, bell
 `studio.py` has figures (`Fig`, 14 hats, moods, poses, walk, run, talk), birds and bats (`Bird`), planes, ships, sailing ships, tanks, trucks, houses, huts, trees, crates, barrels, tables, flags, rooms, windows, maps, the sea, skies, smoke, fire, splash, rain, snow and the camera. Read its docstrings.
 For the 1800s and for crowds (since h003): `masonry` (brick town house), `BRICKS`, `boxes` (many boxes as one fast object), `freeze` (bakes a posed figure or house, `copy()` of it is cheap: 60 people cost almost nothing), `lady`, `Horse`, `jackscrew`. `Fig.reach(side, point)` puts a hand exactly on a bar, rope or cup, call it last. Sound: whistle.
 For the air war (since h004): `Wellington` (real size bomber you can stand on), `torn` and `drape` (holes and marks on curved surfaces), `Blaze` (fire in the wind), `GLOW` (flames and tracers, `mat(emit=)` next to a lamp turns pink and white), `Streamer` (scarf), `canvas`, `retube` (moving rope).
+For animals, Egypt and France before 1850 (since h005): `Giraffe` (neck bends to any point, `mouth(point)` puts the lips on a hand or bucket, raincoat, boots), `HIDE` (pattern), `Cow`, `turban`, `robe`, `fleur`. In h005 itself: `grandhouse` (French town house with slate roof), `hang` (rope between two moving points), `bicorne`, `umbrella`.
 Build what is missing from box, cyl, ball, lathe, slab, body, loft, tube and rock. The object the story is about must be built with care, it is the reason people stop scrolling. If something is useful for later stories, add it to studio.py with a docstring and do not change how existing things look.
 
 Framing, learned from the first videos:
@@ -56,6 +57,8 @@ Framing, learned from the first videos:
 - Something important sits between y 350 and 1250 of the picture. Captions are at 1335, the YouTube buttons cover the right edge below 1100 and everything below 1600.
 - Faces: 1.2 to 1.7 m camera height, figures turned at most .5 away. Hands must not cover faces or go through bodies. A figure looks at what matters: `look`.
 - Small dust `Puffs` look like flying pebbles in clean scenes, leave them out. If something rises or moves slowly, let it go in visible jerks and keep the camera still for the first seconds.
+- Captions lie at knee to hip height of figures 6 m away. Kneeling or sitting people there lose their faces: put them elsewhere. Rooms need walls of 7 to 8 m when something tall stands in them, otherwise the top is black.
+- Bright yellow and orange turn pale in the sun: darker paint and `exposure` -.4.
 - Every shot moves: camera travels with `ease(t / d)`, and something in the scene moves too. Change distance, height and place between shots: wide, close, top view, inside, outside. Never two similar shots after each other.
 - Backgrounds are filled: hills, trees, houses, clouds, a map or a window on the wall. No empty grey floors.
 - Action fits the words: what the voice says happens in the picture at that moment, not seconds before. The start of every sentence is in work/hNNN-slug/plan.json.

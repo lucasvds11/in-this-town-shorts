@@ -1,4 +1,18 @@
 {
  "title": "A giraffe in a raincoat walked across France to meet the king",
- "topic": "1820s France, animal, journey"
+ "description": "France, 1827: a young giraffe from Egypt walked 550 miles from Marseille to Paris, with a professor, her keepers and her own milk cows. Today she stands in the natural history museum of La Rochelle.\nWould you have walked with her?\n\nSources: Jacques Rigoulet, Histoire de Zarafa (Bulletin of the French Veterinary Academy, 2012), Victoria and Albert Museum, natural history museum of La Rochelle, The Paris Review, France Today, The Veterinarian, Wikipedia. Descriptions of the coat differ, its yellow colour is given by Wikipedia.\n\n#shorts #history #giraffe #3danimation #truestory",
+ "tags": ["shorts", "history", "giraffe", "3d animation", "true story", "zarafa", "france 1827", "paris", "animal history", "french history"],
+ "topic": "1820s France, animal, journey",
+ "music": "quirky",
+ "sources": [
+  "https://core.ac.uk/download/15524882.pdf",
+  "https://collections.vam.ac.uk/item/O287276/zarafa-the-giraffe-furnishing-fabric-unknown",
+  "https://museum.larochelle.fr/fileadmin/mediatheque_musee_museeum/Documents_pdf/enseignant_animateur/cycle_2_et_3/2-livret-jeu_Zarafa_C2-3.pdf",
+  "https://www.theparisreview.org/blog/2016/12/20/beautiful-animal-of-the-king/",
+  "https://francetoday.com/learn/frances-first-royal-giraffe/",
+  "https://theveterinarian.com.au/?p=3670",
+  "https://www.futura-sciences.com/planete/actualites/animaux-afrique-podcast-zarafa-girafe-paris-82341/",
+  "https://en.wikipedia.org/wiki/Zarafa_(giraffe)"
+ ],
+ "made": "2027-01-01"
 }

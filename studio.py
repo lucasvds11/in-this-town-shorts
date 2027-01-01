@@ -973,6 +973,147 @@ def retube(o, points):
     for p, q in zip(o.data.splines[0].points, points): p.co = (*q, 1)
 
 
+# ---------------------------------------------------------------- giraffe and cow, 1820s (used first in h005)
+def HIDE(patch="#a5602a", line="#f0d9a8", scale=4.6, width=.09, low=.95):
+    """Giraffe pattern. Sticks to meshes that carry the attribute "rest" (position in the resting pose), so it bends with the neck. Below z = low it fades to plain cream."""
+    key = ("hide", patch, line, scale, width, low)
+    if key in MATS: return MATS[key]
+    m = bpy.data.materials.new("hide"); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]; b.inputs["Roughness"].default_value = .6
+    a = N.new("ShaderNodeAttribute"); a.attribute_name = "rest"; v = N.new("ShaderNodeTexVoronoi"); v.feature = "DISTANCE_TO_EDGE"; v.inputs["Scale"].default_value = scale; v.inputs["Randomness"].default_value = .75; L.new(a.outputs["Vector"], v.inputs["Vector"])
+    r = N.new("ShaderNodeMapRange"); r.inputs[1].default_value = width * .75; r.inputs[2].default_value = width * 1.25; L.new(v.outputs["Distance"], r.inputs[0]); s = N.new("ShaderNodeSeparateXYZ"); L.new(a.outputs["Vector"], s.inputs[0])
+    z = N.new("ShaderNodeMapRange"); z.inputs[1].default_value = low - .1; z.inputs[2].default_value = low + .1; L.new(s.outputs[2], z.inputs[0]); mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; L.new(r.outputs[0], mu.inputs[0]); L.new(z.outputs[0], mu.inputs[1])
+    x = N.new("ShaderNodeMix"); x.data_type = "RGBA"; x.inputs[6].default_value = srgb(line); x.inputs[7].default_value = srgb(patch); L.new(mu.outputs[0], x.inputs[0]); L.new(x.outputs[2], b.inputs["Base Color"]); MATS[key] = m; return m
+
+
+def rest(o, shift=(0, 0, 0)):
+    """Stores the present vertex positions (plus shift) as attribute "rest" for HIDE."""
+    a = o.data.attributes.new("rest", "FLOAT_VECTOR", "POINT"); s = Vector(shift)
+    for d, v in zip(a.data, o.data.vertices): d.vector = v.co + s
+    return o
+
+
+class Giraffe:
+    """Young giraffe, 3.7 m to the horns, head towards -y. o moves it, walk(t) or stand(t) moves the legs, neck(p, pitch, yaw) puts the head on the local point p (rest: HEAD), call it every frame.
+    The neck is about 1.5 m long from (0, -.48, 2.1). coat: two-part yellow raincoat, boots: leather boots. halter() = world point where a rope is tied. s.coat and s.boots are lists of parts for show()."""
+    HEAD = (0, -.95, 3.42)
+
+    def __init__(s, loc=(0, 0, 0), rot=0.0, scale=1.0, coat=False, boots=False):
+        H = HIDE(); C = mat("#f0d9a8", .6); D = mat("#3b2417", .7); K = mat("#140d09", .08, coat=1); s.o = empty(None, loc, (0, 0, rot), scale); s.b = empty(s.o); s.legs, s.coat, s.boots = [], [], []
+        s.st = [(.7, .04, .07, 1.84), (.64, .17, .2, 1.8), (.42, .28, .31, 1.79), (.1, .31, .35, 1.83), (-.25, .3, .4, 1.92), (-.48, .23, .37, 2.0), (-.62, .12, .22, 2.02), (-.67, .03, .06, 2.02)]; rest(body(s.st, H, s.b, seg=32))
+        for i, (x, y, z) in enumerate(((-.17, -.42, 1.72), (.17, -.42, 1.72), (-.18, .48, 1.72), (.18, .48, 1.72))):
+            a = empty(s.b, (x, y, z))
+            up = lathe([(0, .12), (.1, .09), (.14, 0), (.13, -.2), (.095, -.5), (.07, -.76), (.075, -.84), (.05, -.9), (0, -.91)], H, parent=a, seg=18); rest(up, (x * 2, y, z)); k = empty(a, (0, 0, -.83)); lathe([(0, .05), (.07, .03), (.055, -.12), (.046, -.5), (.06, -.72), (.06, -.78), (0, -.78)], C, parent=k, seg=16); cyl(.085, .13, D, (0, -.015, -.82), parent=k, r2=.062)
+            if boots: s.boots.append(lathe([(.062, -.42), (.085, -.42), (.088, -.47), (.075, -.5), (.08, -.72), (.11, -.8), (.118, -.89), (0, -.89)], mat("#6b3d20", .45, coat=.4), (0, -.01, 0), parent=k, seg=18)); s.boots.append(lathe([(.076, -.5), (.082, -.5), (.083, -.53), (.077, -.53)], GOLD(), (0, -.01, 0), parent=k, seg=18))
+            s.legs.append((a, k))
+        s.tail = empty(s.b, (0, .68, 1.9)); capsule(.028, (0, 0, 0), (0, .1, -.55), C, s.tail, .016); ball(.055, D, (0, .115, -.68), parent=s.tail, scale=(.8, .8, 2.4))
+        s.tubes = []; s._tube(H, lambda u: .235 * (1 - u) ** 1.5 + .108 + .02 * u, 0, 1, True); s._tube(D, None, .04, .97, False)
+        s.head = h = empty(s.b, s.HEAD); hd = body([(-.56, .05, .035, -.075), (-.53, .085, .07, -.07), (-.42, .09, .08, -.055), (-.28, .09, .09, -.02), (-.12, .135, .14, .02), (.02, .145, .155, .03), (.12, .11, .12, .02), (.19, .03, .04, .0)], C, h, seg=28); hd.data.materials.clear(); hd.data.materials.append(mat("#e0b478", .6, grain=.25, scale=5, color2="#c08a4a"))
+        ball(.095, mat("#c99a68", .6), (0, -.5, -.065), parent=h, scale=(1.08, .75, .82)); s.jaw = empty(h, (0, -.2, -.1)); capsule(.055, (0, 0, 0), (0, -.27, -.03), C, s.jaw, .05)
+        for x in (-1, 1):
+            capsule(.034, (.075 * x, .03, .14), (.095 * x, .075, .36), C, h, .03); ball(.05, D, (.096 * x, .08, .385), parent=h, scale=(1, 1, .85)); ball(.014, K, (.045 * x, -.575, -.045), parent=h, seg=10)
+            e = empty(h, (.17 * x, .09, .09), (0, x * .95, -.25 * x)); ball(.1, mat("#e0b478", .7), (0, 0, .1), parent=e, scale=(.55, .32, 1.25)); ball(.07, mat("#8a5230", .8), (0, -.022, .1), parent=e, scale=(.5, .25, 1.2)); s.__dict__.setdefault("ears", []).append(e)
+            y = empty(h, (.128 * x, -.1, .07)); ball(.05, K, parent=y, scale=(.7, 1, 1.1)); ball(.013, mat("#ffffff", .2, emit=.8), (.027 * x, -.026, .026), parent=y, seg=8); lid = ball(.056, mat("#c99a68", .6), (0, 0, .012), parent=y, scale=(.72, 1.02, 1.05)); s.__dict__.setdefault("lids", []).append(lid); [capsule(.006, (.03 * x, -.035 + j * .03, .045), (.062 * x, -.05 + j * .045, .085), D, y, .003, 8) for j in range(3)]
+        R = mat("#7a2a1e", .6); tube([(.1 * cos(a * pi / 8) * 1.0, -.36, -.03 + .1 * sin(a * pi / 8)) for a in range(17)], .013, R, h); [tube([(.1 * x, -.36, -.03), (.142 * x, -.03, -.02), (.11 * x, .09, .1)], .011, R, h) for x in (-1, 1)]; s.knot = empty(h, (0, -.34, -.15)); ball(.022, GOLD(), parent=s.knot, seg=12)
+        if coat: s._coat()
+        s.stand(0); s.neck()
+
+    def _coat(s):
+        Y = mat("#dba000", .6, grain=.12, scale=2.5, coat=.12, color2="#c48a00"); n = 20; secs = []
+        for y, rx, rz, z in [(.8, .2, .3, 1.8)] + s.st[1:6] + [(-.6, .26, .36, 2.0)]:
+            rx, rz = max(rx + .05, .24), rz + .05; arc = []
+            for k in (0, .02): arc.append([(-(rx + .07 - k), y * 1.03, 1.2)] + [(-(rx + .0 - k) * cos(pi * i / n), y * 1.03, z + (rz - k) * sin(pi * i / n)) for i in range(n + 1)] + [((rx + .07 - k), y * 1.03, 1.2)])
+            secs.append(arc[0] + arc[1][::-1])
+        c = empty(s.b); s.coat = [c]; loft(secs, Y, parent=c); B = mat("#a8620a", .5)
+        for x in (-1, 1): tube([(x * (a[1][0] * -1 + .07), a[0][1], 1.2) for a in secs], .022, B, c); e = empty(c, (x * .405, .1, 1.6), (0, x * -.05, x * pi / 2)); cyl(.235, .03, GOLD(), rot=(pi / 2, 0, 0), parent=e); cyl(.215, .04, mat("#24407a", .5), rot=(pi / 2, 0, 0), parent=e); fleur(.17, (0, -.03, 0), e)
+        s._tube(Y, lambda u: (.235 * (1 - u) ** 1.5 + .128) * 1.17 + .02 + .05 * max(0, (u - .82) / .1), .0, .9, True); s.coat.append(s.tubes[-1][0]); s.btn = [ball(.03, mat("#7a3a14", .3, coat=.5), parent=s.b, seg=12) for _ in range(5)]; s.coat += s.btn
+
+    def _tube(s, m, r, u0, u1, round_):
+        n = 20; k = 18 if round_ else 6; o = loft([[(cos(2 * pi * i / k), sin(2 * pi * i / k), j) for i in range(k)] for j in range(n + 1)], m, parent=s.b); s.tubes.append((o, r, u0, u1, n, k))
+
+    def neck(s, p=None, pitch=.55, yaw=0.0, roll=0.0, bow=1.0):
+        """p: where the head is (local). pitch > 0 nose down. Bends the neck there in a soft curve, the pattern follows."""
+        p = Vector(p or s.HEAD); A = Vector((0, -.46, 1.98)); L = (p - A).length; d = (p - A).normalized(); q = Euler((pitch, roll, yaw)).to_matrix(); back_ = q @ Vector((0, .5, -1)).normalized(); a1 = A + (d * .55 + Vector((0, -.35, .75 * bow))).normalized() * L * .36; a2 = p + back_ * L * .3; end = p + q @ Vector((0, .04, -.02)); s.head.location = p; s.head.rotation_euler = (pitch, roll, yaw)
+        P = lambda u: A * (1 - u) ** 3 + a1 * 3 * u * (1 - u) ** 2 + a2 * 3 * u * u * (1 - u) + end * u ** 3
+        def frame(u):
+            t = (P(min(1, u + .01)) - P(max(0, u - .01))).normalized(); x = Vector((1, 0, 0)); x = (x - t * x.dot(t)).normalized(); return P(u), x, t.cross(x)
+        for o, r, u0, u1, n, k in s.tubes:
+            first = r and "rest" not in o.data.attributes
+            for j in range(n + 1):
+                u = u0 + (u1 - u0) * j / n; c, x, y = frame(u)
+                for i in range(k):
+                    a = 2 * pi * i / k; f = (x * cos(a) * r(u) + y * sin(a) * r(u) * 1.06) if r else None
+                    if f is None: w = .235 * (1 - u) ** 1.5 + .12; f = y * (w * 1.06 + .035 * sin(a) + .012 * (j % 2)) + x * .03 * cos(a)
+                    o.data.vertices[j * k + i].co = c + f
+            o.data.update(); first and rest(o)
+        for i, b in enumerate(s.__dict__.get("btn", ())): u = .12 + i * .16; c, x, y = frame(u); b.location = c - y * ((.235 * (1 - u) ** 1.5 + .128) * 1.17 * 1.06 + .025)
+        s.at = P
+
+    def mouth(s, w, pitch=.9, yaw=0.0, bow=1.0):
+        """Bends the neck so that the lips touch the world point w (hand, bucket, hay)."""
+        bpy.context.view_layer.update(); s.neck(s.b.matrix_world.inverted() @ Vector(w) - Euler((pitch, 0, yaw)).to_matrix() @ Vector((0, -.56, -.07)), pitch, yaw, 0, bow)
+
+    def halter(s): bpy.context.view_layer.update(); return s.knot.matrix_world.translation.copy()
+
+    def stand(s, t=0.0):
+        for a, k in s.legs: a.rotation_euler = k.rotation_euler = (0, 0, 0)
+        s.b.location.z = .07 + .006 * sin(t * 1.6); s._life(t)
+
+    def _life(s, t):
+        s.tail.rotation_euler = (.08, 0, .35 * sin(t * 2.1)); [setattr(e, "rotation_euler", (.12 * sin(t * 3.1 + i), (1, -1)[i] * -(.95 + .12 * sin(t * 2.3 + i * 2)), (.25, -.25)[i])) for i, e in enumerate(s.ears)]; b = t % 2.7 < .13; [setattr(l, "scale", (.95, 1.05, 1.15) if b else (.01, .01, .01)) for l in s.lids]
+
+    def walk(s, t, speed=1.0, stride=.36):
+        """Giraffes move both legs of one side almost together. About 1.1 m per second at speed 1."""
+        p = t * 2 * pi * speed * .62; s._life(t)
+        for (a, k), ph in zip(s.legs, (.6, pi + .6, 0, pi)): a.rotation_euler.x = stride * sin(p + ph); k.rotation_euler.x = .75 * max(0, -cos(p + ph)) ; a.rotation_euler.x -= .3 * max(0, -cos(p + ph))
+        s.b.location.z = .05 + .025 * abs(cos(p)); s.b.rotation_euler = (.012 * sin(p * 2), .02 * sin(p), 0)
+
+    def gallop(s, t, speed=1.0):
+        p = t * 2 * pi * speed * 1.5; s._life(t)
+        for (a, k), ph in zip(s.legs, (0, .5, pi, pi + .5)): a.rotation_euler.x = .62 * sin(p + ph); k.rotation_euler.x = .95 * max(0, -cos(p + ph))
+        s.b.location.z = .1 + .14 * abs(sin(p * .5)); s.b.rotation_euler = (.08 * sin(p), 0, 0); s.tail.rotation_euler.x = 1.4
+
+
+def fleur(r, loc=(0, 0, 0), parent=None, material=None):
+    """Golden lily of the kings of France, upright in x and z."""
+    e = empty(parent, loc); G = material or GOLD(); d = .012
+    slab([(0, r), (.24 * r, .45 * r), (.1 * r, -.1 * r), (-.1 * r, -.1 * r), (-.24 * r, .45 * r)], d, G, parent=e, bevel=.002)
+    for x in (-1, 1): slab([(x * a * r, b * r) for a, b in ((.1, -.1), (.3, .42), (.62, .55), (.82, .25), (.66, .05), (.6, .28), (.45, .25), (.2, -.12))], d, G, parent=e, bevel=.002); slab([(x * a * r, b * r) for a, b in ((0, -.25), (.14, -.25), (.42, -.62), (.16, -.55), (0, -.8))], d, G, parent=e, bevel=.002)
+    box((.75 * r, d * 1.3, .12 * r), G, (0, 0, -.18 * r), parent=e, bevel=.002); return e
+
+
+class Cow:
+    """Milk cow, 1.3 m high, head towards -y. o moves it, walk(t) or stand(t), head can be turned."""
+
+    def __init__(s, color="#9a5f36", loc=(0, 0, 0), rot=0.0, scale=1.0, spots=None, bell=True):
+        s.o = empty(None, loc, (0, 0, rot), scale); s.b = empty(s.o, (0, 0, .92)); C = mat(color, .7, grain=1 if spots else .25, scale=2.2 if spots else 3, color2=spots); M = mat("#e6c7a8", .6); D = mat("#2a1c14", .6)
+        body([(-.72, .06, .12, .1), (-.66, .2, .27, .05), (-.4, .28, .34, .0), (0, .33, .37, -.03), (.4, .31, .35, .01), (.66, .24, .28, .07), (.74, .07, .12, .1)], C, s.b); ball(.17, mat("#e0a99a", .6), (0, .36, -.32), parent=s.b, scale=(1, 1.1, .7)); [capsule(.022, (x * .07, .36 + y * .07, -.4), (x * .075, .36 + y * .07, -.48), mat("#e0a99a", .6), s.b, seg=8) for x in (-1, 1) for y in (-1, 1)]
+        s.neck = empty(s.b, (0, -.58, .12)); body([(-.4, .11, .14, .16), (-.2, .14, .2, .08), (.1, .18, .28, -.02)], C, s.neck); s.head = h = empty(s.neck, (0, -.42, .22), (.5, 0, 0)); body([(-.42, .09, .07, -.03), (-.36, .12, .1, -.02), (-.2, .11, .11, 0), (0, .15, .15, .02), (.12, .12, .12, .03), (.17, .03, .03, .03)], C, h); ball(.118, M, (0, -.37, -.02), parent=h, scale=(1.06, .7, .85))
+        for x in (-1, 1): tube([(.1 * x, .04, .13), (.22 * x, .02, .2), (.27 * x, -.02, .33)], .026, mat("#e9dfc6", .4), h); ball(.085, C, (.22 * x, .07, .06), (0, .5 * x, 0), h, (1.3, .4, .7)); ball(.036, D, (.128 * x, -.09, .07), parent=h, seg=14); ball(.009, mat("#ffffff", .2, emit=.8), (.155 * x, -.112, .09), parent=h, seg=8); ball(.018, D, (.045 * x, -.448, .0), parent=h, seg=10)
+        if bell: tube([(.2 * cos(a * pi / 8), -.18 - .03 * sin(a * pi / 8), .07 + .25 * sin(a * pi / 8)) for a in range(17)], .018, mat("#5a2f1a", .6), s.neck); lathe([(0, .02), (.04, .02), (.07, -.11), (0, -.11)], GOLD(), (0, -.17, -.2), parent=s.neck)
+        s.tail = empty(s.b, (0, .74, .18)); capsule(.022, (0, 0, 0), (0, .05, -.6), C, s.tail); ball(.05, D, (0, .055, -.66), parent=s.tail, scale=(1, 1, 1.8)); s.l = []
+        for x, y in ((-.17, -.45), (.17, -.45), (-.18, .5), (.18, .5)): a = empty(s.b, (x, y, -.15)); capsule(.11, (0, 0, .05), (0, 0, -.32), C, a, .065); k = empty(a, (0, 0, -.35)); capsule(.058, (0, 0, 0), (0, 0, -.33), C, k, .052); cyl(.075, .09, D, (0, -.01, -.37), parent=k, r2=.06); s.l.append((a, k))
+
+    def stand(s, t=0.0): s.tail.rotation_euler = (.05, 0, .5 * sin(t * 2.4)); s.neck.rotation_euler = (.05 * sin(t * 1.3), 0, .1 * sin(t * .8)); s.head.rotation_euler.x = .5 + .04 * sin(t * 6)
+
+    def walk(s, t, speed=1.0, stride=.36):
+        p = t * 2 * pi * speed * .8; s.stand(t); s.b.location.z = .92 + .015 * abs(cos(p))
+        for (a, k), ph in zip(s.l, (0, pi, pi * .55, pi * 1.55)): a.rotation_euler.x = -stride * sin(p + ph); k.rotation_euler.x = .7 * max(0, cos(p + ph))
+
+
+def turban(f, color="#f1ead8", cap="#a32b2b"):
+    """Turban with a red cap on a Fig made without a hat."""
+    lathe([(.16, .17), (.21, .2), (.17, .31), (0, .34)], mat(cap, .8), (0, .01, .0), (-.1, 0, 0), f.head); M = mat(color, .9, bump=.3, scale=18)
+    for i, (r, z, a, b) in enumerate(((.215, .13, .12, .1), (.222, .175, -.1, -.12), (.2, .22, .08, -.1))): lathe([(r + .05 * cos(k * pi / 5), .05 * sin(k * pi / 5)) for k in range(11)], M, (0, .012, z), (a - .12, b, 0), f.head, seg=30)
+    return f
+
+
+def robe(f, color="#efe8d6", sash="#a33a2a", trim=None, length=.5):
+    """Long robe with a sash over a Fig (Egypt, Middle Ages, night shirt). The legs still move below it."""
+    M = mat(color, .85, grain=.15, scale=10, bump=.15); lathe([(.21, .14), (.235, .02), (.27, -.2), (.3, -length), (.28, -length), (.2, 0)], M, parent=f.spine, scale=(1, .9, 1)); lathe([(.222, .06), (.245, .07), (.245, .16), (.222, .17)], mat(sash, .8, bump=.3, scale=20), parent=f.spine, scale=(1, .86, 1))
+    if trim: lathe([(.302, -length), (.307, -length + .01), (.3, -length + .06), (.295, -length + .05)], mat(trim, .5), parent=f.spine, scale=(1, .9, 1))
+    return f
+
+
 # ---------------------------------------------------------------- camera
 class Cam:
     """cam.at(position, target, lens) every frame. focus: distance or object that is sharp, blur 0 = everything is sharp."""
