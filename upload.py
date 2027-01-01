@@ -92,6 +92,15 @@ def recent_titles(auth):
     return {i["snippet"]["title"]: i["snippet"]["resourceId"]["videoId"] for i in items}
 
 
+def stats(auth):
+    """Views and likes of the newest 50 videos into stats.json, so that the next stories can learn from them."""
+    ids = [i["snippet"]["resourceId"]["videoId"] for i in get(auth, "playlistItems", part="snippet", playlistId="UU" + CHANNEL[2:], maxResults=50)]
+    rows = [{"title": v["snippet"]["title"], "public": v["status"].get("publishAt") or v["snippet"]["publishedAt"], "views": int(v["statistics"].get("viewCount", 0)),
+             "likes": int(v["statistics"].get("likeCount", 0)), "comments": int(v["statistics"].get("commentCount", 0)), "id": v["id"]}
+            for v in get(auth, "videos", part="snippet,statistics,status", id=",".join(ids))]
+    json.dump({"at": now(), "videos": rows}, open("stats.json", "w"), indent=1)
+
+
 def upload(auth, meta, path):
     size = os.path.getsize(path)
     start = {**auth, "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "video/mp4",
@@ -134,6 +143,10 @@ def run(req):
     ids = [c["id"] for c in get(auth, "channels", part="id", mine="true")]
     if CHANNEL not in ids:
         raise Stop("logged in to the wrong channel, please choose Weird Town Tales when allowing access")
+    try:
+        stats(auth)
+    except Exception as e:  # never stops an upload
+        print("no stats:", type(e).__name__)
     if mode == "check":
         return {"status": "ok", "detail": "login works, channel is Weird Town Tales"}
     history, publish_at = key.startswith("h"), req.get("publish_at")

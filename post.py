@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 BERLIN, UTC = ZoneInfo("Europe/Berlin"), datetime.timezone.utc
-SLOTS = ["15:00", "18:00", "21:00", "00:00"]
+SLOTS = ["14:00", "17:00", "20:00", "23:00"]
 START = datetime.date(2027, 1, 2)   # first day of the 3D history series
 WAIT_S = 540
 
@@ -36,14 +36,13 @@ def push():
 
 
 def free_slots(uploads):
-    """Endless list of free slot times from now on. The 00:00 slot belongs to the evening before."""
+    """Endless list of free slot times from now on."""
     taken = {datetime.datetime.fromisoformat(u["public_at"]) for u in uploads.values() if u.get("public_at")}
     day = max(START, datetime.datetime.now(BERLIN).date() - datetime.timedelta(days=1))
     while True:
         for s in SLOTS:
             h, m = map(int, s.split(":"))
-            d = day + datetime.timedelta(days=1) if h < 6 else day
-            t = datetime.datetime(d.year, d.month, d.day, h, m, tzinfo=BERLIN).astimezone(UTC)
+            t = datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=BERLIN).astimezone(UTC)
             if t > datetime.datetime.now(UTC) + datetime.timedelta(minutes=12) and t not in taken:
                 yield t
         day += datetime.timedelta(days=1)
@@ -92,6 +91,8 @@ if __name__ == "__main__":
         plan = list(zip(ready, free_slots(uploads)))
         ahead = sum(1 for k, u in uploads.items() if k[0] == "h" and u.get("public_at", "") > datetime.datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
         print(f"already planned on YouTube: {ahead} | new to upload: {len(ready)}")
+        if datetime.datetime.now(BERLIN).date() < START and not a.dry_run:
+            sys.exit("STOP: on 1 January 2027 the uploads belong to the last crime cases, the next run after midnight uploads these videos")
     for key, when in plan:
         if a.dry_run:
             print("would plan", key, "for", when.astimezone(BERLIN).strftime("%d.%m. %H:%M"))

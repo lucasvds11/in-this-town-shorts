@@ -1,7 +1,12 @@
 # in-this-town-shorts
 
-Hosting and tools for the Weird Town Tales YouTube Shorts.
+Tools and videos for the YouTube channel General Disbelief (until 1 January 2027: Weird Town Tales).
 
-Current series: WEIRD TOWN CRIMES. Cases live in `cases/`, finished videos in `videos/crime-*.mp4`, the upload log in `published.json`.
-`publish.py` picks the next case, the GitHub workflow `upload.yml` uploads it with `upload.py` and answers in `upload_result.json`. All video ids are in `uploads.json`.
-How to write and render a case: see `CASES.md`. The older "In this town" stories (`stories/`, `render.py`) are finished.
+Current series, since 2 January 2027: true stories from history as real 3D animation, 4 a day.
+- `STUDIO.md` how to make a story, read this first
+- `studio.py` the 3D building kit for Blender, `sound.py` music and effects, `make3d.py` voice, rendering, captions, final cut
+- `history/` one .json (texts, sources) and one .py (scenes) per story, `videos/hNNN-*.mp4` the finished videos
+- `post.py` uploads finished videos and plans them for the next free slot (14:00, 17:00, 20:00, 23:00 Berlin time). GitHub Actions runs `upload.py`, answers in `upload_result.json`, logs in `uploads.json`, views in `stats.json`
+- `brand/` profile picture, banner and the script that renders them
+
+Finished series: Weird Town Crimes (`cases/`, `CASES.md`, `render_case.py`, `publish.py`) and In this town (`stories/`, `render.py`). Do not use them anymore.
