@@ -42,14 +42,14 @@ def s1():
     for k in range(3): e, s = jackscrew(.45, (4.3, -3 + k * 2.2, 0), 0); J.append((e, s))
     for i in range(7): W.append(worker(i, loc=(-4.3 + i * 1.433 + .32, -5.35, 0), rot=pi + .25))
     for i, x in enumerate((-12, 12.5)): masonry(8, 9, 4 + i, BRICK[i + 1], loc=(x, 4, 0), cols=4, seed=i, shop="#3f6a4a")
-    town(24, 1, 4); cr = [Fig(coat="#2c3446", hat="top", tie="#8a2f2a", loc=(5.9, -6.8, 0), rot=pi - .5), lady("#3f6a7a", loc=(-5.3, -7.6, 0), rot=2.1), worker(3, loc=(-6.5, -6.4, 0), rot=2.3)]; du = Puffs((0, -3.6, .1), "dust", 0, 99, 7, .22, 1.2, 3.0); lamp((0, -2.5, .6), 60, "#ffb868", .4); cam = Cam(30)
+    town(24, 1, 4); cr = [Fig(coat="#2c3446", hat="top", tie="#8a2f2a", loc=(5.9, -6.8, 0), rot=pi - .5), Fig(coat="#3f6a7a", pants="#3c3228", hat="top", beard="#5a3a22", loc=(-5.5, -7.3, 0), rot=1.9), worker(3, loc=(-6.5, -6.4, 0), rot=2.3)]; lamp((0, -2.5, .6), 60, "#ffb868", .4); cam = Cam(30)
     def f(t, d):
-        u = t / d; L = .05 + .42 * ramp(u, -.15, 1); h.location.z = 1.8 + L; h.rotation_euler.y = .004 * sin(t * 9); du.tick(t + 1)
+        u = t / d; v = t / .9 + .35; i_ = int(v); L = min(.5, .02 + .075 * (i_ + ramp(v - i_, .25, .8))); h.location.z = 1.8 + L; h.rotation_euler.y = .004 * sin(t * 9)
         for e, s in J: s.location.z = L; s.rotation_euler.z = .45 * sin(t * 5)
         for i, w in enumerate(W): push(w, t, L * .6, i); w.look(.1 * sin(t + i), -.05)
         for i, p in enumerate(g): p.pose("stand"); p.mood("happy" if i % 2 else "shock"); p.arm(0, .3, 2.3, .1, -.25 + .35 * sin(t * 8 + i)); p.arm(1, 1.0, .25, .4); p.look(.2 * sin(t + i), .25); p.idle(t, i)
         for i, p in enumerate(cr): p.pose("point" if i == 0 else "stand"); p.look(0, -.4); p.idle(t, i)
-        cam.at(lerp((-5.6, -14.5, 1.5), (-7.2, -19.5, 2.9), ease(u)), lerp((-.9, -4.4, 4.5), (-.2, -2, 5.2), ease(u)), 30)
+        cam.at(lerp((-5.6, -14.5, 1.5), (-7.0, -18.6, 2.3), ramp(u, .25, 1)), lerp((-.9, -4.4, 4.5), (-.2, -2, 5.1), ramp(u, .25, 1)), 30)
     return f
 
 
@@ -79,16 +79,16 @@ def s3():
     for i in range(6):
         p = empty(pipe, (0, .74 + i * 1.8, .74)); cyl(.53, .1, mat('#15100c', .9), (0, -.75, 0), (pi / 2, 0, 0), p) if i == 0 else None; lathe([(.52, -.88), (.72, -.88), (.72, .88), (.52, .88), (.52, -.88)], RB, rot=(pi / 2, 0, 0), parent=p, seg=28, smooth=False); P.append(p)
     wa = slab([(.5 * cos(pi + k * pi / 10 * 1.0), .5 * sin(pi + k * pi / 10) ) for k in range(11)], .06, mat('#6f8f55', .15, coat=1), (0, -.09, .68)); fi = box((3.6, 12, 1.0), E_, (0, 6.02, .5), bevel=.02); pv = box((3.8, 12, .14), mat("#a89a86", .9, grain=.6, scale=2, bump=.5), (0, 6.0, 1.9), bevel=.02); kb = boxes([((.2, 12.05, .26), (x * 1.85, 6.0, 0)) for x in (-1, 1)], STONE("#c4b9a4"))
-    m = Fig(coat="#2c3446", hat="top", tie="#8a2f2a", beard="#5a3a22", loc=(.9, 1.1, 1.98), rot=.2); l = lady("#7a3f5c", loc=(-.8, 1.5, 1.98), rot=-.25); sk = Fig(coat="#e6ddc8", pants="#4a4038", apron="#8fa08a", stache="#3a2618", loc=(-2.55, .55, 0), rot=.6); sk2 = Fig(coat="#8fa3ad", pants="#4a4038", apron="#d9d2c0", loc=(2.55, .55, 0), rot=-.6); du = Puffs((0, .1, .2), "dust", 0, 99, 10, .2, .9, 2.0); cam = Cam(33)
+    m = Fig(coat="#2c3446", hat="top", tie="#8a2f2a", beard="#5a3a22", loc=(.9, 1.1, 1.98), rot=.2); l = lady("#7a3f5c", loc=(-.8, 1.5, 1.98), rot=-.25); sk = Fig(coat="#e6ddc8", pants="#4a4038", apron="#8fa08a", stache="#3a2618", loc=(-2.55, .55, 0), rot=.6); sk2 = Fig(coat="#8fa3ad", pants="#4a4038", apron="#d9d2c0", loc=(2.55, .55, 0), rot=-.6); cam = Cam(33)
     def f(t, d):
-        a, b = d * .36, d * .6; du.t0 = 0; du.tick(t + .5 if t < b else 99)
+        a, b = d * .36, d * .6; 
         for i, p in enumerate(P): k = back(ramp(t, .1 + i * .1, .5 + i * .1)); p.location.z = .74 + 5 * (1 - k)
         k = ramp(t, a, b); wa.hide_render = t < 1.0; fi.scale.z = max(.01, 1.84 * k); fi.location.z = .92 * k; fi.hide_render = k < .01
         for o, z in ((pv, 1.9), (kb, 1.94)): o.location.z = z * k - .2 * (1 - k); o.hide_render = k < .03
         for p, s in ((m, 0), (l, 1)): p.pose("stand"); p.root.location.z = 1.98 * k; show(p.root, True); p.idle(t, s); j = ramp(t, b, b + .4); p.look((.9 if s == 0 else -.9) * j, .45 * j); p.mood("neutral" if j < .3 else "shock"); p.root.location.x = (.9, -.8)[s] + (.25, -.25)[s] * j
         m.root.location.y = l.root.location.y = 1.2
         for p, s in ((sk, 0), (sk2, 1)): p.pose("stand"); j = ramp(t, b, b + .3); p.look((.5, -.5)[s] * j, -.55 * j); p.mood("neutral" if j < .3 else "sad"); p.idle(t, s + 3); (p.arm(s, .5 * j, .5 * j, 1.0 * j, -.6 * j), p.arm(1 - s, .5 * j, .5 * j, 1.0 * j, -.6 * j))
-        cam.at(lerp((1.4, -15.5, 4.6), (-.6, -13.2, 3.9), ease(t / d)), (0, 2, 2.15), 30)
+        cam.at(lerp((1.4, -14.6, 4.5), (-.5, -12.4, 3.8), ease(t / d)), (0, 2, 2.15), 30)
     return f
 
 
@@ -119,7 +119,12 @@ def cellar(rows=7, cols=(-3.0, -1.02, 1.02, 3.0)):
 
 
 def s5():
-    c, S = cellar(); c.location.z = 1.5; W = [worker(i, loc=(0, 0, 0), scale=.97) for i in range(12)]; area((0, -7.4, 1.25), (0, 1, 1.0), 420, "#ffd9a6", 2); cam = Cam(28)
+    c, S = cellar(); c.location.z = 1.5; W = [worker(i, loc=(0, 0, 0), scale=.97) for i in range(12)]; P = []
+    for i in range(6): w = worker(i, scale=.97); push(w, i * .4, -.1, i); P.append(freeze(w.root))
+    for r in range(7):
+        for k, (x, a) in enumerate(((-2.5, .5), (-1.6, -.5), (1.6, .5), (2.5, -.5))): copy(P[(r * 3 + k) % 6], (x, r * 1.5 + .45, 0), (0, 0, a))
+    [show(o, False) for o in P]; [show(o, True) for o in bpy.context.scene.collection.objects if o.name.startswith("frozen") and o.location.y > .1]
+    area((0, -7.4, 1.25), (0, 1, 1.0), 420, "#ffd9a6", 2); cam = Cam(28)
     def f(t, d):
         u = t / d
         for s in S: s.location.z = .25
@@ -128,7 +133,7 @@ def s5():
             if k < .97: w.walk(t + i * .2, 1.2)
             w.idle(t, i); w.look(.12 * sin(t + i), -.03); w.mood("neutral" if i % 3 else "happy")
             if k >= .97: q = ramp(t, a + 1.1, a + 1.35); w.reach(1 if sd > 0 else 0, lerp((sd * .8, y - .1, .7), (sd * .8, y - .28, 1.0), q)); w.reach(0 if sd > 0 else 1, lerp((sd * .2, y - .1, .7), (sd * .5, y - .28, 1.0), q))
-        cam.at(lerp((0, -6.2, 1.2), (0, -4.6, 1.3), ease(u)), lerp((0, 3, 1.15), (0, 3, 1.12), ease(u)), 27)
+        cam.at(lerp((0, -6.0, 1.45), (0, -4.5, 1.5), ease(u)), lerp((0, 3, 1.15), (0, 3, 1.12), ease(u)), 27)
     return f
 
 
@@ -173,8 +178,8 @@ def s8():
     P = []
     for i in range(6): w = worker(i, loc=(0, 0, 0)); push(w, i * .4, .2, i); P.append(freeze(w.root))
     C = []
-    for i in range(6): p = lady(("#7a3f5c", "#3f6a7a", "#b07a3a")[i // 2]) if i % 2 else Fig(coat=("#2c3446", "#4a3a2c", "#3f5a46")[i // 2], hat="top", beard="#5a3a22" if i else None); p.pose("armsup" if i == 2 else "point" if i == 4 else "stand"); p.look(0, -.3); C.append(freeze(p.root))
-    wk = [copy(P[i % 6], (-18.3 + i * 2.15, -6.75, 0), (0, 0, pi + .2)) for i in range(18)]; cr = [copy(C[i % 6], (q.uniform(-20, 20), q.uniform(-16, -10.5), 0), (0, 0, pi + q.uniform(-.5, .5))) for i in range(34)]; [setattr(o, "hide_render", True) for o in P + C]; [show(o, True) for o in wk + cr]
+    for i in range(6): p = lady(("#7a3f5c", "#3f6a7a", "#b07a3a")[i // 2], ("#d2b878", "#c98f8a", "#8fa8a0")[i // 2]) if i % 2 else Fig(coat=("#2c3446", "#4a3a2c", "#3f5a46")[i // 2], hat="top", beard="#5a3a22" if i else None); p.pose("armsup" if i == 2 else "point" if i == 4 else "stand"); p.look(0, -.3); C.append(freeze(p.root))
+    wk = [copy(P[i % 6], (-18.3 + i * 2.15, -6.75, 0), (0, 0, pi + .2)) for i in range(18)]; cr = [copy(C[(i * 5 + i // 11) % 6], (-20 + (i % 11) * 3.7 + i // 11 * 1.3 + q.uniform(-.7, .7), -10.6 - i // 11 * 2.1 - q.uniform(0, .7), 0), (0, 0, pi + q.uniform(-.5, .5))) for i in range(33)]; [setattr(o, "hide_render", True) for o in P + C]; [show(o, True) for o in wk + cr]
     B = [freeze(masonry(7, 7, (3, 4, 5, 3)[i], BRICK[(i + 2) % 5], loc=(0, 0, 0), cols=4, seed=i + 9, lit=.1)) for i in range(4)]; [copy(B[(i * 3 + r) % 4], (-52 + i * 9.5 + r * 3, 20 + r * 17, 0), None, q.uniform(.9, 1.15)) for r in range(6) for i in range(13)]; [show(o, False) for o in B]; [show(o, True) for o in bpy.context.scene.collection.objects if o.name.startswith('frozen') and o.location.y > 15]
     for i in range(4): masonry(8, 8, 4, BRICK[i], loc=((-31, -42, 31, 42)[i], 2, 0), cols=4, seed=i + 20, shop="#3f6a4a")
     sh = [copy(C[i % 6], (-14 + i * 7.2, -5.3, 0), (0, 0, .4 * i), parent=row) for i in range(5)]; [show(o, True) for o in sh]; cam = Cam(32)

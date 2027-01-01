@@ -46,6 +46,7 @@ A shot is a function that builds its scene and returns `f(t, d)`. f is called fo
 Sounds: whoosh, boom, hit, shot, ricochet, splash, crack, pop, click, type, bell, ding, flap, steps, horn, alarm, engine, rumble, wind, sea, fire, rain, crowd.
 
 `studio.py` has figures (`Fig`, 14 hats, moods, poses, walk, run, talk), birds and bats (`Bird`), planes, ships, sailing ships, tanks, trucks, houses, huts, trees, crates, barrels, tables, flags, rooms, windows, maps, the sea, skies, smoke, fire, splash, rain, snow and the camera. Read its docstrings.
+For the 1800s and for crowds (since h003): `masonry` (brick town house), `BRICKS`, `boxes` (many boxes as one fast object), `freeze` (bakes a posed figure or house, `copy()` of it is cheap: 60 people cost almost nothing), `lady`, `Horse`, `jackscrew`. `Fig.reach(side, point)` puts a hand exactly on a bar, rope or cup, call it last. Sound: whistle.
 Build what is missing from box, cyl, ball, lathe, slab, body, loft, tube and rock. The object the story is about must be built with care, it is the reason people stop scrolling. If something is useful for later stories, add it to studio.py with a docstring and do not change how existing things look.
 
 Framing, learned from the first videos:
@@ -53,6 +54,7 @@ Framing, learned from the first videos:
 - The first picture of the video already shows the impossible thing, large and in motion.
 - Something important sits between y 350 and 1250 of the picture. Captions are at 1335, the YouTube buttons cover the right edge below 1100 and everything below 1600.
 - Faces: 1.2 to 1.7 m camera height, figures turned at most .5 away. Hands must not cover faces or go through bodies. A figure looks at what matters: `look`.
+- Small dust `Puffs` look like flying pebbles in clean scenes, leave them out. If something rises or moves slowly, let it go in visible jerks and keep the camera still for the first seconds.
 - Every shot moves: camera travels with `ease(t / d)`, and something in the scene moves too. Change distance, height and place between shots: wide, close, top view, inside, outside. Never two similar shots after each other.
 - Backgrounds are filled: hills, trees, houses, clouds, a map or a window on the wall. No empty grey floors.
 - Action fits the words: what the voice says happens in the picture at that moment, not seconds before. The start of every sentence is in work/hNNN-slug/plan.json.

@@ -101,6 +101,8 @@ class Text:
             if text: s.c += [(a, b, w, o.get("cy", 1335)) for a, b, w in chunks(text, t0 + o.get("lead", 0), vl)]
             if o.get("big"): s.big.append((t0 + o.get("big_at", .0), t0 + d, o["big"], o.get("big_y", 300)))
 
+        s.c = [(a, min(b, s.c[i + 1][0]) if i + 1 < len(s.c) else b, w, y) for i, (a, b, w, y) in enumerate(s.c)]      # never two captions at once
+
     def draw(s, img, t):
         from PIL import Image, ImageDraw
         def put(key, make, cx, cy, k):
