@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: youtube-upload
+  group: last-day
   cancel-in-progress: false
 
 jobs:
