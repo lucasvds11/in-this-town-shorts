@@ -103,21 +103,21 @@ def s9():
 
 def s10():
     room((6, 5, 5), "#7a6a5c", "#5e3d22"); area((-2.4, -3, 3.8), (0, 0, 1), 190, "#ffe2ba", 1.5); area((2.6, -2.2, 3), (0, 0, 1.2), 70, "#ffd0a0", 1.5); pl = lathe([(0, 0), (.42, 0), (.42, .1), (.3, .16), (.27, .85), (.36, .95), (.36, 1.02), (0, 1.02)], mat("#d9d0bd", .5, grain=.4, scale=3, coat=.3), (0, 0, 0)); cyl(.31, .06, mat("#8a1f2b", .9, bump=.4, scale=30), (0, 0, 1.05)); b = Bird("pigeon", (0, 0, 1.12), medal=True, scale=1.9)
-    g = Fig(coat="#6a6242", hat="officer", stache="#8f8d86", hair="#8f8d86", belt=True, buttons=True, epaulettes=True, tie="#4a3d22", loc=(-.74, .45, 0), rot=.45); h = Fig(coat="#a3262a", pants="#1d2230", hat="top", beard="#b9b7b0", hair="#b9b7b0", buttons=True, belt="#d9a93a", loc=(.76, .5, 0), rot=-.45); [(box((.75, .04, 2.3), mat("#24407a", .85, bump=.3, scale=14), (x, 2.42, 2.9)), box((.75, .05, .1), GOLD(), (x, 2.41, 1.78)), box((.75, .05, .05), GOLD(), (x, 2.41, 1.98)), box((.95, .07, .07), GOLD(), (x, 2.4, 4.06))) for x in (-1.15, 1.15)]; cam = Cam(42, .06); fl = area((0, -3, 2.4), (0, 0, 1.2), 0, "#ffffff", .8)
+    g = Fig(coat="#6a6242", hat="officer", stache="#8f8d86", hair="#8f8d86", belt=True, buttons=True, epaulettes=True, tie="#4a3d22", loc=(-.74, .45, 0), rot=.45); h = Fig(coat="#a3262a", pants="#1d2230", hat="top", beard="#b9b7b0", hair="#b9b7b0", buttons=True, belt="#d9a93a", loc=(.76, .5, 0), rot=-.45); [(box((.75, .04, 2.3), mat("#24407a", .85, bump=.3, scale=14), (x, 2.42, 2.9)), box((.75, .05, .1), GOLD(), (x, 2.41, 1.78)), box((.75, .05, .05), GOLD(), (x, 2.41, 1.98)), box((.95, .07, .07), GOLD(), (x, 2.4, 4.06))) for x in (-1.15, 1.15)]; cam = Cam(42, .06)
     def f(t, d):
-        b.sit(t); g.pose("salute"); g.idle(t); g.mood("neutral"); g.look(.2, .1); h.pose("stand"); h.idle(t, 2); h.mood("smug"); h.look(-.3, .1); [h.arm(i, 1.3 + .1 * sin(t * 14 + i * pi), .15, .9, .55 + .22 * sin(t * 14)) for i in (0, 1)]; fl.data.energy = 500 if (t % 1.3) < .09 else 0; cam.at(lerp((.3, -5.0, 1.6), (0, -2.9, 1.5), ease(t / d)), lerp((0, 0, 1.42), (0, 0, 1.36), ease(t / d)), 42)
+        b.sit(t); g.pose("salute"); g.idle(t); g.mood("neutral"); g.look(.2, .1); h.pose("stand"); h.idle(t, 2); h.mood("smug"); h.look(-.3, .1); [h.arm(i, 1.3 + .1 * sin(t * 14 + i * pi), .15, .9, .55 + .22 * sin(t * 14)) for i in (0, 1)]; cam.at(lerp((.3, -5.0, 1.6), (0, -2.9, 1.5), ease(t / d)), lerp((0, 0, 1.42), (0, 0, 1.36), ease(t / d)), 42)
     return f
 
 
 SHOTS = [
-    ("In 1943, one pigeon had just minutes to save a hundred soldiers.", s1, {"big": "1943", "sfx": [("flap", 0, .8, 4), ("engine", 0, .5), ("hit", 0, .8)], "hold": .1}),
+    ("In 1943, one pigeon had just minutes to save a hundred soldiers.", s1, {"full": True, "big": "1943", "sfx": [("flap", 0, .8, 4), ("engine", 0, .5), ("hit", 0, .8)], "hold": .1}),
     ("British troops in Italy were waiting for an air strike on a village full of Germans.", s2, {"sfx": [("wind", 0, .4), ("click", .3, .5)]}),
     ("But the Germans pulled out early. So the British just walked in.", s3, {"sfx": [("steps", 0, .7, 3.4), ("engine", 0, .35)]}),
     ("Now their own bombers were about to hit them.", s4, {"sfx": [("engine", 0, .9), ("alarm", .4, .3)]}),
     ("They tried the radio. Again and again. Nothing got through.", s5, {"sfx": [("type", .1, .6, 1.4), ("crack", .9, .4), ("hit", 1.9, .5)]}),
     ("Their last hope was an American pigeon called G.I. Joe.", s6, {"say": "Their last hope was an American pigeon called G I Joe.", "sfx": [("click", .4, .7), ("flap", 1.2, .5, .5)]}),
-    ("He flew twenty miles in twenty minutes. That's sixty miles an hour.", s7, {"big": "60 MPH", "big_at": 2.3, "sfx": [("wind", 0, .9), ("flap", 0, .8, 4)]}),
-    ("He landed just as the bombers were getting ready to take off.", s8, {"sfx": [("engine", 0, .7), ("flap", 0, .7, 1.9)]}),
+    ("He flew twenty miles in twenty minutes. That's sixty miles an hour.", s7, {"full": True, "big": "60 MPH", "big_at": 2.3, "sfx": [("wind", 0, .9), ("flap", 0, .8, 4)]}),
+    ("He landed just as the bombers were getting ready to take off.", s8, {"full": True, "sfx": [("engine", 0, .7), ("flap", 0, .7, 1.9)]}),
     ("The attack was called off. At least a hundred men were saved by a bird.", s9, {"sfx": [("crowd", 0, .9), ("ding", .1, .6)]}),
-    ("Joe got a medal for bravery at the Tower of London. He lived to be eighteen.", s10, {"sfx": [("click", 0, .9), ("click", 1.3, .9), ("click", 2.6, .9), ("bell", .2, .35)], "hold": .4}),
+    ("Joe got a medal for bravery at the Tower of London. He lived to be eighteen.", s10, {"sfx": [("crowd", 0, .35), ("bell", .2, .35)], "hold": .4}),
 ]

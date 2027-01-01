@@ -42,7 +42,7 @@ JSON: `title` (max 90 characters, a hook without spoiler, no #shorts), `descript
 ## Scenes
 
 A shot is a function that builds its scene and returns `f(t, d)`. f is called for every picture: t = seconds since the start of the shot, d = its length. Set positions from t, never add them up, pictures are rendered in any order.
-`SHOTS = [(sentence, function, options), ...]`. Options: `big` (large text on top, for example a year or a number, at most 11 characters per line, `big_at` seconds), `sfx` [(name, at, volume, length)], `hold` (extra seconds), `lead` (silence before the voice), `min` (shortest length), `say`, `exposure` (brighter or darker, for example .3), `cy` (height of the captions, normally 1335).
+`SHOTS = [(sentence, function, options), ...]`. Options: `big` (large text on top, for example a year or a number, at most 11 characters per line, `big_at` seconds), `sfx` [(name, at, volume, length)], `hold` (extra seconds), `lead` (silence before the voice), `min` (shortest length), `full` (True: every picture is rendered instead of every second one, needed for flapping wings, running, falling, sudden flashes and everything else that is fast, otherwise it turns transparent, costs double), `say`, `exposure` (brighter or darker, for example .3), `cy` (height of the captions, normally 1335).
 Sounds: whoosh, boom, hit, shot, ricochet, splash, crack, pop, click, type, bell, ding, flap, steps, horn, alarm, engine, rumble, wind, sea, fire, rain, crowd.
 
 `studio.py` has figures (`Fig`, 14 hats, moods, poses, walk, run, talk), birds and bats (`Bird`), planes, ships, sailing ships, tanks, trucks, houses, huts, trees, crates, barrels, tables, flags, rooms, windows, maps, the sea, skies, smoke, fire, splash, rain, snow and the camera. Read its docstrings.

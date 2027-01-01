@@ -139,12 +139,12 @@ def mix(shots, times, voices, meta, path):
 
 
 # ---------------------------------------------------------------- final cut
-def between(work, i, n):
+def between(work, i, n, step):
     """Yields all pictures of one shot at 24 per second. The rendered ones stay as they are, those between come from the motion."""
     import numpy as np
-    vf = f"scale={W}:{H}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:me=epzs:vsbmc=1:scd=none" if n > 3 * STEP and STEP > 1 else f"scale={W}:{H}:flags=lanczos,fps={FPS}"
+    vf = f"scale={W}:{H}:flags=lanczos,minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:me=epzs:vsbmc=1:scd=none" if n > 3 * step and step > 1 else f"scale={W}:{H}:flags=lanczos,fps={FPS}"
     vf += ",eq=saturation=1.1:gamma=1.16,unsharp=5:5:.5,vignette=PI/10"
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-framerate", str(FPS / STEP), "-pattern_type", "glob", "-i", f"{work}/s{i:02d}_????.png", "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); last = None; k = 0
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-framerate", str(FPS / step), "-pattern_type", "glob", "-i", f"{work}/s{i:02d}_????.png", "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); last = None; k = 0
     while k < n:
         b = p.stdout.read(W * H * 3)
         if len(b) == W * H * 3: last = np.frombuffer(b, "uint8").reshape(H, W, 3)
@@ -158,11 +158,12 @@ def main():
     key = os.path.basename(a.story)[:-3]; work = a.stills or a.work or f"{HERE}/work/{key}"; os.makedirs(work, exist_ok=True)
     if a.worker: return worker(a.story, json.loads(a.worker), work, not a.stills, max(1, (os.cpu_count() or 2) // a.jobs))
     meta = json.load(open(a.story[:-3] + ".json")); shots = norm(load(a.story).SHOTS); voices = speak(shots, work, meta); times = plan(shots, voices); json.dump(times, open(f"{work}/plan.json", "w")); total = times[-1][0] + times[-1][1]; words = sum(len(s[0].split()) for s in shots); print(f"{key}: {len(shots)} shots, {words} words, {total:.1f} seconds", flush=True)
+    step_of = lambda i: 1 if shots[i][2].get("full") else STEP
     todo = []
     for i, (t0, d, vl) in enumerate(times):
         n = round(d * FPS)
         if a.shot is not None and i != a.shot: continue
-        fr = [int(n * u) // STEP * STEP for u in (.12, .88)] if a.stills else list(range(0, n, STEP))
+        fr = [int(n * u) // STEP * STEP for u in (.12, .88)] if a.stills else list(range(0, n, step_of(i)))
         if a.stills:
             for f in glob.glob(f"{work}/s{i:02d}_*.png"): os.remove(f)
         todo.append((i, fr))
@@ -186,7 +187,7 @@ def main():
     mix(shots, times, voices, meta, f"{work}/sound.wav"); tmp = a.out + ".part.mp4"
     e = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", f"{work}/sound.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "4M", "-bufsize", "8M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
     for i, (t0, d, vl) in enumerate(times):
-        for k, fr in enumerate(between(work, i, round(d * FPS))): im = Image.fromarray(fr); tx.draw(im, t0 + k / FPS); e.stdin.write(im.tobytes())
+        for k, fr in enumerate(between(work, i, round(d * FPS), step_of(i))): im = Image.fromarray(fr); tx.draw(im, t0 + k / FPS); e.stdin.write(im.tobytes())
     e.stdin.close(); e.wait(); os.replace(tmp, a.out); print(f"done: {a.out}, {total:.1f} seconds, {os.path.getsize(a.out) / 1e6:.1f} MB, {(time.time() - t) / 60:.0f} min")
 
 
