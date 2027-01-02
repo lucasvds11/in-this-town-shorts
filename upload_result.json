@@ -1,14 +1,14 @@
 {
  "request": {
   "mode": "upload",
-  "key": "h006-tower-bridge-bus",
-  "at": "2027-01-02T11:53:15+00:00",
-  "publish_at": "2027-01-03T16:00:00Z"
+  "key": "h007-ghost-army-tank",
+  "at": "2027-01-02T11:53:43+00:00",
+  "publish_at": "2027-01-03T19:00:00Z"
  },
  "status": "uploaded",
- "detail": "privacy: private, goes public at 2027-01-03T16:00:00Z",
- "video_id": "eYuNUDe7lm8",
- "url": "https://www.youtube.com/shorts/eYuNUDe7lm8",
+ "detail": "privacy: private, goes public at 2027-01-03T19:00:00Z",
+ "video_id": "nCDPh4089DI",
+ "url": "https://www.youtube.com/shorts/nCDPh4089DI",
  "login_expires_in_days": null,
- "at": "2027-01-02T11:53:36+00:00"
+ "at": "2027-01-02T11:54:04+00:00"
 }
