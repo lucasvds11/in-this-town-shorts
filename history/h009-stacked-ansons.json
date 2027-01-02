@@ -1,4 +1,16 @@
 {
- "title": "Two bombers got stuck together in midair. Then one pilot landed both",
- "topic": "WW2, Australia 1940, training flight, one brave pilot"
+ "title": "Two planes got stuck together in midair. Then one pilot landed both",
+ "description": "29 September 1940, near Brocklesby, Australia: two Avro Anson trainers collided and locked together, and trainee pilot Leonard Fuller, 22, flew and landed them as one. The top plane was repaired and flew again.\nWould you have jumped or stayed?\n\nSources: Australian War Memorial, ABC News Australia, War History Online, ozatwar.com, Wikipedia (citing Coleman's biography of Sir Henry Winneke and RAAF personnel files). Sources disagree on the height, 1,000 or 3,000 feet, so we left it out.\n\n#shorts #history #ww2 #aviation #3danimation #truestory",
+ "tags": ["shorts", "history", "ww2", "world war 2", "3d animation", "true story", "aviation", "avro anson", "australia", "raaf", "brocklesby"],
+ "topic": "WW2, Australia 1940, training flight, one brave pilot",
+ "music": "tense",
+ "sources": [
+  "https://www.awm.gov.au/collection/042590",
+  "https://www.abc.net.au/news/2021-10-01/the-day-a-pilot-landed-two-planes-in-a-paddock-in-regional-nsw/100502830",
+  "https://www.ozatwar.com/ozcrashes/nsw144.htm",
+  "https://en.wikipedia.org/wiki/1940_Brocklesby_mid-air_collision",
+  "https://www.warhistoryonline.com/military-vehicle-news/pilot-saved-them-was-punished.html",
+  "https://migflug.com/afterburner/brocklesby-1940-avro-anson-piggyback-collision-leonard-fuller/"
+ ],
+ "made": "2027-01-02"
 }
