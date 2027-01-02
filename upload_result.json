@@ -2,11 +2,11 @@
  "request": {
   "mode": "upload",
   "key": "h003-chicago-lifted",
-  "at": "2027-01-02T06:51:40+00:00",
+  "at": "2027-01-02T08:10:53+00:00",
   "publish_at": "2027-01-02T19:00:00Z"
  },
  "status": "failed",
  "detail": "upload refused: HTTP 400 uploadLimitExceeded: The user has exceeded the number of videos they may upload.",
  "login_expires_in_days": null,
- "at": "2027-01-02T06:51:58+00:00"
+ "at": "2027-01-02T08:11:27+00:00"
 }
