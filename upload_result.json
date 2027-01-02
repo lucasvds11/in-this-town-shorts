@@ -1,14 +1,14 @@
 {
  "request": {
   "mode": "upload",
-  "key": "h007-ghost-army-tank",
-  "at": "2027-01-02T11:53:43+00:00",
-  "publish_at": "2027-01-03T19:00:00Z"
+  "key": "h008-galleys-over-alps",
+  "at": "2027-01-02T11:54:10+00:00",
+  "publish_at": "2027-01-03T22:00:00Z"
  },
  "status": "uploaded",
- "detail": "privacy: private, goes public at 2027-01-03T19:00:00Z",
- "video_id": "nCDPh4089DI",
- "url": "https://www.youtube.com/shorts/nCDPh4089DI",
+ "detail": "privacy: private, goes public at 2027-01-03T22:00:00Z",
+ "video_id": "oEQSkX1ujz0",
+ "url": "https://www.youtube.com/shorts/oEQSkX1ujz0",
  "login_expires_in_days": null,
- "at": "2027-01-02T11:54:04+00:00"
+ "at": "2027-01-02T11:54:47+00:00"
 }
