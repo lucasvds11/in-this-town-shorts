@@ -1,8 +1,17 @@
 {
- "title": "Venice sailed a war fleet over the mountains",
- "description": "RESERVED, in production",
- "tags": ["shorts", "history"],
- "topic": "Middle Ages, Venice, engineering",
+ "title": "2,000 oxen pulled a war fleet over the mountains",
+ "description": "Northern Italy, 1439: Venice hauled about thirty ships from the river Adige over the pass of San Giovanni, 940 feet high, down to Torbole on Lake Garda. In Italy it is known as Galeas per montes, galleys across the mountains.\nWould you have stayed on deck on the way down?\n\nSources: Massimo Capulli in Heritage (MDPI, 2023), Spektrum der Wissenschaft (historians Hemmer and Messner), Giovane Montagna, Cicerone Press, Linkiesta, Wikipedia with Musatti (1880). The number of ships is given as 30 to 33, the number of oxen as about 2,000. The second fleet won on Lake Garda in April 1440.\n\n#shorts #history #venice #3danimation #truestory",
+ "tags": ["shorts", "history", "venice", "3d animation", "true story", "galeas per montes", "lake garda", "middle ages", "medieval history", "galley"],
+ "topic": "Middle Ages, Venice, ships, engineering",
  "music": "epic",
- "sources": []
+ "sources": [
+  "https://www.mdpi.com/2571-9408/6/2/85",
+  "https://www.spektrum.de/kolumne/kleine-geschichte-von-galeeren-die-ueber-berge-segelten/2304619",
+  "https://www.giovanemontagna.org//public/images/rivista/articoli/2011_01_01_galee.pdf",
+  "https://www.cicerone.co.uk/getting-to-know-italys-glorious-lake-garda-through-its-history",
+  "https://www.linkiesta.it/blog/2013/03/galeas-per-montes-quando-lingegneria-veneziana-supera-se-stessa/",
+  "https://www.piccolagrandeitalia.tv/galeas-per-montes/",
+  "https://en.wikipedia.org/wiki/Galeas_per_montes"
+ ],
+ "made": "2027-01-02"
 }
